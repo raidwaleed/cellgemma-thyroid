@@ -120,3 +120,17 @@ earlier runs.
   date and reason.
 - A null or opposite result is reported as such.
 - Nothing from this test is published, posted or submitted without Raidh's explicit approval.
+
+---
+## Appended 3 Dec 2026 (WITA): approval and gates — text above unchanged
+- **Design approved by Raidh** ("yes", 3 Dec 2026). The $3 budget is **not yet confirmed**, and nothing has been rented.
+- **G3 PASS.** `FROZEN_SHA256SUMS.txt` 10/10 OK; `controls_sample.json` → `3b8508d7…d935` ✓; `decoders/tahoe/mean_delta_global.json`
+  at revision `6212145e…` → `a1aede84…8407` ✓.
+- **G2 PASS, drug list now fixed.** Footer-only index of all 1,026 Tahoe DE shards (`scripts/EXPLORATORY_tahoe_de_index.py`; no
+  expression values read): 66,224 results, 50 lines, 379 drugs, doses 0.05/0.5/5 µM. **All 24 matched drugs have an A549 5 µM
+  result.** Docetaxel has two (plates 6 and 14); per §3 the one with more treated cells is used: **plate 14** (2,292 cells vs 1,216).
+  None of the 24 selected results spans a shard boundary. Full list: `results/EXPLORATORY_input_shift/G2_A549_5uM_matched_drugs.csv`.
+- Implementation note, not a design change: some Parquet row groups straddle two results at a boundary, so each result's fetch
+  range is widened by one row group per side and rows are filtered by (drug, line, concentration, plate) on read.
+- **G1 OPEN.** DepMap 26Q3 `OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` is still absent (`data/depmap_26q3/` holds only
+  `Model.csv`). Arm D cannot be built until Raidh supplies it (or the A549 row ACH-000681 with the full file's SHA-256).

@@ -1,0 +1,4 @@
+shards 1026 | combos 66224 | lines 50 | drugs 379 | concs [np.float64(0.05), np.float64(0.5), np.float64(5.0)]
+A549 5uM results for matched drugs: 25 | drugs covered: 24 of 24
+matched drugs with NO A549 5uM result: []
+drugs with >1 A549 5uM result: {'Docetaxel': 2}

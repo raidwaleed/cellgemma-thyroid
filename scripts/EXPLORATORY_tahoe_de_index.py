@@ -22,18 +22,20 @@ def index_shard(i):
         try:
             with fs.open(BASE + name, "rb", block_size=2**16, cache_type="readahead") as fh:
                 md = pq.ParquetFile(fh).metadata
-                rows = {}
+                # A result (drug x line x conc) spans ~59 row groups; a row group at a boundary can straddle two
+                # results (min != max). Results are indexed from their "pure" row groups; straddling groups are counted
+                # and the fetch range is widened by one group each side, with rows filtered on read.
+                rows, n_straddle = {}, 0
                 for g in range(md.num_row_groups):
                     rg = md.row_group(g)
                     st = {rg.column(j).path_in_schema: rg.column(j).statistics for j in range(rg.num_columns)}
-                    vals = []
-                    for c in COLS:
-                        s = st[c]
-                        assert s.has_min_max and s.min == s.max, (name, g, c)  # one combo per row group
-                        vals.append(s.min)
-                    key = tuple(vals)
-                    r = rows.setdefault(key, [name, g, g, 0])
+                    if not all(st[c].has_min_max and st[c].min == st[c].max for c in COLS):
+                        n_straddle += 1; continue
+                    key = tuple(st[c].min for c in COLS)
+                    r = rows.setdefault(key, [name, g, g, 0, 0])
                     r[2] = g; r[3] += rg.num_rows
+                for r in rows.values():
+                    r[1] = max(0, r[1] - 1); r[2] = min(md.num_row_groups - 1, r[2] + 1); r[4] = n_straddle
                 return [list(k) + v for k, v in rows.items()]
         except Exception as e:
             err = e
@@ -42,7 +44,7 @@ def index_shard(i):
 with ThreadPoolExecutor(12) as ex:
     res = list(ex.map(index_shard, range(N)))
 idx = pd.DataFrame([r for shard in res for r in shard],
-                   columns=COLS + ["shard", "rg_first", "rg_last", "n_rows"])
+                   columns=COLS + ["shard", "rg_first", "rg_last", "n_rows_pure", "shard_n_straddling_rg"])
 idx.to_csv(OUT / "G2_tahoe_de_index_all.csv.gz", index=False)
 matched = set(pd.read_csv(ROOT / "results/testB_B0/tahoe_matched_gdsc2_panel_drugs.csv").tahoe_drug.str.strip())
 a = idx[(idx.Cell_Name_Vevo == "A549") & (idx.concentration.round(3) == 5.0) & (idx.drug.str.strip().isin(matched))]
