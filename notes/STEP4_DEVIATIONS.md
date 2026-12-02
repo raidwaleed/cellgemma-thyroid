@@ -26,3 +26,13 @@ Raidh's instruction, so they are listed here instead. None of these was chosen a
    recorded then). Secure cloud only (community had no stock).
 9. `scripts/step4_compare_gdsc.py` / `step4_summary_table.py` gained optional environment overrides (input paths, output
    folder, max run_order); defaults reproduce the tier-A run (T +0.03220 vs committed +0.03227: float-tie noise).
+10. **Hash discrepancy found 3 Dec 2026 while drafting the paper (documentation file only, no effect on any result).**
+    `FROZEN_SHA256SUMS.txt` (the operative manifest, 10 entries) verifies clean. Checking the broader list in
+    prereg section 8 as well, 23 of its 26 entries verify, 2 are files deliberately not in git
+    (`data/cellgemma_assets/tahoe/mean_delta_global.json`, `data/cellgemma_assets/controls_sample.json`), and one
+    **mismatches**: `data/panel/DRUG_PANEL_README.md` is `25cde5be…34e1d` on disk but recorded as `e92fa54a…ab87` in
+    prereg section 8. The on-disk file is byte-identical to the repo's first commit, so it was not changed by any later
+    work; the difference arose between signing the pre-registration and the initial git import, and the cause is not
+    recoverable from this repository. This file is prose describing how the panel was selected. The panel itself,
+    `drug_panel.csv`, matches its frozen hash (`3cc42e84…0e02`), as do the gene sets, the scorer and the run script,
+    so no input, score or test is affected. Recorded here rather than fixed, because the pre-registration is frozen.
