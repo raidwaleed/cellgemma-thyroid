@@ -1,0 +1,27 @@
+ModelID,CellLineName,StrippedCellLineName,CCLEName,OncotreeLineage,OncotreePrimaryDisease,OncotreeSubtype,SangerModelID,COSMICID,RRID,PublicComments,has_26q3_default_expression,in_gdsc_overlap_15
+ACH-001306,8305C,8305C,8305C_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00997,906795.0,CVCL_1053,,True,True
+ACH-001307,8505C,8505C,8505C_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00996,924102.0,CVCL_1054,,True,True
+ACH-001443,ASH-3,ASH3,ASH3_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00491,1290722.0,CVCL_2856,,True,True
+ACH-000456,B-CPAP,BCPAP,BCPAP_THYROID,Thyroid,Poorly Differentiated Thyroid Cancer,Poorly Differentiated Thyroid Cancer,SIDM00992,924104.0,CVCL_0153,,True,True
+ACH-000191,BHT-101,BHT101,BHT101_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00987,906696.0,CVCL_1085,,True,True
+ACH-000174,CAL-62,CAL62,CAL62_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00931,906828.0,CVCL_1112,,True,True
+ACH-003480,CCLF_THYR_0001_T,CCLFTHYR0001T,,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,,,False,False
+ACH-003468,CCLF_THYR_0003_T,CCLFTHYR0003T,,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,,,True,False
+ACH-003469,CCLF_THYR_0004_T,CCLFTHYR0004T,,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,,,True,False
+ACH-003470,CCLF_THYR_0005_T,CCLFTHYR0005T,,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,,,True,False
+ACH-003471,CCLF_THYR_0006_T,CCLFTHYR0006T,,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,,,,,True,False
+ACH-002440,CCLF_THYR_0008_T,CCLFTHYR0008T,CCLFTHYR0008T_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,,,,,True,False
+ACH-003472,CCLF_THYR_0009_T,CCLFTHYR0009T,,Thyroid,Medullary Thyroid Cancer,Medullary Thyroid Cancer,,,,,True,False
+ACH-000903,FTC-133,FTC133,FTC133_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00213,906864.0,CVCL_1219,,True,True
+ACH-001501,FTC-236,FTC236,FTC236_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00229,,CVCL_2446,,True,False
+ACH-000897,FTC-238,FTC238,FTC238_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00228,,CVCL_2447,,True,False
+ACH-002041,HOTHC,HOTHC,HOTHC_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,CVCL_8708,,True,False
+ACH-001350,HTC-C3,HTCC3,HTCC3_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00496,924151.0,CVCL_1295,,True,True
+ACH-001528,IHH-4,IHH4,IHH4_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,SIDM00600,1240154.0,CVCL_2960,,True,True
+ACH-002148,K5,K5,K5_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,SIDM00056,924238.0,CVCL_1322,This line is a GLAG-66 derivative (ICLAC). DepMap metadata has been updated (as of 22Q2) to reflect this.,False,True
+ACH-002397,KMH-2,KMHDASH2,KMH2_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,SIDM00619,2054094.0,CVCL_S641,,False,True
+ACH-001356,MB-1,MB1,MB1_THYROID,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,,,CVCL_2109,,True,False
+ACH-000058,ML-1,ML1,ML1_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00442,1240178.0,CVCL_H525,,True,True
+ACH-001384,RO82-W-1,RO82W1,RO82W1_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00218,930083.0,CVCL_0582,,True,True
+ACH-001321,TT,TT,TT_THYROID,Thyroid,Medullary Thyroid Cancer,Medullary Thyroid Cancer,SIDM00484,,CVCL_1774,,True,True
+ACH-000716,TT2609-C02,TT2609C02,TT2609C02_THYROID,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,SIDM00418,1240223.0,CVCL_2218,,True,True

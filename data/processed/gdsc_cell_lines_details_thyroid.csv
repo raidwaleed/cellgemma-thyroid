@@ -1,0 +1,17 @@
+Sample Name,COSMIC identifier,Whole Exome Sequencing (WES),Copy Number Alterations (CNA),Gene Expression,Methylation,Drug Response,GDSC Tissue descriptor 1,GDSC Tissue descriptor 2,Cancer Type (matching TCGA label),Microsatellite  instability Status (MSI),Screen Medium,Growth Properties,COSMIC_ID,norm,is_thyroid
+8305C,906795.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,906795,8305C,True
+8505C,924102.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,924102,8505C,True
+ASH-3,1290722.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,1290722,ASH3,True
+BCPAP,924104.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,924104,BCPAP,True
+BHT-101,906696.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,906696,BHT101,True
+CAL-62,906828.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,906828,CAL62,True
+CGTH-W-1,910568.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,910568,CGTHW1,True
+FTC-133,906864.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,906864,FTC133,True
+HTC-C3,924151.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,924151,HTCC3,True
+IHH-4,1240154.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Semi-Adherent,1240154,IHH4,True
+K5,924238.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,924238,K5,True
+ML-1,1240178.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,1240178,ML1,True
+RO82-W-1,930083.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,930083,RO82W1,True
+TT,930299.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,D/F12,Adherent,930299,TT,True
+TT2609-C02,1240223.0,Y,Y,Y,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,1240223,TT2609C02,True
+KMH-2,1298167.0,Y,Y,N,Y,Y,thyroid,thyroid,THCA,MSS/MSI-L,R,Adherent,1298167,KMH2,True

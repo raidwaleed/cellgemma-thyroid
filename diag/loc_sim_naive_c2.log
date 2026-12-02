@@ -1,0 +1,5 @@
+prompt tokens 4212 drug Docetaxel line 8505C
+unique tokens 1116
+L00 slid hd256 out max nan (pos -1) | scores 24.1 q 1597.0 gate 1181.0 up 1803.0 act*up nan down nan h_mlp nan | 2s
+FIRST NON-FINITE: (0, 'act*up')
+wrote /workspace/cellgemma-thyroid/diag/localize_sim_naive_c2.json

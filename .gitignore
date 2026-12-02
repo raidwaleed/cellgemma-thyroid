@@ -1,0 +1,29 @@
+# environments and caches
+venv*/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*token*.txt
+secrets/
+
+# big files that are re-fetched, not stored in git
+*.safetensors
+*.npy
+*.npz
+*.tgz
+*.b64
+data/cellgemma_assets/
+data/gdsc/GDSC*
+data/depmap_26q3/Omics*
+data/ccle2019/*.gz
+run_bundle/tokenizer.json

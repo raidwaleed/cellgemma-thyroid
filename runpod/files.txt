@@ -1,0 +1,10 @@
+config.json 2754 
+controls_sample.json 65185883 3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935
+decoders/tahoe/mean_delta_global.json 680602 
+generation_config.json 182 
+model-00001-of-00003.safetensors 4953075430 d32c67754e1bf17fe98d5905fe069f31e4d713dd22851bb8e45ee54ff8bbe5b9
+model-00002-of-00003.safetensors 6069289112 1169c1e380b2058920ef491f7d2ce07349d29ff0d7e8b7d628b65a287eeed088
+model-00003-of-00003.safetensors 4438775486 8ca25d2f8050af10a6837ff7b281f2e7a890b800f39284ec2c50687eeb5bae37
+model.safetensors.index.json 55978 
+tokenizer.json 40629537 5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe
+tokenizer_config.json 822 

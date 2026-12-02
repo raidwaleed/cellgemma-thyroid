@@ -1,0 +1,73 @@
+{
+ "n_rows": 1989,
+ "completeness": {
+  "expected_rows": 1989,
+  "present": 1989,
+  "missing": 0,
+  "extra": 0
+ },
+ "diagnostics_full_tierA": {
+  "n_generations": 1989,
+  "n_conditions": 663,
+  "format_scorable": 0.9512317747611865,
+  "truncation": 0.9462041226747109,
+  "mean_n_up": 245.1362493715435,
+  "mean_n_down": 221.34288587229764,
+  "mean_new_tokens": 982.0045248868778,
+  "within_repeat_jaccard": 0.256206805595145,
+  "between_drug_jaccard": 0.0546920144343273,
+  "drug_specificity_ratio": 0.2134682344104121
+ },
+ "pilot_diagnostics_all36": {
+  "n_generations": 36,
+  "n_conditions": 12,
+  "format_scorable": 0.8888888888888888,
+  "truncation": 0.9166666666666666,
+  "mean_n_up": 221.66666666666666,
+  "mean_n_down": 224.05555555555554,
+  "mean_new_tokens": 942.8611111111111,
+  "within_repeat_jaccard": 0.2273070337463371,
+  "between_drug_jaccard": 0.03560657740612067,
+  "drug_specificity_ratio": 0.1566452952171105
+ },
+ "overlap_compare": {
+  "verdict": "CONSISTENT",
+  "flags": [],
+  "new": {
+   "n_generations": 36,
+   "n_conditions": 12,
+   "format_scorable": 0.9444444444444444,
+   "truncation": 0.9166666666666666,
+   "mean_n_up": 229.19444444444446,
+   "mean_n_down": 227.72222222222223,
+   "mean_new_tokens": 961.1944444444445,
+   "within_repeat_jaccard": 0.23019617444285886,
+   "between_drug_jaccard": 0.03732505593497646,
+   "drug_specificity_ratio": 0.16214455355443616
+  },
+  "pilot": {
+   "n_generations": 36,
+   "n_conditions": 12,
+   "format_scorable": 0.8888888888888888,
+   "truncation": 0.9166666666666666,
+   "mean_n_up": 221.66666666666666,
+   "mean_n_down": 224.05555555555554,
+   "mean_new_tokens": 942.8611111111111,
+   "within_repeat_jaccard": 0.2273070337463371,
+   "between_drug_jaccard": 0.03560657740612067,
+   "drug_specificity_ratio": 0.1566452952171105
+  }
+ }
+}
+metric                          modal      pilot
+n_generations                  36.000     36.000
+n_conditions                   12.000     12.000
+format_scorable                 0.944      0.889
+truncation                      0.917      0.917
+mean_n_up                     229.194    221.667
+mean_n_down                   227.722    224.056
+mean_new_tokens               961.194    942.861
+within_repeat_jaccard           0.230      0.227
+between_drug_jaccard            0.037      0.036
+drug_specificity_ratio          0.162      0.157
+verdict: CONSISTENT

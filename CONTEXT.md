@@ -1,0 +1,96 @@
+# CONTEXT.md — read this first (for AI assistants working on this repo)
+
+Last updated: 3 Dec 2026 (WITA, UTC+8). Owner: Raidh Shaaz Waleed (GitHub: raidwaleed).
+
+## 1. The project in one paragraph
+We use Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, Apache-2.0 model, Gemma 4 E4B, 7.73B params, 15.5 GB in bf16) to predict how **13 thyroid cancer cell lines** respond to drugs. The prompt is a ranked list of a line's top 1,000 expressed genes plus a drug SMILES string; the output is a ranked list of up (`+GENE`) and down (`-GENE`) genes. A **pre-registered score (S1)** turns that gene list into a "cell death/stress up, proliferation down" number. We compare S1 with **GDSC lab sensitivity** (GDSC2 AUC, release 8.5), then flag drugs where model and lab disagree. The end goal is a 10–12 page arXiv/bioRxiv-style paper plus this code.
+
+This is an **exploratory external test**. CellGemma was not trained to predict viability. A null or opposite-sign result is a valid, reportable outcome.
+
+## 2. The six-step plan and where we are
+(Step names are summarised from the project notes; the authoritative design is `notes/PREREGISTRATION.md`.)
+
+| Step | What | Status |
+|---|---|---|
+| 1 | Match GDSC and DepMap thyroid lines (13 lines), `scripts/step1_*.py` | DONE |
+| 2 | Build drug panel (158 drugs), model inputs, frozen gene sets, scoring code, pre-registration (`scripts/step2*.py`, `STEP2_README.md`) | DONE |
+| 3 | GDSC measured-sensitivity table (`STEP3_README.md`, `notes/GDSC_SENSITIVITY_TABLE.md`) | DONE |
+| (run) | Model runs: pilot on Kaggle 2×T4 (12 conditions × R=3), then **tier A main batch** (50 drugs × 13 lines + 13 DMSO = 663 conditions, R=3 = 1,989 generations) on **Runpod, 2 Dec 2026, 2 A100-80GB pods, ~34 min, $1.82 total** | DONE — `results/tierA_runpod/cellgemma_raw_outputs.csv` |
+| 4 | Score with the frozen scorer and compare S1 with GDSC2 AUC (per-line Spearman + permutation test, baseline B1, secondaries) per prereg section 4 | IN PROGRESS — may land later in `results/step4_comparison/` (not present at time of writing) |
+| 5 | Disagreement flags F1/F2/F3 per prereg section 5 | NOT STARTED |
+| 6 | Paper (10–12 pages) and public code release | NOT STARTED; needs Raidh's explicit approval to publish anything |
+
+Tier A facts: 1,989/1,989 generations present; 4 of 663 conditions have no scorable generation (ML-1×Pyridostatin; B-CPAP×Camptothecin, Doxorubicin, LY2109761), so 659 conditions are scorable; ~95% of generations are format-scorable; ~94.6% hit the 1,024-token cap (truncated). `results/tierA_runpod/merge_report.json` has the diagnostics. **No drug-level result has been interpreted yet.**
+
+## 3. FROZEN FILES — do not edit
+Hashes are in `FROZEN_SHA256SUMS.txt` (check with `sha256sum -c FROZEN_SHA256SUMS.txt`; run it before and after your work).
+
+```
+5c606fa6318e712a127db8418c128649d2c2b2d22284e7aa5dc69a2f8a857f04  notes/PREREGISTRATION.md
+82f2072abdbd3e6eadf6225bb7acd6ac3269ad4d71f6ba2ce62774b79aaf157e  notebooks/run_cellgemma.py   (and the copy run_bundle/run_cellgemma.py)
+1218abd85949863671c21a6aea44b97e4f0298ea15cd235e9e96d39fe0cf2e60  run_bundle.zip
+3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02  drug_panel.csv   (and run_bundle/drug_panel.csv)
+e37dffcefa224e21f93e66ef49e088b596ad2368ff51bc996e0e4c65a8b91e94  notebooks/cellgemma_kaggle_bf16.ipynb   (pilot notebook)
+e71c6ff3496fdf21a3529ccae3b56f18aaf337c3bd3f01828fadb04574d9853f  notebooks/cellgemma_kaggle_main_tierA.ipynb
+e7b2bed870af05d13dae381d78db6eb7b9188204f25480b236ccd996b7f01176  data/genesets/preregistered_genesets_frozen.json
+3a7e336b01b367093061619f73de00504c3e8db248b717d20c780ca579cc9b05  scripts/score_cellgemma_outputs.py
+```
+Also frozen by the pre-registration (section 8): the step-2 scripts, `data/genesets/*.gmt`, and `data/processed/cellgemma_inputs_tahoe_scale/`. Treat them as read-only.
+
+**The rule:** do not edit these files or change the pre-registered analysis (score definition, K=100, gene sets, GDSC measure, line/drug sets, tests). Deviations go in a dated "Deviations" section *appended* to the pre-registration by Raidh, not by editing it. **Any new analysis you add must be clearly labelled EXPLORATORY** (in file names, headings and any text you write).
+
+## 4. Frozen run settings
+`CONC_UM=5.0`, `TEMPERATURE=0.7`, `MAX_NEW_TOKENS=1024`, `SEED=20261202`, `R=3` repeats. Primary score: **S1 = CD + P** (death/stress share up minus down, plus proliferation share down minus up; see prereg section 3). Primary test: per-line Spearman ρ of S1 vs GDSC2 AUC, mean over 13 lines, drug-label permutation test (10,000 draws); expected direction is *negative*. Support for H1 needs mean ρ < 0, p < 0.05 and ρ < 0 in ≥ 9 of 13 lines.
+
+## 5. Honesty rules (strict)
+- **Never fabricate** numbers, citations, results, or "it probably shows…". If you did not compute it, do not state it. Label estimates as estimates and measured values as measured.
+- State uncertainty plainly. Report null or opposite results as they are.
+- **No wet-lab validation exists.** GDSC is a 72 h viability screen; CellGemma predicts a ~24 h transcriptional response. Linking predicted gene activity to cell death/sensitivity is an **assumption**, not something shown here.
+- Known threats to validity are listed in prereg section 6 (input distribution shift, dose/time mismatch, stochastic decoding, truncation at 1,024 tokens, low per-drug power with n=13 lines). Keep them visible in any write-up.
+- Check every reference you cite actually exists before using it.
+
+## 6. Safety rules
+- **Do not spend money** (no GPU rentals, no paid APIs, no purchases) without Raidh's explicit approval of that specific amount.
+- **Do not publish or send anything** (arXiv/bioRxiv, X/social posts, GitHub releases, making this repo public, emails, forms) without Raidh's explicit approval.
+- Never commit secrets (API keys, tokens, SSH keys). `.gitignore` blocks common patterns, but check yourself.
+- No LICENSE has been chosen yet. Do not add one or claim one; ask Raidh.
+
+## 7. About the owner
+Raidh is based in Bali (WITA, UTC+8) and is **new to machine learning**. Explain things plainly and briefly, define jargon the first time, and say what you did and what it means. Give times in WITA.
+
+## 8. How to reproduce and score
+Python 3.13 was used. Run commands from the repo root (the scorer uses relative paths). Needs `pandas`, `numpy`, `scipy`.
+```bash
+sha256sum -c FROZEN_SHA256SUMS.txt                     # frozen files unchanged?
+python scripts/score_cellgemma_outputs.py results/tierA_runpod/cellgemma_raw_outputs.csv results/my_scores
+#   -> results/my_scores_per_generation.csv and results/my_scores_per_condition.csv
+```
+A parse-check of this exact scoring is saved in `results/tierA_runpod/score_parsecheck/`. The GDSC measured table for step 4 is `data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv` (AUC/LN_IC50 wide versions alongside). Step 4 per prereg section 4 is to be written as a *new* script (prereg section 7, item 4) and committed with its results.
+
+Running the model itself needs a GPU (about 15.5 GB of weights in bf16; native bf16 on A100/H100 class). Tier A took ~34 min on 2 A100-80GB. Scripts: `runpod/` (what was actually used for tier A), `modal/` (an alternative, built and CPU-tested only, **never run on Modal**), `notebooks/` (Kaggle/Colab). Unit tests: `pytest tests modal/tests` (CPU only; some tests need files that are not in git, see below, and will fail or skip without them).
+
+## 9. Where things are
+| Path | What |
+|---|---|
+| `notes/PREREGISTRATION.md` | the frozen design (read it) |
+| `notes/COMPUTE_PLAN.md`, `PAID_GPU_OPTIONS.md`, `MORE_GPU_OPTIONS.md` | compute decisions and prices (prices are from 2 Dec 2026) |
+| `notes/DATA_PROVENANCE.md` | where each dataset came from and how to re-download |
+| `notes/GDSC_SENSITIVITY_TABLE.md` | step-3 coverage/gaps of the GDSC table |
+| `notes/FP16_DIAGNOSIS.md` | why plain fp16 fails for this model (bf16 is used) |
+| `results/pilot/` | Kaggle pilot raw outputs (12 conditions, bf16 on 2×T4) |
+| `results/runpod_speedtest/` | Runpod speed test (1 A100, 2 conditions B-CPAP × Docetaxel, Gemcitabine) |
+| `results/tierA_runpod/` | **main batch** raw outputs, merge report, parse-check scores, per-shard CSVs |
+| `results/step4_comparison/` | step-4 output (appears when finished) |
+| `data/processed/` | thyroid expression subsets, per-line model inputs, GDSC step-3 tables |
+| `data/panel/`, `drug_panel.csv` | the 158-drug panel and how it was chosen |
+| `data/genesets/` | frozen gene sets (Hallmark, c2.cgp) |
+| `diag/` | fp16/bf16 numerical diagnostics (small outputs only) |
+| `fidelity/` | comparison plan vs the official HF Space (prepared, not run) |
+
+## 10. NOT in this repo (re-fetch if you need it)
+- Model weights (~15.5 GB): `huggingface.co/google/cellgemma-e4b` (not gated; file list and hashes in `runpod/files.txt`).
+- `data/cellgemma_assets/` (tokenizer.json 40 MB, controls_sample.json 65 MB, tahoe/l1000/sciplex decoder files) and `run_bundle/tokenizer.json`: from the same HF repo; hashes in `runpod/files.txt` and prereg section 8.
+- Raw GDSC downloads `data/gdsc/GDSC*_fitted_dose_response_*`: Cell Model Passports GDSC 8.5, e.g. `https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx` (URLs in `notes/DATA_PROVENANCE.md`). The step-3 tidy tables derived from them *are* in the repo.
+- DepMap 26Q3 expression matrix `data/depmap_26q3/OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` (395 MB; sha256 in `notes/DATA_PROVENANCE.md`; DepMap download requires accepting terms) and CCLE 2019 RSEM TPM gz. The thyroid-only subsets are in `data/processed/`.
+- Third-party PDFs (the CellGemma preprint, GDSC data description): URLs in the notes.
+- Large diagnostic arrays (`diag/*.npy`, `*.npz`, ~700 MB), virtualenvs, caches, Runpod staging bundles, and per-pod logs (omitted; pod ids redacted in `run_state.json`).

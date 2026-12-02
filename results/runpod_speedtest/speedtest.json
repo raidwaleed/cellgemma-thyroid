@@ -1,0 +1,87 @@
+{
+ "utc_start": "2026-12-02T15:45:12+00:00",
+ "price_per_h": 2.19,
+ "download_s": null,
+ "weights_gb": 15.57,
+ "verify_s": 0.01,
+ "load_s": 15.4,
+ "gpu_name": "NVIDIA A100-SXM4-80GB",
+ "libs": "transformers 5.25.0; torch 2.8.0+cu128",
+ "weights_mem_gb": 15.47,
+ "prefill_s": 1.21,
+ "prefill_rows": 6,
+ "padded_len": 4212,
+ "prefill_tok_per_s": 20611.0,
+ "gen_s": 72.27,
+ "seqs": 6,
+ "new_tokens": [
+  1024,
+  1024,
+  1024,
+  49,
+  1024,
+  147
+ ],
+ "finite_ok": true,
+ "peak_mem_gb": 19.82,
+ "s_per_cond_batched2": 36.14,
+ "decode_steps_per_s": 14.4,
+ "agg_tok_per_s": 59.4,
+ "padding_check": {
+  "pad_tokens": 78,
+  "identical": false,
+  "identical_prefix_words": 10,
+  "of": 16
+ },
+ "probes": [
+  {
+   "conds": 8,
+   "seqs": 24,
+   "seconds": 76.25,
+   "s_per_cond": 9.53,
+   "peak_gb": 32.89
+  },
+  {
+   "conds": 16,
+   "seqs": 48,
+   "seconds": 82.93,
+   "s_per_cond": 5.18,
+   "peak_gb": 50.3
+  }
+ ],
+ "pilot_compare": {
+  "verdict": "REVIEW (small sample: weak evidence)",
+  "flags": [
+   "truncation: modal 0.667 vs pilot 0.833 (|diff| > 0.15)",
+   "mean_n_up: modal 215.5 vs pilot 170.5 (rel diff > 25%)",
+   "mean_n_down: modal 130.2 vs pilot 250.2 (rel diff > 25%)",
+   "drug_specificity_ratio: modal 0.195 vs pilot 0.597 (|diff| > 0.15)"
+  ],
+  "new": {
+   "n_generations": 6,
+   "n_conditions": 2,
+   "format_scorable": 0.6666666666666666,
+   "truncation": 0.6666666666666667,
+   "mean_n_up": 215.5,
+   "mean_n_down": 130.16666666666666,
+   "mean_new_tokens": 715.3333333333334,
+   "within_repeat_jaccard": 0.03200855160329716,
+   "between_drug_jaccard": 0.006241307182931192,
+   "drug_specificity_ratio": 0.19498874114279768
+  },
+  "pilot": {
+   "n_generations": 6,
+   "n_conditions": 2,
+   "format_scorable": 0.6666666666666666,
+   "truncation": 0.8333333333333334,
+   "mean_n_up": 170.5,
+   "mean_n_down": 250.16666666666666,
+   "mean_new_tokens": 857.1666666666666,
+   "within_repeat_jaccard": 0.03363748364695796,
+   "between_drug_jaccard": 0.020091650574194136,
+   "drug_specificity_ratio": 0.5972994527493778
+  }
+ },
+ "script_wall_s": 259.6,
+ "utc_end": "2026-12-02T15:49:31+00:00"
+}

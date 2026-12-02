@@ -1,0 +1,46 @@
+prompt tokens 4114 drug Cyclophosphamide line TT
+unique tokens 1107
+L00 slid hd256 out max 61.9 (pos 29) | scores 22.8 q 1596.9 gate 1074.4 up 1696.9 act*up 1823067.8 down 3443078.2 h_mlp 486.7 | 2s
+L01 slid hd256 out max 30.1 (pos 80) | scores 29.4 q 1380.2 gate 4368.7 up 7645.6 act*up 30472690.0 down 82629352.0 h_mlp 113.7 | 4s
+L02 slid hd256 out max 34.3 (pos 7) | scores 21.2 q 2823.3 gate 2674.9 up 3091.9 act*up 7269012.0 down 30158724.0 h_mlp 37.3 | 6s
+L03 slid hd256 out max 44.4 (pos 79) | scores 23.6 q 1594.1 gate 1701.8 up 2447.7 act*up 3876085.8 down 24579426.0 h_mlp 56.0 | 8s
+L04 slid hd256 out max 27.1 (pos 7) | scores 17.6 q 1437.0 gate 1599.2 up 2991.1 act*up 4783451.0 down 20319766.0 h_mlp 56.9 | 10s
+L05 full hd512 out max 41.4 (pos 7) | scores 18.2 q 1310.6 gate 2851.1 up 3347.5 act*up 8140848.0 down 19820986.0 h_mlp 47.1 | 13s
+L06 slid hd256 out max 55.4 (pos 72) | scores 14.6 q 933.8 gate 1561.0 up 2446.1 act*up 1437237.0 down 5754889.5 h_mlp 71.0 | 15s
+L07 slid hd256 out max 71.6 (pos 7) | scores 15.5 q 1377.5 gate 776.6 up 1327.4 act*up 792164.5 down 2488696.2 h_mlp 74.9 | 17s
+L08 slid hd256 out max 60.1 (pos 2762) | scores 17.5 q 1311.0 gate 335.5 up 535.4 act*up 172666.7 down 356940.7 h_mlp 147.5 | 20s
+L09 slid hd256 out max 70.0 (pos 99) | scores 18.3 q 660.2 gate 267.9 up 406.6 act*up 98037.7 down 201885.8 h_mlp 127.1 | 23s
+L10 slid hd256 out max 64.5 (pos 1298) | scores 11.6 q 497.1 gate 295.9 up 373.3 act*up 50888.6 down 102830.2 h_mlp 121.2 | 25s
+L11 full hd512 out max 134.7 (pos 777) | scores 21.9 q 877.1 gate 526.4 up 603.6 act*up 143536.3 down 914561.0 h_mlp 186.0 | 28s
+L12 slid hd256 out max 375.3 (pos 777) | scores 17.0 q 802.9 gate 451.3 up 669.3 act*up 282837.7 down 1777499.6 h_mlp 354.0 | 30s
+L13 slid hd256 out max 453.8 (pos 777) | scores 13.6 q 478.7 gate 322.7 up 387.1 act*up 124929.8 down 234474.6 h_mlp 523.7 | 32s
+L14 slid hd256 out max 387.6 (pos 517) | scores 17.0 q 419.9 gate 53.9 up 70.5 act*up 3800.5 down 64708.4 h_mlp 651.6 | 34s
+L15 slid hd256 out max 332.4 (pos 517) | scores 17.2 q 173.0 gate 96.1 up 132.8 act*up 10086.3 down 106933.0 h_mlp 651.3 | 36s
+L16 slid hd256 out max 211.0 (pos 991) | scores 43.6 q 441.2 gate 23.2 up 38.8 act*up 705.1 down 2677.4 h_mlp 527.2 | 38s
+L17 full hd512 out max 117.5 (pos 1573) | scores 18.6 q 436.8 gate 19.4 up 29.7 act*up 546.6 down 2775.7 h_mlp 214.9 | 40s
+L18 slid hd256 out max 141.2 (pos 1865) | scores 12.5 q 320.4 gate 16.0 up 39.6 act*up 635.0 down 1012.6 h_mlp 225.4 | 42s
+L19 slid hd256 out max 166.1 (pos 2964) | scores 19.0 q 182.4 gate 24.4 up 41.3 act*up 1009.9 down 1336.3 h_mlp 355.3 | 44s
+L20 slid hd256 out max 288.2 (pos 94) | scores 14.5 q 125.7 gate 42.4 up 60.0 act*up 2546.8 down 3984.6 h_mlp 558.5 | 46s
+L21 slid hd256 out max 712.5 (pos 94) | scores 15.5 q 106.0 gate 42.4 up 60.7 act*up 2221.7 down 6647.8 h_mlp 798.9 | 48s
+L22 slid hd256 out max 215.6 (pos 94) | scores 13.9 q 44.7 gate 88.5 up 128.5 act*up 6531.2 down 11920.3 h_mlp 764.0 | 50s
+L23 full hd512 out max 55.1 (pos 1698) | scores 9.7 q 222.8 gate 57.5 up 88.6 act*up 4870.4 down 45954.6 h_mlp 849.5 | 52s
+L24 slid hd256 out max 218.6 (pos 2104) | scores 9.5 q 1177.1 gate 20.4 up 45.3 act*up 353.9 down 5563.6 h_mlp 423.2 | 54s
+L25 slid hd256 out max 502.3 (pos 626) | scores 10.8 q 692.8 gate 25.4 up 19.9 act*up 187.7 down 3639.9 h_mlp 438.8 | 56s
+L26 slid hd256 out max 623.3 (pos 628) | scores 11.3 q 444.6 gate 21.7 up 19.0 act*up 231.6 down 12292.9 h_mlp 692.7 | 58s
+L27 slid hd256 out max 724.2 (pos 472) | scores 12.5 q 364.1 gate 33.7 up 25.6 act*up 222.1 down 5916.8 h_mlp 835.1 | 60s
+L28 slid hd256 out max 1131.7 (pos 508) | scores 10.9 q 366.7 gate 40.2 up 33.6 act*up 671.8 down 11446.9 h_mlp 939.3 | 62s
+L29 full hd512 out max 1153.7 (pos 508) | scores 14.2 q 525.2 gate 22.5 up 29.7 act*up 177.6 down 7508.1 h_mlp 1281.6 | 64s
+L30 slid hd256 out max 1213.4 (pos 476) | scores 16.3 q 292.0 gate 22.6 up 18.7 act*up 137.5 down 5365.0 h_mlp 1424.9 | 66s
+L31 slid hd256 out max 1195.3 (pos 1474) | scores 12.3 q 179.4 gate 22.7 up 17.3 act*up 271.6 down 2694.5 h_mlp 1344.4 | 68s
+L32 slid hd256 out max 1376.3 (pos 622) | scores 15.3 q 175.3 gate 20.8 up 20.1 act*up 201.5 down 1956.8 h_mlp 1356.4 | 70s
+L33 slid hd256 out max 1222.6 (pos 622) | scores 13.5 q 151.9 gate 24.4 up 20.5 act*up 281.4 down 1663.1 h_mlp 1475.7 | 72s
+L34 slid hd256 out max 1199.3 (pos 622) | scores 14.8 q 149.4 gate 17.0 up 18.8 act*up 213.8 down 1730.0 h_mlp 1326.1 | 74s
+L35 full hd512 out max 1201.0 (pos 622) | scores 16.6 q 341.9 gate 9.6 up 8.7 act*up 67.5 down 1188.3 h_mlp 1267.2 | 77s
+L36 slid hd256 out max 1203.1 (pos 622) | scores 13.5 q 168.6 gate 7.1 up 8.7 act*up 33.6 down 335.9 h_mlp 1233.9 | 78s
+L37 slid hd256 out max 1193.8 (pos 13) | scores 15.3 q 347.8 gate 6.6 up 6.8 act*up 34.0 down 717.9 h_mlp 1239.4 | 81s
+L38 slid hd256 out max 1154.4 (pos 13) | scores 14.2 q 260.7 gate 6.8 up 8.0 act*up 31.7 down 565.9 h_mlp 1294.5 | 83s
+L39 slid hd256 out max 1006.0 (pos 13) | scores 14.1 q 267.5 gate 5.4 up 4.8 act*up 12.5 down 398.0 h_mlp 1175.6 | 85s
+L40 slid hd256 out max 550.0 (pos 70) | scores 13.0 q 236.6 gate 7.0 up 6.3 act*up 41.4 down 1103.5 h_mlp 1262.3 | 86s
+L41 full hd512 out max 9866.8 (pos 70) | scores 17.4 q 278.1 gate 16.1 up 11.8 act*up 182.2 down 1084.3 h_mlp 944.6 | 89s
+LAST-POSITION NEXT-TOKEN: {'top_ids': [236862, 900, 236772, 266785, 236780, 753, 263811, 264450, 8789, 236787], 'top_logp': [0.0, -21.7932, -22.3474, -23.4876, -23.6923, -24.178, -25.6049, -25.6567, -25.8926, -25.9983], 'top_tokens': ['+', '▁+', '-', 'TEDC2', 'C', '▁-', 'HLA-DRB1', 'TMOD2', '▁Pan', ':'], 'entropy': 1.717829256620007e-08, 'logits_finite': True}
+wrote /workspace/cellgemma-thyroid/diag/localize_fp32_ref_c3.json

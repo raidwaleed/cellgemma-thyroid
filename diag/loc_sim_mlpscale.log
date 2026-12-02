@@ -1,0 +1,7 @@
+prompt tokens 4182 drug Navitoclax line B-CPAP
+unique tokens 1135
+L00 slid hd256 out max nan (pos -1) | scores 27.5 q 1597.0 gate 1253.0 up 1901.0 act*up 2381953.0 down 2848.0 h_mlp 487.0 | 31s
+FIRST NON-FINITE: (0, 'ple_out')
+per-layer agreement with fp32 reference (cos min / cos mean / rel L2 err on 256 positions):
+  L00  nan  nan  nan
+wrote /workspace/cellgemma-thyroid/diag/localize_sim_mlpscale.json

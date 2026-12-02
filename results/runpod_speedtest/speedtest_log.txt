@@ -1,0 +1,26 @@
+[weights] 15.57 GB in None s
+[bundle] hash check vs frozen manifest: OK (15 files + zip sha256)
+[model] NVIDIA A100-SXM4-80GB | transformers 5.25.0; torch 2.8.0+cu128 | load 15.4 s | weights on GPU 15.47 GB
+[prompts] [('B-CPAP', 'Docetaxel', 4212), ('B-CPAP', 'Gemcitabine', 4134)]
+[prefill] 6 rows x 4212 padded tokens: 1.21 s (20611 prompt tok/s)
+[gen] 2 cond x 3 reps in one call: 72.3 s -> 36.1 s/condition | new tokens [1024, 1024, 1024, 49, 1024, 147] | decode 14.4 steps/s, 59.4 tok/s aggregate | peak 19.8 GB | finite True
+[padding check, greedy 32 tok] {'pad_tokens': 78, 'identical': False, 'identical_prefix_words': 10, 'of': 16}
+[probe] {'conds': 8, 'seqs': 24, 'seconds': 76.25, 's_per_cond': 9.53, 'peak_gb': 32.89}
+[probe] {'conds': 16, 'seqs': 48, 'seconds': 82.93, 's_per_cond': 5.18, 'peak_gb': 50.3}
+metric                          modal      pilot
+n_generations                   6.000      6.000
+n_conditions                    2.000      2.000
+format_scorable                 0.667      0.667
+truncation                      0.667      0.833
+mean_n_up                     215.500    170.500
+mean_n_down                   130.167    250.167
+mean_new_tokens               715.333    857.167
+within_repeat_jaccard           0.032      0.034
+between_drug_jaccard            0.006      0.020
+drug_specificity_ratio          0.195      0.597
+verdict: REVIEW (small sample: weak evidence)
+  flag: truncation: modal 0.667 vs pilot 0.833 (|diff| > 0.15)
+  flag: mean_n_up: modal 215.5 vs pilot 170.5 (rel diff > 25%)
+  flag: mean_n_down: modal 130.2 vs pilot 250.2 (rel diff > 25%)
+  flag: drug_specificity_ratio: modal 0.195 vs pilot 0.597 (|diff| > 0.15)
+SPEEDTEST DONE 259.6 s

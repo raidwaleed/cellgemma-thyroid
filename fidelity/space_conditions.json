@@ -1,0 +1,54 @@
+{
+ "note": "Space defaults: max_new_tokens=180, temperature=0.0 (greedy). Local side uses do_sample=False, max_new_tokens=SPACE_MAX_NEW_TOKENS (default 180), same eos ids. Built by fidelity/build_space_conditions.py from notes/space_ref/engine.py.",
+ "space_defaults": {
+  "max_new_tokens": 180,
+  "temperature": 0.0
+ },
+ "conditions": [
+  {
+   "id": "A549_trametinib",
+   "dataset": "tahoe",
+   "cell_idx": 0,
+   "kind": "drug",
+   "drug_name": "Trametinib",
+   "smiles": "CC(=O)Nc1cccc(-n2c(=O)n(C3CC3)c(=O)c3c(Nc4ccc(I)cc4F)n(C)c(=O)c(C)c32)c1",
+   "concentration_um": 0.5,
+   "gene": "",
+   "space_preset": "Trametinib (A549 / tahoe)",
+   "prompt_sha256": "2ae16467ddd452c2cb7bf0f72710dbeec2d651fde080f24f8a6b74e04a4c3d4a",
+   "prompt_chars": 12927,
+   "prompt_tokens": 4156,
+   "space_message_expected": "Encoding Single Cell #0 (4,156 tokens) on ..."
+  },
+  {
+   "id": "A549_dasatinib",
+   "dataset": "tahoe",
+   "cell_idx": 0,
+   "kind": "drug",
+   "drug_name": "Dasatinib",
+   "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+   "concentration_um": 0.5,
+   "gene": "",
+   "space_preset": "Dasatinib (A549 / tahoe)",
+   "prompt_sha256": "252a1b3b8a8c104d6fd3e2bc179f0e9f0d039748faea1e9b0c129a3110b47e3e",
+   "prompt_chars": 12909,
+   "prompt_tokens": 4137,
+   "space_message_expected": "Encoding Single Cell #0 (4,137 tokens) on ..."
+  },
+  {
+   "id": "K562_MYC_knockdown",
+   "dataset": "k562",
+   "cell_idx": 0,
+   "kind": "crispr",
+   "drug_name": "",
+   "smiles": "",
+   "concentration_um": 1.0,
+   "gene": "MYC",
+   "space_preset": "Mute MYC (K562)",
+   "prompt_sha256": "b6c204ab0fca1817964231b2aba0320711098e5b1fbdadc5ad0763e1f51bdc82",
+   "prompt_chars": 14384,
+   "prompt_tokens": 4484,
+   "space_message_expected": "Encoding Single Cell #0 (4,484 tokens) on ..."
+  }
+ ]
+}

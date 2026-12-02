@@ -1,0 +1,13 @@
+dataset,subset,n_lines,n_curves,n_unique_drugs_by_id,n_unique_drugs_by_name,match_rule,lines
+GDSC1_8.5,all_lines,970,333161,402,378,all rows,
+GDSC1_8.5,depmap_oncotree_thyroid_AND_gdsc,15,5196,402,378,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC1_8.5,gdsc_details_thyroid_16_includes_CGTHW1,16,5549,402,378,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,CGTH-W-1,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC2_8.5,all_lines,969,242036,295,286,all rows,
+GDSC2_8.5,depmap_oncotree_thyroid_AND_gdsc,15,3867,295,286,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC2_8.5,gdsc_details_thyroid_16_includes_CGTHW1,16,4037,295,286,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,CGTH-W-1,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC1_8.4,all_lines,970,333161,402,378,all rows,
+GDSC1_8.4,depmap_oncotree_thyroid_AND_gdsc,15,5196,402,378,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC1_8.4,gdsc_details_thyroid_16_includes_CGTHW1,16,5549,402,378,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,CGTH-W-1,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC2_8.4,all_lines,969,242036,295,286,all rows,
+GDSC2_8.4,depmap_oncotree_thyroid_AND_gdsc,15,3867,295,286,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"
+GDSC2_8.4,gdsc_details_thyroid_16_includes_CGTHW1,16,4037,295,286,SANGER_MODEL_ID only (avoids T-T vs TT name collision),"8305C,8505C,ASH-3,B-CPAP,BHT-101,CAL-62,CGTH-W-1,FTC-133,HTC-C3,IHH-4,K5,KMH-2,ML-1,RO82-W-1,TT,TT2609-C02"

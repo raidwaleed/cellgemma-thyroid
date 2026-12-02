@@ -1,0 +1,26 @@
+model_id,model_name,synonyms,tissue,cancer_type,cancer_type_detail,model_type,COSMIC_ID,BROAD_ID,CCLE_ID,RRID,tissue_status,sample_site,growth_properties
+SIDM00997,8305C,8305C_1,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,906795,ACH-001306,8305C_THYROID,CVCL_1053,Tumour,Thyroid,Adherent
+SIDM00996,8505C,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,924102,ACH-001307,8505C_THYROID,CVCL_1054,Tumour,Thyroid,Adherent
+SIDM00491,ASH-3,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,1290722,ACH-001443,ASH3_THYROID,CVCL_2856,Tumour,Neck,Adherent
+SIDM00992,B-CPAP,,Thyroid,Thyroid Gland Carcinoma,Papillary Thyroid Carcinoma,Cell Line,924104,ACH-000456,BCPAP_THYROID,CVCL_0153,Tumour,Unknown,Adherent
+SIDM00987,BHT-101,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,906696,ACH-000191,BHT101_THYROID,CVCL_1085,Metastasis,Lymph node,Adherent
+SIDM00931,CAL-62,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,906828,ACH-000174,CAL62_THYROID,CVCL_1112,Tumour,Pleural Effusion,Adherent
+SIDM01248,CGTH-W-1,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma Squamous Cell Carcinoma Pattern,Cell Line,910568,ACH-001023,CGTHW1_THYROID,CVCL_1120,Tumour,Unknown,Unknown
+SIDM00213,FTC-133,,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,906864,ACH-000903,FTC133_THYROID,CVCL_1219,Metastasis,Unknown,Adherent
+SIDM00229,FTC-236,,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,,ACH-001501,FTC236_THYROID,CVCL_2446,Metastasis,Unknown,Adherent
+SIDM00228,FTC-238,,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,999825,ACH-000897,FTC238_THYROID,CVCL_2447,Metastasis,Unknown,Adherent
+SIDM02111,HOTHC,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,,ACH-002041,,,Tumour,Thyroid,Adherent
+SIDM02158,HOTHC-SF,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,,,,,Tumour,Thyroid,Adherent
+SIDM00496,HTC-C3,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,924151,ACH-001350,HTCC3_THYROID,CVCL_1295,Metastasis,Pleural Fluid,Adherent
+SIDM00600,IHH-4,,Thyroid,Thyroid Gland Carcinoma,Papillary Thyroid Carcinoma,Cell Line,1240154,ACH-001528,IHH4_THYROID,CVCL_2960,Metastasis,Lymph node,Unknown
+SIDM00056,K5,,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,924238,ACH-002148,K5_THYROID,CVCL_1322,Tumour,Unknown,Unknown
+SIDM00619,KMH-2,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,1298167,,,CVCL_S641,Tumour,Thyroid,Unknown
+SIDM01639,MB-1,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma,Cell Line,,ACH-001356,MB1_THYROID,CVCL_2109,Tumour,Thyroid (Retrosternal mass),Adherent
+SIDM00442,ML-1,,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,1240178,ACH-000058,ML1_THYROID,CVCL_H525,Tumour,Unknown,Adherent
+SIDM00218,RO82-W-1,WRO;WRO82-1;UCLA RO 82-W-1,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,930083,ACH-001384,RO82W1_THYROID,CVCL_0582,Tumour,Unknown,Adherent
+SIDM00035,S-117,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Sarcoma,Cell Line,910946,ACH-000037,S117_SOFT_TISSUE,CVCL_1674,Tumour,Unknown,Unknown
+SIDM01167,SW579,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma Squamous Cell Carcinoma Pattern,Cell Line,,ACH-000163,SW579_THYROID,CVCL_3603,Tumour,Unknown,Adherent
+SIDM02112,T3M-5,,Thyroid,Thyroid Gland Carcinoma,Thyroid Gland Anaplastic Carcinoma Squamous Cell Carcinoma Pattern,Cell Line,2009526,ACH-002042,,,Tumour,Thyroid,Adherent
+SIDM00601,TMH-1,,Thyroid,Thyroid Gland Carcinoma,Papillary Thyroid Carcinoma,Cell Line,,,,CVCL_3219,Tumour,Unknown,Unknown
+SIDM00484,TT,MTC-TT,Thyroid,Thyroid Gland Carcinoma,Hereditary Thyroid Gland Medullary Carcinoma,Cell Line,930299,ACH-001321,TT_THYROID,CVCL_1774,Tumour,Thyroid,Adherent
+SIDM00418,TT2609-C02,TT2609-CO2,Thyroid,Thyroid Gland Carcinoma,Follicular Thyroid Carcinoma,Cell Line,1240223,ACH-000716,TT2609C02_THYROID,CVCL_2218,Tumour,Unknown,Adherent

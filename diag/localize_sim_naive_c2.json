@@ -1,0 +1,46 @@
+{
+ "mode": "sim",
+ "logit_info": {},
+ "fix": "",
+ "tokens": 4212,
+ "first_nonfinite": [
+  0,
+  "act*up"
+ ],
+ "stats": {
+  "-1": {
+   "embed*sqrt(E)": 181.0,
+   "ple_proj": 105.3125,
+   "ple_proj_norm": 74.6875,
+   "ple_in": 65.4375
+  },
+  "0": {
+   "in_ln": 1088.0,
+   "q_proj": 1597.0,
+   "q_norm": 5.60546875,
+   "k_proj": 2017.0,
+   "v_proj": 6264.0,
+   "k_norm": 1.201171875,
+   "v_norm": 11.046875,
+   "attn_scores": 24.09375,
+   "attn_ctx": 10.875,
+   "o_proj": 399.5,
+   "post_attn_ln": 458.25,
+   "h_after_attn": 457.5,
+   "pre_ff_ln": 60.125,
+   "gate": 1181.0,
+   "up": 1803.0,
+   "act*up": NaN,
+   "down_proj": NaN,
+   "post_ff_ln": NaN,
+   "h_after_mlp": NaN,
+   "ple_gate": NaN,
+   "ple_act*pli": NaN,
+   "ple_out": NaN,
+   "post_ple_ln": NaN,
+   "layer_out": NaN,
+   "layer_scalar": 0.119140625,
+   "argmax_token_pos": -1
+  }
+ }
+}
