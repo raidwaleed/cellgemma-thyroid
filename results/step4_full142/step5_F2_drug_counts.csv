@@ -1,0 +1,41 @@
+drug_name,F1,n_lines_flagged,F2_flag_ge8_lines
+Epirubicin,model-under,8,True
+Staurosporine,model-under,6,False
+A-366,model-over,4,False
+AZD7762,model-under,4,False
+Dinaciclib,model-under,3,False
+SCH772984,model-under,3,False
+Bortezomib,model-under,2,False
+Alpelisib,model-over,2,False
+Refametinib,model-under,2,False
+Trametinib,model-under,2,False
+Methotrexate,model-under,2,False
+Lenalidomide,model-over,2,False
+PLX-4720,model-under,2,False
+P22077,model-over,2,False
+Camptothecin,model-under,2,False
+JQ1,model-under,2,False
+CCT007093,model-over,1,False
+Buparlisib,model-under,1,False
+AMG-319,model-over,1,False
+AZD8055,model-under,1,False
+JNK Inhibitor VIII,model-over,1,False
+Irinotecan,model-over,1,False
+Gemcitabine,model-under,1,False
+GNE-317,model-under,1,False
+Nutlin-3a (-),model-over,1,False
+OSI-027,model-over,1,False
+LY2109761,model-over,1,False
+Mirin,model-under,1,False
+Pevonedistat,model-under,1,False
+Ribociclib,model-over,1,False
+Palbociclib,model-over,1,False
+Paclitaxel,model-over,1,False
+SGC0946,model-over,1,False
+SB590885,model-over,1,False
+Taselisib,model-under,1,False
+Savolitinib,model-over,1,False
+Telomerase Inhibitor IX,model-under,1,False
+Topotecan,model-under,1,False
+VX-11e,model-under,1,False
+Wee1 Inhibitor,model-under,1,False

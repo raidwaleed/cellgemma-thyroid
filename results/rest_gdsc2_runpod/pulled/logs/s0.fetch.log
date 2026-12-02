@@ -1,0 +1,9 @@
+DL_S=67
+OK controls_sample.json
+OK model-00001-of-00003.safetensors
+OK model-00002-of-00003.safetensors
+OK model-00003-of-00003.safetensors
+OK tokenizer.json
+SHA_S=12 ALL_OK=1
+15567695786	/root/weights
+FETCH_DONE

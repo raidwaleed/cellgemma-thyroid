@@ -1,6 +1,6 @@
 # CONTEXT.md — read this first (for AI assistants working on this repo)
 
-Last updated: 3 Dec 2026, ~00:50 WITA (UTC+8). Status: **steps 1–4 done; the pre-registered primary test FAILED (null result).** Owner: Raidh Shaaz Waleed (GitHub: raidwaleed).
+Last updated: 3 Dec 2026, ~00:50 WITA (UTC+8). Status: **steps 1–4 done, now on all 142 preregistered GDSC2 drugs; the pre-registered primary test FAILED (null result) on tier A and on the full set.** Owner: Raidh Shaaz Waleed (GitHub: raidwaleed).
 
 ## 1. The project in one paragraph
 We use Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, Apache-2.0 model, Gemma 4 E4B, 7.73B params, 15.5 GB in bf16) to predict how **13 thyroid cancer cell lines** respond to drugs. The prompt is a ranked list of a line's top 1,000 expressed genes plus a drug SMILES string; the output is a ranked list of up (`+GENE`) and down (`-GENE`) genes. A **pre-registered score (S1)** turns that gene list into a "cell death/stress up, proliferation down" number. We compare S1 with **GDSC lab sensitivity** (GDSC2 AUC, release 8.5), then flag drugs where model and lab disagree. The end goal is a 10–12 page arXiv/bioRxiv-style paper plus this code.
@@ -17,6 +17,7 @@ This is an **exploratory external test**. CellGemma was not trained to predict v
 | 3 | GDSC measured-sensitivity table (`STEP3_README.md`, `notes/GDSC_SENSITIVITY_TABLE.md`) | DONE |
 | (run) | Model runs: pilot on Kaggle 2×T4 (12 conditions × R=3), then **tier A main batch** (50 drugs × 13 lines + 13 DMSO = 663 conditions, R=3 = 1,989 generations) on **Runpod, 2 Dec 2026, 2 A100-80GB pods, ~34 min, $1.82 total** | DONE — `results/tierA_runpod/cellgemma_raw_outputs.csv` |
 | 4 | Score with the frozen scorer and compare S1 with GDSC2 AUC (per-line Spearman + permutation test, baseline B1, secondaries) per prereg section 4 | **DONE** (3 Dec 2026) — `results/step4_comparison/` (start with `ANALYSIS.md`), scripts `scripts/step4_compare_gdsc.py` and `scripts/step4_summary_table.py`, deviations in `notes/STEP4_DEVIATIONS.md`. **Primary test FAILED, see headline below.** |
+| 4b | Remaining 96 GDSC2 drugs run (3 Dec 2026, 2x A100 Runpod, $4.37, approved cap $8; decided after the tier-A null) and step 4 repeated on all 142 | **DONE** — `results/step4_full142/ANALYSIS.md` (read first), run record `results/rest_gdsc2_runpod/`. **T = -0.013, p = 0.399, 8/13 lines negative: still null.** Only F2 flag: Epirubicin model-under in 8/13 lines (hypothesis). |
 | 5 | Disagreement flags F1/F2/F3 per prereg section 5 | DRAFT only: `step5_F1/F2/F3_*.csv` and the last section of `results/step4_comparison/ANALYSIS.md`. These are hypotheses for follow-up, not findings. |
 | 6 | Paper (10–12 pages) and public code release | NOT STARTED. **Open decision (Raidh's): whether to write a negative-result paper.** Needs his explicit approval to publish anything. |
 

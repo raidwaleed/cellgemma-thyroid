@@ -1,0 +1,143 @@
+drug_id,drug_name,n_lines,rho_d_linecentred,pathway_group,seen_tier
+1011,Navitoclax,13,-0.03296703296703297,Apoptosis & p53,seen_singlecell(Tahoe/sciPlex3)
+1007,Docetaxel,13,-0.11538461538461539,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1190,Gemcitabine,13,-0.2747252747252747,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+1012,Vorinostat,13,-0.2692307692307692,Epigenetic / chromatin,seen_L1000_only
+1017,Olaparib,13,0.23626373626373626,Genome integrity / DDR / PARP,seen_singlecell(Tahoe/sciPlex3)
+1373,Dabrafenib,13,-0.532967032967033,MAPK (ERK/BRAF/MEK) & stress kinases,seen_singlecell(Tahoe/sciPlex3)
+2010,HKMTI-1-005,12,-0.22377622377622378,Other / unclassified,unseen_in_checked_sources
+1079,Dasatinib,13,0.26373626373626374,Other kinases,seen_singlecell(Tahoe/sciPlex3)
+1191,Bortezomib,13,-0.40659340659340654,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_singlecell(Tahoe/sciPlex3)
+1560,Alpelisib,13,0.054945054945054944,PI3K/AKT/mTOR,seen_singlecell(Tahoe/sciPlex3)
+1021,Axitinib,13,0.19780219780219782,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1047,Nutlin-3a (-),13,0.4010989010989011,Apoptosis & p53,seen_L1000_only
+1080,Paclitaxel,13,-0.21428571428571427,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1928,I-BRD9,13,0.37912087912087916,Epigenetic / chromatin,unseen_in_checked_sources
+1917,AZD6738,13,-0.15384615384615383,Genome integrity / DDR / PARP,unseen_in_checked_sources
+1060,PD0325901,13,0.016483516483516484,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1072,Avagacestat,13,0.3131868131868132,Other / unclassified,seen_singlecell(Tahoe/sciPlex3)
+1085,Sorafenib,13,-0.2802197802197803,Other kinases,seen_singlecell(Tahoe/sciPlex3)
+1940,WIKI4,13,0.4835164835164835,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",unseen_in_checked_sources
+1873,Buparlisib,13,0.5,PI3K/AKT/mTOR,ambiguous_name_only
+1909,Venetoclax,13,0.06043956043956044,Apoptosis & p53,seen_singlecell(Tahoe/sciPlex3)
+1054,Palbociclib,13,0.3021978021978022,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+2044,Pyridostatin,12,0.22377622377622378,Chemo / DNA replication,unseen_in_checked_sources
+2173,PFI-1,13,0.08241758241758242,Epigenetic / chromatin,seen_singlecell(Tahoe/sciPlex3)
+1018,Veliparib,13,0.07692307692307691,Genome integrity / DDR / PARP,seen_singlecell(Tahoe/sciPlex3)
+1014,Refametinib,13,-0.14285714285714285,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1529,Pevonedistat,13,0.03846153846153846,Other / unclassified,seen_L1000_only
+1020,Lenalidomide,13,0.21978021978021978,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_singlecell(Tahoe/sciPlex3)
+1057,Dactolisib,13,0.2857142857142857,PI3K/AKT/mTOR,seen_L1000_only
+1941,Sepantronium bromide,13,0.06043956043956044,Apoptosis & p53,unseen_in_checked_sources
+1046,Wee1 Inhibitor,13,-0.13186813186813187,Cell cycle & mitosis,unseen_in_checked_sources
+1511,Epirubicin,13,0.34065934065934067,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+2039,AGK2,13,-0.04395604395604395,Epigenetic / chromatin,seen_L1000_only
+2043,BIBR-1532,13,-0.3186813186813187,Genome integrity / DDR / PARP,seen_L1000_only
+1061,SB590885,13,0.22527472527472525,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1852,LY2109761,11,0.4727272727272727,Other / unclassified,unseen_in_checked_sources
+1927,GSK2578215A,13,0.016483516483516484,Other kinases,unseen_in_checked_sources
+1199,Tamoxifen,13,-0.21978021978021978,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_L1000_only
+1058,Pictilisib,13,-0.39010989010989006,PI3K/AKT/mTOR,seen_L1000_only
+1915,AZD3759,13,-0.2802197802197803,RTK / EGFR / IGF1R / ABL,unseen_in_checked_sources
+1910,ABT737,13,0.34615384615384615,Apoptosis & p53,seen_singlecell(Tahoe/sciPlex3)
+1050,ZM447439,13,-0.17032967032967034,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1003,Camptothecin,12,0.30069930069930073,Chemo / DNA replication,seen_L1000_only
+2177,SGC0946,13,0.19780219780219782,Epigenetic / chromatin,unseen_in_checked_sources
+1177,Niraparib,12,-0.11188811188811189,Genome integrity / DDR / PARP,unseen_in_checked_sources
+1062,Selumetinib,13,0.3736263736263736,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1073,5-Fluorouracil,13,0.10989010989010989,Other / unclassified,seen_singlecell(Tahoe/sciPlex3)
+1019,Bosutinib,13,0.021978021978021976,Other kinases,seen_singlecell(Tahoe/sciPlex3)
+1598,LGK974,13,0.12087912087912088,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",unseen_in_checked_sources
+1918,AZD8186,13,-0.34615384615384615,PI3K/AKT/mTOR,unseen_in_checked_sources
+1922,Cediranib,13,0.010989010989010988,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1131,PRIMA-1MET,12,-0.006993006993006993,Apoptosis & p53,seen_L1000_only
+1022,AZD7762,13,-0.2747252747252747,Cell cycle & mitosis,seen_L1000_only
+1843,LMP744,11,-0.5090909090909091,Chemo / DNA replication,unseen_in_checked_sources
+2172,JQ1,13,-0.0934065934065934,Epigenetic / chromatin,seen_singlecell(Tahoe/sciPlex3)
+1175,Rucaparib,13,0.11538461538461539,Genome integrity / DDR / PARP,seen_singlecell(Tahoe/sciPlex3)
+1372,Trametinib,13,-0.4835164835164835,MAPK (ERK/BRAF/MEK) & stress kinases,seen_singlecell(Tahoe/sciPlex3)
+1239,YK-4-279,13,-0.06593406593406594,Other / unclassified,seen_L1000_only
+1024,Lestaurtinib,13,0.32967032967032966,Other kinases,seen_L1000_only
+1200,Fulvestrant,13,-0.33516483516483514,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_singlecell(Tahoe/sciPlex3)
+1924,Ipatasertib,13,0.6648351648351648,PI3K/AKT/mTOR,seen_singlecell(Tahoe/sciPlex3)
+1786,AZD4547,13,-0.2857142857142857,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1997,WEHI-539,13,0.19230769230769232,Apoptosis & p53,unseen_in_checked_sources
+1067,CCT007093,11,-0.03636363636363637,Cell cycle & mitosis,unseen_in_checked_sources
+1088,Irinotecan,13,0.34065934065934067,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+1237,EPZ004777,13,-0.15934065934065936,Epigenetic / chromatin,seen_L1000_only
+1930,Telomerase Inhibitor IX,13,-0.15934065934065936,Genome integrity / DDR / PARP,seen_L1000_only
+1043,JNK Inhibitor VIII,13,-0.24175824175824176,MAPK (ERK/BRAF/MEK) & stress kinases,unseen_in_checked_sources
+1635,Picolinici-acid,12,0.21678321678321683,Other / unclassified,unseen_in_checked_sources
+1614,WZ4003,12,0.1328671328671329,Other kinases,unseen_in_checked_sources
+1025,SB216763,13,0.12637362637362637,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_L1000_only
+1912,Afuresertib,13,0.5054945054945055,PI3K/AKT/mTOR,seen_L1000_only
+1932,NVP-ADW742,13,-0.054945054945054944,RTK / EGFR / IGF1R / ABL,unseen_in_checked_sources
+1133,Serdemetan,13,0.16483516483516483,Apoptosis & p53,seen_singlecell(Tahoe/sciPlex3)
+1051,Alisertib,13,0.07692307692307691,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1494,SN-38,13,0.17032967032967034,Chemo / DNA replication,seen_L1000_only
+1626,OTX015,12,-0.1328671328671329,Epigenetic / chromatin,unseen_in_checked_sources
+1030,KU-55933,13,-0.06043956043956044,Genome integrity / DDR / PARP,seen_L1000_only
+1042,Doramapimod,13,0.2582417582417582,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1033,Vismodegib,13,0.12637362637362637,Other / unclassified,seen_singlecell(Tahoe/sciPlex3)
+1916,AZD5363,13,0.07692307692307691,Other kinases,seen_singlecell(Tahoe/sciPlex3)
+1069,EHT-1864,13,0.47802197802197804,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",unseen_in_checked_sources
+2045,AMG-319,13,-0.04395604395604395,PI3K/AKT/mTOR,unseen_in_checked_sources
+1168,Erlotinib,13,0.14285714285714285,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1557,LCL161,12,0.3216783216783217,Apoptosis & p53,seen_L1000_only
+1179,MK-1775,13,0.2912087912087912,Cell cycle & mitosis,seen_L1000_only
+1008,Methotrexate,13,-0.13736263736263735,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+2157,A-366,12,0.02097902097902098,Epigenetic / chromatin,seen_singlecell(Tahoe/sciPlex3)
+1038,NU7441,13,0.23626373626373626,Genome integrity / DDR / PARP,seen_L1000_only
+1564,SCH772984,12,-0.21678321678321683,MAPK (ERK/BRAF/MEK) & stress kinases,unseen_in_checked_sources
+1799,Ibrutinib,12,-0.0979020979020979,Other kinases,seen_L1000_only
+1026,Tanespimycin,13,0.10989010989010989,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_singlecell(Tahoe/sciPlex3)
+2107,LJI308,12,-0.10489510489510491,PI3K/AKT/mTOR,seen_singlecell(Tahoe/sciPlex3)
+1034,Staurosporine,13,-0.15384615384615383,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1931,MIRA-1,13,-0.3626373626373627,Apoptosis & p53,unseen_in_checked_sources
+1375,Temozolomide,13,-0.03846153846153846,Chemo / DNA replication,seen_L1000_only
+1563,EPZ5676,13,-0.016483516483516484,Epigenetic / chromatin,seen_L1000_only
+1048,Mirin,12,-0.39860139860139865,Genome integrity / DDR / PARP,seen_L1000_only
+1908,Ulixertinib,13,-0.38461538461538464,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1630,Entospletinib,12,0.7482517482517484,Other kinases,unseen_in_checked_sources
+1862,MG-132,13,-0.016483516483516484,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_L1000_only
+1594,OSI-027,13,0.46703296703296704,PI3K/AKT/mTOR,seen_L1000_only
+1936,Savolitinib,13,-0.1758241758241758,RTK / EGFR / IGF1R / ABL,unseen_in_checked_sources
+1632,Ribociclib,13,0.15934065934065936,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1808,Topotecan,11,0.3545454545454546,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+1853,OF-1,12,-0.18881118881118883,Epigenetic / chromatin,unseen_in_checked_sources
+1855,KRAS (G12C) Inhibitor-12,12,0.06293706293706294,MAPK (ERK/BRAF/MEK) & stress kinases,unseen_in_checked_sources
+1507,Ruxolitinib,12,-0.2447552447552448,Other kinases,seen_singlecell(Tahoe/sciPlex3)
+1925,GDC0810,13,0.03846153846153846,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",unseen_in_checked_sources
+1926,GNE-317,13,-0.11538461538461539,PI3K/AKT/mTOR,unseen_in_checked_sources
+1558,Lapatinib,13,-0.13186813186813187,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1996,MIM1,12,0.04895104895104895,Apoptosis & p53,unseen_in_checked_sources
+1052,RO-3306,13,-0.34615384615384615,Cell cycle & mitosis,seen_L1000_only
+1512,Cyclophosphamide,13,0.0,Chemo / DNA replication,seen_L1000_only
+1593,Entinostat,12,0.1958041958041958,Epigenetic / chromatin,seen_singlecell(Tahoe/sciPlex3)
+1036,PLX-4720,13,-0.39560439560439564,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1449,AZD1208,11,0.06363636363636364,Other kinases,seen_L1000_only
+1268,XAV939,12,-0.3706293706293707,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_singlecell(Tahoe/sciPlex3)
+1059,AZD8055,12,-0.027972027972027972,PI3K/AKT/mTOR,seen_singlecell(Tahoe/sciPlex3)
+2040,Foretinib,13,0.2582417582417582,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1810,Mitoxantrone,11,-0.20909090909090913,Chemo / DNA replication,seen_singlecell(Tahoe/sciPlex3)
+2038,UNC0638,12,-0.2517482517482518,Epigenetic / chromatin,seen_L1000_only
+1913,AGI-5198,13,0.010989010989010988,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",seen_L1000_only
+1561,Taselisib,13,0.32417582417582413,PI3K/AKT/mTOR,seen_L1000_only
+1463,AZD1332,11,-0.3454545454545455,RTK / EGFR / IGF1R / ABL,unseen_in_checked_sources
+1180,Dinaciclib,12,-0.4545454545454546,Cell cycle & mitosis,seen_singlecell(Tahoe/sciPlex3)
+1578,Leflunomide,12,0.1328671328671329,Chemo / DNA replication,seen_L1000_only
+2158,CPI-637,12,0.02097902097902098,Epigenetic / chromatin,unseen_in_checked_sources
+2096,VX-11e,12,0.4755244755244756,MAPK (ERK/BRAF/MEK) & stress kinases,seen_L1000_only
+1933,P22077,13,-0.37912087912087916,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",unseen_in_checked_sources
+1553,Uprosertib,12,0.3076923076923077,PI3K/AKT/mTOR,unseen_in_checked_sources
+1029,Motesanib,13,0.2802197802197803,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1621,PCI-34051,12,-0.10489510489510491,Epigenetic / chromatin,seen_singlecell(Tahoe/sciPlex3)
+1549,Sapitinib,13,0.08241758241758242,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1624,I-BET-762,12,-0.16783216783216784,Epigenetic / chromatin,seen_L1000_only
+1441,AZD2014,11,-0.30000000000000004,PI3K/AKT/mTOR,seen_L1000_only
+2170,AT13148,12,-0.20979020979020982,PI3K/AKT/mTOR,unseen_in_checked_sources
+1083,Crizotinib,13,-0.23076923076923078,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1093,GSK1904529A,13,0.03846153846153846,RTK / EGFR / IGF1R / ABL,seen_L1000_only
+1615,CZC24832,12,0.06293706293706294,PI3K/AKT/mTOR,unseen_in_checked_sources
+1013,Nilotinib,13,-0.03296703296703297,RTK / EGFR / IGF1R / ABL,seen_singlecell(Tahoe/sciPlex3)
+1510,Linsitinib,13,-0.005494505494505494,RTK / EGFR / IGF1R / ABL,seen_L1000_only

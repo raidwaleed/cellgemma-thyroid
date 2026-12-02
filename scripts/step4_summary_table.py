@@ -16,7 +16,7 @@ rows = [
  ("Robustness (descriptive)", "T with R=1 (rep 0 only)", R["robustness_descriptive"]["R1_rep0_only"], "", "", ""),
  ("EXPLORATORY", "T after dropping generations that ended on EOS", R["robustness_descriptive"]["EXPLORATORY_drop_generations_ended_on_EOS"]["mean_rho"], "", "", f"{R['robustness_descriptive']['EXPLORATORY_drop_generations_ended_on_EOS']['n_generations_dropped']} generations dropped"),
  ("EXPLORATORY", "mean per-line Pearson r S1 vs AUC", R["EXPLORATORY_pearson_mean_r"], "", "", ""),
- ("EXPLORATORY", "drug-level Spearman (mean S1 vs mean AUC over lines)", R["EXPLORATORY_overall_drug_level"]["spearman_meanS1_vs_meanAUC"], R["EXPLORATORY_overall_drug_level"]["p_two_sided_descriptive"], "", "two-sided, n=46"),
+ ("EXPLORATORY", "drug-level Spearman (mean S1 vs mean AUC over lines)", R["EXPLORATORY_overall_drug_level"]["spearman_meanS1_vs_meanAUC"], R["EXPLORATORY_overall_drug_level"]["p_two_sided_descriptive"], "", f"two-sided, n={R['EXPLORATORY_overall_drug_level']['n']}"),
 ] + [("Robustness (descriptive)", f"T within seen_tier={k}", v["mean_rho"], "", "", f"{v['n_drugs']} drugs") for k, v in R["robustness_descriptive"]["by_seen_tier"].items()]
 with open(O / "step4_results_tests.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["block", "quantity", "estimate", "p_one_sided_or_noted", "holm_adjusted", "note"]); w.writerows(rows)

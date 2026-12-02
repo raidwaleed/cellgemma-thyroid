@@ -16,3 +16,13 @@ Raidh's instruction, so they are listed here instead. None of these was chosen a
 6. Conditions with no scored repeat (ML-1 Pyridostatin, B-CPAP Camptothecin, B-CPAP LY2109761; and GDSC1 B-CPAP
    Doxorubicin) and line x drug pairs with no GDSC2 curve (ML-1 HKMTI-1-005, TT LY2109761, TT Niraparib) are dropped
    pairwise for that line only. 592 of 598 GDSC2 line x drug pairs are analysed.
+
+## Addendum, 3 Dec 2026 ~02:45 WITA: full 142-drug run (resolves deviation 1)
+7. **Remaining 96 GDSC2 drugs run after the tier-A result was known.** Approved by Raidh (cap $8; cost $4.37). Same frozen
+   inputs, settings, scorer, GDSC file and tests; only the drug set grew to the preregistered 142 GDSC2 drugs. The 12
+   remaining GDSC1-only drugs were not run. Primary on 142 drugs: T = -0.013, p = 0.399, 8/13 lines < 0 -> H1 still not
+   supported. Details: `results/step4_full142/ANALYSIS.md`, run record `results/rest_gdsc2_runpod/run_state.json`.
+8. Hardware for that run: 2x A100-SXM4-80GB on hosts with CUDA 13.2 (tier A hosts: same GPU and image; host CUDA not
+   recorded then). Secure cloud only (community had no stock).
+9. `scripts/step4_compare_gdsc.py` / `step4_summary_table.py` gained optional environment overrides (input paths, output
+   folder, max run_order); defaults reproduce the tier-A run (T +0.03220 vs committed +0.03227: float-tie noise).

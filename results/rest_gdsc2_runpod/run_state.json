@@ -1,0 +1,26 @@
+{
+ "run_id": "rest_gdsc2_runpod",
+ "approved": "Raidh, 3 Dec 2026 (WITA): run remaining 96 GDSC2 drugs, cap $8.00 (stop at est. $7.50)",
+ "decided_after_seeing_tierA_result": true,
+ "grid": "GDSC2 drugs with run_order > 50, no DMSO: 96 drugs x 13 lines = 1248 conditions (runpod/run_shard_runpod.py --grid rest_gdsc2); shard k = conds[k::2]",
+ "settings": {"conc_uM": 5.0, "temperature": 0.7, "max_new_tokens": 1024, "seed": 20261202, "repeats": 3, "dtype": "bf16 native", "conds_per_call": 16},
+ "bundle": "run_bundle.zip sha256 + 15-file manifest verified on both pods; upload tarball sha256 e91fd513e423c626c3ca64e1764324f3833c414c07f8c71c01985881aa0cc7df",
+ "access": "Runpod MCP connector (create-pod, exec-pod, delete-pod); files moved over the pod HTTP proxy (port 8000) with a random path token",
+ "pods": [
+  {"shard": 0, "pod_id": "[redacted]", "gpu": "NVIDIA A100-SXM4-80GB", "cloud": "SECURE", "usd_per_h": 2.19, "host_cuda": "13.2", "dc": "US-MD-1",
+   "note": "community A100 SXM create failed (no instances)", "created_utc": "2026-12-02T17:34:56Z",
+   "setup": {"weights_download_s": 67, "sha_s": 12, "model_load_s": 14.6}, "gen": {"start_utc": "2026-12-02T17:38:08Z", "end_utc": "2026-12-02T18:31:45Z", "calls": 39, "rows": 1872},
+   "shard_csv_sha256": "59b3debbd37c92644a558399b661e02b0f8f7e5428bd62e3ad55852aa7ad1793"},
+  {"shard": 1, "pod_id": "[redacted]", "gpu": "NVIDIA A100-SXM4-80GB", "cloud": "SECURE", "usd_per_h": 2.19, "host_cuda": "13.2", "dc": "US-MD-1",
+   "created_utc": "2026-12-02T17:35:07Z",
+   "setup": {"weights_download_s": 62, "sha_s": 12, "model_load_s": 15.9}, "gen": {"start_utc": "2026-12-02T17:38:20Z", "end_utc": "2026-12-02T18:31:54Z", "calls": 39, "rows": 1872},
+   "shard_csv_sha256": "3da2cde1c052968b7a730cc9db9909d86272a37825c18c340fbcc9822d6e782a"}
+ ],
+ "pod_vs_local_sha256_match": true,
+ "terminated_utc_approx": "2026-12-02T18:34Z",
+ "list_pods_after": "empty",
+ "cost": {"balance_before_usd": 12.4659, "balance_after_usd": 8.0977, "cost_usd_measured_from_balance": 4.3682},
+ "completeness": {"expected_rows": 3744, "present": 3744, "missing": 0, "extra": 0},
+ "merged_csv_sha256": "59b23376835dd3730812578e061e408394dd610630871afc1738e5205130fbd3",
+ "frozen_hashes_unchanged": true
+}

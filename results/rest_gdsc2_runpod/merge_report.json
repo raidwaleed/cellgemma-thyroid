@@ -1,0 +1,21 @@
+{
+ "n_rows": 3744,
+ "completeness": {
+  "expected_rows": 3744,
+  "present": 3744,
+  "missing": 0,
+  "extra": 0
+ },
+ "diagnostics": {
+  "n_generations": 3744,
+  "n_conditions": 1248,
+  "format_scorable": 0.9642094017094017,
+  "truncation": 0.9431089743589743,
+  "mean_n_up": 249.3386752136752,
+  "mean_n_down": 221.02403846153845,
+  "mean_new_tokens": 984.4532585470085,
+  "within_repeat_jaccard": 0.23225042948251015,
+  "between_drug_jaccard": 0.06510247138992105,
+  "drug_specificity_ratio": 0.28031152207115145
+ }
+}
