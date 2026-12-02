@@ -16,6 +16,9 @@ ap.add_argument("--cpb", type=int, default=16, help="conditions per generate cal
 ap.add_argument("--run-id", default="tierA_runpod")
 ap.add_argument("--price-per-h", type=float, default=0.0)
 ap.add_argument("--limit", type=int, default=0, help="only first N conditions of the shard (testing)")
+ap.add_argument("--grid", choices=["tierA", "rest_gdsc2"], default="tierA",
+                help="tierA = run_order<=50 + DMSO (663 conds, as run 2 Dec 2026); rest_gdsc2 = GDSC2 drugs with run_order>50, "
+                     "no DMSO (96 drugs x 13 lines = 1248 conds), completing the preregistered 142-drug GDSC2 set")
 a = ap.parse_args()
 W = Path(a.work); sys.path.insert(0, str(W)); sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "modal"))
 import cellgemma_core as C  # noqa: E402
@@ -32,15 +35,23 @@ def P(*x):
 T0 = time.time()
 bdir = C.verify_bundle(W / "run_bundle.zip", tempfile.mkdtemp(prefix="bundle_"))
 rc = C.import_frozen(bdir)
-conds = C.load_tier_a_conditions(rc, bdir)
-assert len(conds) == C.TIER_A_N_CONDITIONS, len(conds)
+if a.grid == "tierA":
+    conds = C.load_tier_a_conditions(rc, bdir)
+    assert len(conds) == C.TIER_A_N_CONDITIONS, len(conds)
+else:
+    import pandas as _pd
+    _pn = _pd.read_csv(Path(bdir) / "drug_panel.csv")
+    _rest = {str(i) for i in _pn[(_pn.run_order > 50) & (_pn.gdsc_dataset == "GDSC2")].gdsc_drug_id}
+    conds = [c for c in C.load_tier_a_conditions(rc, bdir, max_run_order=10**6, gdsc2_only=True, controls=False)
+             if c[1]["drug_id"] in _rest]
+    assert len(conds) == C.REST_GDSC2_N_CONDITIONS, len(conds)
 mine = C.shard_conditions(conds, a.n_shards)[a.shard]
 if a.limit:
     mine = mine[:a.limit]
 fields = C.fields_for(rc)
 C.repair_tail(csv_path)
 done = {C.row_key(r) for r in C.read_rows(csv_path)}
-P(f"bundle verified (zip sha256 + {len(C.EXPECTED_SHA256)} files + MANIFEST); tier A {len(conds)} conds; shard {a.shard}/{a.n_shards} "
+P(f"bundle verified (zip sha256 + {len(C.EXPECTED_SHA256)} files + MANIFEST); grid {a.grid}: {len(conds)} conds; shard {a.shard}/{a.n_shards} "
   f"= {len(mine)} conds; rows already done {len(done)}")
 
 st = C.read_json(state_path, default=None) or dict(run_id=a.run_id, shard=a.shard, n_shards=a.n_shards, n_conditions=len(mine),
