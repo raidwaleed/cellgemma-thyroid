@@ -194,3 +194,12 @@ constraint rather than GPU cost.
   `notes/STEP4_DEVIATIONS.md`.
 - Test A is exploratory for the reason given in §0 and will be labelled so in every file and sentence.
 - Nothing from these tests is published, posted or submitted anywhere without Raidh's explicit approval.
+
+---
+## Result appended 3 Dec 2026 (WITA): Test A (EXPLORATORY) — approved by Raidh and run; text above unchanged
+- A1 S_death (CD): T = −0.046, one-sided p = 0.176, Holm p = 0.353, 10/13 lines ρ < 0 → **not supported** (p).
+- A2 S_prolif (P): T = +0.026, p = 0.717, Holm p = 0.717, 6/13 lines → **not supported**.
+- §2.4 row 1 applies: neither component supported; strengthens the main null. Mean partial ρ(CD, AUC | B1) = +0.005,
+  so the faint lean of the death term is accounted for by drug potency.
+- Checks: CD + P = S1 (max error 1.9e-16); published T(S1) = −0.0134 reproduced. No deviation from §2.
+- Details: `results/EXPLORATORY_component_test/ANALYSIS.md`. Test B: not started (B0 gate not attempted).
