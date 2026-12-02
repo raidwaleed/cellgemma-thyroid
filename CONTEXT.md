@@ -1,6 +1,6 @@
 # CONTEXT.md — read this first (for AI assistants working on this repo)
 
-Last updated: 3 Dec 2026 (WITA, UTC+8). Owner: Raidh Shaaz Waleed (GitHub: raidwaleed).
+Last updated: 3 Dec 2026, ~00:50 WITA (UTC+8). Status: **steps 1–4 done; the pre-registered primary test FAILED (null result).** Owner: Raidh Shaaz Waleed (GitHub: raidwaleed).
 
 ## 1. The project in one paragraph
 We use Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, Apache-2.0 model, Gemma 4 E4B, 7.73B params, 15.5 GB in bf16) to predict how **13 thyroid cancer cell lines** respond to drugs. The prompt is a ranked list of a line's top 1,000 expressed genes plus a drug SMILES string; the output is a ranked list of up (`+GENE`) and down (`-GENE`) genes. A **pre-registered score (S1)** turns that gene list into a "cell death/stress up, proliferation down" number. We compare S1 with **GDSC lab sensitivity** (GDSC2 AUC, release 8.5), then flag drugs where model and lab disagree. The end goal is a 10–12 page arXiv/bioRxiv-style paper plus this code.
@@ -16,11 +16,18 @@ This is an **exploratory external test**. CellGemma was not trained to predict v
 | 2 | Build drug panel (158 drugs), model inputs, frozen gene sets, scoring code, pre-registration (`scripts/step2*.py`, `STEP2_README.md`) | DONE |
 | 3 | GDSC measured-sensitivity table (`STEP3_README.md`, `notes/GDSC_SENSITIVITY_TABLE.md`) | DONE |
 | (run) | Model runs: pilot on Kaggle 2×T4 (12 conditions × R=3), then **tier A main batch** (50 drugs × 13 lines + 13 DMSO = 663 conditions, R=3 = 1,989 generations) on **Runpod, 2 Dec 2026, 2 A100-80GB pods, ~34 min, $1.82 total** | DONE — `results/tierA_runpod/cellgemma_raw_outputs.csv` |
-| 4 | Score with the frozen scorer and compare S1 with GDSC2 AUC (per-line Spearman + permutation test, baseline B1, secondaries) per prereg section 4 | IN PROGRESS — may land later in `results/step4_comparison/` (not present at time of writing) |
-| 5 | Disagreement flags F1/F2/F3 per prereg section 5 | NOT STARTED |
-| 6 | Paper (10–12 pages) and public code release | NOT STARTED; needs Raidh's explicit approval to publish anything |
+| 4 | Score with the frozen scorer and compare S1 with GDSC2 AUC (per-line Spearman + permutation test, baseline B1, secondaries) per prereg section 4 | **DONE** (3 Dec 2026) — `results/step4_comparison/` (start with `ANALYSIS.md`), scripts `scripts/step4_compare_gdsc.py` and `scripts/step4_summary_table.py`, deviations in `notes/STEP4_DEVIATIONS.md`. **Primary test FAILED, see headline below.** |
+| 5 | Disagreement flags F1/F2/F3 per prereg section 5 | DRAFT only: `step5_F1/F2/F3_*.csv` and the last section of `results/step4_comparison/ANALYSIS.md`. These are hypotheses for follow-up, not findings. |
+| 6 | Paper (10–12 pages) and public code release | NOT STARTED. **Open decision (Raidh's): whether to write a negative-result paper.** Needs his explicit approval to publish anything. |
 
-Tier A facts: 1,989/1,989 generations present; 4 of 663 conditions have no scorable generation (ML-1×Pyridostatin; B-CPAP×Camptothecin, Doxorubicin, LY2109761), so 659 conditions are scorable; ~95% of generations are format-scorable; ~94.6% hit the 1,024-token cap (truncated). `results/tierA_runpod/merge_report.json` has the diagnostics. **No drug-level result has been interpreted yet.**
+Tier A facts: 1,989/1,989 generations present; 4 of 663 conditions have no scorable generation (ML-1×Pyridostatin; B-CPAP×Camptothecin, Doxorubicin, LY2109761), so 659 conditions are scorable; ~95% of generations are format-scorable; ~94.6% hit the 1,024-token cap (truncated). `results/tierA_runpod/merge_report.json` has the diagnostics. 
+
+### Step 4 headline (from `results/step4_comparison/ANALYSIS.md` and `step4_summary.json`)
+- **The pre-registered primary test failed.** Mean per-line Spearman ρ between S1 and GDSC2 AUC = **+0.032** (expected sign was negative), one-sided permutation p = **0.645**, and ρ < 0 in only **7 of 13** lines. The success rule (mean ρ < 0, p < 0.05, ≥ 9/13 lines negative) was not met.
+- **S1 adds nothing beyond the drug's average potency:** the baseline B1 (each drug's mean AUC over non-thyroid GDSC lines) correlates with thyroid AUC at mean ρ ≈ +0.78, and the partial correlation of S1 with AUC after removing B1 is ≈ −0.016.
+- The model is not ignoring the drug (S1 varies with drug; low overlap between drugs' gene lists), its answers just do not track measured viability.
+- Caveats: only tier A (50 drugs, 44–46 per line) was run, not all 142 GDSC2 drugs; 94.5% of generations hit the 1,024-token cap; the gene-activity-to-death link is an assumption. Everything beyond the primary test is exploratory or descriptive and labelled so in the files (`EXPLORATORY_*`).
+- Remaining: Raidh decides whether to write a negative-result paper (step 6). Do not start publishing anything without his approval.
 
 ## 3. FROZEN FILES — do not edit
 Hashes are in `FROZEN_SHA256SUMS.txt` (check with `sha256sum -c FROZEN_SHA256SUMS.txt`; run it before and after your work).
@@ -65,7 +72,7 @@ sha256sum -c FROZEN_SHA256SUMS.txt                     # frozen files unchanged?
 python scripts/score_cellgemma_outputs.py results/tierA_runpod/cellgemma_raw_outputs.csv results/my_scores
 #   -> results/my_scores_per_generation.csv and results/my_scores_per_condition.csv
 ```
-A parse-check of this exact scoring is saved in `results/tierA_runpod/score_parsecheck/`. The GDSC measured table for step 4 is `data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv` (AUC/LN_IC50 wide versions alongside). Step 4 per prereg section 4 is to be written as a *new* script (prereg section 7, item 4) and committed with its results.
+A parse-check of this exact scoring is saved in `results/tierA_runpod/score_parsecheck/`. The GDSC measured table for step 4 is `data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv` (AUC/LN_IC50 wide versions alongside). Step 4 is reproduced with `python scripts/step4_compare_gdsc.py` then `python scripts/step4_summary_table.py` from the repo root; it needs the raw GDSC2 8.5 file `data/gdsc/GDSC2_fitted_dose_response_27Oct23.csv` (not in git, see section 10) — check the script header for exact inputs. Outputs are already committed in `results/step4_comparison/`.
 
 Running the model itself needs a GPU (about 15.5 GB of weights in bf16; native bf16 on A100/H100 class). Tier A took ~34 min on 2 A100-80GB. Scripts: `runpod/` (what was actually used for tier A), `modal/` (an alternative, built and CPU-tested only, **never run on Modal**), `notebooks/` (Kaggle/Colab). Unit tests: `pytest tests modal/tests` (CPU only; some tests need files that are not in git, see below, and will fail or skip without them).
 
@@ -80,7 +87,8 @@ Running the model itself needs a GPU (about 15.5 GB of weights in bf16; native b
 | `results/pilot/` | Kaggle pilot raw outputs (12 conditions, bf16 on 2×T4) |
 | `results/runpod_speedtest/` | Runpod speed test (1 A100, 2 conditions B-CPAP × Docetaxel, Gemcitabine) |
 | `results/tierA_runpod/` | **main batch** raw outputs, merge report, parse-check scores, per-shard CSVs |
-| `results/step4_comparison/` | step-4 output (appears when finished) |
+| `results/step4_comparison/` | **step-4 output**: `ANALYSIS.md` (read first), `step4_summary.json`, per-line and per-drug CSVs, PNG plots, draft step-5 flags |
+| `notes/STEP4_DEVIATIONS.md` | deviations from the preregistration at step 4 (the prereg file itself stays frozen) |
 | `data/processed/` | thyroid expression subsets, per-line model inputs, GDSC step-3 tables |
 | `data/panel/`, `drug_panel.csv` | the 158-drug panel and how it was chosen |
 | `data/genesets/` | frozen gene sets (Hallmark, c2.cgp) |

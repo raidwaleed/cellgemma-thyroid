@@ -5,7 +5,7 @@ Testing whether Google DeepMind's CellGemma (`google/cellgemma-e4b`) can predict
 **AI assistants and collaborators: read [`CONTEXT.md`](CONTEXT.md) first.** It lists the frozen files (which must not be edited), the honesty and safety rules, and the current status.
 
 - Design (frozen): `notes/PREREGISTRATION.md`
-- Main results so far: `results/tierA_runpod/` (raw model outputs for 663 conditions; not yet compared with GDSC)
+- Main results so far: `results/tierA_runpod/` (raw model outputs) and `results/step4_comparison/ANALYSIS.md` (comparison with GDSC: the pre-registered primary test did not support the hypothesis)
 - Check frozen files: `sha256sum -c FROZEN_SHA256SUMS.txt`
 - Score the raw outputs: `python scripts/score_cellgemma_outputs.py results/tierA_runpod/cellgemma_raw_outputs.csv results/my_scores`
 

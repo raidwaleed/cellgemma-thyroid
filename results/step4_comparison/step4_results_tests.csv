@@ -1,0 +1,16 @@
+block,quantity,estimate,p_one_sided_or_noted,holm_adjusted,note
+PRIMARY (confirmatory),mean per-line Spearman S1 vs GDSC2 AUC (T),0.032268849121702706,0.6446355364463554,,7/13 lines rho<0; H1 supported=False
+Baseline B1,mean per-line Spearman B1 (non-thyroid mean AUC) vs AUC,0.7838946463475113,,,descriptive
+Baseline B1,mean per-line partial Spearman S1 vs AUC | B1,-0.016407169004132742,,,descriptive
+Secondary 1 (exploratory),median per-drug rho across lines (line-centred),0.002747252747252747,0.5223477652234777,1.0,46 drugs
+Secondary 2 (exploratory),T with S1_alt (Whitfield proliferation),0.0468297623091516,0.7046295370462954,1.0,6/13 lines rho<0
+Secondary 2 (exploratory),T with S_len (list length),0.12241899104334826,0.9585041495850415,1.0,4/13 lines rho<0
+Robustness (descriptive),T with LN_IC50,0.02828593552529153,,,
+Robustness (descriptive),"T, drugs with GDSC max conc >= 5 uM on all lines",-0.04800580353720744,,,30 drugs
+Robustness (descriptive),T with R=1 (rep 0 only),0.02168387547044496,,,
+EXPLORATORY,T after dropping generations that ended on EOS,0.038362938394005126,,,107 generations dropped
+EXPLORATORY,mean per-line Pearson r S1 vs AUC,-0.06780801874632332,,,
+EXPLORATORY,drug-level Spearman (mean S1 vs mean AUC over lines),0.007832254085723096,0.9587997988720453,,"two-sided, n=46"
+Robustness (descriptive),T within seen_tier=seen_L1000_only,0.06906970934561717,,,14 drugs
+Robustness (descriptive),T within seen_tier=seen_singlecell(Tahoe/sciPlex3),0.08898129755044772,,,19 drugs
+Robustness (descriptive),T within seen_tier=unseen_in_checked_sources,-0.12492420279928639,,,12 drugs
