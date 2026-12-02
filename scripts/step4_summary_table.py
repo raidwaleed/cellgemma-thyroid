@@ -2,7 +2,8 @@
 """Flatten results/step4_comparison/step4_summary.json into step4_results_tests.csv (one row per test/estimate)."""
 import json, csv
 from pathlib import Path
-O = Path(__file__).resolve().parent.parent / "results/step4_comparison"; R = json.load(open(O / "step4_summary.json"))
+import os
+O = Path(os.environ.get("STEP4_OUT", Path(__file__).resolve().parent.parent / "results/step4_comparison")); R = json.load(open(O / "step4_summary.json"))
 rows = [
  ("PRIMARY (confirmatory)", "mean per-line Spearman S1 vs GDSC2 AUC (T)", R["primary"]["T_obs"], R["primary"]["p_one_sided"], "", f"{R['primary']['n_lines_rho_negative']}/13 lines rho<0; H1 supported={R['primary']['support_H1']}"),
  ("Baseline B1", "mean per-line Spearman B1 (non-thyroid mean AUC) vs AUC", R["baseline_B1"]["mean_rho_B1_AUC"], "", "", "descriptive"),
