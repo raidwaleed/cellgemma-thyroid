@@ -203,3 +203,13 @@ constraint rather than GPU cost.
   so the faint lean of the death term is accounted for by drug potency.
 - Checks: CD + P = S1 (max error 1.9e-16); published T(S1) = −0.0134 reproduced. No deviation from §2.
 - Details: `results/EXPLORATORY_component_test/ANALYSIS.md`. Test B: not started (B0 gate not attempted).
+
+## Result appended 3 Dec 2026 (WITA): Test B, gate B0 — run; text above unchanged
+- B1 data gate **passes**: 24 GDSC2 panel drugs in Tahoe-100M with a 5 µM condition (exact PubChem CID), measured
+  pseudobulk DE fetchable selectively by row group. Training data, so a ceiling check only.
+- B2 **fails as written**: both measured sources are CellGemma training sources, the held-out split lists are not
+  public in our material, the panel's unseen drugs have no measured profile by construction, and neither source has a
+  thyroid line. Reported as not done, per §3.1(3).
+- Frozen assets re-fetched and verified. No comparison computed, nothing spent. Details:
+  `results/testB_B0/B0_FEASIBILITY.md`, which also records a possible new design (DepMap-bulk vs Tahoe-control inputs),
+  not started and needing its own pre-registration.
