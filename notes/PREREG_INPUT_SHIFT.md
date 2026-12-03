@@ -134,3 +134,11 @@ earlier runs.
   range is widened by one row group per side and rows are filtered by (drug, line, concentration, plate) on read.
 - **G1 OPEN.** DepMap 26Q3 `OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` is still absent (`data/depmap_26q3/` holds only
   `Model.csv`). Arm D cannot be built until Raidh supplies it (or the A549 row ACH-000681 with the full file's SHA-256).
+
+## Appended 3 Dec 2026 (WITA): an added limitation, no design change
+A preprint found during a novelty search, "Cell lines that share a well are not independent observations in the
+Tahoe-100M drug screen" (alphaXiv 2611.01604; abstract read only, not yet checked), argues that pooled lines in the same
+Tahoe well are not independent. Our measured truth is Tahoe A549 pseudobulk DE, so its noise and any well-level effects
+may not be independent of other lines. This affects how far the measured profiles can be read as A549-specific truth. It
+does not bias the arm comparison: all three arms are scored against the same measured profiles. It must be listed in the
+limitations of any write-up. The design, metrics and tests above are unchanged.
