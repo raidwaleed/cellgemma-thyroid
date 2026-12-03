@@ -1,0 +1,76 @@
+{
+ "label": "EXPLORATORY (PRE-REGISTRATION III: notes/PREREG_INPUT_SHIFT.md)",
+ "cell_line": "A549",
+ "model_id": "ACH-000681",
+ "cell_line_id": "CVCL_0023",
+ "n_drugs": 24,
+ "conc_uM": 5.0,
+ "frozen_asset_sha256": {
+  "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+  "tahoe/mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+  "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02",
+  "run_bundle.zip": "1218abd85949863671c21a6aea44b97e4f0298ea15cd235e9e96d39fe0cf2e60",
+  "notebooks/run_cellgemma.py": "82f2072abdbd3e6eadf6225bb7acd6ac3269ad4d71f6ba2ce62774b79aaf157e"
+ },
+ "arm_T": {
+  "status": "BUILT",
+  "n_profiles": 10,
+  "cell_ids": [
+   "95_006_105-lib_1873",
+   "96_177_108-lib_1873",
+   "96_165_083-lib_1882",
+   "96_117_129-lib_1885",
+   "95_017_054-lib_1878",
+   "96_044_097-lib_1873",
+   "96_179_179-lib_1888",
+   "96_147_141-lib_1872",
+   "95_083_113-lib_1880",
+   "95_123_091-lib_1877"
+  ],
+  "mean_jaccard_source_vs_meanglobal": 0.9140821002345991,
+  "max_ctrl_range": [
+   2.017011,
+   3.339763
+  ]
+ },
+ "arm_M": {
+  "status": "BUILT",
+  "n_profiles_averaged": 100,
+  "stats": {
+   "n_source": 1000,
+   "n_meanglobal": 1000,
+   "jaccard_source_vs_meanglobal": 0.9157088122605364,
+   "n_rank_identical_prefix": 4,
+   "max_ctrl": 1.9470454800000017,
+   "sum_expm1_ctrl": 1483.6009998275993,
+   "n_nonzero": 15572
+  }
+ },
+ "arm_D": {
+  "status": "PENDING_G1",
+  "reason": "DepMap 26Q3 A549 file not present yet"
+ },
+ "prompt_check": {
+  "frozen_run_cellgemma_verified": true,
+  "tokenizer_checked": true,
+  "arms": {
+   "T": {
+    "n_prompts_checked": 240,
+    "prompt_tokens_min": 4119,
+    "prompt_tokens_median": 4140,
+    "prompt_tokens_max": 4214
+   },
+   "M": {
+    "n_prompts_checked": 24,
+    "prompt_tokens_min": 4119,
+    "prompt_tokens_median": 4140,
+    "prompt_tokens_max": 4214
+   }
+  }
+ },
+ "output_sha256": {
+  "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+  "arm_T_profiles.json": "91b7720b6070416de335ebc13fa324b84d700c29a881c1401f11b2fb9f418ff4",
+  "arm_M_profile.json": "eae5c943c2371577481d6807a8ce82e80c8f9bf73ebc0d1bec7a66449b67b50a"
+ }
+}
