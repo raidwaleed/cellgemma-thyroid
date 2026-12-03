@@ -24,6 +24,7 @@ MAIN_MAX_RUN_ORDER = 50          # tier A = run_order <= 50 ...
 MAIN_GDSC2_ONLY = False
 MAIN_INCLUDE_DMSO = True         # ... + 1 DMSO prompt per line -> (50 + 1) x 13 = 663 conditions
 TIER_A_N_CONDITIONS = 663
+REST_GDSC2_N_CONDITIONS = 1248   # 96 GDSC2 drugs with run_order > 50 x 13 lines, no DMSO
 
 MODEL_ID = "google/cellgemma-e4b"
 # HF revision checked 2 Dec 2026 (https://huggingface.co/api/models/google/cellgemma-e4b: gated=false, private=false,

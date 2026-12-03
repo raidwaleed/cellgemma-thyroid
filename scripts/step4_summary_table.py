@@ -2,7 +2,8 @@
 """Flatten results/step4_comparison/step4_summary.json into step4_results_tests.csv (one row per test/estimate)."""
 import json, csv
 from pathlib import Path
-O = Path(__file__).resolve().parent.parent / "results/step4_comparison"; R = json.load(open(O / "step4_summary.json"))
+import os
+O = Path(os.environ.get("STEP4_OUT", Path(__file__).resolve().parent.parent / "results/step4_comparison")); R = json.load(open(O / "step4_summary.json"))
 rows = [
  ("PRIMARY (confirmatory)", "mean per-line Spearman S1 vs GDSC2 AUC (T)", R["primary"]["T_obs"], R["primary"]["p_one_sided"], "", f"{R['primary']['n_lines_rho_negative']}/13 lines rho<0; H1 supported={R['primary']['support_H1']}"),
  ("Baseline B1", "mean per-line Spearman B1 (non-thyroid mean AUC) vs AUC", R["baseline_B1"]["mean_rho_B1_AUC"], "", "", "descriptive"),
@@ -15,7 +16,7 @@ rows = [
  ("Robustness (descriptive)", "T with R=1 (rep 0 only)", R["robustness_descriptive"]["R1_rep0_only"], "", "", ""),
  ("EXPLORATORY", "T after dropping generations that ended on EOS", R["robustness_descriptive"]["EXPLORATORY_drop_generations_ended_on_EOS"]["mean_rho"], "", "", f"{R['robustness_descriptive']['EXPLORATORY_drop_generations_ended_on_EOS']['n_generations_dropped']} generations dropped"),
  ("EXPLORATORY", "mean per-line Pearson r S1 vs AUC", R["EXPLORATORY_pearson_mean_r"], "", "", ""),
- ("EXPLORATORY", "drug-level Spearman (mean S1 vs mean AUC over lines)", R["EXPLORATORY_overall_drug_level"]["spearman_meanS1_vs_meanAUC"], R["EXPLORATORY_overall_drug_level"]["p_two_sided_descriptive"], "", "two-sided, n=46"),
+ ("EXPLORATORY", "drug-level Spearman (mean S1 vs mean AUC over lines)", R["EXPLORATORY_overall_drug_level"]["spearman_meanS1_vs_meanAUC"], R["EXPLORATORY_overall_drug_level"]["p_two_sided_descriptive"], "", f"two-sided, n={R['EXPLORATORY_overall_drug_level']['n']}"),
 ] + [("Robustness (descriptive)", f"T within seen_tier={k}", v["mean_rho"], "", "", f"{v['n_drugs']} drugs") for k, v in R["robustness_descriptive"]["by_seen_tier"].items()]
 with open(O / "step4_results_tests.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["block", "quantity", "estimate", "p_one_sided_or_noted", "holm_adjusted", "note"]); w.writerows(rows)

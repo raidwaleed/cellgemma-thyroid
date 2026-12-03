@@ -27,3 +27,4 @@ data/gdsc/GDSC*
 data/depmap_26q3/Omics*
 data/ccle2019/*.gz
 run_bundle/tokenizer.json
+results/full142_combined/cellgemma_raw_outputs.csv

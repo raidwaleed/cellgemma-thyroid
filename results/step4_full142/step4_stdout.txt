@@ -1,0 +1,150 @@
+{
+ "input_sha256": {
+  "results/full142_combined/cellgemma_raw_outputs.csv": "12b992d7e8478cf2d90c537893310c84d6f707d84e4101fed5d086f20c95916c",
+  "results/full142_combined/scores_per_condition.csv": "55d2d43761ac91ad6513815ea95168bf6d06d8c2582d08395ed3dca925e4e0ba",
+  "results/full142_combined/scores_per_generation.csv": "95116e4a0416456ce460fefd83a82f6f4e8c8a5be3d69f21296cd9c064e143a9",
+  "data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv": "629b6827d8f2febc2de65e06ccb712da507ebf1a704480b1e3b658e63d06032e",
+  "data/gdsc/GDSC2_fitted_dose_response_27Oct23.csv": "73d968832cbaffeeab73793eb1f1970a5f076398b285d9cb37ffd783296ab1b4",
+  "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02",
+  "scripts/score_cellgemma_outputs.py": "3a7e336b01b367093061619f73de00504c3e8db248b717d20c780ca579cc9b05",
+  "notes/PREREGISTRATION.md": "5c606fa6318e712a127db8418c128649d2c2b2d22284e7aa5dc69a2f8a857f04"
+ },
+ "n_gdsc2_drugs_tierA": 142,
+ "n_gdsc1_drugs_tierA": 4,
+ "primary": {
+  "T_obs": -0.01341877141989988,
+  "p_one_sided": 0.39856014398560147,
+  "n_lines_rho_negative": 8,
+  "null_mean": -0.0008084543023622226,
+  "null_sd": 0.046641408302659296,
+  "support_H1": false,
+  "practically_notable": false,
+  "criteria": "T_obs<0 AND p<0.05 AND rho_l<0 in >=9/13 lines"
+ },
+ "baseline_B1": {
+  "mean_rho_B1_AUC": 0.7928112243064747,
+  "mean_partial_S1_AUC_given_B1": 0.018339548817356936,
+  "n_nonthyroid_lines_per_drug_min": 704,
+  "n_nonthyroid_lines_per_drug_max": 953
+ },
+ "EXPLORATORY_pearson_mean_r": -0.024998981923649577,
+ "secondary1": {
+  "median_rho_d": 0.013736263736263736,
+  "p_one_sided": 0.6605339466053395,
+  "n_drugs": 142,
+  "n_rho_d_negative": 68
+ },
+ "secondary2": {
+  "S1_alt": {
+   "T_obs": 0.008454889841873831,
+   "p_one_sided": 0.5695430456954305,
+   "n_lines_neg": 4
+  },
+  "S_len": {
+   "T_obs": 0.1368524471964177,
+   "p_one_sided": 0.9998000199980002,
+   "n_lines_neg": 1
+  }
+ },
+ "holm_adjusted_exploratory": {
+  "secondary1": 1.0,
+  "secondary2_S1_alt": 1.0,
+  "secondary2_S_len": 1.0
+ },
+ "robustness_descriptive": {
+  "LN_IC50": -0.021546914375706248,
+  "maxconc_ge5uM": {
+   "n_drugs": 105,
+   "mean_rho": -0.053840708527682704
+  },
+  "R1_rep0_only": -0.01875767397279061,
+  "EXPLORATORY_drop_generations_ended_on_EOS": {
+   "n_generations_dropped": 320,
+   "mean_rho": -0.010367819145650785
+  },
+  "by_seen_tier": {
+   "seen_L1000_only": {
+    "n_drugs": 52,
+    "mean_rho": -0.05711872429973149
+   },
+   "seen_singlecell(Tahoe/sciPlex3)": {
+    "n_drugs": 50,
+    "mean_rho": 0.037882714889420264
+   },
+   "unseen_in_checked_sources": {
+    "n_drugs": 39,
+    "mean_rho": 0.006689787112100784
+   }
+  },
+  "DMSO_S1": {
+   "n": 13,
+   "mean": 0.05390144624201095,
+   "sd": 0.11571853562386372,
+   "drug_conditions_mean": 0.11229524482010371,
+   "drug_conditions_sd": 0.17148829361617518,
+   "DMSO_percentile_within_line": [
+    0.33098591549295775,
+    0.2605633802816901,
+    0.2676056338028169,
+    0.381294964028777,
+    0.1056338028169014,
+    0.3591549295774648,
+    0.6901408450704225,
+    0.5845070422535211,
+    0.4326241134751773,
+    0.17142857142857143,
+    0.36619718309859156,
+    0.6197183098591549,
+    0.22535211267605634
+   ]
+  }
+ },
+ "diagnostics": {
+  "variance_partition_condition_S1": {
+   "R2_line_only": 0.3830135984099857,
+   "R2_drug_only": 0.26882935964623067,
+   "R2_line_plus_drug": 0.6536341566546513,
+   "residual": 0.3463658433453487,
+   "n_conditions": 1891
+  },
+  "generation_level_within_condition_variance_fraction": 0.3548761844324378,
+  "frac_generations_truncated": 0.9438004917456972,
+  "frac_generations_scored": 0.9596066034422199,
+  "median_replicate_sd_S1": 0.0529150262212918,
+  "mean_S1": 0.10911902145371467,
+  "sd_S1": 0.17072265472271997,
+  "mean_pairwise_jaccard_top100_up_across_drugs_within_line_rep0": 0.027354515473516007
+ },
+ "EXPLORATORY_overall_drug_level": {
+  "spearman_meanS1_vs_meanAUC": 0.009734047792183844,
+  "n": 142,
+  "p_two_sided_descriptive": 0.908467277699236
+ },
+ "step5": {
+  "median_sd_threshold": 0.05399790826754275,
+  "n_pairs": 1798,
+  "F1_raw_over": 64,
+  "F1_raw_under": 75,
+  "F1_stable_over": 23,
+  "F1_stable_under": 49,
+  "chance_expectation_per_direction": 71.92,
+  "F2_drugs": [
+   "Epirubicin"
+  ],
+  "n_F3": 188
+ }
+}
+     cell_line  n_drugs  spearman_S1_AUC  ci95_lo  ci95_hi  p_line_two_sided_descriptive  EXPLORATORY_pearson_S1_AUC  spearman_B1_AUC  partial_spearman_S1_AUC_given_B1  spearman_S1alt_AUC  spearman_Slen_AUC  spearman_S1_LNIC50  spearman_S1_AUC_maxconc_ge5  spearman_S1_R1_AUC  EXPLORATORY_spearman_S1_dropEOSshort_AUC
+0        8305C      142            0.175    0.016    0.324                         0.037                       0.089            0.804                             0.130               0.193              0.283               0.102                        0.091               0.157                                     0.175
+1        8505C      142           -0.117   -0.277    0.046                         0.165                      -0.020            0.794                            -0.011              -0.075              0.123              -0.138                       -0.212              -0.113                                    -0.118
+2        ASH-3      142           -0.017   -0.181    0.150                         0.845                       0.043            0.828                             0.073               0.002              0.099              -0.065                       -0.116              -0.034                                    -0.027
+3       B-CPAP      139           -0.096   -0.253    0.060                         0.259                      -0.070            0.854                             0.029              -0.083              0.095              -0.101                       -0.133              -0.084                                    -0.088
+4      BHT-101      142           -0.075   -0.245    0.088                         0.377                      -0.128            0.836                             0.006               0.001              0.163              -0.083                       -0.007              -0.018                                    -0.076
+5       CAL-62      142           -0.011   -0.180    0.149                         0.893                      -0.009            0.863                            -0.014               0.013              0.159              -0.026                       -0.068               0.008                                    -0.002
+6      FTC-133      139            0.057   -0.125    0.222                         0.507                       0.051            0.857                            -0.052               0.069              0.111               0.038                       -0.062               0.039                                     0.060
+7       HTC-C3      142            0.016   -0.157    0.199                         0.847                      -0.016            0.790                             0.130               0.049              0.007               0.055                        0.041              -0.013                                     0.024
+8        IHH-4      141           -0.172   -0.330   -0.009                         0.042                      -0.090            0.834                            -0.030              -0.203             -0.014              -0.191                       -0.128              -0.214                                    -0.157
+9         ML-1      128            0.158   -0.005    0.314                         0.075                       0.081            0.769                             0.135               0.149              0.191               0.153                        0.100               0.138                                     0.156
+10    RO82-W-1      142            0.068   -0.091    0.224                         0.419                      -0.093            0.710                            -0.009               0.053              0.083               0.032                        0.097               0.036                                     0.067
+11          TT      115           -0.097   -0.291    0.082                         0.301                      -0.162            0.631                            -0.105               0.010              0.212               0.028                       -0.102              -0.130                                    -0.086
+12  TT2609-C02      142           -0.064   -0.222    0.102                         0.451                      -0.001            0.737                            -0.044              -0.068              0.266              -0.085                       -0.202              -0.017                                    -0.063

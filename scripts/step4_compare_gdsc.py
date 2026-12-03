@@ -25,15 +25,16 @@ from scipy import stats
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results/step4_comparison"; OUT.mkdir(parents=True, exist_ok=True)
+import os  # optional overrides (default = the original tier-A step-4 run, unchanged)
+OUT = Path(os.environ.get("STEP4_OUT", ROOT / "results/step4_comparison")); OUT.mkdir(parents=True, exist_ok=True)
 NPERM, NBOOT, RNG = 10000, 2000, np.random.default_rng(20261203)
 LINES = ["8305C", "8505C", "ASH-3", "B-CPAP", "BHT-101", "CAL-62", "FTC-133", "HTC-C3", "IHH-4", "ML-1", "RO82-W-1", "TT", "TT2609-C02"]
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 # ---------------------------------------------------------------- inputs
-RAW = ROOT / "results/tierA_runpod/cellgemma_raw_outputs.csv"
-COND = ROOT / "results/tierA_runpod/score_parsecheck/tierA_per_condition.csv"
-GEN = ROOT / "results/tierA_runpod/score_parsecheck/tierA_per_generation.csv"
+RAW = Path(os.environ.get("STEP4_RAW", ROOT / "results/tierA_runpod/cellgemma_raw_outputs.csv"))
+COND = Path(os.environ.get("STEP4_COND", ROOT / "results/tierA_runpod/score_parsecheck/tierA_per_condition.csv"))
+GEN = Path(os.environ.get("STEP4_GEN", ROOT / "results/tierA_runpod/score_parsecheck/tierA_per_generation.csv"))
 TIDY = ROOT / "data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv"
 G2 = ROOT / "data/gdsc/GDSC2_fitted_dose_response_27Oct23.csv"
 PANEL = ROOT / "drug_panel.csv"
@@ -44,9 +45,10 @@ cond = pd.read_csv(COND); cond = cond[cond.drug_id.astype(str) != "CTRL_DMSO"].c
 dmso = pd.read_csv(COND); dmso = dmso[dmso.drug_id.astype(str) == "CTRL_DMSO"]
 gen = pd.read_csv(GEN); gen = gen[gen.drug_id.astype(str) != "CTRL_DMSO"].copy(); gen["drug_id"] = gen.drug_id.astype(int)
 tidy = pd.read_csv(TIDY)
-tierA = panel[panel.run_order <= 50]
+MAX_RO = int(os.environ.get("STEP4_MAX_RUN_ORDER", 50))   # 50 = tier A; 158 = full panel (only GDSC2 drugs were run beyond 50)
+tierA = panel[panel.run_order <= MAX_RO]
 g2_ids = tierA[tierA.gdsc_dataset == "GDSC2"].gdsc_drug_id.tolist()
-g1_ids = tierA[tierA.gdsc_dataset == "GDSC1"].gdsc_drug_id.tolist()
+g1_ids = panel[(panel.run_order <= 50) & (panel.gdsc_dataset == "GDSC1")].gdsc_drug_id.tolist()
 name = dict(zip(panel.gdsc_drug_id, panel.drug_name))
 meta = panel.set_index("gdsc_drug_id")[["drug_name", "pathway_group", "gdsc_pathway", "gdsc_putative_target", "seen_tier", "gdsc_max_conc_uM"]]
 DRUGS = sorted(g2_ids, key=lambda d: int(panel.set_index("gdsc_drug_id").run_order[d]))

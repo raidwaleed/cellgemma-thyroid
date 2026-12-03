@@ -1,0 +1,45 @@
+[2026-12-02T17:38:08+00:00] bundle verified (zip sha256 + 15 files + MANIFEST); grid rest_gdsc2: 1248 conds; shard 0/2 = 624 conds; rows already done 0
+Loading weights:   0%|          | 0/665 [00:00<?, ?it/s]Loading weights:   0%|          | 1/665 [00:00<01:07,  9.91it/s]Loading weights:   0%|          | 2/665 [00:00<04:25,  2.50it/s]Loading weights:   9%|▊         | 58/665 [00:00<00:06, 98.28it/s]Loading weights:  19%|█▉        | 126/665 [00:00<00:02, 212.06it/s]Loading weights:  29%|██▉       | 194/665 [00:01<00:01, 314.30it/s]Loading weights:  39%|███▉      | 262/665 [00:01<00:01, 400.17it/s]Loading weights:  50%|████▉     | 330/665 [00:01<00:00, 469.32it/s]Loading weights:  64%|██████▍   | 428/665 [00:01<00:00, 602.01it/s]Loading weights:  77%|███████▋  | 511/665 [00:01<00:00, 659.19it/s]Loading weights:  89%|████████▉ | 595/665 [00:01<00:00, 698.44it/s]Loading weights: 100%|██████████| 665/665 [00:01<00:00, 413.53it/s]
+[preflight] logits finite: True; dtype=torch.bfloat16
+[2026-12-02T17:38:25+00:00] model NVIDIA A100-SXM4-80GB | transformers 5.25.0; torch 2.8.0+cu128 | load 14.6 s
+[2026-12-02T17:38:28+00:00] todo: 624 conditions in 39 calls of <= 16
+[2026-12-02T17:39:50+00:00] call 1: 16 conds/48 rows in 80.6 s (5.03 s/cond), peak 49.5 GB, finite True; shard rows 48/1872
+[2026-12-02T17:41:12+00:00] call 2: 16 conds/48 rows in 80.4 s (5.03 s/cond), peak 49.5 GB, finite True; shard rows 96/1872
+[2026-12-02T17:42:34+00:00] call 3: 16 conds/48 rows in 81.3 s (5.08 s/cond), peak 49.5 GB, finite True; shard rows 144/1872
+[2026-12-02T17:43:56+00:00] call 4: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.5 GB, finite True; shard rows 192/1872
+[2026-12-02T17:45:19+00:00] call 5: 16 conds/48 rows in 81.2 s (5.08 s/cond), peak 49.6 GB, finite True; shard rows 240/1872
+[2026-12-02T17:46:41+00:00] call 6: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.6 GB, finite True; shard rows 288/1872
+[2026-12-02T17:48:02+00:00] call 7: 16 conds/48 rows in 79.5 s (4.97 s/cond), peak 48.0 GB, finite True; shard rows 336/1872
+[2026-12-02T17:49:24+00:00] call 8: 16 conds/48 rows in 80.6 s (5.04 s/cond), peak 49.6 GB, finite True; shard rows 384/1872
+[2026-12-02T17:50:46+00:00] call 9: 16 conds/48 rows in 81.3 s (5.08 s/cond), peak 49.6 GB, finite True; shard rows 432/1872
+[2026-12-02T17:52:07+00:00] call 10: 16 conds/48 rows in 79.4 s (4.96 s/cond), peak 48.0 GB, finite True; shard rows 480/1872
+[2026-12-02T17:53:29+00:00] call 11: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.6 GB, finite True; shard rows 528/1872
+[2026-12-02T17:54:52+00:00] call 12: 16 conds/48 rows in 81.0 s (5.06 s/cond), peak 49.6 GB, finite True; shard rows 576/1872
+[2026-12-02T17:56:12+00:00] call 13: 16 conds/48 rows in 79.3 s (4.95 s/cond), peak 48.0 GB, finite True; shard rows 624/1872
+[2026-12-02T17:57:35+00:00] call 14: 16 conds/48 rows in 81.7 s (5.11 s/cond), peak 49.6 GB, finite True; shard rows 672/1872
+[2026-12-02T17:58:56+00:00] call 15: 16 conds/48 rows in 79.6 s (4.97 s/cond), peak 48.0 GB, finite True; shard rows 720/1872
+[2026-12-02T18:00:19+00:00] call 16: 16 conds/48 rows in 81.0 s (5.06 s/cond), peak 49.6 GB, finite True; shard rows 768/1872
+[2026-12-02T18:01:42+00:00] call 17: 16 conds/48 rows in 81.9 s (5.12 s/cond), peak 49.6 GB, finite True; shard rows 816/1872
+[2026-12-02T18:03:03+00:00] call 18: 16 conds/48 rows in 78.9 s (4.93 s/cond), peak 48.0 GB, finite True; shard rows 864/1872
+[2026-12-02T18:04:23+00:00] call 19: 16 conds/48 rows in 79.2 s (4.95 s/cond), peak 48.0 GB, finite True; shard rows 912/1872
+[2026-12-02T18:05:45+00:00] call 20: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.7 GB, finite True; shard rows 960/1872
+[2026-12-02T18:07:06+00:00] call 21: 16 conds/48 rows in 79.2 s (4.95 s/cond), peak 48.0 GB, finite True; shard rows 1008/1872
+[2026-12-02T18:08:29+00:00] call 22: 16 conds/48 rows in 81.7 s (5.11 s/cond), peak 49.7 GB, finite True; shard rows 1056/1872
+[2026-12-02T18:09:51+00:00] call 23: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.7 GB, finite True; shard rows 1104/1872
+[2026-12-02T18:11:11+00:00] call 24: 16 conds/48 rows in 79.1 s (4.94 s/cond), peak 48.1 GB, finite True; shard rows 1152/1872
+[2026-12-02T18:12:34+00:00] call 25: 16 conds/48 rows in 81.5 s (5.09 s/cond), peak 49.7 GB, finite True; shard rows 1200/1872
+[2026-12-02T18:13:56+00:00] call 26: 16 conds/48 rows in 80.6 s (5.04 s/cond), peak 49.7 GB, finite True; shard rows 1248/1872
+[2026-12-02T18:15:19+00:00] call 27: 16 conds/48 rows in 80.8 s (5.05 s/cond), peak 49.7 GB, finite True; shard rows 1296/1872
+[2026-12-02T18:16:41+00:00] call 28: 16 conds/48 rows in 80.7 s (5.04 s/cond), peak 49.7 GB, finite True; shard rows 1344/1872
+[2026-12-02T18:18:02+00:00] call 29: 16 conds/48 rows in 79.3 s (4.95 s/cond), peak 48.1 GB, finite True; shard rows 1392/1872
+[2026-12-02T18:19:24+00:00] call 30: 16 conds/48 rows in 81.1 s (5.07 s/cond), peak 49.7 GB, finite True; shard rows 1440/1872
+[2026-12-02T18:20:46+00:00] call 31: 16 conds/48 rows in 80.5 s (5.03 s/cond), peak 49.7 GB, finite True; shard rows 1488/1872
+[2026-12-02T18:22:09+00:00] call 32: 16 conds/48 rows in 81.5 s (5.09 s/cond), peak 49.8 GB, finite True; shard rows 1536/1872
+[2026-12-02T18:23:31+00:00] call 33: 16 conds/48 rows in 80.6 s (5.04 s/cond), peak 49.8 GB, finite True; shard rows 1584/1872
+[2026-12-02T18:24:54+00:00] call 34: 16 conds/48 rows in 81.1 s (5.07 s/cond), peak 49.8 GB, finite True; shard rows 1632/1872
+[2026-12-02T18:26:15+00:00] call 35: 16 conds/48 rows in 80.3 s (5.02 s/cond), peak 49.8 GB, finite True; shard rows 1680/1872
+[2026-12-02T18:27:38+00:00] call 36: 16 conds/48 rows in 80.8 s (5.05 s/cond), peak 49.8 GB, finite True; shard rows 1728/1872
+[2026-12-02T18:29:00+00:00] call 37: 16 conds/48 rows in 80.7 s (5.04 s/cond), peak 49.8 GB, finite True; shard rows 1776/1872
+[2026-12-02T18:30:23+00:00] call 38: 16 conds/48 rows in 81.6 s (5.10 s/cond), peak 50.0 GB, finite True; shard rows 1824/1872
+[2026-12-02T18:31:45+00:00] call 39: 16 conds/48 rows in 80.6 s (5.03 s/cond), peak 50.0 GB, finite True; shard rows 1872/1872
+[2026-12-02T18:31:45+00:00] SHARD DONE rows 1872/1872 missing_conditions 0 wall 3216.8 s
