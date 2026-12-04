@@ -1,0 +1,6 @@
+patient_id,source_file,n_consensus_tumor_cells,n_consensus_diploid_tme_cells,n_cells_encode,n_cells_cond,genes_mapped_ensg,median_umi_tumor,total_umi_tumor
+Ext_ATC1,GSM4476491_combined_UMIcount_CellTypes_ATC1.txt.gz,1072,1071,128,64,22631,20471.0,22859799
+Ext_ATC2,GSM4476492_combined_UMIcount_CellTypes_ATC2.txt.gz,123,6077,123,64,22631,25781.0,3039390
+Ext_ATC3,GSM4476493_combined_UMIcount_CellTypes_ATC3.txt.gz,400,2845,128,64,22631,28439.5,11929778
+Ext_ATC4,GSM4476494_combined_UMIcount_CellTypes_ATC4.txt.gz,1384,311,128,64,22631,20894.0,28397646
+Ext_ATC5,GSM4476495_combined_UMIcount_CellTypes_ATC5.txt.gz,2266,3331,128,64,22631,23507.5,54710303
