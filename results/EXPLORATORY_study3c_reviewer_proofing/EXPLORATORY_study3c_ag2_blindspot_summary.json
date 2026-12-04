@@ -1,0 +1,394 @@
+{
+  "status": "EXPLORATORY_STUDY3C_AG2_BLINDSPOT_AUDIT",
+  "ml_models_trained_on_ag2": 0,
+  "strictly_masked_13genes": true,
+  "n_states_total": 37,
+  "elapsed_s": 475.6,
+  "surfaceome_8compartments": {
+    "CD276_promoter": {
+      "Normal": {
+        "H3K27ac": 662.46,
+        "H3K27me3": 49.8,
+        "WGBS": 0.00709
+      },
+      "PTC": {
+        "H3K27ac": 965.04,
+        "H3K27me3": 47.12,
+        "WGBS": 0.00743
+      },
+      "ATC": {
+        "H3K27ac": 759.82,
+        "H3K27me3": 58.41,
+        "WGBS": 0.00701
+      },
+      "Ext_ATC": {
+        "H3K27ac": 791.85,
+        "H3K27me3": 54.56,
+        "WGBS": 0.00716
+      },
+      "Fibroblast": {
+        "H3K27ac": 773.25,
+        "H3K27me3": 62.06,
+        "WGBS": 0.00687
+      },
+      "T_cell": {
+        "H3K27ac": 113.14,
+        "H3K27me3": 404.93,
+        "WGBS": 0.00865
+      },
+      "Myeloid": {
+        "H3K27ac": 495.48,
+        "H3K27me3": 106.83,
+        "WGBS": 0.00754
+      },
+      "Endothelial": {
+        "H3K27ac": 289.7,
+        "H3K27me3": 158.09,
+        "WGBS": 0.00741
+      },
+      "ATC13_H3K27ac": 772.14
+    },
+    "PLAUR_promoter": {
+      "Normal": {
+        "H3K27ac": 244.72,
+        "H3K27me3": 360.94,
+        "WGBS": 0.00989
+      },
+      "PTC": {
+        "H3K27ac": 691.87,
+        "H3K27me3": 138.53,
+        "WGBS": 0.01168
+      },
+      "ATC": {
+        "H3K27ac": 853.49,
+        "H3K27me3": 81.84,
+        "WGBS": 0.0102
+      },
+      "Ext_ATC": {
+        "H3K27ac": 855.46,
+        "H3K27me3": 70.7,
+        "WGBS": 0.0094
+      },
+      "Fibroblast": {
+        "H3K27ac": 762.8,
+        "H3K27me3": 82.58,
+        "WGBS": 0.00977
+      },
+      "T_cell": {
+        "H3K27ac": 255.15,
+        "H3K27me3": 292.41,
+        "WGBS": 0.01518
+      },
+      "Myeloid": {
+        "H3K27ac": 1229.57,
+        "H3K27me3": 56.66,
+        "WGBS": 0.01658
+      },
+      "Endothelial": {
+        "H3K27ac": 520.64,
+        "H3K27me3": 115.15,
+        "WGBS": 0.01454
+      },
+      "ATC13_H3K27ac": 854.25
+    },
+    "GPNMB_promoter": {
+      "Normal": {
+        "H3K27ac": 110.86,
+        "H3K27me3": 104.53,
+        "WGBS": 0.01333
+      },
+      "PTC": {
+        "H3K27ac": 213.64,
+        "H3K27me3": 95.52,
+        "WGBS": 0.01359
+      },
+      "ATC": {
+        "H3K27ac": 161.81,
+        "H3K27me3": 100.83,
+        "WGBS": 0.0111
+      },
+      "Ext_ATC": {
+        "H3K27ac": 105.98,
+        "H3K27me3": 107.86,
+        "WGBS": 0.01192
+      },
+      "Fibroblast": {
+        "H3K27ac": 147.54,
+        "H3K27me3": 104.25,
+        "WGBS": 0.0121
+      },
+      "T_cell": {
+        "H3K27ac": 56.99,
+        "H3K27me3": 125.92,
+        "WGBS": 0.0138
+      },
+      "Myeloid": {
+        "H3K27ac": 65.53,
+        "H3K27me3": 110.05,
+        "WGBS": 0.0178
+      },
+      "Endothelial": {
+        "H3K27ac": 51.62,
+        "H3K27me3": 146.53,
+        "WGBS": 0.01544
+      },
+      "ATC13_H3K27ac": 140.34
+    },
+    "ICAM1_promoter": {
+      "Normal": {
+        "H3K27ac": 374.94,
+        "H3K27me3": 533.08,
+        "WGBS": 0.00983
+      },
+      "PTC": {
+        "H3K27ac": 528.49,
+        "H3K27me3": 362.09,
+        "WGBS": 0.0104
+      },
+      "ATC": {
+        "H3K27ac": 634.43,
+        "H3K27me3": 254.37,
+        "WGBS": 0.00957
+      },
+      "Ext_ATC": {
+        "H3K27ac": 598.36,
+        "H3K27me3": 242.51,
+        "WGBS": 0.01062
+      },
+      "Fibroblast": {
+        "H3K27ac": 697.75,
+        "H3K27me3": 231.13,
+        "WGBS": 0.01073
+      },
+      "T_cell": {
+        "H3K27ac": 1422.57,
+        "H3K27me3": 96.87,
+        "WGBS": 0.00844
+      },
+      "Myeloid": {
+        "H3K27ac": 1888.86,
+        "H3K27me3": 84.84,
+        "WGBS": 0.00891
+      },
+      "Endothelial": {
+        "H3K27ac": 1608.06,
+        "H3K27me3": 70.09,
+        "WGBS": 0.00787
+      },
+      "ATC13_H3K27ac": 620.56
+    },
+    "CD44_promoter": {
+      "Normal": {
+        "H3K27ac": 213.5,
+        "H3K27me3": 351.39,
+        "WGBS": 0.00571
+      },
+      "PTC": {
+        "H3K27ac": 313.13,
+        "H3K27me3": 273.07,
+        "WGBS": 0.00645
+      },
+      "ATC": {
+        "H3K27ac": 629.95,
+        "H3K27me3": 150.61,
+        "WGBS": 0.0059
+      },
+      "Ext_ATC": {
+        "H3K27ac": 746.56,
+        "H3K27me3": 107.24,
+        "WGBS": 0.00605
+      },
+      "Fibroblast": {
+        "H3K27ac": 649.96,
+        "H3K27me3": 129.6,
+        "WGBS": 0.00609
+      },
+      "T_cell": {
+        "H3K27ac": 1048.77,
+        "H3K27me3": 69.06,
+        "WGBS": 0.00835
+      },
+      "Myeloid": {
+        "H3K27ac": 323.55,
+        "H3K27me3": 193.79,
+        "WGBS": 0.00872
+      },
+      "Endothelial": {
+        "H3K27ac": 152.89,
+        "H3K27me3": 340.31,
+        "WGBS": 0.00651
+      },
+      "ATC13_H3K27ac": 674.8
+    }
+  },
+  "tg_tpo_tshr_lock": {
+    "TG_promoter": {
+      "hist_H3K27ac": {
+        "norm": 58.4665,
+        "atc13": 46.1502,
+        "mw_p": 0.00023342670401493932
+      },
+      "hist_H3K4me3": {
+        "norm": 64.9378,
+        "atc13": 57.6993,
+        "mw_p": 0.00676937441643324
+      },
+      "hist_H3K27me3": {
+        "norm": 172.4353,
+        "atc13": 176.8597,
+        "mw_p": 0.44304388422035484
+      },
+      "tf_EZH2": {
+        "norm": 137.7042,
+        "atc13": 128.325,
+        "mw_p": 0.00046685340802987864
+      },
+      "tf_CBX2": {
+        "norm": 105.5764,
+        "atc13": 102.8811,
+        "mw_p": 0.11718020541549955
+      },
+      "meth_WGBS": {
+        "norm": 0.0092,
+        "atc13": 0.0102,
+        "mw_p": 0.014005602240896357
+      },
+      "sc_atac": {
+        "norm": 0.0305,
+        "atc13": 0.0189,
+        "mw_p": 0.00023342670401493932
+      }
+    },
+    "TPO_promoter": {
+      "hist_H3K27ac": {
+        "norm": 51.3747,
+        "atc13": 43.7983,
+        "mw_p": 0.026377217553688142
+      },
+      "hist_H3K4me3": {
+        "norm": 63.5835,
+        "atc13": 63.5247,
+        "mw_p": 0.44304388422035484
+      },
+      "hist_H3K27me3": {
+        "norm": 160.3106,
+        "atc13": 118.6977,
+        "mw_p": 0.0028011204481792717
+      },
+      "tf_EZH2": {
+        "norm": 126.4801,
+        "atc13": 105.5768,
+        "mw_p": 0.00023342670401493932
+      },
+      "tf_CBX2": {
+        "norm": 99.3509,
+        "atc13": 73.9886,
+        "mw_p": 0.00023342670401493932
+      },
+      "meth_WGBS": {
+        "norm": 0.0317,
+        "atc13": 0.027,
+        "mw_p": 0.00676937441643324
+      },
+      "sc_atac": {
+        "norm": 0.0194,
+        "atc13": 0.0158,
+        "mw_p": 0.019374416433239963
+      }
+    },
+    "TSHR_promoter": {
+      "hist_H3K27ac": {
+        "norm": 108.1022,
+        "atc13": 67.0953,
+        "mw_p": 0.00023342670401493932
+      },
+      "hist_H3K4me3": {
+        "norm": 382.462,
+        "atc13": 307.1238,
+        "mw_p": 0.00023342670401493932
+      },
+      "hist_H3K27me3": {
+        "norm": 194.735,
+        "atc13": 211.3565,
+        "mw_p": 0.20751633986928106
+      },
+      "tf_EZH2": {
+        "norm": 264.5148,
+        "atc13": 271.5099,
+        "mw_p": 0.3359010270774977
+      },
+      "tf_CBX2": {
+        "norm": 181.7744,
+        "atc13": 199.5989,
+        "mw_p": 0.0350140056022409
+      },
+      "meth_WGBS": {
+        "norm": 0.0052,
+        "atc13": 0.0041,
+        "mw_p": 0.0016339869281045752
+      },
+      "sc_atac": {
+        "norm": 0.3253,
+        "atc13": 0.2106,
+        "mw_p": 0.00023342670401493932
+      }
+    }
+  },
+  "slc5a5_neighborhood_audit": {
+    "SLC5A5_intergenic_-16.2kb": {
+      "norm_H3K4me3": 86.3,
+      "norm_H3K27ac": 74.5,
+      "atc13_H3K27ac": 77.1,
+      "norm_H3K4me1": 190.3,
+      "atc13_H3K4me1": 189.1,
+      "norm_sc_atac": 0.5018,
+      "atc13_sc_atac": 0.4091,
+      "stage19_sc_atac_rho": -0.66,
+      "stage19_H3K27ac_rho": 0.315
+    },
+    "SLC5A5_intergenic_-13.1kb": {
+      "norm_H3K4me3": 58.1,
+      "norm_H3K27ac": 53.8,
+      "atc13_H3K27ac": 55.6,
+      "norm_H3K4me1": 72.3,
+      "atc13_H3K4me1": 78.1,
+      "norm_sc_atac": 0.0677,
+      "atc13_sc_atac": 0.0616,
+      "stage19_sc_atac_rho": -0.636,
+      "stage19_H3K27ac_rho": 0.148
+    },
+    "RPL18A_TSS_overlap_-12.1kb": {
+      "norm_H3K4me3": 1674.0,
+      "norm_H3K27ac": 700.0,
+      "atc13_H3K27ac": 664.3,
+      "norm_H3K4me1": 130.0,
+      "atc13_H3K4me1": 128.3,
+      "norm_sc_atac": 2.9756,
+      "atc13_sc_atac": 2.3145,
+      "stage19_sc_atac_rho": -0.759,
+      "stage19_H3K27ac_rho": -0.04
+    },
+    "SLC5A5_canonical_hNUE_-9.3kb": {
+      "norm_H3K4me3": 103.6,
+      "norm_H3K27ac": 132.5,
+      "atc13_H3K27ac": 150.1,
+      "norm_H3K4me1": 179.8,
+      "atc13_H3K4me1": 231.3,
+      "norm_sc_atac": 0.0626,
+      "atc13_sc_atac": 0.0687,
+      "stage19_sc_atac_rho": 0.418,
+      "stage19_H3K27ac_rho": 0.489
+    },
+    "SLC5A5_promoter_0kb": {
+      "norm_H3K4me3": 67.9,
+      "norm_H3K27ac": 47.1,
+      "atc13_H3K27ac": 47.3,
+      "norm_H3K4me1": 132.7,
+      "atc13_H3K4me1": 135.2,
+      "norm_sc_atac": 0.0432,
+      "atc13_sc_atac": 0.0539,
+      "stage19_sc_atac_rho": 0.635,
+      "stage19_H3K27ac_rho": 0.049
+    }
+  }
+}
