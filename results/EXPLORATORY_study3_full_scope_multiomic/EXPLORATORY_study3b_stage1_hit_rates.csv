@@ -1,0 +1,1343 @@
+cond_id,label,modality,decoder,gene,n_runs,n_up,n_down,net_hit_rate,mean_stage2_residual,mean_stage2_total_lfc
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,B2M,26,1,0,0.0385,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CBX2,26,0,0,0.0,0.0,-0.01247
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CCNA2,26,0,10,-0.3846,-0.01381,-0.08253
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CCNB1,26,0,9,-0.3462,-0.04739,-0.08224
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CD274,26,0,0,0.0,0.0,4e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CD276,26,0,0,0.0,0.0,-0.00067
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CD44,26,0,4,-0.1538,-0.01182,-0.01157
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CD47,26,0,0,0.0,0.0,-0.01933
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CDH1,26,0,0,0.0,0.0,3e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CDK1,26,0,6,-0.2308,0.0186,-0.01994
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CDKN1A,26,7,2,0.1923,0.13383,0.14076
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CDKN2A,26,2,1,0.0385,0.01347,0.01347
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,CEACAM6,26,4,0,0.1538,0.01775,0.01776
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DIO1,26,2,0,0.0769,0.00867,0.00867
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DIO2,26,3,0,0.1154,0.01191,0.01179
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DLL3,26,1,0,0.0385,0.0,-0.01418
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DNMT1,26,0,10,-0.3846,-0.00994,-0.06492
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DUOX1,26,0,0,0.0,0.0,0.00414
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,DUOX2,26,0,0,0.0,0.0,-7e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,E2F1,26,0,4,-0.1538,0.04732,0.03336
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,EGFR,26,1,0,0.0385,0.00665,0.00665
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,EZH2,26,0,4,-0.1538,0.00281,-0.03194
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,FN1,26,2,0,0.0769,0.02978,0.03595
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,FOXE1,26,0,0,0.0,0.0,0.0
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,GABPA,26,0,0,0.0,0.0,0.00323
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,GPNMB,26,0,1,-0.0385,-0.00983,-0.00973
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,HDAC1,26,0,1,-0.0385,-0.00188,-0.01231
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,HHEX,26,1,0,0.0385,-0.00043,-0.05408
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,HLA-A,26,0,1,-0.0385,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,HLA-B,26,0,0,0.0,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,HLA-C,26,0,0,0.0,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,ICAM1,26,4,0,0.1538,0.0209,0.03304
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,IDO1,26,3,0,0.1154,0.01757,0.01864
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,IRF1,26,0,0,0.0,0.0,0.01786
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,IYD,26,4,0,0.1538,-0.00064,-0.00052
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,LGALS9,26,1,0,0.0385,-0.0015,0.00914
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,MET,26,0,1,-0.0385,-6e-05,0.00155
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,MKI67,26,0,13,-0.5,-0.02271,-0.03751
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,MYC,26,0,3,-0.1154,-0.01146,-0.13461
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,NKX2-1,26,0,0,0.0,0.0,3e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,NLRC5,26,0,0,0.0,0.0,0.00905
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PAX8,26,1,0,0.0385,-0.0016,0.00056
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PCNA,26,0,11,-0.4231,-0.02033,-0.10059
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PDCD1LG2,26,0,0,0.0,0.0,0.0
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PLAUR,26,1,2,-0.0385,0.02458,0.05684
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PSMB8,26,0,0,0.0,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,PSMB9,26,0,0,0.0,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,SLC26A4,26,0,0,0.0,0.0,-9e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,SLC5A5,26,4,0,0.1538,0.01602,0.0166
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,SNAI2,26,0,2,-0.0769,0.00053,0.00053
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,SUZ12,26,0,1,-0.0385,-0.00297,0.007
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TAP1,26,0,0,0.0,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TAP2,26,0,1,-0.0385,,
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TERT,26,1,0,0.0385,0.00195,-0.0006
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TG,26,2,0,0.0769,0.01123,0.01124
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TNFRSF12A,26,1,4,-0.1154,0.00435,0.01373
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TOP2A,26,0,12,-0.4615,-0.02248,-0.03833
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TPO,26,2,0,0.0769,-0.0,3e-05
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,TSHR,26,6,0,0.2308,0.01531,0.01528
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,VIM,26,0,9,-0.3462,-0.10813,-0.00286
+ACT_NKX2_1,NKX2-1 Act,crispra,norman,ZEB1,26,0,1,-0.0385,-0.00189,0.00149
+ACT_PAX8,PAX8 Act,crispra,norman,B2M,26,2,1,0.0385,,
+ACT_PAX8,PAX8 Act,crispra,norman,CBX2,26,0,0,0.0,0.0,-0.01247
+ACT_PAX8,PAX8 Act,crispra,norman,CCNA2,26,0,6,-0.2308,-0.01494,-0.08367
+ACT_PAX8,PAX8 Act,crispra,norman,CCNB1,26,0,7,-0.2692,-0.01221,-0.04706
+ACT_PAX8,PAX8 Act,crispra,norman,CD274,26,0,0,0.0,0.0,4e-05
+ACT_PAX8,PAX8 Act,crispra,norman,CD276,26,0,0,0.0,0.0,-0.00067
+ACT_PAX8,PAX8 Act,crispra,norman,CD44,26,0,3,-0.1154,-0.01786,-0.01761
+ACT_PAX8,PAX8 Act,crispra,norman,CD47,26,0,5,-0.1923,-0.01689,-0.03622
+ACT_PAX8,PAX8 Act,crispra,norman,CDH1,26,0,0,0.0,0.0,3e-05
+ACT_PAX8,PAX8 Act,crispra,norman,CDK1,26,0,7,-0.2692,-0.01967,-0.05821
+ACT_PAX8,PAX8 Act,crispra,norman,CDKN1A,26,3,0,0.1154,0.02858,0.03552
+ACT_PAX8,PAX8 Act,crispra,norman,CDKN2A,26,0,7,-0.2692,-0.00258,-0.00258
+ACT_PAX8,PAX8 Act,crispra,norman,CEACAM6,26,0,2,-0.0769,-0.06391,-0.0639
+ACT_PAX8,PAX8 Act,crispra,norman,DIO1,26,3,0,0.1154,0.02259,0.02259
+ACT_PAX8,PAX8 Act,crispra,norman,DIO2,26,3,0,0.1154,-0.0002,-0.00032
+ACT_PAX8,PAX8 Act,crispra,norman,DLL3,26,0,0,0.0,0.0,-0.01418
+ACT_PAX8,PAX8 Act,crispra,norman,DNMT1,26,0,5,-0.1923,0.0406,-0.01438
+ACT_PAX8,PAX8 Act,crispra,norman,DUOX1,26,1,0,0.0385,-0.00042,0.00372
+ACT_PAX8,PAX8 Act,crispra,norman,DUOX2,26,0,0,0.0,0.0,-7e-05
+ACT_PAX8,PAX8 Act,crispra,norman,E2F1,26,0,1,-0.0385,0.01956,0.00561
+ACT_PAX8,PAX8 Act,crispra,norman,EGFR,26,0,0,0.0,0.0,0.0
+ACT_PAX8,PAX8 Act,crispra,norman,EZH2,26,0,4,-0.1538,0.00101,-0.03373
+ACT_PAX8,PAX8 Act,crispra,norman,FN1,26,0,0,0.0,0.0,0.00616
+ACT_PAX8,PAX8 Act,crispra,norman,FOXE1,26,4,0,0.1538,0.00065,0.00065
+ACT_PAX8,PAX8 Act,crispra,norman,GABPA,26,0,0,0.0,0.0,0.00323
+ACT_PAX8,PAX8 Act,crispra,norman,GPNMB,26,0,0,0.0,0.0,0.00011
+ACT_PAX8,PAX8 Act,crispra,norman,HDAC1,26,0,0,0.0,0.0,-0.01043
+ACT_PAX8,PAX8 Act,crispra,norman,HHEX,26,2,0,0.0769,-0.00106,-0.05471
+ACT_PAX8,PAX8 Act,crispra,norman,HLA-A,26,0,2,-0.0769,,
+ACT_PAX8,PAX8 Act,crispra,norman,HLA-B,26,1,1,0.0,,
+ACT_PAX8,PAX8 Act,crispra,norman,HLA-C,26,0,4,-0.1538,,
+ACT_PAX8,PAX8 Act,crispra,norman,ICAM1,26,2,1,0.0385,-0.00159,0.01055
+ACT_PAX8,PAX8 Act,crispra,norman,IDO1,26,2,0,0.0769,0.00549,0.00656
+ACT_PAX8,PAX8 Act,crispra,norman,IRF1,26,1,1,0.0,-0.00177,0.01608
+ACT_PAX8,PAX8 Act,crispra,norman,IYD,26,2,0,0.0769,-3e-05,9e-05
+ACT_PAX8,PAX8 Act,crispra,norman,LGALS9,26,0,0,0.0,0.0,0.01064
+ACT_PAX8,PAX8 Act,crispra,norman,MET,26,0,0,0.0,0.0,0.00161
+ACT_PAX8,PAX8 Act,crispra,norman,MKI67,26,0,8,-0.3077,-0.04248,-0.05728
+ACT_PAX8,PAX8 Act,crispra,norman,MYC,26,0,1,-0.0385,0.00025,-0.1229
+ACT_PAX8,PAX8 Act,crispra,norman,NKX2-1,26,1,0,0.0385,-0.01272,-0.01269
+ACT_PAX8,PAX8 Act,crispra,norman,NLRC5,26,0,0,0.0,0.0,0.00905
+ACT_PAX8,PAX8 Act,crispra,norman,PAX8,26,0,1,-0.0385,-0.01132,-0.00916
+ACT_PAX8,PAX8 Act,crispra,norman,PCNA,26,0,8,-0.3077,-0.01131,-0.09157
+ACT_PAX8,PAX8 Act,crispra,norman,PDCD1LG2,26,0,0,0.0,0.0,0.0
+ACT_PAX8,PAX8 Act,crispra,norman,PLAUR,26,1,4,-0.1154,-0.02713,0.00512
+ACT_PAX8,PAX8 Act,crispra,norman,PSMB8,26,0,0,0.0,,
+ACT_PAX8,PAX8 Act,crispra,norman,PSMB9,26,0,0,0.0,,
+ACT_PAX8,PAX8 Act,crispra,norman,SLC26A4,26,0,0,0.0,0.0,-9e-05
+ACT_PAX8,PAX8 Act,crispra,norman,SLC5A5,26,9,0,0.3462,0.02308,0.02366
+ACT_PAX8,PAX8 Act,crispra,norman,SNAI2,26,0,0,0.0,0.0,0.0
+ACT_PAX8,PAX8 Act,crispra,norman,SUZ12,26,0,0,0.0,0.0,0.00997
+ACT_PAX8,PAX8 Act,crispra,norman,TAP1,26,0,0,0.0,,
+ACT_PAX8,PAX8 Act,crispra,norman,TAP2,26,1,0,0.0385,,
+ACT_PAX8,PAX8 Act,crispra,norman,TERT,26,1,0,0.0385,0.0,-0.00255
+ACT_PAX8,PAX8 Act,crispra,norman,TG,26,2,0,0.0769,-0.02015,-0.02014
+ACT_PAX8,PAX8 Act,crispra,norman,TNFRSF12A,26,0,7,-0.2692,-0.03379,-0.0244
+ACT_PAX8,PAX8 Act,crispra,norman,TOP2A,26,0,9,-0.3462,-0.03837,-0.05422
+ACT_PAX8,PAX8 Act,crispra,norman,TPO,26,5,0,0.1923,0.00061,0.00065
+ACT_PAX8,PAX8 Act,crispra,norman,TSHR,26,7,0,0.2692,0.07028,0.07025
+ACT_PAX8,PAX8 Act,crispra,norman,VIM,26,0,9,-0.3462,-0.12628,-0.02101
+ACT_PAX8,PAX8 Act,crispra,norman,ZEB1,26,0,0,0.0,0.0,0.00337
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,B2M,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CBX2,26,0,0,0.0,0.0,-0.01247
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CCNA2,26,0,6,-0.2308,-0.00366,-0.07239
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CCNB1,26,0,8,-0.3077,-0.03309,-0.06795
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CD274,26,0,0,0.0,0.0,4e-05
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CD276,26,0,0,0.0,0.0,-0.00067
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CD44,26,1,1,0.0,0.00524,0.00549
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CD47,26,0,2,-0.0769,-0.03121,-0.05054
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CDH1,26,3,0,0.1154,-0.00248,-0.00245
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CDK1,26,0,3,-0.1154,0.01067,-0.02787
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CDKN1A,26,4,0,0.1538,0.03168,0.03861
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CDKN2A,26,0,8,-0.3077,-0.02211,-0.02211
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,CEACAM6,26,3,2,0.0385,-0.03661,-0.03661
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DIO1,26,2,0,0.0769,0.00862,0.00862
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DIO2,26,3,0,0.1154,0.01053,0.01041
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DLL3,26,1,0,0.0385,-0.00099,-0.01517
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DNMT1,26,0,8,-0.3077,0.03682,-0.01816
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DUOX1,26,3,0,0.1154,0.00216,0.0063
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,DUOX2,26,0,0,0.0,0.0,-7e-05
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,E2F1,26,0,1,-0.0385,0.01653,0.00258
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,EGFR,26,0,0,0.0,0.0,0.0
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,EZH2,26,0,3,-0.1154,0.00096,-0.03379
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,FN1,26,0,0,0.0,0.0,0.00616
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,FOXE1,26,2,0,0.0769,-0.00107,-0.00107
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,GABPA,26,0,0,0.0,0.0,0.00323
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,GPNMB,26,0,0,0.0,0.0,0.00011
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,HDAC1,26,0,0,0.0,0.0,-0.01043
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,HHEX,26,3,0,0.1154,0.02144,-0.0322
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,HLA-A,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,HLA-B,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,HLA-C,26,0,1,-0.0385,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,ICAM1,26,1,0,0.0385,0.00856,0.0207
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,IDO1,26,2,0,0.0769,0.01147,0.01254
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,IRF1,26,0,0,0.0,0.0,0.01786
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,IYD,26,9,0,0.3462,0.04529,0.04541
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,LGALS9,26,0,0,0.0,0.0,0.01064
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,MET,26,1,0,0.0385,0.02321,0.02482
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,MKI67,26,0,7,-0.2692,-0.03354,-0.04834
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,MYC,26,0,2,-0.0769,0.00604,-0.11711
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,NKX2-1,26,0,0,0.0,0.0,3e-05
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,NLRC5,26,0,0,0.0,0.0,0.00905
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PAX8,26,0,0,0.0,0.0,0.00216
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PCNA,26,0,8,-0.3077,0.00206,-0.0782
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PDCD1LG2,26,0,0,0.0,0.0,0.0
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PLAUR,26,1,1,0.0,0.00032,0.03258
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PSMB8,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,PSMB9,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,SLC26A4,26,2,0,0.0769,-0.01057,-0.01067
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,SLC5A5,26,10,0,0.3846,0.00378,0.00436
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,SNAI2,26,1,0,0.0385,-0.00114,-0.00114
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,SUZ12,26,0,0,0.0,0.0,0.00997
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TAP1,26,0,0,0.0,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TAP2,26,1,0,0.0385,,
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TERT,26,1,0,0.0385,0.0,-0.00255
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TG,26,2,0,0.0769,0.00101,0.00102
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TNFRSF12A,26,0,4,-0.1538,-0.00486,0.00453
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TOP2A,26,0,7,-0.2692,-0.0333,-0.04914
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TPO,26,6,0,0.2308,0.00232,0.00235
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,TSHR,26,13,0,0.5,0.10241,0.10238
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,VIM,26,0,10,-0.3846,-0.12087,-0.01561
+ACT_PAX8_FOXE1,PAX8+FOXE1 Act,crispra_combo,norman,ZEB1,26,1,0,0.0385,0.03091,0.03428
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,B2M,26,0,4,-0.1538,-0.02572,0.03195
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CCNA2,26,0,0,0.0,0.0,0.00418
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CCNB1,26,0,0,0.0,0.0,0.00442
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CD276,26,0,0,0.0,0.0,-0.00068
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CD44,26,0,0,0.0,0.0,-0.00947
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CD47,26,0,0,0.0,0.0,-0.00065
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CDH1,26,2,0,0.0769,0.00887,0.02067
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CDK1,26,0,0,0.0,0.0,0.00033
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CDKN1A,26,0,0,0.0,0.0,-0.00042
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CDKN2A,26,0,0,0.0,0.0,0.00255
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,CEACAM6,26,0,2,-0.0769,-0.01005,-0.01464
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DIO2,26,1,0,0.0385,0.0075,0.00999
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,EGFR,26,3,0,0.1154,0.02627,-0.0111
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,EZH2,26,0,0,0.0,0.0,0.00486
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,GPNMB,26,0,0,0.0,0.0,0.00035
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,HLA-A,26,0,1,-0.0385,0.00027,0.00889
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,HLA-B,26,0,1,-0.0385,0.00017,-0.01591
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,HLA-C,26,8,1,0.2692,0.00043,-0.00095
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,ICAM1,26,0,0,0.0,0.0,0.00491
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,IDO1,26,0,0,0.0,0.0,-0.00021
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,IRF1,26,0,2,-0.0769,-0.00016,0.00208
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,LGALS9,26,0,0,0.0,0.0,-0.00506
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,MET,26,0,0,0.0,0.0,0.02059
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,MKI67,26,0,0,0.0,0.0,0.02087
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,MYC,26,0,0,0.0,0.0,0.00039
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,NLRC5,26,3,0,0.1154,0.00155,-0.00441
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PLAUR,26,0,19,-0.7308,-0.01642,-0.00719
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PSMB8,26,0,0,0.0,0.0,0.0013
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,PSMB9,26,0,0,0.0,0.0,-0.00186
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,SLC26A4,26,0,0,0.0,0.0,-0.00049
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TAP1,26,0,0,0.0,0.0,-0.0025
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TG,26,8,0,0.3077,0.00013,0.00019
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TNFRSF12A,26,0,0,0.0,0.0,0.00882
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TOP2A,26,0,0,0.0,0.0,0.02321
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,VIM,26,0,21,-0.8077,-0.11353,-0.12508
+COMBO_Dabrafenib_Trametinib,Dabrafenib+Trametinib,drug_combo,tahoe,ZEB1,26,0,0,0.0,0.0,0.0045
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,B2M,26,20,0,0.7692,0.20629,0.26397
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CCNA2,26,0,1,-0.0385,0.00037,0.00455
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CCNB1,26,0,5,-0.1923,-0.00282,0.0016
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CD276,26,0,3,-0.1154,-0.00059,-0.00127
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CD44,26,0,16,-0.6154,-0.06214,-0.0716
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CD47,26,0,0,0.0,0.0,-0.00065
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CDH1,26,0,0,0.0,0.0,0.01179
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CDK1,26,0,8,-0.3077,-0.00455,-0.00422
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CDKN1A,26,0,10,-0.3846,-0.02988,-0.0303
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CDKN2A,26,6,0,0.2308,0.01921,0.02176
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,CEACAM6,26,0,0,0.0,0.0,-0.00459
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DIO2,26,5,0,0.1923,0.00323,0.00572
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DUOX1,26,4,1,0.1154,0.00238,0.00271
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,DUOX2,26,2,0,0.0769,0.00386,0.00595
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,E2F1,26,0,5,-0.1923,-0.00204,-0.00219
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,EGFR,26,0,2,-0.0769,-0.00195,-0.03932
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,EZH2,26,0,9,-0.3462,-0.00519,-0.00033
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,FN1,26,3,0,0.1154,0.02068,-0.02785
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,GPNMB,26,5,0,0.1923,0.01552,0.01587
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,HLA-A,26,20,0,0.7692,0.16373,0.17235
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,HLA-B,26,20,0,0.7692,0.17875,0.16268
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,HLA-C,26,22,0,0.8462,0.17052,0.16914
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,ICAM1,26,0,0,0.0,0.0,0.00491
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,IDO1,26,10,0,0.3846,0.0082,0.00799
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,IRF1,26,4,0,0.1538,0.00815,0.01039
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,LGALS9,26,1,0,0.0385,-0.00029,-0.00536
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,MET,26,0,0,0.0,0.0,0.02059
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,MKI67,26,0,10,-0.3846,-0.01096,0.00991
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,MYC,26,0,1,-0.0385,-0.00225,-0.00186
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PCNA,26,0,1,-0.0385,-0.00026,0.00352
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PLAUR,26,0,14,-0.5385,-0.0338,-0.02456
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PSMB8,26,2,0,0.0769,-0.00264,-0.00134
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,PSMB9,26,3,0,0.1154,0.00636,0.0045
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,SLC26A4,26,0,4,-0.1538,-9e-05,-0.00058
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TAP1,26,9,0,0.3462,0.00958,0.00708
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TAP2,26,7,0,0.2692,0.00696,0.01033
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TERT,26,0,1,-0.0385,0.0,-0.0003
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TG,26,0,0,0.0,0.0,6e-05
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TNFRSF12A,26,0,2,-0.0769,-0.00904,-0.00022
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TOP2A,26,0,4,-0.1538,0.00124,0.02445
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,VIM,26,0,4,-0.1538,-0.07867,-0.09023
+COMBO_Palbociclib_Tazemetostat,Palbociclib+Tazemetostat,drug_combo,tahoe,ZEB1,26,0,1,-0.0385,0.00039,0.00489
+CYTO_IFNG,IFN-gamma,cytokine,parse,B2M,26,17,0,0.6538,0.19714,0.18503
+CYTO_IFNG,IFN-gamma,cytokine,parse,CBX2,26,0,0,0.0,0.0,-0.0011
+CYTO_IFNG,IFN-gamma,cytokine,parse,CCNA2,26,0,6,-0.2308,0.00408,0.00529
+CYTO_IFNG,IFN-gamma,cytokine,parse,CCNB1,26,0,3,-0.1154,0.0024,0.0046
+CYTO_IFNG,IFN-gamma,cytokine,parse,CD274,26,2,0,0.0769,0.0048,0.09623
+CYTO_IFNG,IFN-gamma,cytokine,parse,CD276,26,0,0,0.0,0.0,0.00499
+CYTO_IFNG,IFN-gamma,cytokine,parse,CD44,26,3,4,-0.0385,0.01911,-0.00011
+CYTO_IFNG,IFN-gamma,cytokine,parse,CD47,26,2,0,0.0769,0.01055,0.12042
+CYTO_IFNG,IFN-gamma,cytokine,parse,CDH1,26,1,3,-0.0769,-0.04164,-0.03871
+CYTO_IFNG,IFN-gamma,cytokine,parse,CDK1,26,0,3,-0.1154,-0.03524,-0.02838
+CYTO_IFNG,IFN-gamma,cytokine,parse,CDKN1A,26,5,2,0.1154,0.19786,0.24687
+CYTO_IFNG,IFN-gamma,cytokine,parse,CDKN2A,26,0,0,0.0,0.0,0.01186
+CYTO_IFNG,IFN-gamma,cytokine,parse,CEACAM6,26,0,2,-0.0769,-0.09493,-0.09395
+CYTO_IFNG,IFN-gamma,cytokine,parse,DIO1,26,0,0,0.0,0.0,-5e-05
+CYTO_IFNG,IFN-gamma,cytokine,parse,DIO2,26,1,3,-0.0769,-0.01312,-0.00997
+CYTO_IFNG,IFN-gamma,cytokine,parse,DLL3,26,0,0,0.0,0.0,-0.00027
+CYTO_IFNG,IFN-gamma,cytokine,parse,DNMT1,26,0,0,0.0,0.0,0.04723
+CYTO_IFNG,IFN-gamma,cytokine,parse,DUOX1,26,0,0,0.0,0.0,0.00277
+CYTO_IFNG,IFN-gamma,cytokine,parse,DUOX2,26,0,0,0.0,0.0,0.00233
+CYTO_IFNG,IFN-gamma,cytokine,parse,E2F1,26,0,0,0.0,0.0,0.0014
+CYTO_IFNG,IFN-gamma,cytokine,parse,EGFR,26,0,2,-0.0769,-0.05609,-0.05567
+CYTO_IFNG,IFN-gamma,cytokine,parse,EZH2,26,0,2,-0.0769,0.01749,0.07049
+CYTO_IFNG,IFN-gamma,cytokine,parse,FN1,26,2,8,-0.2308,-0.38213,-0.38195
+CYTO_IFNG,IFN-gamma,cytokine,parse,FOXE1,26,0,0,0.0,0.0,0.00011
+CYTO_IFNG,IFN-gamma,cytokine,parse,GABPA,26,1,0,0.0385,0.00876,0.00058
+CYTO_IFNG,IFN-gamma,cytokine,parse,GPNMB,26,6,8,-0.0769,0.00427,0.00094
+CYTO_IFNG,IFN-gamma,cytokine,parse,HDAC1,26,2,0,0.0769,-0.02413,-0.00959
+CYTO_IFNG,IFN-gamma,cytokine,parse,HHEX,26,0,0,0.0,0.0,-0.00612
+CYTO_IFNG,IFN-gamma,cytokine,parse,HLA-A,26,16,0,0.6154,0.29598,0.26733
+CYTO_IFNG,IFN-gamma,cytokine,parse,HLA-B,26,17,0,0.6538,0.35914,0.26511
+CYTO_IFNG,IFN-gamma,cytokine,parse,HLA-C,26,19,0,0.7308,0.34839,0.22223
+CYTO_IFNG,IFN-gamma,cytokine,parse,ICAM1,26,5,0,0.1923,0.14437,0.19416
+CYTO_IFNG,IFN-gamma,cytokine,parse,IDO1,26,11,0,0.4231,0.41259,0.45478
+CYTO_IFNG,IFN-gamma,cytokine,parse,IRF1,26,17,0,0.6538,0.44694,0.46422
+CYTO_IFNG,IFN-gamma,cytokine,parse,IYD,26,1,0,0.0385,0.0,-0.00029
+CYTO_IFNG,IFN-gamma,cytokine,parse,LGALS9,26,0,0,0.0,0.0,0.06432
+CYTO_IFNG,IFN-gamma,cytokine,parse,MET,26,2,2,0.0,-0.01299,-0.01102
+CYTO_IFNG,IFN-gamma,cytokine,parse,MKI67,26,2,5,-0.1154,-0.09054,-0.08262
+CYTO_IFNG,IFN-gamma,cytokine,parse,MYC,26,1,3,-0.0769,0.06124,0.07269
+CYTO_IFNG,IFN-gamma,cytokine,parse,NKX2-1,26,0,0,0.0,,
+CYTO_IFNG,IFN-gamma,cytokine,parse,NLRC5,26,2,0,0.0769,0.04695,0.11688
+CYTO_IFNG,IFN-gamma,cytokine,parse,PAX8,26,0,0,0.0,0.0,0.00325
+CYTO_IFNG,IFN-gamma,cytokine,parse,PCNA,26,0,2,-0.0769,0.01998,0.01947
+CYTO_IFNG,IFN-gamma,cytokine,parse,PDCD1LG2,26,0,0,0.0,0.0,0.05059
+CYTO_IFNG,IFN-gamma,cytokine,parse,PLAUR,26,1,3,-0.0769,-0.08693,-0.06467
+CYTO_IFNG,IFN-gamma,cytokine,parse,PSMB8,26,11,0,0.4231,0.01002,0.07008
+CYTO_IFNG,IFN-gamma,cytokine,parse,PSMB9,26,14,0,0.5385,0.16794,0.16781
+CYTO_IFNG,IFN-gamma,cytokine,parse,SLC26A4,26,0,0,0.0,0.0,0.0021
+CYTO_IFNG,IFN-gamma,cytokine,parse,SLC5A5,26,0,0,0.0,0.0,0.00028
+CYTO_IFNG,IFN-gamma,cytokine,parse,SNAI2,26,2,3,-0.0385,,
+CYTO_IFNG,IFN-gamma,cytokine,parse,SUZ12,26,0,0,0.0,0.0,0.04071
+CYTO_IFNG,IFN-gamma,cytokine,parse,TAP1,26,14,0,0.5385,0.15935,0.30707
+CYTO_IFNG,IFN-gamma,cytokine,parse,TAP2,26,2,0,0.0769,-0.02942,0.09775
+CYTO_IFNG,IFN-gamma,cytokine,parse,TERT,26,0,0,0.0,0.0,0.00026
+CYTO_IFNG,IFN-gamma,cytokine,parse,TG,26,0,0,0.0,0.0,0.02298
+CYTO_IFNG,IFN-gamma,cytokine,parse,TNFRSF12A,26,1,5,-0.1538,-0.05786,-0.05743
+CYTO_IFNG,IFN-gamma,cytokine,parse,TOP2A,26,0,7,-0.2692,-0.00835,-0.00544
+CYTO_IFNG,IFN-gamma,cytokine,parse,TPO,26,0,0,0.0,0.0,0.00056
+CYTO_IFNG,IFN-gamma,cytokine,parse,TSHR,26,0,0,0.0,0.0,0.00099
+CYTO_IFNG,IFN-gamma,cytokine,parse,VIM,26,0,3,-0.1154,-0.07545,-0.10219
+CYTO_IFNG,IFN-gamma,cytokine,parse,ZEB1,26,1,2,-0.0385,-0.03626,-0.00226
+CYTO_TNF,TNF-alpha,cytokine,parse,B2M,26,13,0,0.5,0.27686,0.26475
+CYTO_TNF,TNF-alpha,cytokine,parse,CBX2,26,0,0,0.0,0.0,-0.0011
+CYTO_TNF,TNF-alpha,cytokine,parse,CCNA2,26,0,5,-0.1923,-0.05148,-0.05027
+CYTO_TNF,TNF-alpha,cytokine,parse,CCNB1,26,1,6,-0.1923,0.00898,0.01118
+CYTO_TNF,TNF-alpha,cytokine,parse,CD274,26,0,0,0.0,0.0,0.09143
+CYTO_TNF,TNF-alpha,cytokine,parse,CD276,26,0,0,0.0,0.0,0.00499
+CYTO_TNF,TNF-alpha,cytokine,parse,CD44,26,0,4,-0.1538,-0.06768,-0.08689
+CYTO_TNF,TNF-alpha,cytokine,parse,CD47,26,2,1,0.0385,-0.01685,0.09302
+CYTO_TNF,TNF-alpha,cytokine,parse,CDH1,26,0,2,-0.0769,-0.01759,-0.01466
+CYTO_TNF,TNF-alpha,cytokine,parse,CDK1,26,0,4,-0.1538,0.01525,0.02211
+CYTO_TNF,TNF-alpha,cytokine,parse,CDKN1A,26,0,4,-0.1538,-0.05307,-0.00406
+CYTO_TNF,TNF-alpha,cytokine,parse,CDKN2A,26,3,0,0.1154,0.12201,0.13387
+CYTO_TNF,TNF-alpha,cytokine,parse,CEACAM6,26,2,1,0.0385,-0.06729,-0.06631
+CYTO_TNF,TNF-alpha,cytokine,parse,DIO1,26,0,0,0.0,0.0,-5e-05
+CYTO_TNF,TNF-alpha,cytokine,parse,DIO2,26,1,5,-0.1538,0.12279,0.12594
+CYTO_TNF,TNF-alpha,cytokine,parse,DLL3,26,0,0,0.0,0.0,-0.00027
+CYTO_TNF,TNF-alpha,cytokine,parse,DNMT1,26,0,2,-0.0769,0.00891,0.05614
+CYTO_TNF,TNF-alpha,cytokine,parse,DUOX1,26,0,2,-0.0769,0.01114,0.01391
+CYTO_TNF,TNF-alpha,cytokine,parse,DUOX2,26,0,0,0.0,0.0,0.00233
+CYTO_TNF,TNF-alpha,cytokine,parse,E2F1,26,0,3,-0.1154,0.08261,0.08401
+CYTO_TNF,TNF-alpha,cytokine,parse,EGFR,26,0,2,-0.0769,-0.01329,-0.01287
+CYTO_TNF,TNF-alpha,cytokine,parse,EZH2,26,0,4,-0.1538,0.03588,0.08888
+CYTO_TNF,TNF-alpha,cytokine,parse,FN1,26,2,0,0.0769,0.04558,0.04576
+CYTO_TNF,TNF-alpha,cytokine,parse,FOXE1,26,0,0,0.0,0.0,0.00011
+CYTO_TNF,TNF-alpha,cytokine,parse,GABPA,26,0,0,0.0,0.0,-0.00818
+CYTO_TNF,TNF-alpha,cytokine,parse,GPNMB,26,5,2,0.1154,0.24942,0.24609
+CYTO_TNF,TNF-alpha,cytokine,parse,HDAC1,26,0,0,0.0,0.0,0.01455
+CYTO_TNF,TNF-alpha,cytokine,parse,HHEX,26,0,0,0.0,0.0,-0.00612
+CYTO_TNF,TNF-alpha,cytokine,parse,HLA-A,26,9,1,0.3077,0.26349,0.23483
+CYTO_TNF,TNF-alpha,cytokine,parse,HLA-B,26,11,1,0.3846,0.37478,0.28076
+CYTO_TNF,TNF-alpha,cytokine,parse,HLA-C,26,8,2,0.2308,0.26325,0.13709
+CYTO_TNF,TNF-alpha,cytokine,parse,ICAM1,26,1,0,0.0385,0.02185,0.07164
+CYTO_TNF,TNF-alpha,cytokine,parse,IDO1,26,2,0,0.0769,-0.00549,0.0367
+CYTO_TNF,TNF-alpha,cytokine,parse,IRF1,26,2,0,0.0769,0.05276,0.07004
+CYTO_TNF,TNF-alpha,cytokine,parse,IYD,26,0,0,0.0,0.0,-0.00029
+CYTO_TNF,TNF-alpha,cytokine,parse,LGALS9,26,0,0,0.0,0.0,0.06432
+CYTO_TNF,TNF-alpha,cytokine,parse,MET,26,2,2,0.0,0.07098,0.07295
+CYTO_TNF,TNF-alpha,cytokine,parse,MKI67,26,1,5,-0.1538,-0.02237,-0.01445
+CYTO_TNF,TNF-alpha,cytokine,parse,MYC,26,1,3,-0.0769,-0.0076,0.00384
+CYTO_TNF,TNF-alpha,cytokine,parse,NKX2-1,26,0,0,0.0,,
+CYTO_TNF,TNF-alpha,cytokine,parse,NLRC5,26,0,0,0.0,0.0,0.06993
+CYTO_TNF,TNF-alpha,cytokine,parse,PAX8,26,3,0,0.1154,-0.00587,-0.00263
+CYTO_TNF,TNF-alpha,cytokine,parse,PCNA,26,0,8,-0.3077,-0.11586,-0.11638
+CYTO_TNF,TNF-alpha,cytokine,parse,PDCD1LG2,26,0,0,0.0,0.0,0.05059
+CYTO_TNF,TNF-alpha,cytokine,parse,PLAUR,26,0,6,-0.2308,-0.05583,-0.03358
+CYTO_TNF,TNF-alpha,cytokine,parse,PSMB8,26,1,0,0.0385,0.01343,0.0735
+CYTO_TNF,TNF-alpha,cytokine,parse,PSMB9,26,4,0,0.1538,0.09893,0.09879
+CYTO_TNF,TNF-alpha,cytokine,parse,SLC26A4,26,0,0,0.0,0.0,0.0021
+CYTO_TNF,TNF-alpha,cytokine,parse,SLC5A5,26,0,0,0.0,0.0,0.00028
+CYTO_TNF,TNF-alpha,cytokine,parse,SNAI2,26,1,2,-0.0385,,
+CYTO_TNF,TNF-alpha,cytokine,parse,SUZ12,26,0,0,0.0,0.0,0.04071
+CYTO_TNF,TNF-alpha,cytokine,parse,TAP1,26,6,0,0.2308,0.0679,0.21561
+CYTO_TNF,TNF-alpha,cytokine,parse,TAP2,26,1,0,0.0385,-0.00966,0.11751
+CYTO_TNF,TNF-alpha,cytokine,parse,TERT,26,3,0,0.1154,-0.00145,-0.00119
+CYTO_TNF,TNF-alpha,cytokine,parse,TG,26,0,0,0.0,0.0,0.02298
+CYTO_TNF,TNF-alpha,cytokine,parse,TNFRSF12A,26,0,11,-0.4231,-0.21673,-0.2163
+CYTO_TNF,TNF-alpha,cytokine,parse,TOP2A,26,1,5,-0.1538,0.01243,0.01535
+CYTO_TNF,TNF-alpha,cytokine,parse,TPO,26,0,0,0.0,0.0,0.00056
+CYTO_TNF,TNF-alpha,cytokine,parse,TSHR,26,1,0,0.0385,0.00283,0.00381
+CYTO_TNF,TNF-alpha,cytokine,parse,VIM,26,0,10,-0.3846,-0.31962,-0.34636
+CYTO_TNF,TNF-alpha,cytokine,parse,ZEB1,26,0,2,-0.0769,-0.01395,0.02005
+DRUG_DMSO,DMSO,small_molecule,tahoe,B2M,26,0,4,-0.1538,0.0011,0.05878
+DRUG_DMSO,DMSO,small_molecule,tahoe,CBX2,26,1,0,0.0385,-0.00045,0.00064
+DRUG_DMSO,DMSO,small_molecule,tahoe,CCNA2,26,3,0,0.1154,0.00768,0.01186
+DRUG_DMSO,DMSO,small_molecule,tahoe,CCNB1,26,1,1,0.0,0.00306,0.00749
+DRUG_DMSO,DMSO,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_DMSO,DMSO,small_molecule,tahoe,CD276,26,0,6,-0.2308,-0.00551,-0.00618
+DRUG_DMSO,DMSO,small_molecule,tahoe,CD44,26,0,4,-0.1538,0.00089,-0.00857
+DRUG_DMSO,DMSO,small_molecule,tahoe,CD47,26,1,0,0.0385,0.00483,0.00417
+DRUG_DMSO,DMSO,small_molecule,tahoe,CDH1,26,0,1,-0.0385,-0.00283,0.00896
+DRUG_DMSO,DMSO,small_molecule,tahoe,CDK1,26,0,0,0.0,0.0,0.00033
+DRUG_DMSO,DMSO,small_molecule,tahoe,CDKN1A,26,0,1,-0.0385,-0.00058,-0.001
+DRUG_DMSO,DMSO,small_molecule,tahoe,CDKN2A,26,0,0,0.0,0.0,0.00255
+DRUG_DMSO,DMSO,small_molecule,tahoe,CEACAM6,26,0,0,0.0,0.0,-0.00459
+DRUG_DMSO,DMSO,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_DMSO,DMSO,small_molecule,tahoe,DIO2,26,0,0,0.0,0.0,0.00249
+DRUG_DMSO,DMSO,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_DMSO,DMSO,small_molecule,tahoe,DNMT1,26,1,0,0.0385,-0.002,0.00914
+DRUG_DMSO,DMSO,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_DMSO,DMSO,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_DMSO,DMSO,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_DMSO,DMSO,small_molecule,tahoe,EGFR,26,0,0,0.0,0.0,-0.03737
+DRUG_DMSO,DMSO,small_molecule,tahoe,EZH2,26,0,0,0.0,0.0,0.00486
+DRUG_DMSO,DMSO,small_molecule,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+DRUG_DMSO,DMSO,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_DMSO,DMSO,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_DMSO,DMSO,small_molecule,tahoe,GPNMB,26,0,2,-0.0769,-0.01238,-0.01202
+DRUG_DMSO,DMSO,small_molecule,tahoe,HDAC1,26,0,3,-0.1154,-0.00336,-0.00195
+DRUG_DMSO,DMSO,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_DMSO,DMSO,small_molecule,tahoe,HLA-A,26,0,17,-0.6538,-0.02242,-0.01379
+DRUG_DMSO,DMSO,small_molecule,tahoe,HLA-B,26,0,12,-0.4615,-0.00241,-0.01849
+DRUG_DMSO,DMSO,small_molecule,tahoe,HLA-C,26,0,13,-0.5,-0.0089,-0.01028
+DRUG_DMSO,DMSO,small_molecule,tahoe,ICAM1,26,0,1,-0.0385,0.00075,0.00565
+DRUG_DMSO,DMSO,small_molecule,tahoe,IDO1,26,1,0,0.0385,-0.00017,-0.00038
+DRUG_DMSO,DMSO,small_molecule,tahoe,IRF1,26,0,1,-0.0385,0.00038,0.00263
+DRUG_DMSO,DMSO,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_DMSO,DMSO,small_molecule,tahoe,LGALS9,26,0,0,0.0,0.0,-0.00506
+DRUG_DMSO,DMSO,small_molecule,tahoe,MET,26,0,0,0.0,0.0,0.02059
+DRUG_DMSO,DMSO,small_molecule,tahoe,MKI67,26,0,0,0.0,0.0,0.02087
+DRUG_DMSO,DMSO,small_molecule,tahoe,MYC,26,0,0,0.0,0.0,0.00039
+DRUG_DMSO,DMSO,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_DMSO,DMSO,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_DMSO,DMSO,small_molecule,tahoe,PAX8,26,3,0,0.1154,-0.00016,0.00202
+DRUG_DMSO,DMSO,small_molecule,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+DRUG_DMSO,DMSO,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_DMSO,DMSO,small_molecule,tahoe,PLAUR,26,0,0,0.0,0.0,0.00923
+DRUG_DMSO,DMSO,small_molecule,tahoe,PSMB8,26,1,0,0.0385,-0.00065,0.00065
+DRUG_DMSO,DMSO,small_molecule,tahoe,PSMB9,26,0,0,0.0,0.0,-0.00186
+DRUG_DMSO,DMSO,small_molecule,tahoe,SLC26A4,26,0,0,0.0,0.0,-0.00049
+DRUG_DMSO,DMSO,small_molecule,tahoe,SLC5A5,26,1,0,0.0385,-4e-05,0.0002
+DRUG_DMSO,DMSO,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_DMSO,DMSO,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_DMSO,DMSO,small_molecule,tahoe,TAP1,26,0,0,0.0,0.0,-0.0025
+DRUG_DMSO,DMSO,small_molecule,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+DRUG_DMSO,DMSO,small_molecule,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+DRUG_DMSO,DMSO,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_DMSO,DMSO,small_molecule,tahoe,TNFRSF12A,26,0,0,0.0,0.0,0.00882
+DRUG_DMSO,DMSO,small_molecule,tahoe,TOP2A,26,0,0,0.0,0.0,0.02321
+DRUG_DMSO,DMSO,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_DMSO,DMSO,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_DMSO,DMSO,small_molecule,tahoe,VIM,26,0,12,-0.4615,-0.03201,-0.04357
+DRUG_DMSO,DMSO,small_molecule,tahoe,ZEB1,26,0,0,0.0,0.0,0.0045
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,B2M,26,0,14,-0.5385,-0.00361,0.05407
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CCNA2,26,0,1,-0.0385,-6e-05,0.00411
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CCNB1,26,0,0,0.0,0.0,0.00442
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CD276,26,0,0,0.0,0.0,-0.00068
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CD44,26,2,0,0.0769,0.00301,-0.00645
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CD47,26,0,5,-0.1923,0.00042,-0.00024
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CDH1,26,1,0,0.0385,0.00312,0.01492
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CDK1,26,0,1,-0.0385,-0.00063,-0.0003
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CDKN1A,26,4,0,0.1538,0.00954,0.00912
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CDKN2A,26,0,0,0.0,0.0,0.00255
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,CEACAM6,26,0,1,-0.0385,0.0003,-0.0043
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DIO2,26,0,0,0.0,0.0,0.00249
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,EGFR,26,5,0,0.1923,0.03169,-0.00568
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,EZH2,26,0,0,0.0,0.0,0.00486
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,GPNMB,26,0,3,-0.1154,-0.01749,-0.01714
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,HLA-A,26,0,1,-0.0385,0.00119,0.00981
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,HLA-B,26,0,10,-0.3846,0.00451,-0.01157
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,HLA-C,26,0,11,-0.4231,-0.00681,-0.00819
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,ICAM1,26,0,0,0.0,0.0,0.00491
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,IDO1,26,0,0,0.0,0.0,-0.00021
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,IRF1,26,0,5,-0.1923,-0.00809,-0.00584
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,LGALS9,26,0,0,0.0,0.0,-0.00506
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,MET,26,5,0,0.1923,0.03416,0.05475
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,MKI67,26,0,0,0.0,0.0,0.02087
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,MYC,26,0,0,0.0,0.0,0.00039
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PLAUR,26,0,8,-0.3077,0.00025,0.00948
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PSMB8,26,0,0,0.0,0.0,0.0013
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,PSMB9,26,0,5,-0.1923,0.00033,-0.00153
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,SLC26A4,26,3,0,0.1154,-0.00035,-0.00084
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TAP1,26,0,1,-0.0385,0.00056,-0.00194
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TNFRSF12A,26,0,0,0.0,0.0,0.00882
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TOP2A,26,0,1,-0.0385,-0.00201,0.0212
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,VIM,26,0,9,-0.3462,0.01285,0.0013
+DRUG_Dabrafenib,Dabrafenib,small_molecule,tahoe,ZEB1,26,4,0,0.1538,0.00702,0.01152
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,B2M,26,0,13,-0.5,-0.03555,0.02213
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CBX2,26,2,0,0.0769,-0.00058,0.00051
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CCNA2,26,0,0,0.0,0.0,0.00418
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CCNB1,26,0,0,0.0,0.0,0.00442
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CD276,26,0,0,0.0,0.0,-0.00068
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CD44,26,2,0,0.0769,-0.00325,-0.01272
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CD47,26,0,0,0.0,0.0,-0.00065
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CDH1,26,6,0,0.2308,0.01168,0.02347
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CDK1,26,0,0,0.0,0.0,0.00033
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CDKN1A,26,2,0,0.0769,-0.00241,-0.00283
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CDKN2A,26,0,0,0.0,0.0,0.00255
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,CEACAM6,26,0,0,0.0,0.0,-0.00459
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DIO2,26,0,0,0.0,0.0,0.00249
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,EGFR,26,0,0,0.0,0.0,-0.03737
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,EZH2,26,0,0,0.0,0.0,0.00486
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,GPNMB,26,0,0,0.0,0.0,0.00035
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,HLA-A,26,0,1,-0.0385,0.00074,0.00936
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,HLA-B,26,0,1,-0.0385,-0.00267,-0.01874
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,HLA-C,26,0,0,0.0,0.0,-0.00138
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,ICAM1,26,0,0,0.0,0.0,0.00491
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,IDO1,26,0,0,0.0,0.0,-0.00021
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,IRF1,26,0,0,0.0,0.0,0.00225
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,LGALS9,26,0,0,0.0,0.0,-0.00506
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,MET,26,0,0,0.0,0.0,0.02059
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,MKI67,26,0,0,0.0,0.0,0.02087
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,MYC,26,1,0,0.0385,-0.00137,-0.00098
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PLAUR,26,0,0,0.0,0.0,0.00923
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PSMB8,26,0,0,0.0,0.0,0.0013
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,PSMB9,26,0,0,0.0,0.0,-0.00186
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,SLC26A4,26,0,0,0.0,0.0,-0.00049
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TAP1,26,0,0,0.0,0.0,-0.0025
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TERT,26,1,0,0.0385,0.0,-0.0003
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TNFRSF12A,26,0,0,0.0,0.0,0.00882
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TOP2A,26,0,0,0.0,0.0,0.02321
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,VIM,26,0,25,-0.9615,-0.1711,-0.18265
+DRUG_Decitabine,Decitabine,small_molecule,tahoe,ZEB1,26,0,0,0.0,0.0,0.0045
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,B2M,26,21,0,0.8077,0.2284,0.28607
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CCNA2,26,0,15,-0.5769,-0.01118,-0.007
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CCNB1,26,0,4,-0.1538,-0.00176,0.00266
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CD276,26,0,0,0.0,0.0,-0.00068
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CD44,26,6,8,-0.0769,-0.00985,-0.01931
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CD47,26,0,0,0.0,0.0,-0.00065
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CDH1,26,0,0,0.0,0.0,0.01179
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CDK1,26,0,24,-0.9231,-0.01875,-0.01843
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CDKN1A,26,0,11,-0.4231,-0.03682,-0.03724
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CDKN2A,26,1,0,0.0385,-0.00043,0.00212
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,CEACAM6,26,3,0,0.1154,0.0,-0.00459
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DIO2,26,0,0,0.0,0.0,0.00249
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DNMT1,26,0,6,-0.2308,-0.00663,0.00452
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DUOX1,26,3,0,0.1154,0.00057,0.00091
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,DUOX2,26,1,0,0.0385,0.00261,0.0047
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,E2F1,26,0,5,-0.1923,0.00197,0.00182
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,EGFR,26,0,1,-0.0385,-0.0009,-0.03827
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,EZH2,26,0,24,-0.9231,-0.01242,-0.00756
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,FN1,26,1,0,0.0385,0.0092,-0.03932
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,GPNMB,26,15,0,0.5769,0.04834,0.0487
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,HLA-A,26,24,0,0.9231,0.2002,0.20882
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,HLA-B,26,24,0,0.9231,0.23723,0.22115
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,HLA-C,26,25,0,0.9615,0.2274,0.22602
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,ICAM1,26,0,0,0.0,0.0,0.00491
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,IDO1,26,1,0,0.0385,0.0,-0.00021
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,IRF1,26,4,0,0.1538,0.00656,0.0088
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,LGALS9,26,2,0,0.0769,0.0001,-0.00496
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,MET,26,1,0,0.0385,-0.00042,0.02017
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,MKI67,26,0,24,-0.9231,-0.05002,-0.02915
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,MYC,26,0,0,0.0,0.0,0.00039
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PCNA,26,0,13,-0.5,-0.02868,-0.02489
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PLAUR,26,0,1,-0.0385,-0.00435,0.00488
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PSMB8,26,0,0,0.0,0.0,0.0013
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,PSMB9,26,4,0,0.1538,0.01666,0.01481
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,SLC26A4,26,0,1,-0.0385,-2e-05,-0.00051
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,SLC5A5,26,1,0,0.0385,-1e-05,0.00022
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TAP1,26,4,0,0.1538,0.01002,0.00752
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TAP2,26,5,0,0.1923,0.01741,0.02079
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TG,26,1,0,0.0385,0.00084,0.0009
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TNFRSF12A,26,1,1,0.0,-0.00253,0.00629
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TOP2A,26,0,12,-0.4615,-0.00944,0.01377
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,VIM,26,0,8,-0.3077,-0.11253,-0.12408
+DRUG_Palbociclib,Palbociclib,small_molecule,tahoe,ZEB1,26,0,0,0.0,0.0,0.0045
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,B2M,26,18,0,0.6923,0.12187,0.17954
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CCNA2,26,0,1,-0.0385,-0.00151,0.00267
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CCNB1,26,0,3,-0.1154,-0.00353,0.00089
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CD274,26,0,1,-0.0385,0.00082,0.00201
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CD276,26,0,3,-0.1154,-9e-05,-0.00076
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CD44,26,0,15,-0.5769,-0.04563,-0.0551
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CD47,26,6,0,0.2308,0.01244,0.01178
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CDH1,26,1,0,0.0385,-0.00057,0.01123
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CDK1,26,0,1,-0.0385,0.00012,0.00045
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CDKN1A,26,5,4,0.0385,0.01262,0.0122
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CDKN2A,26,2,0,0.0769,-0.00098,0.00157
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,CEACAM6,26,0,0,0.0,0.0,-0.00459
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DIO2,26,5,0,0.1923,0.02355,0.02604
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,EGFR,26,0,2,-0.0769,-0.00082,-0.03819
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,EZH2,26,0,1,-0.0385,-0.00054,0.00432
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,FN1,26,1,0,0.0385,0.0057,-0.04282
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,GPNMB,26,4,0,0.1538,0.00732,0.00768
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,HDAC1,26,0,1,-0.0385,-0.00103,0.00038
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,HLA-A,26,10,1,0.3462,0.04213,0.05075
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,HLA-B,26,10,0,0.3846,0.05136,0.03529
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,HLA-C,26,7,0,0.2692,0.02868,0.0273
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,ICAM1,26,0,6,-0.2308,-0.00321,0.0017
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,IDO1,26,11,0,0.4231,0.03705,0.03684
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,IRF1,26,3,0,0.1154,0.01214,0.01439
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,LGALS9,26,2,0,0.0769,-0.00023,-0.00529
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,MET,26,5,4,0.0385,-0.00036,0.02023
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,MKI67,26,0,1,-0.0385,0.00017,0.02104
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,MYC,26,0,2,-0.0769,-0.00086,-0.00047
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PLAUR,26,0,15,-0.5769,-0.0854,-0.07617
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PSMB8,26,8,0,0.3077,0.02906,0.03036
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,PSMB9,26,4,0,0.1538,0.00766,0.0058
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,SLC26A4,26,0,1,-0.0385,-1e-05,-0.0005
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TAP1,26,18,0,0.6923,0.0385,0.036
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TAP2,26,1,0,0.0385,-0.00029,0.00309
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TERT,26,0,3,-0.1154,0.0,-0.0003
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TNFRSF12A,26,0,3,-0.1154,-0.01214,-0.00332
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TOP2A,26,0,2,-0.0769,-0.00043,0.02278
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,VIM,26,0,0,0.0,0.0,-0.01155
+DRUG_Selumetinib,Selumetinib,small_molecule,tahoe,ZEB1,26,0,16,-0.6154,-0.01254,-0.00804
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,B2M,26,5,2,0.1154,0.01971,0.07739
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CCNA2,26,0,3,-0.1154,-0.00099,0.00318
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CCNB1,26,0,2,-0.0769,-0.00122,0.00321
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CD276,26,0,4,-0.1538,-0.0067,-0.00738
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CD44,26,0,12,-0.4615,-0.0532,-0.06267
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CD47,26,0,3,-0.1154,-0.00363,-0.00429
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CDH1,26,0,2,-0.0769,-0.00027,0.01153
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CDK1,26,0,3,-0.1154,-0.00128,-0.00096
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CDKN1A,26,0,3,-0.1154,-0.00277,-0.00319
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CDKN2A,26,9,2,0.2692,0.01536,0.01791
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,CEACAM6,26,0,1,-0.0385,-0.00995,-0.01455
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DIO2,26,0,1,-0.0385,0.00029,0.00279
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,DUOX2,26,1,2,-0.0385,0.00066,0.00275
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,EGFR,26,0,2,-0.0769,0.0001,-0.03727
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,EZH2,26,0,3,-0.1154,-0.00139,0.00347
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,GPNMB,26,9,0,0.3462,0.01607,0.01642
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,HLA-A,26,1,1,0.0,-0.00623,0.0024
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,HLA-B,26,3,1,0.0769,0.01778,0.00171
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,HLA-C,26,0,3,-0.1154,-0.02208,-0.02346
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,ICAM1,26,0,1,-0.0385,-0.00327,0.00163
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,IDO1,26,4,0,0.1538,0.00046,0.00024
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,IRF1,26,0,0,0.0,0.0,0.00225
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,LGALS9,26,1,0,0.0385,2e-05,-0.00504
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,MET,26,0,1,-0.0385,-0.00712,0.01347
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,MKI67,26,0,3,-0.1154,-0.00378,0.01709
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,MYC,26,1,1,0.0,0.00239,0.00278
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,NLRC5,26,0,3,-0.1154,9e-05,-0.00587
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PAX8,26,2,0,0.0769,-0.0002,0.00199
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PCNA,26,0,3,-0.1154,-0.00448,-0.0007
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PLAUR,26,0,9,-0.3462,-0.01618,-0.00695
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PSMB8,26,2,0,0.0769,-0.00128,2e-05
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,PSMB9,26,1,0,0.0385,0.00736,0.0055
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,SLC26A4,26,0,1,-0.0385,-2e-05,-0.0005
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,SNAI2,26,0,6,-0.2308,-0.00487,-0.00469
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TAP1,26,0,0,0.0,0.0,-0.0025
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TNFRSF12A,26,0,8,-0.3077,-0.03877,-0.02995
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TOP2A,26,0,4,-0.1538,-0.0077,0.01551
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TPO,26,1,0,0.0385,-1e-05,0.00011
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,VIM,26,0,0,0.0,0.0,-0.01155
+DRUG_Tazemetostat,Tazemetostat,small_molecule,tahoe,ZEB1,26,0,10,-0.3846,-0.01473,-0.01023
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,B2M,26,1,0,0.0385,0.01137,0.06905
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CBX2,26,0,0,0.0,0.0,0.00109
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CCNA2,26,0,0,0.0,0.0,0.00418
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CCNB1,26,0,0,0.0,0.0,0.00442
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CD274,26,0,0,0.0,0.0,0.00119
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CD276,26,0,7,-0.2692,0.00065,-2e-05
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CD44,26,0,17,-0.6538,-0.03316,-0.04263
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CD47,26,1,0,0.0385,0.00791,0.00725
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CDH1,26,0,0,0.0,0.0,0.01179
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CDK1,26,0,0,0.0,0.0,0.00033
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CDKN1A,26,1,2,-0.0385,0.00864,0.00822
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CDKN2A,26,0,0,0.0,0.0,0.00255
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,CEACAM6,26,0,2,-0.0769,-0.01415,-0.01875
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DIO2,26,1,1,0.0,-0.00541,-0.00292
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DNMT1,26,0,0,0.0,0.0,0.01115
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DUOX1,26,0,0,0.0,0.0,0.00034
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,EGFR,26,2,0,0.0769,0.00342,-0.03395
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,EZH2,26,0,0,0.0,0.0,0.00486
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,FN1,26,0,1,-0.0385,-0.01067,-0.05919
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,FOXE1,26,0,0,0.0,0.0,-0.00026
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,GPNMB,26,5,0,0.1923,0.02311,0.02346
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,HLA-A,26,1,0,0.0385,0.00769,0.01631
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,HLA-B,26,0,0,0.0,0.0,-0.01607
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,HLA-C,26,5,0,0.1923,0.02832,0.02694
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,ICAM1,26,0,1,-0.0385,6e-05,0.00496
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,IDO1,26,17,0,0.6538,0.02132,0.02111
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,IRF1,26,0,0,0.0,0.0,0.00225
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,LGALS9,26,0,0,0.0,0.0,-0.00506
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,MET,26,1,2,-0.0385,-0.00482,0.01577
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,MKI67,26,0,0,0.0,0.0,0.02087
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,MYC,26,0,3,-0.1154,-0.00211,-0.00172
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,NLRC5,26,1,0,0.0385,0.0,-0.00596
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PCNA,26,0,0,0.0,0.0,0.00378
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PDCD1LG2,26,0,0,0.0,0.0,-0.0006
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PLAUR,26,0,22,-0.8462,-0.07194,-0.0627
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PSMB8,26,0,0,0.0,0.0,0.0013
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,PSMB9,26,1,0,0.0385,0.00104,-0.00082
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,SLC26A4,26,0,1,-0.0385,0.0016,0.00111
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,SLC5A5,26,0,0,0.0,0.0,0.00023
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,SNAI2,26,0,0,0.0,0.0,0.00018
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TAP1,26,0,0,0.0,0.0,-0.0025
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TAP2,26,3,0,0.1154,-0.00041,0.00297
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TERT,26,0,0,0.0,0.0,-0.0003
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TG,26,2,0,0.0769,-8e-05,-2e-05
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TNFRSF12A,26,0,2,-0.0769,-0.00121,0.00761
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TOP2A,26,0,0,0.0,0.0,0.02321
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,VIM,26,0,14,-0.5385,-0.12861,-0.14017
+DRUG_Trametinib,Trametinib,small_molecule,tahoe,ZEB1,26,0,0,0.0,0.0,0.0045
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,B2M,26,0,9,-0.3462,-0.05135,0.00633
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CBX2,26,4,0,0.1538,0.00034,0.00144
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CCNA2,26,1,2,-0.0385,0.00219,0.00637
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CCNB1,26,0,2,-0.0769,-0.00773,-0.0033
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CD274,26,1,0,0.0385,-9e-05,0.0011
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CD276,26,0,0,0.0,0.0,-0.00068
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CD44,26,0,0,0.0,0.0,-0.00947
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CD47,26,0,0,0.0,0.0,-0.00065
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CDH1,26,0,2,-0.0769,-0.01016,0.00164
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CDK1,26,0,2,-0.0769,-0.00339,-0.00306
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CDKN1A,26,8,0,0.3077,0.04469,0.04427
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CDKN2A,26,0,11,-0.4231,-0.02564,-0.02308
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,CEACAM6,26,0,3,-0.1154,-0.01889,-0.02348
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DIO1,26,0,0,0.0,0.0,0.0001
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DIO2,26,0,3,-0.1154,-0.01269,-0.01019
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DLL3,26,0,0,0.0,0.0,-0.00027
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DNMT1,26,1,1,0.0,-7e-05,0.01107
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DUOX1,26,0,2,-0.0769,-0.0014,-0.00107
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,DUOX2,26,0,0,0.0,0.0,0.00209
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,E2F1,26,0,0,0.0,0.0,-0.00015
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,EGFR,26,0,2,-0.0769,-0.00018,-0.03755
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,EZH2,26,0,2,-0.0769,0.00257,0.00743
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,FN1,26,0,0,0.0,0.0,-0.04853
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,FOXE1,26,0,4,-0.1538,-0.00132,-0.00158
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,GABPA,26,0,0,0.0,0.0,0.00435
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,GPNMB,26,3,2,0.0385,-0.00132,-0.00096
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,HDAC1,26,0,0,0.0,0.0,0.00141
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,HHEX,26,0,0,0.0,0.0,-0.00026
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,HLA-A,26,0,5,-0.1923,-0.01501,-0.00638
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,HLA-B,26,1,3,-0.0769,-0.00998,-0.02606
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,HLA-C,26,0,7,-0.2692,-0.02331,-0.02469
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,ICAM1,26,2,0,0.0769,0.00102,0.00592
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,IDO1,26,1,0,0.0385,-0.0017,-0.00191
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,IRF1,26,1,0,0.0385,0.00362,0.00587
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,IYD,26,0,0,0.0,0.0,-1e-05
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,LGALS9,26,0,1,-0.0385,0.00021,-0.00486
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,MET,26,0,5,-0.1923,-0.01605,0.00454
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,MKI67,26,2,2,0.0,0.00613,0.027
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,MYC,26,0,5,-0.1923,-0.01298,-0.01259
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,NKX2-1,26,0,0,0.0,0.0,0.0
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,NLRC5,26,0,0,0.0,0.0,-0.00596
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PAX8,26,0,0,0.0,0.0,0.00219
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PCNA,26,5,1,0.1538,0.00675,0.01053
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PDCD1LG2,26,0,1,-0.0385,-0.00056,-0.00116
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PLAUR,26,0,3,-0.1154,-0.0142,-0.00497
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PSMB8,26,0,6,-0.2308,0.00698,0.00828
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,PSMB9,26,0,3,-0.1154,0.00141,-0.00045
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,SLC26A4,26,0,0,0.0,0.0,-0.00049
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,SLC5A5,26,1,0,0.0385,-1e-05,0.00022
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,SNAI2,26,1,2,-0.0385,0.00068,0.00086
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,SUZ12,26,0,0,0.0,0.0,0.00529
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TAP1,26,0,4,-0.1538,-0.00137,-0.00388
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TAP2,26,0,0,0.0,0.0,0.00338
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TERT,26,3,0,0.1154,0.00163,0.00134
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TG,26,0,0,0.0,0.0,6e-05
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TNFRSF12A,26,0,1,-0.0385,-0.00391,0.00491
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TOP2A,26,0,2,-0.0769,-0.00537,0.01784
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TPO,26,0,0,0.0,0.0,0.00012
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,TSHR,26,0,0,0.0,0.0,0.00015
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,VIM,26,0,2,-0.0769,-0.00539,-0.01695
+DRUG_Vorinostat,Vorinostat,small_molecule,tahoe,ZEB1,26,0,13,-0.5,-0.01503,-0.01053
+KO_CBX2,CBX2 KO,crispri,k562,B2M,26,4,3,0.0385,,
+KO_CBX2,CBX2 KO,crispri,k562,CBX2,26,0,1,-0.0385,-0.00044,-0.00285
+KO_CBX2,CBX2 KO,crispri,k562,CCNA2,26,0,5,-0.1923,0.01124,-0.05704
+KO_CBX2,CBX2 KO,crispri,k562,CCNB1,26,0,8,-0.3077,-0.01946,-0.12669
+KO_CBX2,CBX2 KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_CBX2,CBX2 KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_CBX2,CBX2 KO,crispri,k562,CD44,26,0,0,0.0,0.0,0.00468
+KO_CBX2,CBX2 KO,crispri,k562,CD47,26,0,7,-0.2692,-0.0076,-0.01804
+KO_CBX2,CBX2 KO,crispri,k562,CDH1,26,1,3,-0.0769,-0.0092,-0.00916
+KO_CBX2,CBX2 KO,crispri,k562,CDK1,26,0,5,-0.1923,-0.00578,-0.05498
+KO_CBX2,CBX2 KO,crispri,k562,CDKN1A,26,7,2,0.1923,0.04482,0.06244
+KO_CBX2,CBX2 KO,crispri,k562,CDKN2A,26,4,0,0.1538,0.01683,0.01683
+KO_CBX2,CBX2 KO,crispri,k562,CEACAM6,26,1,0,0.0385,-0.00165,-0.00165
+KO_CBX2,CBX2 KO,crispri,k562,DIO1,26,0,0,0.0,0.0,1e-05
+KO_CBX2,CBX2 KO,crispri,k562,DIO2,26,1,2,-0.0385,0.01225,0.01233
+KO_CBX2,CBX2 KO,crispri,k562,DLL3,26,1,0,0.0385,-0.0008,-0.00829
+KO_CBX2,CBX2 KO,crispri,k562,DNMT1,26,0,9,-0.3462,-0.01263,-0.10313
+KO_CBX2,CBX2 KO,crispri,k562,DUOX1,26,0,1,-0.0385,0.00053,0.00069
+KO_CBX2,CBX2 KO,crispri,k562,DUOX2,26,0,0,0.0,0.0,0.00027
+KO_CBX2,CBX2 KO,crispri,k562,E2F1,26,0,2,-0.0769,0.00488,0.01927
+KO_CBX2,CBX2 KO,crispri,k562,EGFR,26,0,0,0.0,0.0,0.00011
+KO_CBX2,CBX2 KO,crispri,k562,EZH2,26,1,6,-0.1923,0.00556,-0.02473
+KO_CBX2,CBX2 KO,crispri,k562,FN1,26,1,0,0.0385,0.00539,0.01085
+KO_CBX2,CBX2 KO,crispri,k562,FOXE1,26,0,0,0.0,0.0,2e-05
+KO_CBX2,CBX2 KO,crispri,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_CBX2,CBX2 KO,crispri,k562,GPNMB,26,0,0,0.0,0.0,0.00131
+KO_CBX2,CBX2 KO,crispri,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_CBX2,CBX2 KO,crispri,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_CBX2,CBX2 KO,crispri,k562,HLA-A,26,0,3,-0.1154,,
+KO_CBX2,CBX2 KO,crispri,k562,HLA-B,26,1,2,-0.0385,,
+KO_CBX2,CBX2 KO,crispri,k562,HLA-C,26,1,4,-0.1154,,
+KO_CBX2,CBX2 KO,crispri,k562,ICAM1,26,2,0,0.0769,0.0023,0.05271
+KO_CBX2,CBX2 KO,crispri,k562,IDO1,26,0,0,0.0,0.0,0.00092
+KO_CBX2,CBX2 KO,crispri,k562,IRF1,26,1,0,0.0385,-0.00097,0.04091
+KO_CBX2,CBX2 KO,crispri,k562,IYD,26,0,0,0.0,0.0,0.00023
+KO_CBX2,CBX2 KO,crispri,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_CBX2,CBX2 KO,crispri,k562,MET,26,0,0,0.0,0.0,0.00035
+KO_CBX2,CBX2 KO,crispri,k562,MKI67,26,0,7,-0.2692,-0.02381,-0.08823
+KO_CBX2,CBX2 KO,crispri,k562,MYC,26,3,5,-0.0769,-0.01679,-0.15186
+KO_CBX2,CBX2 KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_CBX2,CBX2 KO,crispri,k562,NLRC5,26,0,0,0.0,0.0,0.00163
+KO_CBX2,CBX2 KO,crispri,k562,PAX8,26,0,0,0.0,0.0,0.00157
+KO_CBX2,CBX2 KO,crispri,k562,PCNA,26,0,11,-0.4231,-0.03482,-0.15143
+KO_CBX2,CBX2 KO,crispri,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_CBX2,CBX2 KO,crispri,k562,PLAUR,26,1,0,0.0385,0.00101,0.02669
+KO_CBX2,CBX2 KO,crispri,k562,PSMB8,26,1,0,0.0385,,
+KO_CBX2,CBX2 KO,crispri,k562,PSMB9,26,0,1,-0.0385,,
+KO_CBX2,CBX2 KO,crispri,k562,SLC26A4,26,1,0,0.0385,-0.00037,-0.00062
+KO_CBX2,CBX2 KO,crispri,k562,SLC5A5,26,1,0,0.0385,0.0,-0.00012
+KO_CBX2,CBX2 KO,crispri,k562,SNAI2,26,5,0,0.1923,0.03629,0.03635
+KO_CBX2,CBX2 KO,crispri,k562,SUZ12,26,0,0,0.0,0.0,-0.00901
+KO_CBX2,CBX2 KO,crispri,k562,TAP1,26,0,0,0.0,,
+KO_CBX2,CBX2 KO,crispri,k562,TAP2,26,0,1,-0.0385,,
+KO_CBX2,CBX2 KO,crispri,k562,TERT,26,1,0,0.0385,0.0,-0.00249
+KO_CBX2,CBX2 KO,crispri,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_CBX2,CBX2 KO,crispri,k562,TNFRSF12A,26,0,9,-0.3462,-0.01486,0.01999
+KO_CBX2,CBX2 KO,crispri,k562,TOP2A,26,0,4,-0.1538,0.01443,-0.02147
+KO_CBX2,CBX2 KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_CBX2,CBX2 KO,crispri,k562,TSHR,26,1,0,0.0385,-0.00015,9e-05
+KO_CBX2,CBX2 KO,crispri,k562,VIM,26,0,6,-0.2308,-0.03572,0.02111
+KO_CBX2,CBX2 KO,crispri,k562,ZEB1,26,0,0,0.0,0.0,0.02152
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,B2M,26,2,0,0.0769,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CBX2,26,0,0,0.0,0.0,-0.00241
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CCNA2,26,0,12,-0.4615,-0.00567,-0.07395
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CCNB1,26,0,11,-0.4231,-0.02368,-0.13091
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CD44,26,1,0,0.0385,0.0017,0.00638
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CD47,26,0,0,0.0,0.0,-0.01043
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CDH1,26,1,0,0.0385,-0.00021,-0.00017
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CDK1,26,0,4,-0.1538,0.00016,-0.04904
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CDKN1A,26,13,0,0.5,0.13582,0.15343
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CDKN2A,26,1,0,0.0385,0.00498,0.00498
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,CEACAM6,26,5,0,0.1923,0.00716,0.00716
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DIO1,26,0,0,0.0,0.0,1e-05
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DIO2,26,3,0,0.1154,0.01123,0.01131
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DLL3,26,0,0,0.0,0.0,-0.00749
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DNMT1,26,0,11,-0.4231,-0.03366,-0.12416
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DUOX1,26,0,0,0.0,0.0,0.00016
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,DUOX2,26,1,0,0.0385,-0.00104,-0.00077
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,E2F1,26,0,1,-0.0385,0.01546,0.02985
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,EGFR,26,0,0,0.0,0.0,0.00011
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,EZH2,26,0,8,-0.3077,0.00486,-0.02544
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,FN1,26,8,0,0.3077,0.05887,0.06433
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,FOXE1,26,1,0,0.0385,-0.0,2e-05
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,GPNMB,26,3,1,0.0769,0.0008,0.00211
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,HLA-A,26,3,0,0.1154,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,HLA-B,26,2,0,0.0769,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,HLA-C,26,1,0,0.0385,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,ICAM1,26,3,0,0.1154,0.00087,0.05129
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,IDO1,26,2,0,0.0769,0.00146,0.00239
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,IRF1,26,1,0,0.0385,0.00177,0.04366
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,IYD,26,0,0,0.0,0.0,0.00023
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,MET,26,0,3,-0.1154,-0.00204,-0.00169
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,MKI67,26,0,10,-0.3846,-0.00365,-0.06807
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,MYC,26,0,5,-0.1923,-0.01039,-0.14546
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,NKX2-1,26,0,2,-0.0769,-0.02317,-0.02318
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,NLRC5,26,0,0,0.0,0.0,0.00163
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PAX8,26,0,0,0.0,0.0,0.00157
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PCNA,26,0,1,-0.0385,-0.00318,-0.11979
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PLAUR,26,0,0,0.0,0.0,0.02568
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PSMB8,26,1,0,0.0385,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,PSMB9,26,1,0,0.0385,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,SLC26A4,26,0,0,0.0,0.0,-0.00024
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,SLC5A5,26,0,0,0.0,0.0,-0.00012
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,SNAI2,26,0,1,-0.0385,-0.00148,-0.00142
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,SUZ12,26,0,1,-0.0385,-0.00098,-0.00999
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TAP1,26,2,0,0.0769,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TAP2,26,0,0,0.0,,
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TERT,26,1,0,0.0385,0.0,-0.00249
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TNFRSF12A,26,0,2,-0.0769,-0.00395,0.03091
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TOP2A,26,0,11,-0.4231,-0.02652,-0.06241
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,TSHR,26,0,0,0.0,0.0,0.00024
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,VIM,26,0,9,-0.3462,-0.04063,0.01619
+KO_CDK4_CDK6,CDK4+CDK6 KO,crispri_combo,k562,ZEB1,26,0,0,0.0,0.0,0.02152
+KO_DNMT1,DNMT1 KO,crispri,k562,B2M,26,1,0,0.0385,,
+KO_DNMT1,DNMT1 KO,crispri,k562,CBX2,26,0,0,0.0,0.0,-0.00241
+KO_DNMT1,DNMT1 KO,crispri,k562,CCNA2,26,0,0,0.0,0.0,-0.06828
+KO_DNMT1,DNMT1 KO,crispri,k562,CCNB1,26,0,0,0.0,0.0,-0.10723
+KO_DNMT1,DNMT1 KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_DNMT1,DNMT1 KO,crispri,k562,CD44,26,0,7,-0.2692,-0.00365,0.00103
+KO_DNMT1,DNMT1 KO,crispri,k562,CD47,26,0,0,0.0,0.0,-0.01043
+KO_DNMT1,DNMT1 KO,crispri,k562,CDH1,26,3,0,0.1154,0.02516,0.0252
+KO_DNMT1,DNMT1 KO,crispri,k562,CDK1,26,0,0,0.0,0.0,-0.0492
+KO_DNMT1,DNMT1 KO,crispri,k562,CDKN1A,26,0,3,-0.1154,-0.00701,0.01061
+KO_DNMT1,DNMT1 KO,crispri,k562,CDKN2A,26,4,1,0.1154,0.00581,0.00581
+KO_DNMT1,DNMT1 KO,crispri,k562,CEACAM6,26,0,0,0.0,0.0,0.0
+KO_DNMT1,DNMT1 KO,crispri,k562,DIO1,26,0,0,0.0,0.0,1e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,DIO2,26,0,0,0.0,0.0,8e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,DLL3,26,2,0,0.0769,-0.00527,-0.01276
+KO_DNMT1,DNMT1 KO,crispri,k562,DNMT1,26,0,7,-0.2692,-0.01768,-0.10818
+KO_DNMT1,DNMT1 KO,crispri,k562,DUOX1,26,0,0,0.0,0.0,0.00016
+KO_DNMT1,DNMT1 KO,crispri,k562,DUOX2,26,1,1,0.0,0.00371,0.00398
+KO_DNMT1,DNMT1 KO,crispri,k562,E2F1,26,0,0,0.0,0.0,0.01439
+KO_DNMT1,DNMT1 KO,crispri,k562,EGFR,26,1,0,0.0385,-0.0026,-0.00248
+KO_DNMT1,DNMT1 KO,crispri,k562,EZH2,26,1,0,0.0385,9e-05,-0.0302
+KO_DNMT1,DNMT1 KO,crispri,k562,FN1,26,3,0,0.1154,0.01683,0.02229
+KO_DNMT1,DNMT1 KO,crispri,k562,FOXE1,26,1,0,0.0385,-0.00138,-0.00136
+KO_DNMT1,DNMT1 KO,crispri,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_DNMT1,DNMT1 KO,crispri,k562,GPNMB,26,0,10,-0.3846,-0.1028,-0.1015
+KO_DNMT1,DNMT1 KO,crispri,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_DNMT1,DNMT1 KO,crispri,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_DNMT1,DNMT1 KO,crispri,k562,HLA-A,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,HLA-B,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,HLA-C,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,ICAM1,26,2,1,0.0385,-0.0171,0.03332
+KO_DNMT1,DNMT1 KO,crispri,k562,IDO1,26,1,0,0.0385,-6e-05,0.00087
+KO_DNMT1,DNMT1 KO,crispri,k562,IRF1,26,0,0,0.0,0.0,0.04189
+KO_DNMT1,DNMT1 KO,crispri,k562,IYD,26,1,0,0.0385,-0.00023,1e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_DNMT1,DNMT1 KO,crispri,k562,MET,26,0,0,0.0,0.0,0.00035
+KO_DNMT1,DNMT1 KO,crispri,k562,MKI67,26,0,0,0.0,0.0,-0.06442
+KO_DNMT1,DNMT1 KO,crispri,k562,MYC,26,0,8,-0.3077,-0.0325,-0.16757
+KO_DNMT1,DNMT1 KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,NLRC5,26,0,0,0.0,0.0,0.00163
+KO_DNMT1,DNMT1 KO,crispri,k562,PAX8,26,0,0,0.0,0.0,0.00157
+KO_DNMT1,DNMT1 KO,crispri,k562,PCNA,26,0,0,0.0,0.0,-0.11661
+KO_DNMT1,DNMT1 KO,crispri,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_DNMT1,DNMT1 KO,crispri,k562,PLAUR,26,1,1,0.0,0.01129,0.03697
+KO_DNMT1,DNMT1 KO,crispri,k562,PSMB8,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,PSMB9,26,2,0,0.0769,,
+KO_DNMT1,DNMT1 KO,crispri,k562,SLC26A4,26,0,0,0.0,0.0,-0.00024
+KO_DNMT1,DNMT1 KO,crispri,k562,SLC5A5,26,0,0,0.0,0.0,-0.00012
+KO_DNMT1,DNMT1 KO,crispri,k562,SNAI2,26,2,2,0.0,-0.00035,-0.0003
+KO_DNMT1,DNMT1 KO,crispri,k562,SUZ12,26,0,2,-0.0769,0.01631,0.0073
+KO_DNMT1,DNMT1 KO,crispri,k562,TAP1,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,TAP2,26,0,0,0.0,,
+KO_DNMT1,DNMT1 KO,crispri,k562,TERT,26,1,0,0.0385,0.0,-0.00249
+KO_DNMT1,DNMT1 KO,crispri,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_DNMT1,DNMT1 KO,crispri,k562,TNFRSF12A,26,0,2,-0.0769,0.00558,0.04044
+KO_DNMT1,DNMT1 KO,crispri,k562,TOP2A,26,0,0,0.0,0.0,-0.0359
+KO_DNMT1,DNMT1 KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_DNMT1,DNMT1 KO,crispri,k562,TSHR,26,0,1,-0.0385,-7e-05,0.00016
+KO_DNMT1,DNMT1 KO,crispri,k562,VIM,26,0,10,-0.3846,-0.0322,0.02462
+KO_DNMT1,DNMT1 KO,crispri,k562,ZEB1,26,1,0,0.0385,-0.00077,0.02075
+KO_EZH2,EZH2 KO,crispri,k562,B2M,26,7,1,0.2308,,
+KO_EZH2,EZH2 KO,crispri,k562,CBX2,26,0,0,0.0,0.0,-0.00241
+KO_EZH2,EZH2 KO,crispri,k562,CCNA2,26,0,2,-0.0769,0.00562,-0.06266
+KO_EZH2,EZH2 KO,crispri,k562,CCNB1,26,0,6,-0.2308,-0.02005,-0.12729
+KO_EZH2,EZH2 KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_EZH2,EZH2 KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_EZH2,EZH2 KO,crispri,k562,CD44,26,0,5,-0.1923,0.00358,0.00825
+KO_EZH2,EZH2 KO,crispri,k562,CD47,26,2,0,0.0769,0.00027,-0.01017
+KO_EZH2,EZH2 KO,crispri,k562,CDH1,26,1,1,0.0,-0.00397,-0.00393
+KO_EZH2,EZH2 KO,crispri,k562,CDK1,26,0,3,-0.1154,-0.00173,-0.05093
+KO_EZH2,EZH2 KO,crispri,k562,CDKN1A,26,3,3,0.0,0.02745,0.04507
+KO_EZH2,EZH2 KO,crispri,k562,CDKN2A,26,2,3,-0.0385,-0.00993,-0.00993
+KO_EZH2,EZH2 KO,crispri,k562,CEACAM6,26,1,1,0.0,-0.00963,-0.00963
+KO_EZH2,EZH2 KO,crispri,k562,DIO1,26,0,0,0.0,0.0,1e-05
+KO_EZH2,EZH2 KO,crispri,k562,DIO2,26,1,1,0.0,-0.00646,-0.00638
+KO_EZH2,EZH2 KO,crispri,k562,DLL3,26,1,0,0.0385,-0.00086,-0.00835
+KO_EZH2,EZH2 KO,crispri,k562,DNMT1,26,0,6,-0.2308,-0.00213,-0.09263
+KO_EZH2,EZH2 KO,crispri,k562,DUOX1,26,0,1,-0.0385,-0.00685,-0.00669
+KO_EZH2,EZH2 KO,crispri,k562,DUOX2,26,1,0,0.0385,-0.00015,0.00013
+KO_EZH2,EZH2 KO,crispri,k562,E2F1,26,0,1,-0.0385,-0.00199,0.0124
+KO_EZH2,EZH2 KO,crispri,k562,EGFR,26,0,0,0.0,0.0,0.00011
+KO_EZH2,EZH2 KO,crispri,k562,EZH2,26,1,8,-0.2692,-0.00818,-0.03848
+KO_EZH2,EZH2 KO,crispri,k562,FN1,26,7,1,0.2308,0.07724,0.08269
+KO_EZH2,EZH2 KO,crispri,k562,FOXE1,26,1,0,0.0385,-0.0,2e-05
+KO_EZH2,EZH2 KO,crispri,k562,GABPA,26,0,1,-0.0385,-0.00072,0.00209
+KO_EZH2,EZH2 KO,crispri,k562,GPNMB,26,1,1,0.0,0.01077,0.01207
+KO_EZH2,EZH2 KO,crispri,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_EZH2,EZH2 KO,crispri,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_EZH2,EZH2 KO,crispri,k562,HLA-A,26,4,0,0.1538,,
+KO_EZH2,EZH2 KO,crispri,k562,HLA-B,26,5,0,0.1923,,
+KO_EZH2,EZH2 KO,crispri,k562,HLA-C,26,9,0,0.3462,,
+KO_EZH2,EZH2 KO,crispri,k562,ICAM1,26,0,1,-0.0385,-0.01603,0.03439
+KO_EZH2,EZH2 KO,crispri,k562,IDO1,26,1,0,0.0385,-6e-05,0.00087
+KO_EZH2,EZH2 KO,crispri,k562,IRF1,26,0,4,-0.1538,-0.02122,0.02067
+KO_EZH2,EZH2 KO,crispri,k562,IYD,26,0,0,0.0,0.0,0.00023
+KO_EZH2,EZH2 KO,crispri,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_EZH2,EZH2 KO,crispri,k562,MET,26,0,0,0.0,0.0,0.00035
+KO_EZH2,EZH2 KO,crispri,k562,MKI67,26,0,5,-0.1923,-0.00685,-0.07127
+KO_EZH2,EZH2 KO,crispri,k562,MYC,26,0,8,-0.3077,-0.03015,-0.16522
+KO_EZH2,EZH2 KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_EZH2,EZH2 KO,crispri,k562,NLRC5,26,1,0,0.0385,-0.00012,0.0015
+KO_EZH2,EZH2 KO,crispri,k562,PAX8,26,0,0,0.0,0.0,0.00157
+KO_EZH2,EZH2 KO,crispri,k562,PCNA,26,0,6,-0.2308,-0.01697,-0.13358
+KO_EZH2,EZH2 KO,crispri,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_EZH2,EZH2 KO,crispri,k562,PLAUR,26,0,2,-0.0769,-0.00681,0.01887
+KO_EZH2,EZH2 KO,crispri,k562,PSMB8,26,1,0,0.0385,,
+KO_EZH2,EZH2 KO,crispri,k562,PSMB9,26,6,0,0.2308,,
+KO_EZH2,EZH2 KO,crispri,k562,SLC26A4,26,0,0,0.0,0.0,-0.00024
+KO_EZH2,EZH2 KO,crispri,k562,SLC5A5,26,3,0,0.1154,-0.00019,-0.00032
+KO_EZH2,EZH2 KO,crispri,k562,SNAI2,26,1,0,0.0385,0.00029,0.00035
+KO_EZH2,EZH2 KO,crispri,k562,SUZ12,26,0,1,-0.0385,-0.00029,-0.0093
+KO_EZH2,EZH2 KO,crispri,k562,TAP1,26,1,0,0.0385,,
+KO_EZH2,EZH2 KO,crispri,k562,TAP2,26,0,3,-0.1154,,
+KO_EZH2,EZH2 KO,crispri,k562,TERT,26,1,0,0.0385,0.0,-0.00249
+KO_EZH2,EZH2 KO,crispri,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_EZH2,EZH2 KO,crispri,k562,TNFRSF12A,26,0,6,-0.2308,-0.06032,-0.02547
+KO_EZH2,EZH2 KO,crispri,k562,TOP2A,26,0,1,-0.0385,-0.01417,-0.05007
+KO_EZH2,EZH2 KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_EZH2,EZH2 KO,crispri,k562,TSHR,26,0,0,0.0,0.0,0.00024
+KO_EZH2,EZH2 KO,crispri,k562,VIM,26,0,6,-0.2308,-0.05828,-0.00146
+KO_EZH2,EZH2 KO,crispri,k562,ZEB1,26,1,0,0.0385,-0.00074,0.02078
+KO_GABPA,GABPA KO,crispri,k562,B2M,26,1,4,-0.1154,,
+KO_GABPA,GABPA KO,crispri,k562,CBX2,26,1,0,0.0385,-0.00055,-0.00296
+KO_GABPA,GABPA KO,crispri,k562,CCNA2,26,0,1,-0.0385,0.00141,-0.06687
+KO_GABPA,GABPA KO,crispri,k562,CCNB1,26,0,1,-0.0385,0.00375,-0.10349
+KO_GABPA,GABPA KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_GABPA,GABPA KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_GABPA,GABPA KO,crispri,k562,CD44,26,0,0,0.0,0.0,0.00468
+KO_GABPA,GABPA KO,crispri,k562,CD47,26,1,2,-0.0385,-0.01912,-0.02955
+KO_GABPA,GABPA KO,crispri,k562,CDH1,26,0,3,-0.1154,4e-05,8e-05
+KO_GABPA,GABPA KO,crispri,k562,CDK1,26,0,0,0.0,0.0,-0.0492
+KO_GABPA,GABPA KO,crispri,k562,CDKN1A,26,3,0,0.1154,0.02394,0.04156
+KO_GABPA,GABPA KO,crispri,k562,CDKN2A,26,1,6,-0.1923,0.009,0.009
+KO_GABPA,GABPA KO,crispri,k562,CEACAM6,26,0,1,-0.0385,-0.01797,-0.01797
+KO_GABPA,GABPA KO,crispri,k562,DIO1,26,1,0,0.0385,-0.00108,-0.00108
+KO_GABPA,GABPA KO,crispri,k562,DIO2,26,1,0,0.0385,0.00104,0.00112
+KO_GABPA,GABPA KO,crispri,k562,DLL3,26,0,0,0.0,0.0,-0.00749
+KO_GABPA,GABPA KO,crispri,k562,DNMT1,26,0,1,-0.0385,-0.00513,-0.09564
+KO_GABPA,GABPA KO,crispri,k562,DUOX1,26,0,0,0.0,0.0,0.00016
+KO_GABPA,GABPA KO,crispri,k562,DUOX2,26,0,0,0.0,0.0,0.00027
+KO_GABPA,GABPA KO,crispri,k562,E2F1,26,0,0,0.0,0.0,0.01439
+KO_GABPA,GABPA KO,crispri,k562,EGFR,26,0,2,-0.0769,0.00118,0.00129
+KO_GABPA,GABPA KO,crispri,k562,EZH2,26,0,0,0.0,0.0,-0.03029
+KO_GABPA,GABPA KO,crispri,k562,FN1,26,2,1,0.0385,0.02542,0.03088
+KO_GABPA,GABPA KO,crispri,k562,FOXE1,26,0,0,0.0,0.0,2e-05
+KO_GABPA,GABPA KO,crispri,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_GABPA,GABPA KO,crispri,k562,GPNMB,26,7,0,0.2692,0.03203,0.03334
+KO_GABPA,GABPA KO,crispri,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_GABPA,GABPA KO,crispri,k562,HHEX,26,1,0,0.0385,-0.0037,-0.00776
+KO_GABPA,GABPA KO,crispri,k562,HLA-A,26,0,0,0.0,,
+KO_GABPA,GABPA KO,crispri,k562,HLA-B,26,1,0,0.0385,,
+KO_GABPA,GABPA KO,crispri,k562,HLA-C,26,0,2,-0.0769,,
+KO_GABPA,GABPA KO,crispri,k562,ICAM1,26,3,0,0.1154,0.00203,0.05244
+KO_GABPA,GABPA KO,crispri,k562,IDO1,26,2,0,0.0769,-7e-05,0.00085
+KO_GABPA,GABPA KO,crispri,k562,IRF1,26,0,0,0.0,0.0,0.04189
+KO_GABPA,GABPA KO,crispri,k562,IYD,26,1,0,0.0385,0.0028,0.00303
+KO_GABPA,GABPA KO,crispri,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_GABPA,GABPA KO,crispri,k562,MET,26,1,2,-0.0385,-0.00274,-0.00238
+KO_GABPA,GABPA KO,crispri,k562,MKI67,26,0,1,-0.0385,-0.00021,-0.06463
+KO_GABPA,GABPA KO,crispri,k562,MYC,26,2,2,0.0,0.01235,-0.12271
+KO_GABPA,GABPA KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_GABPA,GABPA KO,crispri,k562,NLRC5,26,0,0,0.0,0.0,0.00163
+KO_GABPA,GABPA KO,crispri,k562,PAX8,26,1,0,0.0385,-8e-05,0.00149
+KO_GABPA,GABPA KO,crispri,k562,PCNA,26,0,1,-0.0385,-0.00064,-0.11725
+KO_GABPA,GABPA KO,crispri,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_GABPA,GABPA KO,crispri,k562,PLAUR,26,0,2,-0.0769,-0.004,0.02169
+KO_GABPA,GABPA KO,crispri,k562,PSMB8,26,0,0,0.0,,
+KO_GABPA,GABPA KO,crispri,k562,PSMB9,26,0,1,-0.0385,,
+KO_GABPA,GABPA KO,crispri,k562,SLC26A4,26,1,0,0.0385,-0.00025,-0.00049
+KO_GABPA,GABPA KO,crispri,k562,SLC5A5,26,0,0,0.0,0.0,-0.00012
+KO_GABPA,GABPA KO,crispri,k562,SNAI2,26,0,1,-0.0385,-0.00082,-0.00076
+KO_GABPA,GABPA KO,crispri,k562,SUZ12,26,0,0,0.0,0.0,-0.00901
+KO_GABPA,GABPA KO,crispri,k562,TAP1,26,0,1,-0.0385,,
+KO_GABPA,GABPA KO,crispri,k562,TAP2,26,1,0,0.0385,,
+KO_GABPA,GABPA KO,crispri,k562,TERT,26,0,0,0.0,0.0,-0.00249
+KO_GABPA,GABPA KO,crispri,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_GABPA,GABPA KO,crispri,k562,TNFRSF12A,26,0,12,-0.4615,-0.03902,-0.00417
+KO_GABPA,GABPA KO,crispri,k562,TOP2A,26,0,1,-0.0385,-1e-05,-0.0359
+KO_GABPA,GABPA KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_GABPA,GABPA KO,crispri,k562,TSHR,26,1,0,0.0385,-0.0012,-0.00096
+KO_GABPA,GABPA KO,crispri,k562,VIM,26,0,12,-0.4615,-0.12345,-0.06663
+KO_GABPA,GABPA KO,crispri,k562,ZEB1,26,1,0,0.0385,-0.00052,0.021
+KO_HDAC1,HDAC1 KO,crispri,k562,B2M,26,1,0,0.0385,,
+KO_HDAC1,HDAC1 KO,crispri,k562,CBX2,26,0,0,0.0,0.0,-0.00241
+KO_HDAC1,HDAC1 KO,crispri,k562,CCNA2,26,0,9,-0.3462,-0.00568,-0.07396
+KO_HDAC1,HDAC1 KO,crispri,k562,CCNB1,26,0,9,-0.3462,-0.02003,-0.12726
+KO_HDAC1,HDAC1 KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_HDAC1,HDAC1 KO,crispri,k562,CD44,26,1,2,-0.0385,0.00552,0.0102
+KO_HDAC1,HDAC1 KO,crispri,k562,CD47,26,1,3,-0.0769,-0.02321,-0.03364
+KO_HDAC1,HDAC1 KO,crispri,k562,CDH1,26,0,4,-0.1538,-0.01956,-0.01952
+KO_HDAC1,HDAC1 KO,crispri,k562,CDK1,26,0,4,-0.1538,-0.0142,-0.0634
+KO_HDAC1,HDAC1 KO,crispri,k562,CDKN1A,26,5,4,0.0385,-0.01846,-0.00084
+KO_HDAC1,HDAC1 KO,crispri,k562,CDKN2A,26,4,1,0.1154,0.03441,0.03441
+KO_HDAC1,HDAC1 KO,crispri,k562,CEACAM6,26,0,2,-0.0769,-0.02442,-0.02442
+KO_HDAC1,HDAC1 KO,crispri,k562,DIO1,26,1,0,0.0385,-0.0,1e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,DIO2,26,1,0,0.0385,0.00845,0.00853
+KO_HDAC1,HDAC1 KO,crispri,k562,DLL3,26,1,0,0.0385,0.0,-0.00749
+KO_HDAC1,HDAC1 KO,crispri,k562,DNMT1,26,0,9,-0.3462,0.0053,-0.08521
+KO_HDAC1,HDAC1 KO,crispri,k562,DUOX1,26,0,2,-0.0769,0.0005,0.00067
+KO_HDAC1,HDAC1 KO,crispri,k562,DUOX2,26,0,0,0.0,0.0,0.00027
+KO_HDAC1,HDAC1 KO,crispri,k562,E2F1,26,0,0,0.0,0.0,0.01439
+KO_HDAC1,HDAC1 KO,crispri,k562,EGFR,26,0,1,-0.0385,0.00254,0.00265
+KO_HDAC1,HDAC1 KO,crispri,k562,EZH2,26,1,5,-0.1538,0.03013,-0.00016
+KO_HDAC1,HDAC1 KO,crispri,k562,FN1,26,5,0,0.1923,0.05108,0.05654
+KO_HDAC1,HDAC1 KO,crispri,k562,FOXE1,26,0,0,0.0,0.0,2e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_HDAC1,HDAC1 KO,crispri,k562,GPNMB,26,0,1,-0.0385,-0.01027,-0.00896
+KO_HDAC1,HDAC1 KO,crispri,k562,HDAC1,26,0,5,-0.1923,-0.03299,-0.05995
+KO_HDAC1,HDAC1 KO,crispri,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_HDAC1,HDAC1 KO,crispri,k562,HLA-A,26,3,1,0.0769,,
+KO_HDAC1,HDAC1 KO,crispri,k562,HLA-B,26,2,0,0.0769,,
+KO_HDAC1,HDAC1 KO,crispri,k562,HLA-C,26,2,0,0.0769,,
+KO_HDAC1,HDAC1 KO,crispri,k562,ICAM1,26,1,0,0.0385,-0.00177,0.04865
+KO_HDAC1,HDAC1 KO,crispri,k562,IDO1,26,0,0,0.0,0.0,0.00092
+KO_HDAC1,HDAC1 KO,crispri,k562,IRF1,26,1,0,0.0385,0.00188,0.04376
+KO_HDAC1,HDAC1 KO,crispri,k562,IYD,26,0,0,0.0,0.0,0.00023
+KO_HDAC1,HDAC1 KO,crispri,k562,LGALS9,26,0,1,-0.0385,0.0056,0.0113
+KO_HDAC1,HDAC1 KO,crispri,k562,MET,26,0,2,-0.0769,-0.00879,-0.00843
+KO_HDAC1,HDAC1 KO,crispri,k562,MKI67,26,0,7,-0.2692,0.01,-0.05441
+KO_HDAC1,HDAC1 KO,crispri,k562,MYC,26,0,2,-0.0769,-0.01061,-0.14567
+KO_HDAC1,HDAC1 KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,NLRC5,26,0,0,0.0,0.0,0.00163
+KO_HDAC1,HDAC1 KO,crispri,k562,PAX8,26,0,0,0.0,0.0,0.00157
+KO_HDAC1,HDAC1 KO,crispri,k562,PCNA,26,0,8,-0.3077,-0.02408,-0.1407
+KO_HDAC1,HDAC1 KO,crispri,k562,PDCD1LG2,26,0,0,0.0,0.0,0.0
+KO_HDAC1,HDAC1 KO,crispri,k562,PLAUR,26,1,0,0.0385,0.00081,0.02649
+KO_HDAC1,HDAC1 KO,crispri,k562,PSMB8,26,1,0,0.0385,,
+KO_HDAC1,HDAC1 KO,crispri,k562,PSMB9,26,1,1,0.0,,
+KO_HDAC1,HDAC1 KO,crispri,k562,SLC26A4,26,0,0,0.0,0.0,-0.00024
+KO_HDAC1,HDAC1 KO,crispri,k562,SLC5A5,26,2,0,0.0769,0.0,-0.00012
+KO_HDAC1,HDAC1 KO,crispri,k562,SNAI2,26,2,1,0.0385,0.00364,0.0037
+KO_HDAC1,HDAC1 KO,crispri,k562,SUZ12,26,0,3,-0.1154,-0.00157,-0.01058
+KO_HDAC1,HDAC1 KO,crispri,k562,TAP1,26,0,0,0.0,,
+KO_HDAC1,HDAC1 KO,crispri,k562,TAP2,26,0,1,-0.0385,,
+KO_HDAC1,HDAC1 KO,crispri,k562,TERT,26,1,0,0.0385,0.0,-0.00249
+KO_HDAC1,HDAC1 KO,crispri,k562,TG,26,1,0,0.0385,-0.00034,-4e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,TNFRSF12A,26,0,1,-0.0385,0.002,0.03686
+KO_HDAC1,HDAC1 KO,crispri,k562,TOP2A,26,0,4,-0.1538,-0.00413,-0.04003
+KO_HDAC1,HDAC1 KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_HDAC1,HDAC1 KO,crispri,k562,TSHR,26,1,0,0.0385,-1e-05,0.00023
+KO_HDAC1,HDAC1 KO,crispri,k562,VIM,26,1,3,-0.0769,-0.02487,0.03195
+KO_HDAC1,HDAC1 KO,crispri,k562,ZEB1,26,0,0,0.0,0.0,0.02152
+KO_MYC,MYC KO,crispri,k562,B2M,26,3,0,0.1154,,
+KO_MYC,MYC KO,crispri,k562,CBX2,26,0,0,0.0,0.0,-0.00241
+KO_MYC,MYC KO,crispri,k562,CCNA2,26,0,0,0.0,0.0,-0.06828
+KO_MYC,MYC KO,crispri,k562,CCNB1,26,0,4,-0.1538,4e-05,-0.10719
+KO_MYC,MYC KO,crispri,k562,CD274,26,0,0,0.0,0.0,3e-05
+KO_MYC,MYC KO,crispri,k562,CD276,26,0,0,0.0,0.0,0.02086
+KO_MYC,MYC KO,crispri,k562,CD44,26,8,2,0.2308,0.01812,0.0228
+KO_MYC,MYC KO,crispri,k562,CD47,26,0,0,0.0,0.0,-0.01043
+KO_MYC,MYC KO,crispri,k562,CDH1,26,0,0,0.0,0.0,4e-05
+KO_MYC,MYC KO,crispri,k562,CDK1,26,0,0,0.0,0.0,-0.0492
+KO_MYC,MYC KO,crispri,k562,CDKN1A,26,6,0,0.2308,0.02924,0.04685
+KO_MYC,MYC KO,crispri,k562,CDKN2A,26,10,1,0.3462,0.05773,0.05773
+KO_MYC,MYC KO,crispri,k562,CEACAM6,26,1,1,0.0,-0.01754,-0.01754
+KO_MYC,MYC KO,crispri,k562,DIO1,26,0,0,0.0,0.0,1e-05
+KO_MYC,MYC KO,crispri,k562,DIO2,26,0,0,0.0,0.0,8e-05
+KO_MYC,MYC KO,crispri,k562,DLL3,26,1,0,0.0385,0.00055,-0.00694
+KO_MYC,MYC KO,crispri,k562,DNMT1,26,0,4,-0.1538,0.03563,-0.05488
+KO_MYC,MYC KO,crispri,k562,DUOX1,26,0,0,0.0,0.0,0.00016
+KO_MYC,MYC KO,crispri,k562,DUOX2,26,0,0,0.0,0.0,0.00027
+KO_MYC,MYC KO,crispri,k562,E2F1,26,0,0,0.0,0.0,0.01439
+KO_MYC,MYC KO,crispri,k562,EGFR,26,2,1,0.0385,0.0015,0.00161
+KO_MYC,MYC KO,crispri,k562,EZH2,26,0,1,-0.0385,-0.00516,-0.03545
+KO_MYC,MYC KO,crispri,k562,FN1,26,11,0,0.4231,0.05139,0.05684
+KO_MYC,MYC KO,crispri,k562,FOXE1,26,0,0,0.0,0.0,2e-05
+KO_MYC,MYC KO,crispri,k562,GABPA,26,0,0,0.0,0.0,0.00281
+KO_MYC,MYC KO,crispri,k562,GPNMB,26,2,2,0.0,0.00176,0.00307
+KO_MYC,MYC KO,crispri,k562,HDAC1,26,0,0,0.0,0.0,-0.02696
+KO_MYC,MYC KO,crispri,k562,HHEX,26,0,0,0.0,0.0,-0.00407
+KO_MYC,MYC KO,crispri,k562,HLA-A,26,5,0,0.1923,,
+KO_MYC,MYC KO,crispri,k562,HLA-B,26,5,0,0.1923,,
+KO_MYC,MYC KO,crispri,k562,HLA-C,26,6,0,0.2308,,
+KO_MYC,MYC KO,crispri,k562,ICAM1,26,2,1,0.0385,-0.00244,0.04798
+KO_MYC,MYC KO,crispri,k562,IDO1,26,2,0,0.0769,-0.00205,-0.00112
+KO_MYC,MYC KO,crispri,k562,IRF1,26,0,0,0.0,0.0,0.04189
+KO_MYC,MYC KO,crispri,k562,IYD,26,0,0,0.0,0.0,0.00023
+KO_MYC,MYC KO,crispri,k562,LGALS9,26,0,0,0.0,0.0,0.00571
+KO_MYC,MYC KO,crispri,k562,MET,26,2,0,0.0769,-0.00199,-0.00163
+KO_MYC,MYC KO,crispri,k562,MKI67,26,1,0,0.0385,0.0,-0.06442
+KO_MYC,MYC KO,crispri,k562,MYC,26,0,13,-0.5,-0.07775,-0.21282
+KO_MYC,MYC KO,crispri,k562,NKX2-1,26,0,0,0.0,0.0,-1e-05
+KO_MYC,MYC KO,crispri,k562,NLRC5,26,1,0,0.0385,-0.00212,-0.00049
+KO_MYC,MYC KO,crispri,k562,PAX8,26,1,0,0.0385,-0.00018,0.00139
+KO_MYC,MYC KO,crispri,k562,PCNA,26,0,4,-0.1538,0.03035,-0.08626
+KO_MYC,MYC KO,crispri,k562,PDCD1LG2,26,7,0,0.2692,0.0062,0.0062
+KO_MYC,MYC KO,crispri,k562,PLAUR,26,8,3,0.1923,-0.01509,0.0106
+KO_MYC,MYC KO,crispri,k562,PSMB8,26,2,0,0.0769,,
+KO_MYC,MYC KO,crispri,k562,PSMB9,26,0,0,0.0,,
+KO_MYC,MYC KO,crispri,k562,SLC26A4,26,0,2,-0.0769,-0.00071,-0.00095
+KO_MYC,MYC KO,crispri,k562,SLC5A5,26,3,0,0.1154,-0.0004,-0.00052
+KO_MYC,MYC KO,crispri,k562,SNAI2,26,1,0,0.0385,-0.00072,-0.00066
+KO_MYC,MYC KO,crispri,k562,SUZ12,26,0,1,-0.0385,-0.01583,-0.02484
+KO_MYC,MYC KO,crispri,k562,TAP1,26,1,0,0.0385,,
+KO_MYC,MYC KO,crispri,k562,TAP2,26,0,0,0.0,,
+KO_MYC,MYC KO,crispri,k562,TERT,26,1,1,0.0,0.01688,0.01439
+KO_MYC,MYC KO,crispri,k562,TG,26,0,0,0.0,0.0,0.0003
+KO_MYC,MYC KO,crispri,k562,TNFRSF12A,26,8,4,0.1538,-0.01186,0.023
+KO_MYC,MYC KO,crispri,k562,TOP2A,26,0,1,-0.0385,0.00636,-0.02954
+KO_MYC,MYC KO,crispri,k562,TPO,26,0,0,0.0,0.0,2e-05
+KO_MYC,MYC KO,crispri,k562,TSHR,26,1,0,0.0385,-0.0014,-0.00116
+KO_MYC,MYC KO,crispri,k562,VIM,26,7,0,0.2692,0.00181,0.05863
+KO_MYC,MYC KO,crispri,k562,ZEB1,26,6,0,0.2308,0.00582,0.02734

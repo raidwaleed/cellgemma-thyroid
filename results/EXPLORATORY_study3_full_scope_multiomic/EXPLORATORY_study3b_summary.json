@@ -1,0 +1,1070 @@
+{
+  "n_generations": 572,
+  "all_finite_ok": true,
+  "median_cross_hospital_pearson_r_all_genes": 0.6849,
+  "median_cross_hospital_top100_sign_agreement": 0.965,
+  "palbociclib_vs_dmso_real_13atc": {
+    "HLA-A": {
+      "mean_a": 0.2002,
+      "mean_b": -0.02242,
+      "mean_diff": 0.22261,
+      "n_a_gt_b": 13,
+      "n_patients": 13,
+      "wilcoxon_p": 0.000244140625
+    },
+    "HLA-B": {
+      "mean_a": 0.23723,
+      "mean_b": -0.00241,
+      "mean_diff": 0.23964,
+      "n_a_gt_b": 12,
+      "n_patients": 13,
+      "wilcoxon_p": 0.00048828125
+    },
+    "HLA-C": {
+      "mean_a": 0.2274,
+      "mean_b": -0.0089,
+      "mean_diff": 0.2363,
+      "n_a_gt_b": 13,
+      "n_patients": 13,
+      "wilcoxon_p": 0.000244140625
+    },
+    "B2M": {
+      "mean_a": 0.2284,
+      "mean_b": 0.0011,
+      "mean_diff": 0.2273,
+      "n_a_gt_b": 11,
+      "n_patients": 13,
+      "wilcoxon_p": 0.0009765625
+    },
+    "TAP1": {
+      "mean_a": 0.01002,
+      "mean_b": 0.0,
+      "mean_diff": 0.01002,
+      "n_a_gt_b": 3,
+      "n_patients": 13,
+      "wilcoxon_p": 0.25
+    },
+    "GPNMB": {
+      "mean_a": 0.04834,
+      "mean_b": -0.01238,
+      "mean_diff": 0.06072,
+      "n_a_gt_b": 9,
+      "n_patients": 13,
+      "wilcoxon_p": 0.00390625
+    },
+    "CD274": {
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "mean_diff": 0.0,
+      "n_a_gt_b": 0,
+      "n_patients": 13,
+      "wilcoxon_p": 1.0
+    },
+    "CD47": {
+      "mean_a": 0.0,
+      "mean_b": 0.00483,
+      "mean_diff": -0.00483,
+      "n_a_gt_b": 0,
+      "n_patients": 13,
+      "wilcoxon_p": 1.0
+    },
+    "MKI67": {
+      "mean_a": -0.05002,
+      "mean_b": 0.0,
+      "mean_diff": -0.05002,
+      "n_a_gt_b": 1,
+      "n_patients": 13,
+      "wilcoxon_p": 0.00048828125
+    },
+    "TOP2A": {
+      "mean_a": -0.00944,
+      "mean_b": 0.0,
+      "mean_diff": -0.00944,
+      "n_a_gt_b": 4,
+      "n_patients": 13,
+      "wilcoxon_p": 0.8125
+    },
+    "CDK1": {
+      "mean_a": -0.01875,
+      "mean_b": 0.0,
+      "mean_diff": -0.01875,
+      "n_a_gt_b": 0,
+      "n_patients": 13,
+      "wilcoxon_p": 0.000244140625
+    },
+    "CDKN1A": {
+      "mean_a": -0.03682,
+      "mean_b": -0.00058,
+      "mean_diff": -0.03625,
+      "n_a_gt_b": 2,
+      "n_patients": 13,
+      "wilcoxon_p": 0.15625
+    }
+  },
+  "palbociclib_vs_ifng_decoupling_13atc": {
+    "HLA-A": {
+      "mean_a": 0.2002,
+      "mean_b": 0.29598,
+      "mean_diff": -0.09579,
+      "n_a_gt_b": 6,
+      "n_patients": 13,
+      "wilcoxon_p": 0.375732421875
+    },
+    "HLA-B": {
+      "mean_a": 0.23723,
+      "mean_b": 0.35914,
+      "mean_diff": -0.12192,
+      "n_a_gt_b": 5,
+      "n_patients": 13,
+      "wilcoxon_p": 0.339599609375
+    },
+    "HLA-C": {
+      "mean_a": 0.2274,
+      "mean_b": 0.34839,
+      "mean_diff": -0.12099,
+      "n_a_gt_b": 7,
+      "n_patients": 13,
+      "wilcoxon_p": 0.375732421875
+    },
+    "B2M": {
+      "mean_a": 0.2284,
+      "mean_b": 0.19714,
+      "mean_diff": 0.03126,
+      "n_a_gt_b": 5,
+      "n_patients": 13,
+      "wilcoxon_p": 0.4697265625
+    },
+    "TAP1": {
+      "mean_a": 0.01002,
+      "mean_b": 0.15935,
+      "mean_diff": -0.14934,
+      "n_a_gt_b": 2,
+      "n_patients": 13,
+      "wilcoxon_p": 0.01953125
+    },
+    "CD274": {
+      "mean_a": 0.0,
+      "mean_b": 0.0048,
+      "mean_diff": -0.0048,
+      "n_a_gt_b": 1,
+      "n_patients": 13,
+      "wilcoxon_p": 1.0
+    },
+    "IDO1": {
+      "mean_a": 0.0,
+      "mean_b": 0.41259,
+      "mean_diff": -0.41259,
+      "n_a_gt_b": 2,
+      "n_patients": 13,
+      "wilcoxon_p": 0.009765625
+    },
+    "IRF1": {
+      "mean_a": 0.00656,
+      "mean_b": 0.44694,
+      "mean_diff": -0.44038,
+      "n_a_gt_b": 0,
+      "n_patients": 13,
+      "wilcoxon_p": 0.0009765625
+    },
+    "GPNMB": {
+      "mean_a": 0.04834,
+      "mean_b": 0.00427,
+      "mean_diff": 0.04407,
+      "n_a_gt_b": 7,
+      "n_patients": 13,
+      "wilcoxon_p": 0.5771484375
+    }
+  },
+  "cdk4_cdk6_ko_vs_palbociclib_key_genes": {
+    "HLA-A": {
+      "palbociclib_res": 0.2002,
+      "cdk4_cdk6_ko_res": NaN
+    },
+    "HLA-B": {
+      "palbociclib_res": 0.23723,
+      "cdk4_cdk6_ko_res": NaN
+    },
+    "HLA-C": {
+      "palbociclib_res": 0.2274,
+      "cdk4_cdk6_ko_res": NaN
+    },
+    "B2M": {
+      "palbociclib_res": 0.2284,
+      "cdk4_cdk6_ko_res": NaN
+    },
+    "GPNMB": {
+      "palbociclib_res": 0.04834,
+      "cdk4_cdk6_ko_res": 0.0008
+    },
+    "CD274": {
+      "palbociclib_res": 0.0,
+      "cdk4_cdk6_ko_res": 0.0
+    },
+    "MKI67": {
+      "palbociclib_res": -0.05002,
+      "cdk4_cdk6_ko_res": -0.00365
+    },
+    "TOP2A": {
+      "palbociclib_res": -0.00944,
+      "cdk4_cdk6_ko_res": -0.02652
+    },
+    "CDK1": {
+      "palbociclib_res": -0.01875,
+      "cdk4_cdk6_ko_res": 0.00016
+    },
+    "CDKN1A": {
+      "palbociclib_res": -0.03682,
+      "cdk4_cdk6_ko_res": 0.13582
+    }
+  },
+  "epigenetic_rediff_drugs_vs_dmso": {
+    "DRUG_Tazemetostat": {
+      "PAX8": {
+        "mean_a": -0.0002,
+        "mean_b": -0.00016,
+        "mean_diff": -3e-05,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.875
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": -1e-05,
+        "mean_b": 0.0,
+        "mean_diff": -1e-05,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": -0.02208,
+        "mean_b": -0.0089,
+        "mean_diff": -0.01318,
+        "n_a_gt_b": 5,
+        "n_patients": 13,
+        "wilcoxon_p": 0.6953125
+      },
+      "B2M": {
+        "mean_a": 0.01971,
+        "mean_b": 0.0011,
+        "mean_diff": 0.01861,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.6875
+      },
+      "GPNMB": {
+        "mean_a": 0.01607,
+        "mean_b": -0.01238,
+        "mean_diff": 0.02845,
+        "n_a_gt_b": 6,
+        "n_patients": 13,
+        "wilcoxon_p": 0.046875
+      },
+      "CD276": {
+        "mean_a": -0.0067,
+        "mean_b": -0.00551,
+        "mean_diff": -0.00119,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "PLAUR": {
+        "mean_a": -0.01618,
+        "mean_b": 0.0,
+        "mean_diff": -0.01618,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 0.15625
+      },
+      "MKI67": {
+        "mean_a": -0.00378,
+        "mean_b": 0.0,
+        "mean_diff": -0.00378,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      }
+    },
+    "DRUG_Decitabine": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": 0.0,
+        "mean_b": -0.0089,
+        "mean_diff": 0.0089,
+        "n_a_gt_b": 7,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "B2M": {
+        "mean_a": -0.03555,
+        "mean_b": 0.0011,
+        "mean_diff": -0.03665,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.02734375
+      },
+      "GPNMB": {
+        "mean_a": 0.0,
+        "mean_b": -0.01238,
+        "mean_diff": 0.01238,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "CD276": {
+        "mean_a": 0.0,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00551,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "PLAUR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "MKI67": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "DRUG_Vorinostat": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": -0.00132,
+        "mean_b": 0.0,
+        "mean_diff": -0.00132,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.625
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": -1e-05,
+        "mean_b": -4e-05,
+        "mean_diff": 3e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": -0.02331,
+        "mean_b": -0.0089,
+        "mean_diff": -0.01441,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.193359375
+      },
+      "B2M": {
+        "mean_a": -0.05135,
+        "mean_b": 0.0011,
+        "mean_diff": -0.05245,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.109375
+      },
+      "GPNMB": {
+        "mean_a": -0.00132,
+        "mean_b": -0.01238,
+        "mean_diff": 0.01106,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "CD276": {
+        "mean_a": 0.0,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00551,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "PLAUR": {
+        "mean_a": -0.0142,
+        "mean_b": 0.0,
+        "mean_diff": -0.0142,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "MKI67": {
+        "mean_a": 0.00613,
+        "mean_b": 0.0,
+        "mean_diff": 0.00613,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.875
+      }
+    },
+    "DRUG_Dabrafenib": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": -0.00681,
+        "mean_b": -0.0089,
+        "mean_diff": 0.00209,
+        "n_a_gt_b": 7,
+        "n_patients": 13,
+        "wilcoxon_p": 0.76953125
+      },
+      "B2M": {
+        "mean_a": -0.00361,
+        "mean_b": 0.0011,
+        "mean_diff": -0.00471,
+        "n_a_gt_b": 6,
+        "n_patients": 13,
+        "wilcoxon_p": 0.431640625
+      },
+      "GPNMB": {
+        "mean_a": -0.01749,
+        "mean_b": -0.01238,
+        "mean_diff": -0.00511,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "CD276": {
+        "mean_a": 0.0,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00551,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "PLAUR": {
+        "mean_a": 0.00025,
+        "mean_b": 0.0,
+        "mean_diff": 0.00025,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.875
+      },
+      "MKI67": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "DRUG_Trametinib": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": -8e-05,
+        "mean_b": 0.0,
+        "mean_diff": -8e-05,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": 0.02832,
+        "mean_b": -0.0089,
+        "mean_diff": 0.03722,
+        "n_a_gt_b": 8,
+        "n_patients": 13,
+        "wilcoxon_p": 0.0546875
+      },
+      "B2M": {
+        "mean_a": 0.01137,
+        "mean_b": 0.0011,
+        "mean_diff": 0.01027,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "mean_a": 0.02311,
+        "mean_b": -0.01238,
+        "mean_diff": 0.03549,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.3125
+      },
+      "CD276": {
+        "mean_a": 0.00065,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00616,
+        "n_a_gt_b": 4,
+        "n_patients": 13,
+        "wilcoxon_p": 0.3125
+      },
+      "PLAUR": {
+        "mean_a": -0.07194,
+        "mean_b": 0.0,
+        "mean_diff": -0.07194,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.00048828125
+      },
+      "MKI67": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "DRUG_Selumetinib": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": 0.02868,
+        "mean_b": -0.0089,
+        "mean_diff": 0.03758,
+        "n_a_gt_b": 8,
+        "n_patients": 13,
+        "wilcoxon_p": 0.0830078125
+      },
+      "B2M": {
+        "mean_a": 0.12187,
+        "mean_b": 0.0011,
+        "mean_diff": 0.12077,
+        "n_a_gt_b": 8,
+        "n_patients": 13,
+        "wilcoxon_p": 0.009765625
+      },
+      "GPNMB": {
+        "mean_a": 0.00732,
+        "mean_b": -0.01238,
+        "mean_diff": 0.0197,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "CD276": {
+        "mean_a": -9e-05,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00542,
+        "n_a_gt_b": 5,
+        "n_patients": 13,
+        "wilcoxon_p": 0.15625
+      },
+      "PLAUR": {
+        "mean_a": -0.0854,
+        "mean_b": 0.0,
+        "mean_diff": -0.0854,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 0.00390625
+      },
+      "MKI67": {
+        "mean_a": 0.00017,
+        "mean_b": 0.0,
+        "mean_diff": 0.00017,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "COMBO_Dabrafenib_Trametinib": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.00013,
+        "mean_b": 0.0,
+        "mean_diff": 0.00013,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 0.4375
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": 0.00043,
+        "mean_b": -0.0089,
+        "mean_diff": 0.00933,
+        "n_a_gt_b": 6,
+        "n_patients": 13,
+        "wilcoxon_p": 0.275390625
+      },
+      "B2M": {
+        "mean_a": -0.02572,
+        "mean_b": 0.0011,
+        "mean_diff": -0.02682,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.375
+      },
+      "GPNMB": {
+        "mean_a": 0.0,
+        "mean_b": -0.01238,
+        "mean_diff": 0.01238,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "CD276": {
+        "mean_a": 0.0,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00551,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.25
+      },
+      "PLAUR": {
+        "mean_a": -0.01642,
+        "mean_b": 0.0,
+        "mean_diff": -0.01642,
+        "n_a_gt_b": 4,
+        "n_patients": 13,
+        "wilcoxon_p": 0.0830078125
+      },
+      "MKI67": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "COMBO_Palbociclib_Tazemetostat": {
+      "PAX8": {
+        "mean_a": 0.0,
+        "mean_b": -0.00016,
+        "mean_diff": 0.00016,
+        "n_a_gt_b": 2,
+        "n_patients": 13,
+        "wilcoxon_p": 0.5
+      },
+      "FOXE1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "NKX2-1": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "SLC5A5": {
+        "mean_a": 0.0,
+        "mean_b": -4e-05,
+        "mean_diff": 4e-05,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TG": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TPO": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "TSHR": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "mean_diff": 0.0,
+        "n_a_gt_b": 0,
+        "n_patients": 13,
+        "wilcoxon_p": 1.0
+      },
+      "HLA-C": {
+        "mean_a": 0.17052,
+        "mean_b": -0.0089,
+        "mean_diff": 0.17942,
+        "n_a_gt_b": 12,
+        "n_patients": 13,
+        "wilcoxon_p": 0.000732421875
+      },
+      "B2M": {
+        "mean_a": 0.20629,
+        "mean_b": 0.0011,
+        "mean_diff": 0.20519,
+        "n_a_gt_b": 10,
+        "n_patients": 13,
+        "wilcoxon_p": 0.0029296875
+      },
+      "GPNMB": {
+        "mean_a": 0.01552,
+        "mean_b": -0.01238,
+        "mean_diff": 0.0279,
+        "n_a_gt_b": 4,
+        "n_patients": 13,
+        "wilcoxon_p": 0.125
+      },
+      "CD276": {
+        "mean_a": -0.00059,
+        "mean_b": -0.00551,
+        "mean_diff": 0.00491,
+        "n_a_gt_b": 3,
+        "n_patients": 13,
+        "wilcoxon_p": 0.3125
+      },
+      "PLAUR": {
+        "mean_a": -0.0338,
+        "mean_b": 0.0,
+        "mean_diff": -0.0338,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 0.01171875
+      },
+      "MKI67": {
+        "mean_a": -0.01096,
+        "mean_b": 0.0,
+        "mean_diff": -0.01096,
+        "n_a_gt_b": 1,
+        "n_patients": 13,
+        "wilcoxon_p": 0.15625
+      }
+    }
+  }
+}

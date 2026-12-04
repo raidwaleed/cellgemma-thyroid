@@ -1,0 +1,415 @@
+{
+  "study": "EXPLORATORY_study3b_real_patient_cellgemma",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "n_patients": 13,
+  "n_gse193581_atc": 8,
+  "n_mdanderson_ext_atc": 5,
+  "n_conditions": 22,
+  "n_reps": 2,
+  "total_generations": 572,
+  "base_seed": 20261207,
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_k": 64,
+    "top_p": 0.95,
+    "max_new_tokens": 1024
+  },
+  "patients": [
+    {
+      "patient_id": "ATC08",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 235,
+      "total_raw_umi": 300824,
+      "n_expressed_genes_raw": 12800
+    },
+    {
+      "patient_id": "ATC09",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 933,
+      "total_raw_umi": 14274578,
+      "n_expressed_genes_raw": 21403
+    },
+    {
+      "patient_id": "ATC10",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 70,
+      "total_raw_umi": 1041636,
+      "n_expressed_genes_raw": 14855
+    },
+    {
+      "patient_id": "ATC11",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 200,
+      "total_raw_umi": 3775877,
+      "n_expressed_genes_raw": 16852
+    },
+    {
+      "patient_id": "ATC12",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 1395,
+      "total_raw_umi": 24754936,
+      "n_expressed_genes_raw": 19464
+    },
+    {
+      "patient_id": "ATC13",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 3824,
+      "total_raw_umi": 52515889,
+      "n_expressed_genes_raw": 23814
+    },
+    {
+      "patient_id": "ATC14",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 23,
+      "total_raw_umi": 94326,
+      "n_expressed_genes_raw": 9427
+    },
+    {
+      "patient_id": "ATC15",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 56,
+      "total_raw_umi": 156469,
+      "n_expressed_genes_raw": 11631
+    },
+    {
+      "patient_id": "Ext_ATC1",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 1072,
+      "total_raw_umi": 23338829,
+      "n_expressed_genes_raw": 22507
+    },
+    {
+      "patient_id": "Ext_ATC2",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 123,
+      "total_raw_umi": 3104383,
+      "n_expressed_genes_raw": 16902
+    },
+    {
+      "patient_id": "Ext_ATC3",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 400,
+      "total_raw_umi": 12132603,
+      "n_expressed_genes_raw": 18386
+    },
+    {
+      "patient_id": "Ext_ATC4",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 1384,
+      "total_raw_umi": 28850762,
+      "n_expressed_genes_raw": 19783
+    },
+    {
+      "patient_id": "Ext_ATC5",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 2266,
+      "total_raw_umi": 55730373,
+      "n_expressed_genes_raw": 23172
+    }
+  ],
+  "decoders": {
+    "tahoe": {
+      "n_genes": 19720,
+      "target_depth": 1543.0,
+      "median_nonzero_genes": 14209,
+      "mean_source_vs_meanglobal_jaccard": 0.9448
+    },
+    "k562": {
+      "n_genes": 18238,
+      "target_depth": 12142.0,
+      "median_nonzero_genes": 13354,
+      "mean_source_vs_meanglobal_jaccard": 0.9348
+    },
+    "norman": {
+      "n_genes": 18149,
+      "target_depth": 12441.0,
+      "median_nonzero_genes": 13370,
+      "mean_source_vs_meanglobal_jaccard": 0.9476
+    },
+    "parse": {
+      "n_genes": 18330,
+      "target_depth": 52998.0,
+      "median_nonzero_genes": 14087,
+      "mean_source_vs_meanglobal_jaccard": 0.969
+    }
+  },
+  "conditions": [
+    {
+      "cond_id": "DRUG_Palbociclib",
+      "label": "Palbociclib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "CDK4/6i \u2014 MHC-I + GPNMB priming without PD-L1/CD47",
+      "pubchem_cids": [
+        5330286
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Tazemetostat",
+      "label": "Tazemetostat",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "EZH2/PRC2i \u2014 Study #3A PAX8/FOXE1 H3K27me3 lock + PMC12834004",
+      "pubchem_cids": [
+        66558664
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Decitabine",
+      "label": "Decitabine",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "DNMT1i \u2014 Study #3A 3.5x PAX8 WGBS methylation lock + NCT00085293",
+      "pubchem_cids": [
+        451668
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Vorinostat",
+      "label": "Vorinostat",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "HDACi \u2014 Study #3A -4.0 log2 PAX8 & -1.47 FOXE1 H3K27ac collapse",
+      "pubchem_cids": [
+        5311
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Dabrafenib",
+      "label": "Dabrafenib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "BRAF V600Ei \u2014 FDA ATC standard of care",
+      "pubchem_cids": [
+        44462760
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Trametinib",
+      "label": "Trametinib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "MEK1/2i \u2014 FDA ATC standard of care",
+      "pubchem_cids": [
+        11707110
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_Selumetinib",
+      "label": "Selumetinib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "MEK1/2i \u2014 Study #2B #1 TAP1 & clinical RAI redifferentiation",
+      "pubchem_cids": [
+        10127622
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "DRUG_DMSO",
+      "label": "DMSO",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "Vehicle negative control",
+      "pubchem_cids": [
+        679
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "COMBO_Dabrafenib_Trametinib",
+      "label": "Dabrafenib+Trametinib",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "FDA-approved BRAF+MEK ATC standard combo",
+      "pubchem_cids": [
+        44462760,
+        11707110
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Tazemetostat",
+      "label": "Palbociclib+Tazemetostat",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "Novel MHC-I priming + EZH2 redifferentiation combo",
+      "pubchem_cids": [
+        5330286,
+        66558664
+      ],
+      "batch_group": "short"
+    },
+    {
+      "cond_id": "KO_EZH2",
+      "label": "EZH2 KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "PRC2 methyltransferase \u2014 Study #3A PAX8 lock & PLAUR/CD44 Polycomb eviction",
+      "target_genes": [
+        "EZH2"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "KO_CBX2",
+      "label": "CBX2 KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "PRC1 chromobox \u2014 Study #3A #1 unbiased gained repressor at PAX8 & FOXE1",
+      "target_genes": [
+        "CBX2"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "KO_DNMT1",
+      "label": "DNMT1 KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "DNA methyltransferase \u2014 Study #3A 3.5x PAX8 WGBS lock",
+      "target_genes": [
+        "DNMT1"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "KO_HDAC1",
+      "label": "HDAC1 KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "Histone deacetylase \u2014 Study #3A H3K27ac loss at PAX8/FOXE1/B2M",
+      "target_genes": [
+        "HDAC1"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "KO_CDK4_CDK6",
+      "label": "CDK4+CDK6 KO",
+      "modality": "crispri_combo",
+      "decoder": "k562",
+      "is_combo": true,
+      "rationale": "2-gene CRISPRi genetic phenocopy check for Palbociclib",
+      "target_genes": [
+        "CDK4",
+        "CDK6"
+      ],
+      "batch_group": "long"
+    },
+    {
+      "cond_id": "KO_GABPA",
+      "label": "GABPA KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "Study #3A #1 unbiased TERT C228T recruited TF across all 13 ATCs",
+      "target_genes": [
+        "GABPA"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "KO_MYC",
+      "label": "MYC KO",
+      "modality": "crispri",
+      "decoder": "k562",
+      "is_combo": false,
+      "rationale": "Study #3A top co-amplified TF at TERT C228T (rho=+0.896)",
+      "target_genes": [
+        "MYC"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "ACT_PAX8",
+      "label": "PAX8 Act",
+      "modality": "crispra",
+      "decoder": "norman",
+      "is_combo": false,
+      "rationale": "Master thyroid TF #1 \u2014 tests lineage redifferentiation of SLC5A5/TG/TPO/TSHR",
+      "target_genes": [
+        "PAX8"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "ACT_PAX8_FOXE1",
+      "label": "PAX8+FOXE1 Act",
+      "modality": "crispra_combo",
+      "decoder": "norman",
+      "is_combo": true,
+      "rationale": "2-gene combinatorial master thyroid TF activation",
+      "target_genes": [
+        "PAX8",
+        "FOXE1"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "ACT_NKX2_1",
+      "label": "NKX2-1 Act",
+      "modality": "crispra",
+      "decoder": "norman",
+      "is_combo": false,
+      "rationale": "Master thyroid TF #3 \u2014 tests independent lineage restoration",
+      "target_genes": [
+        "NKX2-1"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "CYTO_IFNG",
+      "label": "IFN-gamma",
+      "modality": "cytokine",
+      "decoder": "parse",
+      "is_combo": false,
+      "rationale": "Positive control for MHC-I + PD-L1 (CD274) vs Palbociclib decoupling",
+      "target_genes": [
+        "IFNG"
+      ],
+      "batch_group": "medium"
+    },
+    {
+      "cond_id": "CYTO_TNF",
+      "label": "TNF-alpha",
+      "modality": "cytokine",
+      "decoder": "parse",
+      "is_combo": false,
+      "rationale": "Inflammatory TME cytokine control",
+      "target_genes": [
+        "TNF"
+      ],
+      "batch_group": "medium"
+    }
+  ],
+  "artifacts": {
+    "prompts_jsonl_sha256": "5609670f6f1a707e9f494a1006ce89fd240f667e7a8d6a6163b080e7183c4832",
+    "worker_py_sha256": "5c2cf77a8d3b4dc31c0854b86c85f01fdfe67dfabb357a97786047c08c27546f",
+    "bundle_tgz_sha256": "94f591cf92e609e4b1e808e254723696ea1fa0ab7f380e2ac7de0cccbd1aa8cf",
+    "bundle_tgz_bytes": 2638152,
+    "baselines_npz_sha256": "f85f82ff23762e7ebc5e1f1f6f7416084b695cb757bb6a7e5e083c29152159ef"
+  }
+}

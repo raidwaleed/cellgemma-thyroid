@@ -1,0 +1,53 @@
+{
+  "run_id": "study3b_real_patient_cellgemma_runpod",
+  "label": "EXPLORATORY Study #3B (4-Modality Real-Human-ATC-Patient CellGemma)",
+  "approved": "Raidh Shaaz Waleed, 4 Dec 2026: explicit approval up to $1.50 on Runpod ('alll')",
+  "grid": "13 primary human ATC patients (8 GSE193581 + 5 External MD Anderson GSE148673, raw single-cell UMI pseudobulks at exact Table M.4 library depths, ZERO bulk shift) x 22 full-scope perturbations (8 single drugs + 2 drug combos + 6 single CRISPRi + 1 dual CRISPRi + 2 single CRISPRa + 1 dual CRISPRa + 2 cytokines) x 2 stochastic replicates = 572 generations",
+  "settings": {
+    "model": "google/cellgemma-e4b",
+    "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_k": 64,
+    "top_p": 0.95,
+    "max_new_tokens": 1024,
+    "base_seed": 20261207,
+    "dtype": "bf16 native",
+    "batch_sizes": {
+      "short": 48,
+      "medium": 32,
+      "long": 24
+    },
+    "libs": "transformers 5.25.0; torch 2.8.0+cu128"
+  },
+  "pod": {
+    "pod_id": "[redacted]",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "cloud": "SECURE",
+    "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+    "min_cuda_version": "12.8",
+    "container_disk_gb": 50,
+    "usd_per_h": 2.19,
+    "created_utc": "2026-12-04T19:03:18+00:00",
+    "terminated_utc": "2026-12-04T19:30:31+00:00",
+    "wall_total_s": 1637.2,
+    "load_s": 66.9,
+    "gen_wall_s": 1513.6,
+    "n_gpu_calls": 17,
+    "all_finite_ok": true,
+    "peak_mem_gb_range": [
+      17.34,
+      50.39
+    ]
+  },
+  "pod_vs_local_sha256_match": true,
+  "csv_sha256": "c6d3f3b038424251e0cfe2a44e377ff3f95bc7d0d859df10990ccba542a232f7",
+  "rows_written": 572,
+  "rows_expected": 572,
+  "list_pods_after": "empty",
+  "cost": {
+    "approved_cap_usd": 1.5,
+    "est_gpu_cost_from_wall_usd": 0.996,
+    "note": "Initial launch attempt stayed initializing/awaiting_container for 189.9s (not running; deleted cleanly) and a 85s $0.06/hr CPU smoke test cost ~$0.0014; actual GPU run cost estimated from exact A100 pod wall time at $2.19/hr."
+  }
+}
