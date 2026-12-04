@@ -1,0 +1,105 @@
+{
+  "status": "EXPLORATORY_GATE0_ONLY",
+  "alphagenome_version": "2.1.0",
+  "elapsed_seconds": 207.5,
+  "plate3_shards_used": [
+    3250,
+    3251,
+    3252,
+    3253,
+    3254,
+    3255,
+    3256,
+    3257,
+    3258,
+    3259
+  ],
+  "plate3_samples_verified": [
+    {
+      "sample": "smp_1698",
+      "plate": "plate3",
+      "drug": "palbociclib",
+      "drugname_drugconc": "[('palbociclib', 5.0, 'uM')]"
+    },
+    {
+      "sample": "smp_1717",
+      "plate": "plate3",
+      "drug": "Dabrafenib",
+      "drugname_drugconc": "[('Dabrafenib', 5.0, 'uM')]"
+    },
+    {
+      "sample": "smp_1721",
+      "plate": "plate3",
+      "drug": "Trametinib",
+      "drugname_drugconc": "[('Trametinib', 5.0, 'uM')]"
+    },
+    {
+      "sample": "smp_1781",
+      "plate": "plate3",
+      "drug": "DMSO_TF",
+      "drugname_drugconc": "[('DMSO_TF', 0.0, 'uM')]"
+    },
+    {
+      "sample": "smp_1782",
+      "plate": "plate3",
+      "drug": "DMSO_TF",
+      "drugname_drugconc": "[('DMSO_TF', 0.0, 'uM')]"
+    }
+  ],
+  "gate0_1": {
+    "n_total_ag2_conditions": 2799,
+    "n_ag2_cell_lines": 265,
+    "n_thyroid_conditions": 9,
+    "study1_thyroid_lines_in_ag2": [],
+    "n_variant_score_rows": 2069,
+    "n_summary_rows": 242
+  },
+  "gate0_2": {
+    "n_conditions_encoded": 21,
+    "embedding_dim": 256,
+    "pca_var_explained_top3": [
+      0.15791042149066925,
+      0.11149631440639496,
+      0.05799153074622154
+    ],
+    "well_noise_centroid_euc": {
+      "LOX-IMVI": 0.03960837423801422,
+      "A549": 0.04042701795697212,
+      "HT-29": 0.04384308308362961
+    }
+  },
+  "gate0_3": {
+    "n_tert_conditions": 14,
+    "n_loci_predictions": 48,
+    "drug_pred_vs_measured_correlations": {
+      "ag2_sc_expr_denoised": {
+        "n_points": 24,
+        "pearson_r": 0.6800550049624904,
+        "pearson_p": 0.000256181953681387,
+        "spearman_rho": 0.7730434782608695,
+        "spearman_p": 9.492623353144859e-06
+      },
+      "ag2_rna_seq_body": {
+        "n_points": 24,
+        "pearson_r": 0.6804397186440846,
+        "pearson_p": 0.0002533294212162842,
+        "spearman_rho": 0.7539130434782607,
+        "spearman_p": 2.097354763559075e-05
+      },
+      "ag2_sc_atac_prom_mean": {
+        "n_points": 24,
+        "pearson_r": 0.4945631901938689,
+        "pearson_p": 0.014020087554001878,
+        "spearman_rho": 0.5965217391304348,
+        "spearman_p": 0.002092699070468266
+      },
+      "ag2_atac_prom_mean": {
+        "n_points": 24,
+        "pearson_r": 0.47640744341655117,
+        "pearson_p": 0.01859732116832796,
+        "spearman_rho": 0.5391304347826086,
+        "spearman_p": 0.006556996918616318
+      }
+    }
+  }
+}
