@@ -47,8 +47,20 @@
   }
  },
  "arm_D": {
-  "status": "PENDING_G1",
-  "reason": "DepMap 26Q3 A549 file not present yet"
+  "status": "BUILT",
+  "depmap_file": "data/depmap_26q3/A549_26Q3.csv",
+  "depmap_file_sha256": "9aefc211fdae2c0385c86e2d7f9ed90e73ac5c2e84462364f6926a9177683af9",
+  "full_26q3_sha256_verified": true,
+  "recorded_full_26q3_sha256": "252d1fedc7014953b19ffe5d68151b4df973c8078b12c9e5ccd97e292548d177",
+  "stats": {
+   "n_source": 1000,
+   "n_meanglobal": 1000,
+   "jaccard_source_vs_meanglobal": 0.9342359767891683,
+   "n_rank_identical_prefix": 9,
+   "max_ctrl": 4.172746882753069,
+   "sum_expm1_ctrl": 1543.0,
+   "n_nonzero": 15838
+  }
  },
  "prompt_check": {
   "frozen_run_cellgemma_verified": true,
@@ -65,12 +77,19 @@
     "prompt_tokens_min": 4119,
     "prompt_tokens_median": 4140,
     "prompt_tokens_max": 4214
+   },
+   "D": {
+    "n_prompts_checked": 24,
+    "prompt_tokens_min": 4119,
+    "prompt_tokens_median": 4140,
+    "prompt_tokens_max": 4214
    }
   }
  },
  "output_sha256": {
   "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
   "arm_T_profiles.json": "91b7720b6070416de335ebc13fa324b84d700c29a881c1401f11b2fb9f418ff4",
-  "arm_M_profile.json": "eae5c943c2371577481d6807a8ce82e80c8f9bf73ebc0d1bec7a66449b67b50a"
+  "arm_M_profile.json": "eae5c943c2371577481d6807a8ce82e80c8f9bf73ebc0d1bec7a66449b67b50a",
+  "arm_D_profile.json": "c824d6e8920bfb6d02c343b12f1dd97f18e3d27bc380cf4c799f97523f86794e"
  }
 }
