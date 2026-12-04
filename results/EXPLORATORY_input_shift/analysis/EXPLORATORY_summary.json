@@ -1,0 +1,221 @@
+{
+ "label": "EXPLORATORY (PRE-REGISTRATION III: notes/PREREG_INPUT_SHIFT.md)",
+ "completeness": {
+  "expected_generations": 720,
+  "raw_rows": 720,
+  "unique_present_in_grid": 720,
+  "n_duplicate_keys": 0,
+  "n_missing": 0,
+  "n_extra": 0,
+  "complete": true,
+  "missing_sample": [],
+  "extra_sample": []
+ },
+ "n_drugs_total": 24,
+ "drugs_dropped_from_M3": [],
+ "n_drugs_M3_eligible": 24,
+ "measured_random_M1_base_rate_mean": 0.5,
+ "m2_sign_convention": "Spearman(-output_position, |log2FC|); +1 = strongest measured genes emitted earliest",
+ "arm_summaries": {
+  "T": {
+   "n_generations": 240,
+   "n_scorable": 240,
+   "frac_scorable": 1.0,
+   "frac_truncated": 0.6625,
+   "mean_n_up": 249.11666666666667,
+   "mean_n_down": 211.69583333333333,
+   "mean_within_jaccard": 0.46713181298575734,
+   "M1_mean": 0.9323773015385693,
+   "M1_sd": 0.10225926072901086,
+   "M1_median": 0.975,
+   "M1_n_drugs": 24,
+   "M2_mean": -0.015968336245382634,
+   "M2_sd": 0.1259924536354991,
+   "M2_median": -0.03976060282874777,
+   "M2_n_drugs": 24,
+   "M3_mean": 0.055104336756567916,
+   "M3_sd": 0.03764110892290535,
+   "M3_median": 0.04789889357096694,
+   "M3_n_drugs": 24
+  },
+  "M": {
+   "n_generations": 240,
+   "n_scorable": 240,
+   "frac_scorable": 1.0,
+   "frac_truncated": 0.7,
+   "mean_n_up": 242.2375,
+   "mean_n_down": 215.76666666666668,
+   "mean_within_jaccard": 0.6464704500357461,
+   "M1_mean": 0.9355859422608628,
+   "M1_sd": 0.09760043910843981,
+   "M1_median": 0.9777499999999999,
+   "M1_n_drugs": 24,
+   "M2_mean": -0.0002748636296644828,
+   "M2_sd": 0.14537975585029192,
+   "M2_median": -0.022842572786209582,
+   "M2_n_drugs": 24,
+   "M3_mean": 0.052868219452232156,
+   "M3_sd": 0.03809190853541131,
+   "M3_median": 0.03999880329841428,
+   "M3_n_drugs": 24
+  },
+  "D": {
+   "n_generations": 240,
+   "n_scorable": 240,
+   "frac_scorable": 1.0,
+   "frac_truncated": 0.9708333333333333,
+   "mean_n_up": 234.85416666666666,
+   "mean_n_down": 219.04583333333332,
+   "mean_within_jaccard": 0.5141981172909335,
+   "M1_mean": 0.9161212089792429,
+   "M1_sd": 0.10773292464428844,
+   "M1_median": 0.9619703504635575,
+   "M1_n_drugs": 24,
+   "M2_mean": -0.07984482612575221,
+   "M2_sd": 0.12365501569803611,
+   "M2_median": -0.051510098646850036,
+   "M2_n_drugs": 24,
+   "M3_mean": 0.062472137643110305,
+   "M3_sd": 0.032237557951080055,
+   "M3_median": 0.06307712368795981,
+   "M3_n_drugs": 24
+  },
+  "G_baseline": {
+   "M1_mean": 0.6924999999999999,
+   "M1_sd": 0.13311485723761754,
+   "M1_median": 0.7025,
+   "M1_n_drugs": 24,
+   "M2_mean": 0.1271151726171,
+   "M2_sd": 0.13243157879449685,
+   "M2_median": 0.17176558079627088,
+   "M2_n_drugs": 24,
+   "M3_mean": 0.019133760906188877,
+   "M3_sd": 0.01767601677363798,
+   "M3_median": 0.012664718248474593,
+   "M3_n_drugs": 24
+  }
+ },
+ "tests_M1_primary": {
+  "V_T_minus_G": {
+   "n_drugs": 24,
+   "delta": 0.23987730153856932,
+   "sd": 0.1643915254906068,
+   "median": 0.22522115384615388,
+   "p_one_sided": 9.999000099990002e-05,
+   "n_pos": 22,
+   "n_neg": 2,
+   "n_zero": 0,
+   "seed": 20261207,
+   "n_perm": 10000,
+   "passes": true
+  },
+  "C1_M_minus_D": {
+   "n_drugs": 24,
+   "delta": 0.019464733281619722,
+   "sd": 0.0442385233030134,
+   "median": 0.007045454545454521,
+   "p_one_sided": 0.019698030196980302,
+   "n_pos": 17,
+   "n_neg": 5,
+   "n_zero": 2,
+   "seed": 20261208,
+   "n_perm": 10000,
+   "p_holm": 0.039396060393960604,
+   "supported": true,
+   "negligible_practical_size": true
+  },
+  "C2_T_minus_M": {
+   "n_drugs": 24,
+   "delta": -0.003208640722293335,
+   "sd": 0.012041388826165967,
+   "median": -0.0007500000000000284,
+   "p_one_sided": 0.8856114388561144,
+   "n_pos": 5,
+   "n_neg": 13,
+   "n_zero": 6,
+   "seed": 20261209,
+   "n_perm": 10000,
+   "p_holm": 0.8856114388561144,
+   "supported": false,
+   "negligible_practical_size": true
+  },
+  "practical_min_delta": 0.02
+ },
+ "section6_verdict": {
+  "section6_row": 2,
+  "code": "BULK_INPUT_DEGRADES",
+  "interpretation": "The bulk input degrades gene predictions in A549. Threat 1 becomes a likely contributor to the thyroid null and the paper must say so prominently.",
+  "c1_negligible_size": true,
+  "c2_negligible_size": true,
+  "notes": [
+   "C1 is statistically supported but |Delta_1| = 0.0195 < 0.02 (negligible per \u00a75)."
+  ]
+ },
+ "descriptive_contrasts_no_tests": {
+  "M2": {
+   "V_T_minus_G": {
+    "n_drugs": 24,
+    "delta": -0.14308350886248267,
+    "sd": 0.1730719078743619,
+    "median": -0.1839598659592624,
+    "n_pos": 4,
+    "n_neg": 20
+   },
+   "C1_M_minus_D": {
+    "n_drugs": 24,
+    "delta": 0.07956996249608772,
+    "sd": 0.1805621981213745,
+    "median": 0.07002239549744091,
+    "n_pos": 16,
+    "n_neg": 8
+   },
+   "C2_T_minus_M": {
+    "n_drugs": 24,
+    "delta": -0.015693472615718157,
+    "sd": 0.0527942275485129,
+    "median": -0.016399828912252983,
+    "n_pos": 8,
+    "n_neg": 16
+   }
+  },
+  "M3": {
+   "V_T_minus_G": {
+    "n_drugs": 24,
+    "delta": 0.03597057585037905,
+    "sd": 0.03342159638504652,
+    "median": 0.027948836161302757,
+    "n_pos": 23,
+    "n_neg": 1
+   },
+   "C1_M_minus_D": {
+    "n_drugs": 24,
+    "delta": -0.009603918190878148,
+    "sd": 0.029854008731089402,
+    "median": -0.0067079136692901106,
+    "n_pos": 11,
+    "n_neg": 13
+   },
+   "C2_T_minus_M": {
+    "n_drugs": 24,
+    "delta": 0.0022361173043357655,
+    "sd": 0.005700420205586533,
+    "median": 0.0006015507001693697,
+    "n_pos": 13,
+    "n_neg": 11
+   }
+  }
+ },
+ "input_sha256": {
+  "scripts/score_cellgemma_outputs.py": "3a7e336b01b367093061619f73de00504c3e8db248b717d20c780ca579cc9b05",
+  "data/cellgemma_assets/controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+  "data/cellgemma_assets/tahoe/mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+  "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02",
+  "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+  "raw_outputs": "da689069079565696ed2142c53c7dcf8e835d3c3c0686640982f4b1408413ab0",
+  "measured_truth": "513a55f00829713128ea65314fd908d0c4637469539d613a29ea67706b5ea1f5"
+ },
+ "output_sha256": {
+  "EXPLORATORY_per_generation_metrics.csv": "901ec42dee4151c37246be892c0059b96beb8608cc515a9eb654495c80b2ec6f",
+  "EXPLORATORY_per_drug_metrics.csv": "6e75ebcb101519afec71f5929a373b9e62ce3ff33cb6674a6fc553b2338aa041"
+ }
+}

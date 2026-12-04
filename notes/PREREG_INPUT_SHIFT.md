@@ -150,3 +150,18 @@ limitations of any write-up. The design, metrics and tests above are unchanged.
 - **Arm D built and verified** via `scripts/EXPLORATORY_input_shift_build_inputs.py` (exact `scripts/step2d_build_model_inputs.py` pipeline): `results/EXPLORATORY_input_shift/inputs/arm_D_profile.json` (SHA-256 `c824d6e8920bfb6d02c343b12f1dd97f18e3d27bc380cf4c799f97523f86794e`), manifest updated (`results/EXPLORATORY_input_shift/inputs/inputs_manifest.json`). All 288 unique prompts across Arms T (240), M (24), and D (24) pass frozen `build_prompt`/`wrap_turn` and pinned tokenizer checks (4,119–4,214 tokens, token 0 == `<bos>` id 2). Unit tests (`tests/test_EXPLORATORY_input_shift.py`): 8/8 passed.
 - **Input-only descriptive note (no model outputs exist yet):** Top-1,000 `Source:` gene Jaccard overlap is 0.583 (mean) for T vs M, 0.144 (252/1,000 shared) for M vs D, and 0.119 (mean) for T vs D.
 - **Budget status:** The $3 GPU cap is still **not yet confirmed** by Raidh. Nothing has been rented and no model output exists yet. All three gates (G1, G2, G3) now pass.
+
+## Appended 4 Dec 2026 (~20:22 WITA): COMPLETED — Result (EXPLORATORY), text above unchanged
+- **Budget approval & run:** Raidh explicitly approved up to $3 on Runpod (4 Dec 2026, ~19:52 WITA). All 720 generations ran on 1 × `NVIDIA A100-SXM4-80GB` Secure Cloud (`$2.19/hr`, CUDA ≥ 12.8, native bf16, `transformers 5.25.0`, `torch 2.8.0+cu128`, `11:55:52Z–12:19:18Z`, `1,410.6 s` pod wall, estimated cost **~$0.86** GPU + ~$0.003 disk). Pod deleted immediately after verifying byte-for-byte CSV SHA-256 (`da689069079565696ed2142c53c7dcf8e835d3c3c0686640982f4b1408413ab0`); `runpodctl pod list` confirmed empty (`[]`). Record: `results/EXPLORATORY_input_shift/run_state.json`.
+- **Completeness:** 720/720 present (`0` missing, `0` duplicate, `0` extra), 720/720 (100%) scorable, 720/720 `finite_ok = 1`, 24/24 drugs eligible for M1, M2, and M3. Truncation at 1,024 tokens: Arm T `66.25%`, Arm M `70.00%`, Arm D `97.08%`.
+- **Primary M1 (directional agreement, 24 drugs):**
+  - Baseline G (`mean_delta_global`): `0.6925` (SD `0.1331`, median `0.7025`; random base rate `0.5000`).
+  - Arm T: `0.9324` (SD `0.1023`, median `0.9750`).
+  - Arm M: `0.9356` (SD `0.0976`, median `0.9777`).
+  - Arm D (DepMap bulk): `0.9161` (SD `0.1077`, median `0.9620`).
+- **Pre-registered tests (§5, 10,000 sign-flip permutations):**
+  - **V (`T − G`, seed 20261207):** Δ = `+0.2399` (SD `0.1644`, median `+0.2252`, 22/24 positive), one-sided p = `0.0001` → **PASS**.
+  - **C1 (`M − D`, seed 20261208):** Δ₁ = `+0.0195` (SD `0.0442`, median `+0.0070`, 17/24 positive, 5 negative, 2 zero), raw p = `0.0197`, **Holm p = `0.0394`** → **statistically supported**, **but below the declared 0.02 negligible-size threshold** (`|Δ₁| = 0.01946 < 0.02`).
+  - **C2 (`T − M`, seed 20261209):** Δ₂ = `−0.0032` (SD `0.0120`, median `−0.0008`, 5/24 positive, 13 negative, 6 zero), raw p = `0.8856`, **Holm p = `0.8856`** → **not supported**.
+- **Descriptive secondaries (no tests):** M2 mean `T = −0.0160`, `M = −0.0003`, `D = −0.0798`, `G = +0.1271` (`C1 M − D = +0.0796`). M3 mean `T = 0.0551`, `M = 0.0529`, `D = 0.0625`, `G = 0.0191` (`C1 M − D = −0.0096`; Arm D slightly higher than M and T).
+- **§6 Interpretation:** Literally **Row 2** (`V` passes, `C1` statistically supported, `C2` not supported) **qualified directly by §5's negligible-size rule** (`Δ₁ = +0.0195 < 0.02`, median `+0.0070`; Arm D still retains `91.6%` M1, `+22.4` pp over Baseline G, and `0.0625` M3). Full report: `results/EXPLORATORY_input_shift/ANALYSIS.md`. Limits: single Tahoe-seen lung line (A549) and Tahoe-100M well-dependence (alphaXiv `2611.01604`). No frozen files changed (`FROZEN_SHA256SUMS.txt` 10/10 OK).
