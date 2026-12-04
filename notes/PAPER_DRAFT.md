@@ -1,14 +1,36 @@
 # PAPER DRAFT (private; not for release, posting or submission without Raidh's explicit approval)
 
-Drafted 3 Dec 2026 (WITA, UTC+8) by an AI assistant (Claude Code) for Raidh Shaaz Waleed.
-Structure follows `notes/PAPER_OUTLINE.md`. **Sections 3 (Methods) and 4 (Results) are drafted here as prose; sections 1, 2,
-5 and 6 are still outline-only in that file.** Every number below is copied from a committed file, named in the margin
-comments at the end of each subsection. No value in this draft was written from memory, and nothing has been rounded in a
-direction that favours any conclusion.
+**Working title:** *Why accurate 24-hour transcriptional predictions do not predict 72-hour drug killing: a pre-registered external audit of CellGemma in 13 thyroid cancer cell lines and a 45-line Tahoe-100M × GDSC2 ceiling analysis*
 
-Two things must survive every edit of this draft:
-1. The 142-drug run was decided **after** the 46-drug (tier A) null was known. Said plainly in 3.6 and 4.1.
-2. The paper makes **no** treatment, clinical or patient claim. Said plainly in section 8 of the outline, and in 3.1 and 5.
+Drafted 3 Dec 2026 (initial §3–§4 by Claude Code) and completed 4 Dec 2026 (WITA, UTC+8) by Antigravity (Gemini) for Raidh Shaaz Waleed. Structure extends `notes/PAPER_OUTLINE.md`. **Every number below is copied directly from a committed file named in the source note at the end of each subsection.** No value was written from memory, no frozen file was altered (`FROZEN_SHA256SUMS.txt` 10/10 OK), and every analysis beyond the single pre-registered primary test is explicitly labelled **EXPLORATORY**.
+
+Two non-negotiable rules govern this draft and must survive every future edit:
+1. The extension from 46 (tier A) to 142 GDSC2 drugs was decided **after** the tier-A null was known (stated plainly in §1, §3.6, and §4.1).
+2. The paper makes **no** treatment, clinical, diagnostic, or patient claim (stated plainly in §1, §2, §3.1, §5, and §8).
+
+---
+
+## 1. Abstract
+
+Perturbation-response foundation models ("virtual cells") are increasingly proposed as a route to in-silico cancer drug screening, under the implicit assumption that predicting a cell line's ~24 h transcriptional response to a drug carries usable signal about 72 h drug sensitivity. Here we report a pre-registered, blinded external evaluation of Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, 7.73 B parameters, native bf16) across **13 thyroid cancer cell lines** (unseen in CellGemma's Tahoe-100M single-cell training corpus) and **142 GDSC2 drugs** (`5 µM`, `R = 3` replicates, `5,694` drug generations), scored with a pre-registered, frozen transcriptional death-minus-proliferation score (**S1**) against measured 72 h GDSC2 AUC alongside a mandatory non-thyroid drug-potency baseline (**B1**).
+
+The pre-registered primary test is cleanly null: across all 142 GDSC2 drugs (extended from an initial 46-drug tier-A null `T = +0.032, p = 0.645` under identical frozen inputs, scorer, and tests), mean per-line Spearman correlation between S1 and GDSC2 AUC is **`T = −0.013`** (one-sided drug-label permutation **`p = 0.399`**, `8/13` lines negative; pre-registered success rule not met). By contrast, the zero-model potency baseline **B1** achieves mean **`ρ = +0.79`** (`13/13` lines), and partial correlation of S1 given B1 is **`+0.018`**. Within-drug line-centred correlation (`median ρ = +0.014`, Holm `p = 1.0`), proliferation-set substitution (`S1_alt`, `+0.008`), list length (`S_len`, `+0.137`), and separate death (`CD = −0.046`, Holm `p = 0.353`, `partial | B1 = +0.005`) or proliferation (`P = +0.026`) components are all null.
+
+To localize *why* this chain fails, we conducted a sequence of **exploratory** mechanistic and benchmark audits. First, a separately pre-registered input-shift experiment on Tahoe-seen lung line A549 (24 drugs, `720/720` scorable generations) shows that switching from single-cell Tahoe control prompts (Arm M, `93.6%` directional agreement M1) to rescaled DepMap bulk RNA-seq (Arm D, `91.6%` M1, vs drug-independent Baseline G `69.3%`, `p = 0.0001`) causes only a `1.95`-percentage-point drop (Holm `p = 0.0394`, below our `2.0`-pp negligible-size bar), while top-100 overlap M3 stays intact (`0.0625` vs `0.0529`). Although bulk TPM length-normalization floods the top-100 `Source:` prompt with 21–28× more ribosomal and mitochondrial genes and pushes 1,024-token truncation to `94–97%`, interleaved decoding means truncation clips only ranks `> 215` and never reaches `K = 100`. Second, CellGemma retains substantial transcriptional fidelity even on the **13 unseen DepMap-bulk thyroid lines**: repeat-to-repeat top-100 overlap tracks Tahoe ECFP4 Tanimoto similarity (`ρ = +0.362, p = 9.8 × 10⁻⁶`), directional agreement against the 45-line Tahoe pan-cancer consensus averages **`78.6%`** (`median 83.8%`, `13/29` drugs `≥ 85%`, `ρ = +0.823` with A549 Arm D), and a top-100 Ridge viability decoder trained exclusively on 45 non-thyroid real Tahoe lines transfers zero-shot onto thyroid CellGemma outputs at **`ρ = +0.309`** (`12/13` lines, `p = 0.010`) on the 29 Tahoe-overlap drugs (`partial | B1 = −0.007`) before collapsing to **`−0.039`** (`p = 0.775`) on the 113 strictly unseen drugs. Third, auditing **2,196 verified real laboratory Tahoe-100M DE profiles** across **45 cancer lines × 39 GDSC2 drugs** (`1,674` at `5 µM` + `522` dose-matched `0.05/0.5 µM`) reveals that the `24 h DE → 72 h AUC` link breaks on **real lab measurements themselves**: frozen `S1` is null at `5 µM` (`+0.034, p = 0.680`) and dose-matched (`−0.004, p = 0.476`), driven jointly by acute `5 µM` transcriptional shutdown of stress genes in potent cytotoxics (which directly resolves our pre-registered `Epirubicin` disagreement flag: `37/45 = 82.2%` of real Tahoe lines show negative `CD` at `5 µM`, flipping positive at `0.5 µM`) and by cytostatic cell-cycle inhibitors such as `Palbociclib` (`AUC = 0.915`, #1 highest real `S1 = +0.137`). Finally, strictly nested 19,720-gene Ridge decoders on real Tahoe DE appear strong under one-sided holdouts only via two shortcuts — **drug-identity memorization** in leave-line-out CV (`LOLO ρ = +0.543`, but `partial | B1 = +0.068`, `within-drug = +0.033`) and **cell-line-identity memorization** in leave-drug-out CV (`LDO ρ = −0.044`, `within-drug = +0.340` on `AUC − B1`, vanishing to `−0.016` in LOLO) — and drop to **`ρ = +0.020`** (`p = 0.444`, `partial | B1 = −0.039`, `within-drug = −0.025`) under strict 2D unseen-line-and-drug block CV. These results do not claim clinical utility or criticize CellGemma's transcriptional fidelity; they establish that evaluating single-dose 24 h perturbation models against 72 h viability requires mandatory potency baselines and strict 2D holdouts.
+
+---
+
+## 2. Introduction
+
+Foundation models trained on large-scale single-cell perturbation atlases are increasingly marketed as "virtual cells" capable of predicting how an unseen cell population responds transcriptionally to chemical or genetic interventions [CellGemma technical report; Srivatsan et al. 2020; Subramanian et al. 2017]. A major hope for oncology is that predicted perturbation transcriptomes could prioritize candidate compounds on under-represented tumor lineages without running every wet-lab screen first.
+
+Yet independent benchmark audits across both perturbation biology and pharmacogenomics urge caution. On genetic perturbation screens, Ahlmann-Eltze, Huber & Anders (2025) showed that five single-cell foundation models and two deep perturbation models did not consistently outperform simple additive or PCA-linear baselines (with Miller et al. 2026 arguing for calibrated metrics and Vollenweider & Bühlmann 2026 outlining principled baseline evaluation). In cancer drug-response prediction, Bernett et al. (2026, DrEval) demonstrated that a naive `Drug Mean` baseline alone accounts for `R² = 0.675` of variance in CTRPv2, highlighted Simpson's paradox in pooled or per-line evaluations that omit drug main effects, and found no tested deep model significantly outperformed mean effects under leave-drug-out (LDO) splits (`p = 0.742`). Compounding this, recent analysis of Tahoe-100M itself (Huang 2026) showed that pooled cell lines sharing a physical well share roughly 35% non-reproducible well variance, inflating leave-cell-line-out evaluations unless entire wells (or drugs) are held out.
+
+Whether *predicted* perturbation transcriptomes carry usable drug-sensitivity signal is nonetheless a fair and biologically grounded empirical question. Szalai et al. (2019) linked measured 24 h L1000 landmark signatures to CTRP **point-in-time percent viability matched strictly by concentration** (`|Δlog₁₀(conc)| < 0.2`), reaching Pearson `r = 0.62` in a 50/50 split and identifying activated `TP53`/`FOXO3` and repressed `E2F1`/`FOXM1`/`MYC` as core viability axes; multiplexed single-cell perturbation assays (MIX-Seq; McFarland et al. 2020) similarly linked short-term transcriptional states to longer-term viability. At the same time, pharmacodynamic studies warn that conventional 72 h viability endpoints such as `AUC` and `IC50` conflate cytostatic growth arrest with actual cell killing and are strongly confounded by cell division rate (Hafner et al. 2016; Niepel et al. 2017).
+
+Thyroid carcinoma provides a stringent, well-characterized external testbed for CellGemma. None of the authenticated thyroid cancer cell lines (Schweppe et al. 2008; Landa et al. 2019) appear in CellGemma's Tahoe-100M single-cell corpus, placing all 13 lines present in both GDSC2 release 8.5 and DepMap 26Q3 strictly in the model's unseen-cell-line regime. Here we first execute a pre-registered, blinded external test asking whether a frozen, biologically motivated summary (`S1`, combining Hallmark p53/apoptosis up-regulation with E2F/G2M proliferation down-regulation) of CellGemma's predicted 5 µM transcriptional responses tracks measured 72 h GDSC2 AUC beyond a mandatory non-thyroid potency baseline (`B1`). Because the pre-registered primary test returned a tight null, we then perform a structured suite of clearly labelled **exploratory** follow-up experiments — a separately pre-registered bulk-vs-single-cell input-shift test on A549, mechanistic prompt/truncation and chemical-similarity diagnostics, a 45-line × 39-drug audit of *real lab-measured* Tahoe-100M × GDSC2 data (including lower-dose matching and nested 1D/2D Ridge cross-validation), and zero-shot decoder transfer back to our unseen thyroid outputs — to pinpoint where the chain from drug prompt to 72 h viability succeeds and where it breaks.
+
+Throughout, this work is strictly a computational methods evaluation on established laboratory cancer cell lines. No patients, clinical data, or wet-lab experiments are involved, and no claim is made regarding the diagnosis or treatment of any disease.
 
 ---
 
@@ -16,267 +38,270 @@ Two things must survive every edit of this draft:
 
 ### 3.1 Scope and what is being tested
 
-We ask one question: does a summary of CellGemma's *predicted* transcriptional response to a drug carry information about
-how sensitive a thyroid cancer cell line is to that drug, as measured in GDSC? CellGemma was not trained or validated to
-predict viability; in its own technical report, GDSC and PRISM are used only as a toxicity filter in a target screen. This
-is therefore an external test of a model outside the task it was built for, pre-registered before any drug-response value
-for these lines was opened.
+We ask one primary question: does a summary of CellGemma's *predicted* transcriptional response to a drug carry information about how sensitive a thyroid cancer cell line is to that drug, as measured in GDSC? CellGemma was not trained or validated to predict viability; in its own technical report, GDSC and PRISM are used only as a toxicity filter in a target screen. This is therefore an external test of a model outside the task it was built for, pre-registered before any drug-response value for these lines was opened.
 
-The study is a computational comparison of model predictions with an existing public drug-sensitivity database, performed
-on established laboratory cell lines. No patients, patient samples, or clinical data are involved, and no wet-lab
-experiment was performed. Nothing here is a statement about treating any disease in any person.
+The study is a computational comparison of model predictions with an existing public drug-sensitivity database, performed on established laboratory cell lines. No patients, patient samples, or clinical data are involved, and no wet-lab experiment was performed. Nothing here is a statement about treating any disease in any person.
 
 ### 3.2 Cell lines
 
-Thirteen thyroid cancer cell lines were used: 8305C, 8505C, ASH-3, B-CPAP, BHT-101, CAL-62, FTC-133, HTC-C3, IHH-4, ML-1,
-RO82-W-1, TT and TT2609-C02. They are the lines present in both GDSC release 8.5 (with fitted dose-response curves) and
-DepMap 26Q3 (with default expression), matched by `SANGER_MODEL_ID`. Fifteen thyroid lines met the GDSC criterion; K5 and
-KMH-2 were dropped because they have no DepMap 26Q3 expression profile, which the model prompt requires. By DepMap
-OncotreeSubtype the final panel is six anaplastic (8305C, 8505C, ASH-3, BHT-101, CAL-62, HTC-C3), four follicular
-(FTC-133, ML-1, RO82-W-1, TT2609-C02), one medullary (TT), one papillary (IHH-4) and one poorly differentiated (B-CPAP).
+Thirteen thyroid cancer cell lines were used: 8305C, 8505C, ASH-3, B-CPAP, BHT-101, CAL-62, FTC-133, HTC-C3, IHH-4, ML-1, RO82-W-1, TT and TT2609-C02. They are the lines present in both GDSC release 8.5 (with fitted dose-response curves) and DepMap 26Q3 (with default expression), matched by `SANGER_MODEL_ID`. Fifteen thyroid lines met the GDSC criterion; K5 and KMH-2 were dropped because they have no DepMap 26Q3 expression profile, which the model prompt requires. By DepMap OncotreeSubtype the final panel is six anaplastic (8305C, 8505C, ASH-3, BHT-101, CAL-62, HTC-C3), four follicular (FTC-133, ML-1, RO82-W-1, TT2609-C02), one medullary (TT), one papillary (IHH-4) and one poorly differentiated (B-CPAP). We retain exact Sanger/DepMap identifiers throughout — in particular `RO82-W-1` (`ACH-001384`, `SIDM00218`, `CVCL_0582`) rather than conflating it with `WRO82-1` given historical STR discrepancies noted in the literature.
 
-Thirteen is close to the ceiling the field offers rather than a sampling choice: authentication work on thyroid lines found
-that of 40 lines then in circulation only 23 were unique and several were not of thyroid origin, so the pool of
-authenticated lines carried in large pharmacogenomic screens is small. This is a hard limit on the per-drug power of the
-secondary analysis (section 3.5) and is stated again in the limitations.
+Thirteen is close to the ceiling the field offers rather than a sampling choice: authentication work on thyroid lines found that of 40 lines then in circulation only 23 were unique and several were not of thyroid origin (Schweppe et al. 2008; comprehensive genomic validation of 60 authenticated thyroid lines in Landa et al. 2019), so the pool of authenticated lines carried in large pharmacogenomic screens is small. This is a hard limit on the per-drug power of the secondary analysis (section 3.5) and is stated again in the limitations.
 
-*Sources: `notes/PREREGISTRATION.md` §2; `data/processed/depmap_26q3_thyroid_gdsc_overlap.csv`; Schweppe et al. 2008 (line
-authentication), via `notes/LITERATURE.md` B4 — abstract read, full text to be checked before this is submitted anywhere.*
+*Sources: `notes/PREREGISTRATION.md` §2; `data/processed/depmap_26q3_thyroid_gdsc_overlap.csv`; Landa et al. 2019 (full text verified in `notes/LITERATURE.md`); Schweppe et al. 2008 (abstract verified).*
 
 ### 3.3 Model, prompts and generation
 
-We used `google/cellgemma-e4b` (a Gemma 4 E4B fine-tune, 7.73 B parameters) at pinned revision
-`6212145e0131d3744171739ea5232afc6aaa7c76`, in native bf16. Prompts follow the published model-card template exactly,
-including the turn wrapper and `add_special_tokens=False`, and were built by the same string construction as the official
-demo Space: a preamble, then drug name, SMILES and concentration, then the Source expression list, then the Mean Global
-prediction. No cell-line name, drug description or mechanism field is included, matching the Space and the model's
-field-dropout training.
+We used `google/cellgemma-e4b` (a Gemma 4 E4B fine-tune, 7.73 B parameters) at pinned revision `6212145e0131d3744171739ea5232afc6aaa7c76`, in native bf16. Prompts follow the published model-card template exactly, including the turn wrapper and `add_special_tokens=False`, and were built by the same string construction as the official demo Space: a preamble, then drug name, SMILES and concentration, then the Source expression list, then the Mean Global prediction. No cell-line name, drug description or mechanism field is included, matching the Space and the model's field-dropout training.
 
-The Source list is the top 1,000 expressed genes of the line (DepMap log2(TPM+1) converted to TPM, renormalised over the
-19,720-gene tahoe decoder universe to Tahoe's target depth of 1,543, then log1p), and the Mean Global prediction is
-`max(0, control + tahoe mean_delta_global)` truncated to its top 1,000 genes. The tahoe global shift was chosen because
-Tahoe contains no thyroid line, which puts every line here in the model's documented "unseen cell line" regime, and because
-its gene universe covers 18,937 DepMap protein-coding genes; the alternatives are on incompatible scales. This is a known
-input distribution shift — bulk RNA-seq rescaled to a single-cell depth, not pseudobulked single-cell data — and is
-declared as threat 1.
+The Source list is the top 1,000 expressed genes of the line (DepMap log2(TPM+1) converted to TPM, renormalised over the 19,720-gene tahoe decoder universe to Tahoe's target depth of 1,543, then log1p), and the Mean Global prediction is `max(0, control + tahoe mean_delta_global)` truncated to its top 1,000 genes. The tahoe global shift was chosen because Tahoe contains no thyroid line, which puts every line here in the model's documented "unseen cell line" regime, and because its gene universe covers 18,937 DepMap protein-coding genes; the alternatives are on incompatible scales. This is a known input distribution shift — bulk RNA-seq rescaled to a single-cell depth, not pseudobulked single-cell data — and is declared as threat 1.
 
-Concentration was fixed at 5 µM for every drug, the top dose in Tahoe, chosen deliberately *not* to track each drug's GDSC
-concentration window so that potency could not leak into the prompt. Decoding used the model's own generation defaults
-(`do_sample=True`, temperature 0.7, top-k 64, top-p 0.95) with `max_new_tokens=1024`, three independent generations per
-condition (R = 3) with seeds derived from (20261202, line, drug, dose, replicate). The 1,024-token cap was a compute
-decision; because the model emits its gene list in descending order of absolute predicted shift, truncation removes the
-weakest genes, and the truncated fraction is reported in the results. One DMSO prompt per line was generated as a negative
-control and used only in diagnostics.
+Concentration was fixed at 5 µM for every drug, the top dose in Tahoe, chosen deliberately *not* to track each drug's GDSC concentration window so that potency could not leak into the prompt. Decoding used the model's own generation defaults (`do_sample=True`, temperature 0.7, top-k 64, top-p 0.95) with `max_new_tokens=1024`, three independent generations per condition (R = 3) with seeds derived from (20261202, line, drug, dose, replicate). The 1,024-token cap was a compute decision; because the model emits its gene list in descending order of absolute predicted shift, truncation removes the weakest genes, and the truncated fraction is reported in the results. One DMSO prompt per line was generated as a negative control and used only in diagnostics.
 
 *Sources: `notes/PREREGISTRATION.md` §2, §2.1; `results/tierA_runpod/run_state.json`, `results/rest_gdsc2_runpod/run_state.json`.*
 
 ### 3.4 The frozen score
 
-The generated text is parsed into signed gene tokens; duplicates are dropped keeping first occurrence, order is preserved,
-and `U` and `D` are the first K = 100 up and down genes. A generation is scored only if it yields at least 20 up and 20
-down genes. Gene sets were frozen before any generation, intersected with the tahoe universe and made disjoint:
-DEATH_STRESS = Hallmark P53_PATHWAY ∪ APOPTOSIS (305 genes); PROLIF_HALLMARK = Hallmark E2F_TARGETS ∪ G2M_CHECKPOINT (310
-genes); PROLIF_WHITFIELD = four Whitfield cell-cycle sets from MSigDB c2.cgp (573 genes), of which 110 overlap the Hallmark
-proliferation set.
+The generated text is parsed into signed gene tokens; duplicates are dropped keeping first occurrence, order is preserved, and `U` and `D` are the first K = 100 up and down genes. A generation is scored only if it yields at least 20 up and 20 down genes. Gene sets were frozen before any generation, intersected with the tahoe universe and made disjoint: `DEATH_STRESS` = Hallmark `P53_PATHWAY` ∪ `APOPTOSIS` (305 genes); `PROLIF_HALLMARK` = Hallmark `E2F_TARGETS` ∪ `G2M_CHECKPOINT` (310 genes; Liberzon et al. 2015; Subramanian et al. 2005); `PROLIF_WHITFIELD` = four Whitfield cell-cycle sets from MSigDB c2.cgp (573 genes; Whitfield et al. 2002), of which 110 overlap the Hallmark proliferation set.
 
-With frac(L, S) = |L ∩ S| / |L|, the primary score is
+With `frac(L, S) = |L ∩ S| / |L|`, the primary score is
 
     CD = frac(U, DEATH_STRESS) − frac(D, DEATH_STRESS)
     P  = frac(D, PROLIF_HALLMARK) − frac(U, PROLIF_HALLMARK)
     S1 = CD + P        (range −2 to +2; higher = more predicted death/stress up and proliferation down)
 
-Taking a difference within each gene set cancels its base rate. Two secondary scores were pre-registered: S1_alt, which
-replaces the Hallmark proliferation set with the Whitfield set, and S_len, the number of signed genes generated, as a
-response-strength proxy (censored by the token cap). Per condition the score is the mean over available replicates, and the
-replicate standard deviation is retained. The expected direction under the hypothesis is **negative**: higher S1 should
-accompany lower AUC.
+Taking a difference within each gene set cancels its base rate. Two secondary scores were pre-registered: `S1_alt`, which replaces the Hallmark proliferation set with the Whitfield set, and `S_len`, the number of signed genes generated, as a response-strength proxy (censored by the token cap). Per condition the score is the mean over available replicates, and the replicate standard deviation is retained. The expected direction under the hypothesis is **negative**: higher S1 should accompany lower AUC.
 
-The scoring script was hashed and frozen before any model output existed
-(`sha256 3a7e336b…9c05` for `scripts/score_cellgemma_outputs.py`), and S1 is a *chosen* summary of the prediction, not a
-property of the model — a point the discussion returns to.
+The scoring script was hashed and frozen before any model output existed (`sha256 3a7e336b…9c05` for `scripts/score_cellgemma_outputs.py`), and S1 is a *chosen* summary of the prediction, not a property of the model — a point tested directly in our exploratory follow-ups (§3.8, §4.9–4.10) and discussed in §5.
 
 *Source: `notes/PREREGISTRATION.md` §3, §8; `data/genesets/preregistered_genesets_frozen.json`.*
 
 ### 3.5 Outcome, primary test and mandatory baseline
 
-Drug response comes from `GDSC2_fitted_dose_response_27Oct23.csv` (release 8.5; the file we used hashes to
-`sha256 73d96883…96ab1b4`). The primary outcome is **AUC**, which is bounded on [0, 1] and involves no extrapolation beyond
-the tested concentrations; LN_IC50 is secondary with the same sign convention, and Z_SCORE is unused. Lower means more
-sensitive. The pre-registered drug panel contains 158 drugs, of which **142 are GDSC2**; the 16 GDSC1-only drugs are
-reported descriptively and never pooled, because GDSC1 and GDSC2 are different screens.
+Drug response comes from `GDSC2_fitted_dose_response_27Oct23.csv` (release 8.5; Yang et al. 2013; Iorio et al. 2016; the file we used hashes to `sha256 73d96883…96ab1b4`). The primary outcome is **AUC**, which is bounded on [0, 1] and involves no extrapolation beyond the tested concentrations; `LN_IC50` is secondary with the same sign convention, and `Z_SCORE` is unused. Lower means more sensitive. The pre-registered drug panel contains 158 drugs, of which **142 are GDSC2**; the 16 GDSC1-only drugs are reported descriptively and never pooled, because GDSC1 and GDSC2 are different screens.
 
-*Primary endpoint.* For each line *l*, the Spearman correlation ρ_l between S1 and AUC across the 142 GDSC2 panel drugs
-with both values available. The statistic is T = mean of ρ_l over the 13 lines. The null distribution is generated by
-permuting drug labels — one permutation applied to all 13 lines simultaneously, since lines are not independent and the
-drug is the unit of randomisation — with 10,000 draws (seed 20261203), and p is one-sided, P(T_perm ≤ T_obs). The
-pre-registered success rule requires **all three** of: T_obs < 0, p < 0.05, and ρ_l < 0 in at least 9 of 13 lines. A mean ρ
-of −0.30 or stronger was declared "practically notable" in advance; that threshold is a convention, not a derivation.
+*Primary endpoint.* For each line *l*, the Spearman correlation ρ_l between S1 and AUC across the 142 GDSC2 panel drugs with both values available. The statistic is `T = mean` of ρ_l over the 13 lines. The null distribution is generated by permuting drug labels — one permutation applied to all 13 lines simultaneously, since lines are not independent and the drug is the unit of randomisation — with 10,000 draws (seed 20261203), and p is one-sided, `P(T_perm ≤ T_obs)`. The pre-registered success rule requires **all three** of: `T_obs < 0`, `p < 0.05`, and `ρ_l < 0` in at least 9 of 13 lines. A mean ρ of −0.30 or stronger was declared "practically notable" in advance; that threshold is a convention, not a derivation.
 
-*Mandatory baseline.* Because across-drug ranking is dominated by how potent a drug is in general, the pre-registration
-required a baseline, B1: each drug's mean AUC across all non-thyroid GDSC2 lines. We report ρ(B1, AUC) per line and the
-partial Spearman correlation of S1 with AUC controlling for B1. B1 uses no thyroid data and no model output.
+*Mandatory baseline.* Because across-drug ranking is dominated by how potent a drug is in general, the pre-registration required a baseline, **B1**: each drug's mean AUC across all non-thyroid GDSC2 lines. We report `ρ(B1, AUC)` per line and the partial Spearman correlation of S1 with AUC controlling for B1. B1 uses no thyroid data and no model output.
 
-*Secondaries.* Secondary 1 tests the line × drug interaction: within each drug, both S1 and AUC are centred by each line's
-mean across drugs, ρ_d is computed across the 13 lines (requiring at least 8 usable lines), and the statistic is the median
-ρ_d with a within-drug line-label permutation null. B1 is constant within a drug, so this test is immune to the potency
-baseline — but with n = 13 it needs |ρ| above roughly 0.55 to reach significance, so individual ρ_d values are descriptive
-only. Secondary 2 repeats the primary test with S1_alt and with S_len. The three secondary p-values are Holm-adjusted and
-labelled exploratory. There is exactly one confirmatory test: the primary endpoint. Robustness variants and all
-diagnostics are descriptive, with no p-values attached.
+*Secondaries.* Secondary 1 tests the line × drug interaction: within each drug, both S1 and AUC are centred by each line's mean across drugs, ρ_d is computed across the 13 lines (requiring at least 8 usable lines), and the statistic is the median ρ_d with a within-drug line-label permutation null. B1 is constant within a drug, so this test is immune to the potency baseline — but with n = 13 it needs |ρ| above roughly 0.55 to reach significance, so individual ρ_d values are descriptive only. Secondary 2 repeats the primary test with `S1_alt` and with `S_len`. The three secondary p-values are Holm-adjusted and labelled exploratory. There is exactly one confirmatory test: the primary endpoint. Robustness variants and all diagnostics are descriptive, with no p-values attached.
 
 *Source: `notes/PREREGISTRATION.md` §4; `scripts/step4_compare_gdsc.py`.*
 
 ### 3.6 Pre-registration, blinding and deviations
 
-The pre-registration (`notes/PREREGISTRATION.md`, frozen at `sha256 5c606fa6…f04`) was written before CellGemma had been
-run on any thyroid prompt, and records what had been seen: for the 13 lines, only dataset, model ID, drug ID, drug name,
-putative target, pathway name and the concentration bounds were ever loaded — no LN_IC50, AUC, Z_SCORE or RMSE. Drug
-response for these lines was opened for the first time at step 4, after the scores were computed and hashed. Deviations
-were recorded by appending to a separate file, `notes/STEP4_DEVIATIONS.md`, never by editing the frozen text.
+The pre-registration (`notes/PREREGISTRATION.md`, frozen at `sha256 5c606fa6…f04`) was written before CellGemma had been run on any thyroid prompt, and records what had been seen: for the 13 lines, only dataset, model ID, drug ID, drug name, putative target, pathway name and the concentration bounds were ever loaded — no `LN_IC50`, `AUC`, `Z_SCORE` or `RMSE`. Drug response for these lines was opened for the first time at step 4, after the scores were computed and hashed. Deviations were recorded by appending to a separate file, `notes/STEP4_DEVIATIONS.md`, never by editing the frozen text.
 
-One deviation matters enough to state in the main text rather than a supplement. The pre-registration names all 142 GDSC2
-drugs for the primary test, but only tier A — the 46 GDSC2 drugs with run order ≤ 50 — had been generated when step 4 was
-first run, and that analysis returned a null (section 4.1). The remaining 96 GDSC2 drugs were then generated, and the
-pre-registered analysis was repeated on the full 142. **That decision was made after the tier-A null was known.** Nothing
-else changed: the same prompts, concentration, decoding settings, seed scheme and replicate count; the same frozen scorer
-and gene sets; the same GDSC2 file, by hash; the same tests and the same success rule. Because the drug set, the score and
-the test were all fixed in advance, the extension could not be tuned toward an outcome — but a reader is entitled to know
-the order of events, and both analyses are reported side by side rather than one replacing the other. The 12 remaining
-GDSC1-only drugs were never generated; they are descriptive-only in the pre-registration.
+One deviation matters enough to state in the main text rather than a supplement. The pre-registration names all 142 GDSC2 drugs for the primary test, but only tier A — the 46 GDSC2 drugs with run order ≤ 50 — had been generated when step 4 was first run, and that analysis returned a null (section 4.1). The remaining 96 GDSC2 drugs were then generated, and the pre-registered analysis was repeated on the full 142. **That decision was made after the tier-A null was known.** Nothing else changed: the same prompts, concentration, decoding settings, seed scheme and replicate count; the same frozen scorer and gene sets; the same GDSC2 file, by hash; the same tests and the same success rule. Because the drug set, the score and the test were all fixed in advance, the extension could not be tuned toward an outcome — but a reader is entitled to know the order of events, and both analyses are reported side by side rather than one replacing the other. The 12 remaining GDSC1-only drugs were never generated; they are descriptive-only in the pre-registration.
 
 *Source: `notes/STEP4_DEVIATIONS.md` items 1, 7–9; `results/step4_full142/ANALYSIS.md`.*
 
 ### 3.7 Reproducibility
 
-All pre-registered artefacts carry SHA-256 hashes recorded at signing (`notes/PREREGISTRATION.md` §8). The operative
-manifest, covering the pre-registration, the scorer, the gene sets, the drug panel, the run script and the run bundle,
-verifies unchanged at every step. One entry in the broader section-8 list does not: a prose file describing how the drug
-panel was selected (`data/panel/DRUG_PANEL_README.md`) differs from its recorded hash, having done so already in the
-repository's first commit; the panel file itself and every input, score and test artefact match. This is documented in
-`notes/STEP4_DEVIATIONS.md` item 10 and affects no result. Re-running the frozen scorer reproduces the committed
-per-condition score table exactly.
-The public GDSC2 file we converted from the published spreadsheet hashes identically in the original and extension
-analyses. The generation runs are recorded in `results/tierA_runpod/run_state.json` and
-`results/rest_gdsc2_runpod/run_state.json`, including hardware, library versions, per-shard output hashes, completeness
-checks and measured cost; the extension ran on two A100-SXM4-80GB GPUs for $4.37. The combined raw output CSV is not
-committed because it is rebuildable from the shards (`sha256 12b992d7…916c`), and the exact commands to rebuild every
-number are in `results/step4_full142/ANALYSIS.md`.
+All pre-registered artefacts carry SHA-256 hashes recorded at signing (`notes/PREREGISTRATION.md` §8). The operative manifest (`FROZEN_SHA256SUMS.txt`, 10 files covering the pre-registration, the scorer, the gene sets, the drug panel, the run script and the run bundle) verifies unchanged (`10/10 OK`) at every step. One entry in the broader section-8 list does not: a prose file describing how the drug panel was selected (`data/panel/DRUG_PANEL_README.md`) differs from its recorded hash, having done so already in the repository's first commit; the panel file itself and every input, score and test artefact match. This is documented in `notes/STEP4_DEVIATIONS.md` item 10 and affects no result. Re-running the frozen scorer reproduces the committed per-condition score table exactly.
+
+The public GDSC2 file we converted from the published spreadsheet hashes identically in the original and extension analyses. The generation runs are recorded in `results/tierA_runpod/run_state.json` ($1.82 across 2 A100-SXM4-80GB GPUs) and `results/rest_gdsc2_runpod/run_state.json` ($4.37 across 2 A100-SXM4-80GB GPUs), including hardware, library versions, per-shard output hashes, completeness checks and measured cost. The combined raw thyroid output CSV is rebuildable deterministically from the shards (`sha256 12b992d7…916c`), and the exact commands to rebuild every number are in `results/step4_full142/ANALYSIS.md`.
+
+### 3.8 Exploratory follow-up methods (post-hoc diagnostics, PRE-REGISTRATION III, and 45-line Tahoe-100M × GDSC2 ceiling)
+
+Every analysis below was designed **after** the thyroid primary null was known and is therefore labelled **EXPLORATORY** with respect to `notes/PREREGISTRATION.md`. Zero frozen files were edited.
+
+1. **Component separation (Test A, `notes/PREREG_FOLLOWUP.md` §2):** Evaluates `CD` (death/stress) and `P` (proliferation) separately across the exact same 1,798 thyroid pairs using identical drug-label permutation (`10,000` draws, seed `20261204`, Holm-adjusted across 2 components) and partial correlation controlling for `B1` (`scripts/EXPLORATORY_component_test.py`).
+2. **Bulk-vs-single-cell input-shift test on A549 (PRE-REGISTRATION III, `notes/PREREG_INPUT_SHIFT.md`):** Pre-registered blind before generation on one Tahoe-seen lung adenocarcinoma line (`A549`, `ACH-000681`, `SIDM00903`) across 24 GDSC2 panel drugs tested at `5.0 µM` in Tahoe-100M. Compares three prompt arms — **Arm T** (10 individual Tahoe A549 control profiles × 1 draw each), **Arm M** (mean of 100 Tahoe A549 controls × 10 draws), and **Arm D** (DepMap 26Q3 bulk A549 processed identically to our frozen thyroid pipeline × 10 draws; unit-tested bit-for-bit against frozen B-CPAP `step2d`) — plus drug-independent **Baseline G** (`mean_delta_global`), totaling `720` generations on 1× A100-SXM4-80GB (`~$0.86`, `720/720` scorable, `results/EXPLORATORY_input_shift/run_state.json`). Primary metric is **M1** (balanced top-100 directional sign agreement against measured Tahoe A549 `5 µM` DE), with validity gate **V** (`T − G > 0`), primary bulk-shift contrast **C1** (`M − D`, Holm-adjusted paired sign-flip permutation, `10,000` draws, pre-declared negligible-size threshold `< 0.02`), and averaging contrast **C2** (`T − M`), plus descriptive rank-order (**M2**) and top-100 significant-DE Jaccard (**M3**) metrics.
+3. **Post-hoc A549 `Predicted Genes → S1 → GDSC2 AUC` decomposition (`scripts/EXPLORATORY_a549_s1_vs_gdsc2.py`):** Applies the frozen scorer to all 720 A549 generations (Arms T, M, D) and to measured Tahoe A549 `5 µM` DE (`padj < 0.05` and unfiltered `log2FC`), testing Link 1 (`predicted S1` vs `measured Tahoe S1`) and Link 2 (`S1` vs A549 GDSC2 AUC, `SIDM00903`, `24/24` drugs, vs non-A549 baseline `B1`).
+4. **Mechanistic prompt/truncation and chemical-similarity diagnostics (`scripts/EXPLORATORY_bulk_mt_and_tanimoto_diagnostic.py`):** Quantifies mitochondrial (`MT-*`) and ribosomal (`RPL*/RPS*`) gene counts in top-10/100/1,000 `Source:` lists and emitted outputs across Tahoe A549 controls, A549 Arms T/M/D, and all 13 thyroid lines; tests up/down token interleaving in the first vs second half of generations; and computes RDKit Morgan/ECFP4 (radius 2, 2,048-bit) maximum Tanimoto similarity of all 142 thyroid GDSC2 drugs against CellGemma's checked training sets (`377` Tahoe-100M, `22,122` L1000, `188` sci-Plex 3).
+5. **45-line × 39-drug Tahoe-100M × GDSC2 viability ceiling, dose-matching, nested CV Ridge decoders, and zero-shot transfer (`scripts/EXPLORATORY_tahoe_gdsc2_fetch.py`, `scripts/EXPLORATORY_tahoe_gdsc2_analyse.py`, `scripts/EXPLORATORY_thyroid_vs_tahoe45_consensus.py`):** Matches Tahoe-100M lines strictly via non-null `Cell_ID_DepMap == BROAD_ID -> SANGER_MODEL_ID` in Cell Model Passports (`model_list_20261013.csv`, **45 verified lines**, zero thyroid overlap) and drugs via tiered exact concordance (`PubChem CID` → full `InChIKey` → `InChIKey-14 + exact base-name`, preventing epimer collisions such as Epirubicin/Doxorubicin; **39 verified GDSC2 drugs**, 29 shared with Thyroid-142). Fetches all **2,196** target pseudobulk DE profiles (**1,674** at `5.0 µM` + **522** lower-dose `0.05/0.5 µM` profiles for drugs with GDSC2 `MAX_CONC < 1.5 µM`) via exact coalesced Parquet byte-range reads across 738 shards and repairs all 39 shard-boundary rows so **all 2,196/2,196 profiles have `n_genes_matched == 19,720`**. Evaluates frozen `S1` variants, continuous LFC pathway scores, `n_sig_de`, and `B1` at `5 µM` and dose-matched concentrations. Fits strictly nested dual-Gram Cholesky Ridge decoders (feature standardization and `α ∈ {10¹..10⁶}` selected strictly inside each training fold; unit-tested `< 1e-10` identical to `sklearn.linear_model.Ridge` and zero-leakage on synthetic noise) across **LOLO** (9-fold leave-line-out), **LDO** (9-fold leave-drug-out), and **2D block CV** (5×5 unseen-line-AND-drug, also holding out entire Tahoe wells) on both `Full_LFC` (`19,720` genes) and CellGemma's discrete `TopK_All` (`±1` on top-100 up/down), predicting raw `AUC` and `AUC − B1`. Finally, transfers the full 45-line non-thyroid `TopK_All` decoder zero-shot onto CellGemma's Thyroid-142 and A549 outputs (using a strict Leave-A549-Out decoder for A549), and computes unseen-thyroid directional agreement M1 against the 45-line Tahoe consensus across 29 shared drugs.
+
+*Sources: `notes/PREREG_FOLLOWUP.md`; `notes/PREREG_INPUT_SHIFT.md`; `results/EXPLORATORY_tahoe_gdsc2_ceiling/EXPLORATORY_fetch_manifest.json`; `tests/test_EXPLORATORY_input_shift.py`; `tests/test_EXPLORATORY_ceiling_and_diagnostics.py` (14/14 unit tests pass).*
 
 ---
 
 ## 4. Results
 
-### 4.1 The primary test is null
+### 4.1 The primary test is null (Figure 1A)
 
-Across the full pre-registered set of 142 GDSC2 drugs and 13 lines, the mean per-line Spearman correlation between S1 and
-AUC is **T = −0.013**, with a one-sided permutation p of **0.399** and ρ_l < 0 in **8 of 13** lines. The pre-registered
-success rule required T < 0, p < 0.05 and at least 9 of 13 lines negative: the sign is as hypothesised, the other two
-conditions are not met, and H1 is not supported.
+Across the full pre-registered set of 142 GDSC2 drugs and 13 lines, the mean per-line Spearman correlation between S1 and AUC is **`T = −0.013`**, with a one-sided permutation p of **`0.399`** and `ρ_l < 0` in **8 of 13** lines (Figure 1A). The pre-registered success rule required `T < 0`, `p < 0.05` and at least 9 of 13 lines negative: the sign is as hypothesised, the other two conditions are not met, and H1 is not supported.
 
-The earlier tier-A analysis, on 46 GDSC2 drugs, gave T = +0.032, p = 0.645, 7 of 13 lines negative. Tripling the drug set
-moved the point estimate from +0.03 to −0.01 — that is, it stayed at zero — while tightening the test: the permutation
-null standard deviation of T fell from 0.085 to 0.047. At that width, T would have had to reach roughly −0.08 to clear
-p < 0.05; the observed −0.013 is nowhere near it. This is a null result with reasonable precision at the panel level, not
-an underpowered shrug, and the tier-A estimate being on the wrong side of zero is what noise at a null looks like when the
-drug set is a third the size.
+The earlier tier-A analysis, on 46 GDSC2 drugs, gave `T = +0.032`, `p = 0.645`, 7 of 13 lines negative. Tripling the drug set moved the point estimate from `+0.03` to `−0.01` — that is, it stayed at zero — while tightening the test: the permutation null standard deviation of `T` fell from `0.085` to `0.047`. At that width, `T` would have had to reach roughly `−0.08` to clear `p < 0.05`; the observed `−0.013` is nowhere near it. This is a null result with reasonable precision at the panel level, not an underpowered shrug, and the tier-A estimate being on the wrong side of zero is what noise at a null looks like when the drug set is a third the size.
 
-Per line, the correlations are 8305C +0.18, ML-1 +0.16, RO82-W-1 +0.07, FTC-133 +0.06, HTC-C3 +0.02, CAL-62 −0.01, ASH-3
-−0.02, TT2609-C02 −0.06, BHT-101 −0.08, B-CPAP −0.10, TT −0.10, 8505C −0.12, IHH-4 −0.17. Two of the thirteen 95%
-bootstrap intervals exclude zero, one in each direction: 8305C at +0.18 (0.02, 0.32), the opposite of the hypothesised
-direction, and IHH-4 at −0.17 (−0.33, −0.01), in the hypothesised direction. With thirteen lines and no multiplicity
-correction, one interval each way is what scatter around zero produces; neither is treated as a finding.
+Per line, the correlations are 8305C `+0.18`, ML-1 `+0.16`, RO82-W-1 `+0.07`, FTC-133 `+0.06`, HTC-C3 `+0.02`, CAL-62 `−0.01`, ASH-3 `−0.02`, TT2609-C02 `−0.06`, BHT-101 `−0.08`, B-CPAP `−0.10`, TT `−0.10`, 8505C `−0.12`, IHH-4 `−0.17`. Two of the thirteen 95% bootstrap intervals exclude zero, one in each direction: 8305C at `+0.18 (0.02, 0.32)`, the opposite of the hypothesised direction, and IHH-4 at `−0.17 (−0.33, −0.01)`, in the hypothesised direction. With thirteen lines and no multiplicity correction, one interval each way is what scatter around zero produces; neither is treated as a finding.
 
-Of the 1,846 line × drug pairs, 1,798 had both a scorable S1 and a GDSC2 curve; drops were handled pairwise within each
-line, and the lines with the fewest usable drugs were TT (115) and ML-1 (128).
+Of the 1,846 line × drug pairs, 1,798 had both a scorable S1 and a GDSC2 curve; drops were handled pairwise within each line, and the lines with the fewest usable drugs were TT (115) and ML-1 (128).
 
-*Source: `results/step4_full142/step4_summary.json`, `step4_results_tests.csv`, `step4_results_per_line.csv`;
-`results/step4_comparison/step4_summary.json` for tier A.*
+*Source: `results/step4_full142/step4_summary.json`, `step4_results_tests.csv`, `step4_results_per_line.csv`; `results/step4_comparison/step4_summary.json` for tier A; `results/EXPLORATORY_figures/fig1_thyroid142_primary_and_tanimoto.png`.*
 
-### 4.2 A potency baseline explains the variance that S1 does not
+### 4.2 A potency baseline explains the variance that S1 does not (Figure 1A)
 
-The mandatory baseline is strong. Each drug's mean AUC across non-thyroid GDSC2 lines correlates with its AUC in these
-thyroid lines at a mean per-line Spearman of **+0.79** (range +0.63 for TT to +0.86 for CAL-62) — knowing how potent a drug
-is in other cancers predicts thyroid response well, using no thyroid data and no model at all. Against that, the partial
-Spearman correlation of S1 with AUC controlling for B1 is **+0.018**: S1 adds nothing to the baseline, and what little it
-has is on the wrong side of zero. Per line the partials run from −0.11 (TT) to +0.14 (ML-1), again scattered around zero.
+The mandatory baseline is strong. Each drug's mean AUC across non-thyroid GDSC2 lines correlates with its AUC in these thyroid lines at a mean per-line Spearman of **`+0.79`** (range `+0.63` for TT to `+0.86` for CAL-62; Figure 1A, hollow diamonds) — knowing how potent a drug is in other cancers predicts thyroid response well, using no thyroid data and no model at all. Against that, the partial Spearman correlation of S1 with AUC controlling for B1 is **`+0.018`**: S1 adds nothing to the baseline, and what little it has is on the wrong side of zero. Per line the partials run from `−0.11` (TT) to `+0.14` (ML-1), again scattered around zero.
 
-This is the result in one sentence: in this setting the model's predicted response summary carries no information about
-drug sensitivity beyond general drug potency, which a one-line baseline already supplies.
+This is the pre-registered result in one sentence: in this setting the model's predicted response summary carries no information about drug sensitivity beyond general drug potency, which a one-line baseline already supplies.
 
 *Source: `results/step4_full142/step4_results_per_line.csv`, `step4_summary.json`.*
 
 ### 4.3 The model is not ignoring the drug
 
-A null could mean the model emitted the same answer regardless of the drug, which would make the test about our prompting
-rather than about the model. The pre-registered diagnostics rule that out. Partitioning the variance of per-condition S1
-gives R² = 0.383 for cell line alone, R² = 0.269 for drug alone and R² = 0.654 for both, leaving 0.346 residual across
-1,891 conditions: drug identity accounts for a substantial share of the score. The mean pairwise Jaccard overlap of the
-top-100 up-regulated gene lists across drugs within a line is 0.027, so different drugs produce largely different gene
-lists, against a within-condition replicate overlap of 0.23 in the extension run. Output quality is comparable across the
-two runs: 96.0% of generations were scorable overall (96.4% in the extension, 95.1% in tier A), and 94.4% hit the
-1,024-token cap (94.3% and 94.6%), with a mean of 249 up and 221 down genes per generation in the extension. Median
-replicate SD of S1 is 0.053 against a mean S1 of 0.109 (SD 0.171), and generation-level variance within a condition
-accounts for 0.355 of total S1 variance — the score is noisy at R = 3, but not degenerate.
+A null could mean the model emitted the same answer regardless of the drug, which would make the test about our prompting rather than about the model. The pre-registered diagnostics rule that out. Partitioning the variance of per-condition S1 gives `R² = 0.383` for cell line alone, `R² = 0.269` for drug alone and `R² = 0.654` for both, leaving `0.346` residual across 1,891 conditions: drug identity accounts for a substantial share of the score. The mean pairwise Jaccard overlap of the top-100 up-regulated gene lists across drugs within a line is `0.027`, so different drugs produce largely different gene lists, against a within-condition replicate overlap of `0.23` in the extension run. Output quality is comparable across the two runs: `96.0%` of generations were scorable overall (`96.4%` in the extension, `95.1%` in tier A), and `94.4%` hit the 1,024-token cap (`94.3%` and `94.6%`), with a mean of 249 up and 221 down genes per generation in the extension. Median replicate SD of S1 is `0.053` against a mean S1 of `0.109` (`SD 0.171`), and generation-level variance within a condition accounts for `0.355` of total S1 variance — the score is noisy at R = 3, but not degenerate.
 
-So the model responds to the drug, produces drug-specific gene lists, and yields a score with real between-drug spread.
-The failure is in the mapping from that score to viability, not in the model producing nothing.
+So the model responds to the drug, produces drug-specific gene lists, and yields a score with real between-drug spread. The failure is in the mapping from that score to viability, not in the model producing nothing.
 
-*Source: `results/step4_full142/step4_summary.json` (`diagnostics`); `results/rest_gdsc2_runpod/merge_report.json`;
-`results/tierA_runpod/merge_report.json`.*
+*Source: `results/step4_full142/step4_summary.json` (`diagnostics`); `results/rest_gdsc2_runpod/merge_report.json`; `results/tierA_runpod/merge_report.json`.*
 
 ### 4.4 Secondary tests and robustness variants are all near zero
 
-Secondary 1, the within-drug line-centred test that removes drug main effects and is therefore immune to the potency
-baseline, gives a median ρ_d of **+0.014** across 142 drugs (p = 0.66). Secondary 2 with S1_alt, the Whitfield-based
-proliferation variant, gives **+0.008** (p = 0.57); with S_len, the list-length proxy, **+0.137** (p = 0.9998, i.e. firmly
-on the wrong side). After Holm adjustment all three secondary p-values are 1.0.
+Secondary 1, the within-drug line-centred test that removes drug main effects and is therefore immune to the potency baseline, gives a median ρ_d of **`+0.014`** across 142 drugs (`p = 0.66`). Secondary 2 with `S1_alt`, the Whitfield-based proliferation variant, gives **`+0.008`** (`p = 0.57`); with `S_len`, the list-length proxy, **`+0.137`** (`p = 0.9998`, i.e. firmly on the wrong side). After Holm adjustment all three secondary p-values are `1.0`.
 
-The pre-registered robustness variants, all descriptive with no tests attached, are: LN_IC50 instead of AUC, −0.022; only
-the 105 drugs whose GDSC top dose is at least 5 µM on every line, −0.054; a single replicate instead of three, −0.019;
-dropping the 320 early-EOS generations (exploratory), −0.010; Pearson instead of Spearman (exploratory), −0.025; and by
-training-exposure stratum, +0.038 for the 50 single-cell-seen drugs, −0.057 for the 52 L1000-only drugs and +0.007 for the
-39 unseen drugs. An exploratory drug-level analysis (mean S1 against mean AUC over 142 drugs) gives +0.010. None of these
-changes the conclusion. The most negative variant is the dose-window subset at −0.054, which is the direction the declared
-dose-mismatch threat predicts, but it is small, untested and chosen from a list, so it is a hypothesis for a future
-pre-registration rather than a result here.
+The pre-registered robustness variants, all descriptive with no tests attached, are: `LN_IC50` instead of AUC, `−0.022`; only the 105 drugs whose GDSC top dose is at least 5 µM on every line, `−0.054`; a single replicate instead of three, `−0.019`; dropping the 320 early-EOS generations (exploratory), `−0.010`; Pearson instead of Spearman (exploratory), `−0.025`; and by training-exposure stratum, `+0.038` for the 50 single-cell-seen drugs, `−0.057` for the 52 L1000-only drugs and `+0.007` for the 39 unseen drugs. An exploratory drug-level analysis (mean S1 against mean AUC over 142 drugs) gives `+0.010`. None of these changes the conclusion.
 
 *Source: `results/step4_full142/step4_results_tests.csv`, `step4_summary.json`.*
 
 ### 4.5 Disagreement flags are at chance, with one recurrent drug
 
-The pre-registered step-5 flags mark drug–line pairs where the model's percentile rank and GDSC's disagree sharply
-(model-over: model ≥ 0.80, GDSC ≤ 0.20; model-under: the inverse). Before the replicate-stability filter there are 64
-model-over and 75 model-under pairs out of 1,798. Chance alone predicts about 72 per direction (0.04 × 1,798), so the
-overall number of mismatches is exactly what two unrelated scores would produce — consistent with section 4.1 and worth
-stating, since a raw count of 139 "disagreements" would otherwise look like a finding. After the stability filter 23 over
-and 49 under remain, against a median replicate-SD threshold of 0.054.
+The pre-registered step-5 flags mark drug–line pairs where the model's percentile rank and GDSC's disagree sharply (model-over: model ≥ 0.80, GDSC ≤ 0.20; model-under: the inverse). Before the replicate-stability filter there are 64 model-over and 75 model-under pairs out of 1,798. Chance alone predicts about 72 per direction (`0.04 × 1,798`), so the overall number of mismatches is exactly what two unrelated scores would produce — consistent with section 4.1. After the stability filter 23 over and 49 under remain, against a median replicate-SD threshold of `0.054`.
 
-At drug level, **one drug of 142 meets the pre-registered F2 rule** (same direction in at least 8 of 13 lines): Epirubicin,
-model-under, in 8 lines (it was 7 of 13 in tier A, below the threshold). Two mechanisms are plausible and neither is
-tested here: the model places death and stress genes in the *down* list for anthracyclines, so a cytotoxic drug scores
-low; and the 5 µM prompt is far above Epirubicin's GDSC concentration window, so the model is asked about a dose the assay
-never used. One flagged drug under a rule with no multiplicity control is a lead, not a result. The next most recurrent are
-Staurosporine (model-under, 6 lines), A-366 (model-over, 4), AZD7762 (model-under, 4), and Dinaciclib and SCH772984
-(model-under, 3 each). 188 pairs met the within-drug rank-gap flag F3.
+At drug level, **one drug of 142 meets the pre-registered F2 rule** (same direction in at least 8 of 13 lines): **Epirubicin**, model-under, in 8 lines (7 of 13 in tier A). The next most recurrent are Staurosporine (model-under, 6 lines), A-366 (model-over, 4), AZD7762 (model-under, 4), and Dinaciclib and SCH772984 (model-under, 3 each); 188 pairs met the within-drug rank-gap flag F3. An exploratory grouping by mechanism shows the 13 chemotherapy / DNA-replication drugs are rated far less lethal by the model than GDSC shows (mean percentile gap `−0.23`), with MAPK (`−0.13`) and PI3K/AKT/mTOR (`−0.10`) also under-rated, while "other mechanisms" (`+0.18`), other kinase inhibitors (`+0.14`) and epigenetic drugs (`+0.10`) are over-rated. As shown in our exploratory 45-line Tahoe-100M audit below (§4.9), both the Epirubicin F2 flag and the chemotherapy-vs-cytostatic gap turn out to reflect real 5 µM Tahoe transcriptional biology rather than a thyroid-specific model error.
 
-An exploratory grouping by mechanism repeats the tier-A pattern: the 13 chemotherapy / DNA-replication drugs are rated far
-less lethal by the model than GDSC shows (mean percentile gap −0.23), with MAPK (−0.13) and PI3K/AKT/mTOR (−0.10) also
-under-rated, while "other mechanisms" (+0.18), other kinase inhibitors (+0.14) and epigenetic drugs (+0.10) are
-over-rated. This is consistent with S1 being dominated by its proliferation component, which a cytostatic drug can drive
-hard without killing anything, while a classical cytotoxic kills without necessarily producing a tidy
-"proliferation-down" transcriptional signature at 24 h. That reading is literature-motivated, not tested by our data.
-
-*Source: `results/step4_full142/step4_summary.json` (`step5`), `step5_F2_drug_counts.csv`,
-`EXPLORATORY_drug_class_gap.csv`.*
+*Source: `results/step4_full142/step4_summary.json` (`step5`), `step5_F2_drug_counts.csv`, `EXPLORATORY_drug_class_gap.csv`.*
 
 ---
 
-## Still to write
-- §1 Abstract (write last), §2 Introduction, §5 Discussion, §6 Limitations, §7 Data and code availability, §8 the
-  "does NOT claim" box — all outlined in `notes/PAPER_OUTLINE.md`.
-- Paper-quality figures. The analysis plots exist (`bar_rho_per_line_CI.png`, `scatter_S1_vs_AUC_per_line.png`) but have
-  not been redrawn for a manuscript.
-- **Before any of this is submitted anywhere:** read the full text of every cited paper. `notes/LITERATURE.md` records
-  abstract-level checks only, and says so.
-- Open decisions that are Raidh's alone: whether to write this up at all, venue and timing, authorship and affiliation,
-  licence, and whether to release the full prediction dataset.
+### 4.6 EXPLORATORY Test A: Neither component of S1 rescues viability prediction
+
+Testing `S1`'s two halves separately across the same 1,798 thyroid pairs (`10,000` drug-label permutations) shows that neither component meets the success rule: the death/stress term **CD** leans weakly negative (`T = −0.046`, one-sided `p = 0.176`, Holm `p = 0.353`, `10/13` lines `< 0`), while the proliferation term **P** leans weakly on the wrong side (`T = +0.026`, `p = 0.717`, `6/13` lines `< 0`). Crucially, controlling for the drug-potency baseline B1 eliminates CD's faint lean entirely (`mean partial ρ(CD, AUC | B1) = +0.005`; `partial P | B1 = +0.024`). A death-only re-weighting of `S1` therefore adds no signal beyond B1.
+
+*Source: `results/EXPLORATORY_component_test/ANALYSIS.md`, `EXPLORATORY_component_summary.json`.*
+
+### 4.7 EXPLORATORY PRE-REGISTRATION III: Bulk RNA-seq input shift is statistically detectable but practically negligible in A549, and truncation does not reach K = 100 (Figure 2)
+
+To directly test Threat 1 (bulk DepMap RNA-seq vs Tahoe single-cell prompts), PRE-REGISTRATION III evaluated A549 across 24 Tahoe-matched GDSC2 drugs (`720/720` scorable generations; Figure 2A):
+
+- **Validity gate V (`T − G`) passes strongly:** Training-like Tahoe controls (Arm T) achieve **93.2%** directional agreement (`M1 = 0.9324`), outperforming drug-independent Baseline G (`0.6925`) by **`+24.0` percentage points** (`p = 0.0001`, `22/24` drugs positive). Averaging 100 Tahoe controls (Arm M, `M1 = 0.9356`) performs identically (`C2 = T − M = −0.0032`, Holm `p = 0.8856`).
+- **Bulk input shift C1 (`M − D`) is statistically consistent but below the pre-declared `< 0.02` practical-size bar:** Replacing Tahoe single-cell controls with DepMap 26Q3 bulk A549 (Arm D — sharing only 252/1,000 `Source:` genes with Arm M, Jaccard `0.144`) yields **`Δ₁ = +0.0195`** (`median +0.0070`, `17/24` positive, Holm `p = 0.0394`). Arm D still retains **`91.6%` directional agreement** (`+22.4 pp` over Baseline G) and achieves slightly higher top-100 significant-DE Jaccard **M3** (`0.0625`) than Arm M (`0.0529`) or Arm T (`0.0551`).
+- **Physical mechanism of the bulk shift (Figure 2B):** Across prompts, assay normalization dwarfs tissue identity: the 13 thyroid DepMap bulk lines share `0.501` top-1,000 Jaccard with DepMap bulk lung A549 (Arm D) and `0.506` with each other, but only `0.117` with Tahoe single-cell A549 (Arm M). Because DepMap bulk TPM divides counts by transcript length, short, hyper-abundant ribosomal (`RPL*/RPS*`) and mitochondrial (`MT-*`) mRNAs flood **53–65%** of the top-100 `Source:` slots (`40` ribo + `13` MT in A549 Arm D; mean `54.0` ribo + `11.0` MT in thyroid DepMap) compared with only `1.91` ribo + `4.54` MT in Tahoe single-cell controls (**21–28×** fewer ribosomal genes). CellGemma reacts by suppressing `MT-*` downward (`0.13–0.28` up vs `5.0–5.8` down in top-100), flipping ribosomal emissions from ~2:1 UP (`16.0–17.4` up vs `7.4–9.1` down in Arms T/M) to net DOWN (`10.8 / 12.0` in Arm D; `5.4 / 13.3` in Thyroid), and pushing 1,024-token truncation from `66.3–70.0%` (Arms T/M) to `97.1%` (Arm D) and `94.4%` (Thyroid).
+- **Truncation ruled out as an `S1` breaker:** CellGemma interleaves `+` and `-` tokens roughly 50/50 from start to finish (`51.7%` up in the first half, `54.6%` in the second half across 5,694 thyroid drug generations), emitting on average `248` unique up-genes and `221` unique down-genes before hitting 1,024 tokens. Truncation therefore removes only ranks **`> 215`**, never affecting `S1`'s `K = 100` window.
+
+*Source: `results/EXPLORATORY_input_shift/ANALYSIS.md`, `EXPLORATORY_summary.json`; `results/EXPLORATORY_mechanistic_diagnostics/ANALYSIS.md`, `EXPLORATORY_mechanistic_summary.json`; `results/EXPLORATORY_figures/fig2_a549_input_shift_and_mt_ribo.png`.*
+
+### 4.8 EXPLORATORY Chemical-space recognition and unseen-thyroid consensus accuracy (Figure 1B)
+
+Two independent diagnostics confirm that CellGemma produces drug-specific, Tahoe-faithful transcriptional predictions even on the **13 unseen DepMap-bulk thyroid lines**:
+
+1. **Chemical recognition vs viability paradox (Figure 1B):** Across all 142 thyroid GDSC2 drugs, maximum RDKit Morgan/ECFP4 Tanimoto similarity to Tahoe-100M (`377` compounds) strongly predicts repeat-to-repeat top-100 output Jaccard stability (**`ρ = +0.362`, `p = 9.8 × 10⁻⁶`**; `0.306` for Tahoe exact/near matches `≥ 0.85`, `0.259` for moderate analogs `0.40–0.85`, `0.205` for novel structures `< 0.40`) and tighter `S1` replicate SD (**`ρ = −0.281`, `p = 6.9 × 10⁻⁴`**). Yet on the very 29 drugs CellGemma recognizes most consistently (`≥ 0.85` Tahoe Tanimoto), frozen `S1` exhibits its **worst (wrong-sign)** viability correlation: **`mean per-line ρ = +0.137`** (only `3/13` lines negative), versus `−0.132` (`10/13` negative) for moderate analogs and `−0.037` (`9/13` negative) for novel structures. Unfamiliar drug SMILES therefore cannot explain the primary null.
+2. **High directional agreement with 45-line Tahoe pan-cancer consensus:** Comparing CellGemma's unseen-thyroid outputs against the measured 45-line non-thyroid Tahoe-100M consensus across the **29 shared drugs** yields **mean M1 = `78.6%`** (`median = 83.8%`, `13/29` drugs `≥ 85%`, led by `Bortezomib 96.4%`, `Venetoclax 95.7%`, `Methotrexate 95.1%`, `Ipatasertib 95.1%`, `AZD8055 95.0%`, `Dinaciclib 94.0%`, `Dabrafenib 93.3%`, `Palbociclib 93.3%`, and `Epirubicin 89.2%`). Thyroid CellGemma outperforms Baseline G (`73.6%`) by `+5.0` percentage points overall (`17/29` drugs positive, with drug-specific gains up to `+43.6 pp` on Ipatasertib and `+32.8 pp` on Dabrafenib) and tracks A549 Arm D M1 across the 24 drugs present in both sets at **`ρ = +0.823` (`p = 8.0 × 10⁻⁷`)**.
+
+*Source: `results/EXPLORATORY_mechanistic_diagnostics/EXPLORATORY_mechanistic_summary.json`; `results/EXPLORATORY_tahoe_gdsc2_ceiling/EXPLORATORY_thyroid_vs_tahoe45_summary.json`, `EXPLORATORY_thyroid13_vs_tahoe45_consensus_29drugs.csv`; `results/EXPLORATORY_figures/fig1_thyroid142_primary_and_tanimoto.png`.*
+
+### 4.9 EXPLORATORY The 24 h DE → 72 h AUC link fails even on real lab Tahoe-100M data across 45 cancer lines, exposing two 1D-CV shortcuts (Figure 3A–B)
+
+First, decomposing `Predicted Genes → S1 → GDSC2 AUC` on A549 itself (`24` drugs, `SIDM00903`) showed that **Link 1 works** — CellGemma's `S1` correlates positively with `S1` computed on real measured Tahoe A549 DE across all three arms (`Arm T ρ = +0.456, p = 0.025`; `Arm M +0.366, p = 0.079`; `Arm D +0.411, p = 0.046`) — whereas **Link 2 fails even on real measured Tahoe A549 DE (`ρ = +0.093`, wrong sign, `p = 0.665`, `partial | B1 = −0.043`)** and on training-like Arm T (`−0.073`, `p = 0.734`) against `B1 = +0.925`.
+
+Scaling this audit to all **45 verified Tahoe-100M cancer lines × 39 verified GDSC2 drugs** (`2,196` real laboratory DE profiles: `1,674` at `5.0 µM` + `522` lower-dose `0.05/0.5 µM`, all `19,720` genes intact) confirms that the bottleneck resides in the `24 h DE → 72 h AUC` mapping itself (Figure 3A–B):
+
+1. **Frozen `S1` fails on real laboratory scRNA-seq (Figure 3A):** At `5.0 µM`, real measured `MeasSig_S1` (`padj < 0.05`, K = 100) gives **`mean per-line ρ = +0.034`** *(wrong sign; `95% CI [−0.013, +0.081]`, `20/41` lines `< 0`, perm `p = 0.680`, `partial | B1 = −0.032`)*. Unfiltered top-100 `MeasAll_S1` (`+0.007, p = 0.597`) and continuous LFC `ContLFC_S1` (`+0.030, p = 0.674`) likewise fail, with `ContLFC_DEATH_STRESS` significantly **wrong-sign** (`+0.087`, `95% CI [+0.046, +0.127]`, `36/45` lines positive). Meanwhile, `B1` achieves **`+0.732`** (`45/45` lines, `p = 0.001`). Even raw perturbation count `n_sig_de` (zero pathway knowledge) beats every `S1` variant (`−0.159, p = 0.048` at `5 µM`; **`−0.233, p = 0.010, 41/44` lines `< 0`** dose-matched), yet adds nothing beyond `B1` (`partial | B1 = +0.007` and `−0.017`).
+2. **Dose-matching solves the `5 µM` transcriptional-shutdown artifact and resolves Step 4b's Epirubicin F2 flag, yet still does not rescue `S1`:** Across 40–45 real cancer lines, dropping potent cytotoxics with GDSC2 `MAX_CONC < 1.5 µM` from `5.0 µM` to `0.5/0.05 µM` flips their measured `MeasSig_S1` from negative back to positive (`Epirubicin −0.018 → +0.027`; `Dinaciclib −0.011 → +0.009`; `Methotrexate −0.027 → +0.007`; `Docetaxel −0.035 → 0.000`; `Paclitaxel −0.030 → +0.005`) and removes the wrong-sign bias in `ContLFC_DEATH_STRESS` (`+0.087 → −0.013`). At `5 µM`, **Epirubicin** exhibits negative `MeasSig_CD` in **37 of 45 (`82.2%`) real Tahoe lines** (`mean S1 = −0.018`) because acute high-dose anthracycline exposure suppresses rapid-turnover stress genes (`DDIT4 −1.68`, `IER3 −1.46`, `BTG1 −1.24`); on unseen thyroid lines (`89.2%` M1), CellGemma faithfully reproduced those exact genes DOWN (`DDIT4` in `27/39`, `JUN`/`TXNIP` in `20/39`, `IER3` in `18/39` generations). The exact same Pol-II shutdown occurs for CDK9 inhibitor `Dinaciclib` (`DDIT4 −2.84`, `FOXO3 −2.61`, `DDIT3 −2.59`, `TXNIP −2.47` in real Tahoe; `DDIT4` down in `21/39` thyroid CellGemma gens, `94.0%` M1). Yet across all 39 drugs, dose-matched `MeasSig_S1` stays null (`−0.004, p = 0.476, partial | B1 = +0.014`) because non-lethal cytostatics such as `Palbociclib` (`AUC = 0.915`, `MAX_CONC = 10 µM`) retain the **#1 highest real `MeasSig_S1 = +0.137`** (`ContLFC_S1 = +0.440`) by potently repressing E2F/G2M genes (`CDC45`, `RRM2`, `EXO1`, `RAD51AP1`, `AURKB`) without killing cells over 72 h — reproduced cleanly by CellGemma on thyroid lines (`SMC2` down `35/39`, `RRM2`/`MCM4`/`MCM5`/`MCM7` down `33/39`, `93.3%` M1, `mean S1 = +0.450`).
+3. **Learned 19,720-gene linear ceiling is zero in 2D holdout and reveals two 1D-CV shortcuts (Figure 3B):** Strictly nested Ridge regression on real Tahoe `5 µM` DE yields sharply diverging results depending on holdout geometry:
+   - **LOLO (unseen cell lines, seen drugs):** `Full_LFC` reaches **`mean per-line ρ = +0.543`** (`p = 0.001`, `45/45` positive, `pooled = +0.505`), **yet `partial | B1` is only `+0.068` and `within-drug median` is `+0.033`** (~88% drug-identity memorization proxying `B1`). Compressing continuous LFC to CellGemma's discrete top-100 sign-only format (`TopK_All`) cuts even this LOLO score in half (`+0.543 → +0.256`, `partial | B1 = +0.043`).
+   - **LDO (seen cell lines, unseen drugs):** Cross-drug ranking collapses completely (`Full_LFC per-line ρ = −0.044, p = 0.700, partial | B1 = −0.032`; `TopK_All = −0.111`; `DoseMatched Full_LFC = −0.057`). Its elevated `within-drug median` (`+0.167` raw AUC; `+0.340` predicting `AUC − B1`) reflects **cell-line intrinsic-sensitivity memorization** across seen cell lines — vanishing completely to `−0.016` when cell lines are held out (`LOLO ResidB1`).
+   - **Strict 2D block CV (unseen line AND unseen drug, holding out entire Tahoe wells):** Both shortcuts disappear and out-of-fold accuracy drops to **zero**: `Full_LFC` **`per-line ρ = +0.020`** (`95% CI [−0.017, +0.059]`, `p = 0.444`, `partial | B1 = −0.039`, `within-drug median = −0.025`, `pooled = +0.000`); `TopK_All` **`−0.087`** (`p = 0.881`, `partial | B1 = −0.005`, `within-drug = +0.002`).
+   - Consistently, inspecting full-cohort `Full_LFC` weights (`EXPLORATORY_learned_decoder_top_genes.csv`) shows **0 of the top 30** killing-associated genes in frozen `DEATH_STRESS` and **0 of the top 30** resistance-associated genes in `PROLIF_HALLMARK` (instead highlighting glycolysis/hypoxia/ER-stress survival genes such as `LDHA`, `GAPDH`, `PGK1`, `HK2`, `HILPDA`, `ERO1A`, `ASNS`, `HERPUD1` up-regulated with higher AUC — a descriptive within-panel covariance pattern given null 2D generalization).
+
+*Source: `results/EXPLORATORY_a549_s1_viability/ANALYSIS.md`; `results/EXPLORATORY_tahoe_gdsc2_ceiling/ANALYSIS.md`, `EXPLORATORY_tahoe_gdsc2_ceiling_summary.json`, `EXPLORATORY_learned_decoder_top_genes.csv`; `results/EXPLORATORY_figures/fig3_tahoe45_gdsc2_viability_ceiling.png`.*
+
+### 4.10 EXPLORATORY Zero-shot transfer of a Tahoe-trained decoder to CellGemma thyroid outputs confirms both transcriptional fidelity and the drug-memorization ceiling (Figure 3C)
+
+Applying the `TopK_All` Ridge viability decoder trained exclusively on **45 non-thyroid real Tahoe-100M lines** (`α = 10⁵`, tuned by inner LDO CV) **zero-shot** to CellGemma's **13 unseen DepMap-bulk thyroid lines** (`1,804` pairs across `142` drugs) reproduces the exact split between drug recognition and unseen-drug generalization (Figure 3C):
+
+- **29 Tahoe-overlap drugs** (drugs present in the non-thyroid Tahoe decoder): **`mean per-line ρ = +0.309`** (`median = +0.407`, `95% CI [+0.201, +0.409]`, **`12/13` lines positive**, perm **`p = 0.010`**, `pooled = +0.324`) — exceeding real measured Tahoe `TopK_All` LOLO (`+0.256`) and flipping frozen `S1`'s wrong-sign `+0.137` on those exact 29 drugs, yet with **`partial | B1 = −0.007`** (`within-drug median = +0.027`).
+- **113 strictly unseen drugs** (zero overlap with the Tahoe decoder): collapses completely to **`mean per-line ρ = −0.039`** (`95% CI [−0.072, −0.006]`, `p = 0.775`, `partial | B1 = −0.010`). Across all 142 drugs combined, zero-shot transfer yields `+0.036` (`p = 0.236`, `partial | B1 = −0.005`), and transferring a decoder trained directly on `AUC − B1` yields `−0.032` (`p = 0.786`, `partial | B1 = −0.007`), against `B1 = +0.793`.
+- **A549 zero-shot confirmation (Leave-A549-Out decoder, 24 drugs):** Arm D reaches `+0.469` (`p = 0.021`, unadj., `partial | B1 = −0.050`) when the 24 drugs are seen in the 44 non-A549 Tahoe lines, dropping to `+0.198` (`p = 0.353`, `partial | B1 = −0.148`) under strict Leave-A549-AND-Drug-Out; Arms T/M give `+0.161`/`+0.072` seen-drug and `−0.122`/`−0.174` unseen-drug (all `partial | B1 < 0`).
+
+*Source: `results/EXPLORATORY_tahoe_gdsc2_ceiling/EXPLORATORY_tahoe_gdsc2_ceiling_summary.json`, `EXPLORATORY_thyroid142_tahoe_decoder_transfer.csv`; `results/EXPLORATORY_figures/fig3_tahoe45_gdsc2_viability_ceiling.png`.*
+
+---
+
+## 5. Discussion
+
+### 5.1 Separating model failure from task-bridge failure
+
+Taken together, the pre-registered null (§4.1–4.5) and the exploratory mechanistic audits (§4.6–4.10) tell a more informative story than "the foundation model failed." CellGemma **did not collapse** on our thyroid panel: even under bulk DepMap RNA-seq prompts and unseen thyroid lineages, it recognized Tahoe training structures (`p = 9.8 × 10⁻⁶`), matched the 45-line pan-cancer Tahoe consensus direction at `78.6%` (`median 83.8%`), retained `91.6%` accuracy under DepMap bulk input in A549 (`Δ₁ = +0.0195`, below our `0.02` practical-size bar), and produced drug-specific top-100 lists accurate enough that a non-thyroid real-lab decoder recovered `+0.309` (`12/13` lines, `p = 0.010`) zero-shot on unseen thyroid lines.
+
+Instead, the primary bottleneck lies **downstream of transcriptional prediction**, in the assumed bridge from single-dose 24 h perturbation RNA-seq to 72 h GDSC2 AUC. Three concrete mechanisms — verified directly in real laboratory Tahoe-100M data across 45 cancer lines — explain why that bridge breaks:
+1. **Acute high-dose transcriptional shutdown:** Fixed `5 µM` dosing exceeds GDSC2's `MAX_CONC` by 5–500× for potent cytotoxics (`Epirubicin`, `Dinaciclib`, `Docetaxel`, `Paclitaxel`, `Methotrexate`), repressing short-lived stress/death transcripts (`DDIT4`, `IER3`, `TXNIP`, `BTG1`) in up to `82%` of real cancer lines and flipping `S1` negative. Lowering Tahoe concentration to `0.5/0.05 µM` restores positive `S1` on those drugs and directly accounts for Step 4b's lone F2 flag (`Epirubicin`).
+2. **Cytostasis vs cell killing:** Even after dose-matching, 72 h GDSC2 AUC is dominated by net viable cell mass and cell-division rate (Hafner et al. 2016; Niepel et al. 2017). Cytostatic CDK4/6 inhibition (`Palbociclib`) strongly represses E2F/G2M proliferation transcripts (`#1` highest real `S1 = +0.137`) while leaving most cells viable at 72 h (`AUC = 0.915`).
+3. **Format compression:** Reducing 19,720 continuous `log2FC` values to CellGemma's discrete top-100 sign-only list discards magnitude information and halves even the in-panel LOLO Ridge ceiling (`+0.543 → +0.256`).
+
+### 5.2 Reconciling with Szalai et al. (2019), DrEval (Bernett et al. 2026), and Tahoe well-dependence (Huang 2026)
+
+Our zero 2D linear ceiling (`+0.020`, `p = 0.444`) does **not** contradict Szalai et al. (2019), who achieved `r = 0.62` predicting viability from L1000 profiles. Rather, comparing protocols explains the gap cleanly: Szalai et al. matched 24 h L1000 signatures to **concentration-matched point-in-time percent viability** (`|Δlog₁₀(conc)| < 0.2`) across 332 drugs and evaluated a **random 50/50 split** (where the same drugs and cell lines appear in train and test, and an ID-only baseline already reached `r = 0.66`). When we instead predict **dose-integrated 72 h GDSC2 AUC** from fixed-dose Tahoe-100M scRNA-seq across 39 drugs, we reproduce both Bernett et al.'s (2026) DrEval warning (`B1` alone reaches `+0.73–0.79`; LDO collapses) and Huang's (2026) warning against cell-line-only splits on pooled Tahoe wells. Our 1D-vs-2D decomposition adds a practical diagnostic rule for future virtual-cell benchmarks: **always report `partial | B1`, within-drug across-line correlation, AND strict 2D unseen-line-and-drug holdouts together**, because LOLO alone mistakes drug-ID memorization (`+0.543 → +0.068 | B1`) for viability prediction, while LDO within-drug correlation alone mistakes cell-line-ID memorization (`+0.340 → −0.016` in LOLO) for drug-specific sensitivity.
+
+### 5.3 Implications for single-cell-conditioned foundation models
+
+Our bulk-vs-single-cell mechanistic finding (§4.7) extends beyond CellGemma. Next-generation biological foundation models — including single-cell-conditioned DNA regulatory models such as **AlphaGenome 2** (Gayoso et al. 2026, conditioned on >100M human scRNA-seq profiles) as well as perturbation transformers — increasingly represent cellular state via single-cell RNA-seq encoders. Because bulk RNA-seq TPM length-normalization inflates short ribosomal and mitochondrial mRNAs by 21–28× in the top-100 expressed genes relative to single-cell UMI counts, naively feeding bulk tumor profiles into single-cell encoders introduces systematic rank distortion and output-composition shifts (even where directional sign accuracy on memorized drugs remains relatively robust). Validating assay-matched conditioning and pairing perturbation outputs with multi-dose, growth-rate-corrected viability metrics (`GR50`/`GRAOC`; Hafner et al. 2016) rather than single-dose 72 h AUC are concrete prerequisites for bridging virtual-cell models to pharmacogenomics.
+
+---
+
+## 6. Limitations
+
+1. **Pre-registered scope & post-hoc extension:** One model (`google/cellgemma-e4b`), one fixed concentration (`5 µM`), `R = 3` stochastic replicates, and `13` thyroid lines (limiting per-drug Secondary 1 power to `|ρ| ≳ 0.55`). The extension from 46 to 142 GDSC2 drugs was decided after the tier-A null was observed (§3.6), though all inputs, scores, and tests remained frozen.
+2. **Exploratory status of follow-ups:** Test A (§4.6), PRE-REGISTRATION III (§4.7 — pre-registered blind for A549 itself, but exploratory relative to the original thyroid study), the A549 viability decomposition, Tanimoto/MT-ribo diagnostics, 45-line Tahoe × GDSC2 ceiling, and zero-shot transfer (§4.8–4.10) were all initiated after observing the thyroid null.
+3. **Single Tahoe-seen line in PRE-REGISTRATION III:** A549 is in Tahoe-100M; memorized drug/line priors may cushion bulk-input degradation more strongly on A549 than on genuinely unseen tissues (though unseen thyroid lines still achieved `78.6%` M1 against the 45-line Tahoe consensus and `+0.309` zero-shot transfer on Tahoe drugs).
+4. **Drug-space sample size and linear decoder scope in the Tahoe ceiling:** The verified Tahoe-100M × GDSC2 overlap comprises `39` drugs (`45` non-thyroid lines). We evaluated L2-regularized linear decoders (Ridge) as a transparent, leak-free ceiling; non-linear models were not tested and carry higher overfitting risk across 39 drugs × 19,720 genes. Multi-dose, time-matched viability or growth-rate (`GR`) screens across hundreds of compounds could exhibit a higher true 2D ceiling.
+5. **Cross-tissue consensus proxy on thyroid:** Because no thyroid line exists in Tahoe-100M, §4.8 compares unseen thyroid predictions against a 45-line pan-cancer Tahoe consensus, capturing shared drug programs rather than thyroid-specific transcriptional responses.
+6. **No wet-lab validation or clinical data:** All results rely exclusively on public pharmacogenomic and perturbation databases (`GDSC2 8.5`, `DepMap 26Q3`, `Tahoe-100M`) on established laboratory cell lines.
+
+---
+
+## 7. Data, code, and figure availability
+
+All analysis scripts, unit tests, frozen checksums, pre-registrations, summary tables, and publication-grade figures (300 DPI PNG + vector PDF) are archived in this private repository (`raidwaleed/cellgemma-thyroid`, working branch `claude/great-faraday-m5cxni`; **public release and software/data license remain UNDECIDED pending Raidh's explicit approval — do not add a license or publish without approval**):
+
+- **Frozen artefacts (`sha256sum -c FROZEN_SHA256SUMS.txt` → 10/10 OK):** `notes/PREREGISTRATION.md`, `scripts/score_cellgemma_outputs.py`, `data/genesets/preregistered_genesets_frozen.json`, `drug_panel.csv`, `notebooks/run_cellgemma.py`, `run_bundle.zip`.
+- **Pre-registered results:** `results/step4_comparison/` (tier A, 46 drugs), `results/step4_full142/` (full 142 drugs).
+- **Exploratory results & scripts:** `results/EXPLORATORY_component_test/`, `results/EXPLORATORY_input_shift/`, `results/EXPLORATORY_a549_s1_viability/`, `results/EXPLORATORY_mechanistic_diagnostics/`, `results/EXPLORATORY_tahoe_gdsc2_ceiling/`, plus `scripts/EXPLORATORY_*.py` and `tests/test_EXPLORATORY_*.py` (`14/14` passing).
+- **Manuscript figures (`results/EXPLORATORY_figures/`):**
+  - **Figure 1** (`fig1_thyroid142_primary_and_tanimoto.{png,pdf}`): Thyroid 142-drug primary per-line Spearman ρ vs B1 baseline (Panel A) and RDKit ECFP4 Tanimoto repeat stability vs viability paradox (Panel B).
+  - **Figure 2** (`fig2_a549_input_shift_and_mt_ribo.{png,pdf}`): PRE-REGISTRATION III A549 input-shift M1 across G/T/M/D (Panel A) and bulk TPM length-normalization ribosomal/MT shift mechanism (Panel B).
+  - **Figure 3** (`fig3_tahoe45_gdsc2_viability_ceiling.{png,pdf}`): 45-line × 39-drug real Tahoe-100M × GDSC2 frozen `S1` & dose-matching audit (Panel A), nested CV Ridge ceiling across LOLO/LDO/2D (Panel B), and zero-shot transfer to unseen thyroid CellGemma outputs (Panel C).
+- **External public datasets (not mirrored in git; exact URLs & hashes in `notes/DATA_PROVENANCE.md`):** `google/cellgemma-e4b` (pinned revision `6212145e…`), GDSC2 release 8.5 (`GDSC2_fitted_dose_response_27Oct23.xlsx`), DepMap 26Q3 (`OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv`), Cell Model Passports (`model_list_20261013.csv`), and `tahoebio/Tahoe-100M` (`pseudobulk_differential_expression`).
+
+---
+
+## 8. What this paper does NOT claim
+
+> **Scope & Non-Claims Box (for reviewers and readers)**
+> - **No clinical, diagnostic, or treatment claim:** This study analyzes public laboratory cell-line datasets only. Nothing here recommends, contraindicates, or evaluates any drug for any patient or clinical condition.
+> - **No claim that CellGemma fails at transcriptional prediction:** On the contrary, CellGemma achieves `91.6–93.6%` directional agreement in A549 and `78.6%` pan-cancer consensus agreement on unseen thyroid lines. Our negative finding concerns the downstream bridge from single-dose 24 h perturbation signatures to 72 h GDSC2 viability.
+> - **No claim that transcription and viability are universally unrelated:** Concentration-matched, multi-dose, or growth-rate-corrected viability designs (e.g., Szalai et al. 2019; Hafner et al. 2016) ask a different experimental question from fixed-dose 5 µM Tahoe-100M vs 72 h GDSC2 AUC.
+> - **No claim about non-linear decoders or drugs outside our panels:** Exploratory ceiling results reflect linear Ridge models across the 39 verified Tahoe-100M × GDSC2 drugs.
+
+---
+
+## 9. References (verification status tagged transparently)
+
+- **Ahlmann-Eltze C, Huber W, Anders S (2025).** Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. *Nature Methods* 22(8):1657–1661. `doi:10.1038/s41592-025-02772-6` (`PMC12328236`). *[Full text verified]*
+- **Bernett J, Iversen P, Picciani M, Wilhelm M, Baum K, List M (2026).** Critical evaluation of drug response prediction models with DrEval. *Nature Communications* 17:4238. `doi:10.1038/s41467-026-72903-w` (`PMC13168506`). *[Full text verified]*
+- **CellGemma technical report & model card (Google DeepMind, 2026).** `huggingface.co/google/cellgemma-e4b` (pinned revision `6212145e0131d3744171739ea5232afc6aaa7c76`; local copy in `notes/cellgemma/`). *[Checked directly]*
+- **Gayoso A et al. / Google DeepMind (2026).** AlphaGenome 2: deciphering how cells read DNA to better understand disease. *bioRxiv* `10.64898/2026.11.11.765857v1` (11 Nov 2026). *[Preprint abstract & official DeepMind documentation checked; verify full text before citing in submission]*
+- **Hafner M, Niepel M, Chung M, Sorger PK (2016).** Growth rate inhibition metrics correct for confounders in measuring sensitivity to cancer drugs. *Nature Methods* 13(6):521–527. `doi:10.1038/nmeth.3853` (`PMC4887336`). *[Full text verified]*
+- **Huang X (2026).** Cell lines that share a well are not independent observations in the Tahoe-100M drug screen. *arXiv* `2611.01604v1` (`doi:10.48550/arXiv.2611.01604`, submitted 1 Nov 2026). *[Abstract & key sections read; verify full text before submission]*
+- **Iorio F et al. (2016).** A landscape of pharmacogenomic interactions in cancer. *Cell* 166(3):740–754. `doi:10.1016/j.cell.2016.06.017`. *[DOI & metadata verified; check full text before submission]*
+- **Landa I et al. (2019).** Comprehensive genetic characterization of human thyroid cancer cell lines: a validated panel for preclinical studies. *Clinical Cancer Research* 25(10):3141–3151. `doi:10.1158/1078-0432.CCR-18-2953` (`PMC6522280`). *[Full text verified]*
+- **Liberzon A et al. (2015).** The Molecular Signatures Database Hallmark gene set collection. *Cell Systems* 1(6):417–425. `doi:10.1016/j.cels.2015.12.004`. *[DOI & gene sets verified]*
+- **McFarland JM et al. (2020).** Multiplexed single-cell transcriptional response profiling to define cancer vulnerabilities and therapeutic mechanism of action. *Nature Communications* 11:4296 (`PMC7453022`). *[Verified via PMC]*
+- **Miller et al. (2026).** Deep learning perturbation models can outperform baselines on calibrated metrics. *Nature Biotechnology*. `doi:10.1038/s41587-026-03307-w`. *[Abstract verified — read full text before submission]*
+- **Niepel M et al. (2017).** Common and cell-type specific responses to anti-cancer drugs revealed by high throughput transcript profiling. *Nature Communications* 8:1186. `doi:10.1038/s41467-017-01383-w`. *[Abstract verified — read full text before submission]*
+- **Schweppe RE et al. (2008).** Deoxyribonucleic acid profiling analysis of 40 human thyroid cancer cell lines reveals cross-contamination resulting in cell line redundancy and misidentification. *Journal of Clinical Endocrinology & Metabolism* 93(11):4331–4341. `doi:10.1210/jc.2008-1102`. *[Abstract verified — read full text before submission]*
+- **Srivatsan SR et al. (2020).** Massively multiplex chemical transcriptomics at single-cell resolution. *Science* 367(6473):45–51. `doi:10.1126/science.aax6234`. *[DOI verified]*
+- **Subramanian A et al. (2005).** Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. *PNAS* 102(43):15545–15550. `doi:10.1073/pnas.0506580102`. *[DOI verified]*
+- **Subramanian A et al. (2017).** A next generation connectivity map: L1000 platform and the first 1,000,000 profiles. *Cell* 171(6):1437–1452. `doi:10.1016/j.cell.2017.10.049`. *[DOI verified]*
+- **Szalai B, Subramanian V, Holland CH, Alföldi R, Puskás LG, Saez-Rodriguez J (2019).** Signatures of cell death and proliferation in perturbation transcriptomics data—from confounding factor to effective prediction. *Nucleic Acids Research* 47(19):10010–10026. `doi:10.1093/nar/gkz805`. *[Full text verified]*
+- **Vollenweider & Bühlmann (2026).** Signal, bounds, and baselines: principles for evaluating virtual cell perturbation models. *bioRxiv* `10.64898/2026.04.20.719650`. *[Abstract verified — read full text before submission]*
+- **Whitfield ML et al. (2002).** Identification of genes periodically expressed in the human cell cycle and their expression in tumors. *Molecular Biology of the Cell* 13(6):1977–2000. `doi:10.1091/mbc.02-02-0030`. *[DOI & gene sets verified]*
+- **Yang W et al. (2013).** Genomics of Drug Sensitivity in Cancer (GDSC): a resource for therapeutic biomarker discovery in cancer cells. *Nucleic Acids Research* 41(D1):D955–D961. `doi:10.1093/nar/gks1111`. *[DOI verified]*
+
+---
+
+## 10. Pre-submission checklist & open decisions (Raidh's alone)
+
+- [ ] **Open decisions (do not act without Raidh's explicit approval):** whether to submit at all, target venue (e.g. bioRxiv preprint → *Nature Methods* / *Nature Communications* / *Bioinformatics* Methods), authorship and affiliation, software/data license, and whether to release the full prediction dataset publicly.
+- [ ] **Full-text check on remaining abstract-only citations** (Miller 2026, Niepel 2017, Schweppe 2008, Vollenweider & Bühlmann 2026, Gayoso 2026) before any public submission.
+- [ ] **Optional independent peer review:** share branch `claude/great-faraday-m5cxni` (specifically `notes/PAPER_DRAFT.md` and `results/EXPLORATORY_figures/fig1`–`fig3`) for critical review prior to any release.
