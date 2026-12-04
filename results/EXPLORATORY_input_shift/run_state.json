@@ -1,0 +1,69 @@
+{
+ "run_id": "input_shift_runpod",
+ "label": "EXPLORATORY (PRE-REGISTRATION III: notes/PREREG_INPUT_SHIFT.md)",
+ "approved": "Raidh Shaaz Waleed, 4 Dec 2026 (~19:52 WITA): explicit approval up to $3.00 on Runpod for the 720-generation A549 input-shift run (Antigravity/Gemini sole runner)",
+ "grid": "A549 (ACH-000681 / CVCL_0023) x 24 Tahoe-matched GDSC2 drugs at 5 uM (Docetaxel plate 14) x 3 arms (T: 10 single-cell micro-pseudobulks x 1 rep; M: 100-profile log1p mean x 10 seeds; D: DepMap 26Q3 bulk rescaled to depth 1,543 x 10 seeds) = 720 generations",
+ "settings": {
+  "model": "google/cellgemma-e4b",
+  "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "conc_uM": 5.0,
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_k": 64,
+  "top_p": 0.95,
+  "max_new_tokens": 1024,
+  "base_seed": 20261206,
+  "dtype": "bf16 native",
+  "seqs_per_call": 48,
+  "libs": "transformers 5.25.0; torch 2.8.0+cu128"
+ },
+ "bundle": {
+  "run_bundle_zip_sha256": "1218abd85949863671c21a6aea44b97e4f0298ea15cd235e9e96d39fe0cf2e60",
+  "staging_tgz_sha256": "12952b2991f8b8598fc679d4af1e5c89d0465cac3027ccb8c071cb58b30c8ff2",
+  "weights_sha256_all_ok": true
+ },
+ "access": "runpodctl v3.1.1 (pod create/list/delete/billing) + hosted Runpod MCP exec-pod; outputs pulled over pod HTTP proxy (port 8000) with random 32-hex path token",
+ "pod": {
+  "pod_id": "[redacted]",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "driver": "595.112.07",
+  "cloud": "SECURE",
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "min_cuda_version": "12.8",
+  "container_disk_gb": 50,
+  "usd_per_h": 2.19,
+  "created_utc": "2026-12-04T11:55:52Z",
+  "terminated_utc": "2026-12-04T12:19:18Z",
+  "wall_total_s": 1410.6,
+  "setup": {
+   "weights_download_s": 64,
+   "sha_s": 13,
+   "model_load_s": 29.1
+  },
+  "gen": {
+   "start_utc": "2026-12-04T11:57:40Z",
+   "end_utc": "2026-12-04T12:18:51Z",
+   "wall_s": 1271.3,
+   "calls": 15,
+   "rows": 720,
+   "all_finite_ok": true,
+   "peak_mem_gb_range": [48.03, 50.32]
+  }
+ },
+ "pod_vs_local_sha256_match": true,
+ "csv_sha256": "da689069079565696ed2142c53c7dcf8e835d3c3c0686640982f4b1408413ab0",
+ "list_pods_after": "empty",
+ "cost": {
+  "approved_cap_usd": 3.0,
+  "est_gpu_cost_from_wall_usd": 0.8581,
+  "note": "Estimated from exact pod wall time (1410.6 s at $2.19/hr; disk overhead ~$0.003). runpodctl user returned HTTP 401 on this API key scope, and Runpod hourly billing bucket had not yet settled at 12:22Z immediately after termination."
+ },
+ "completeness": {
+  "expected_rows": 720,
+  "present": 720,
+  "missing": 0,
+  "extra": 0,
+  "scorable": 720
+ },
+ "frozen_hashes_unchanged": true
+}
