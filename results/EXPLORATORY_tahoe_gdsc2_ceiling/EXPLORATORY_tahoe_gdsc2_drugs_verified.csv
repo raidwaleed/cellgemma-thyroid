@@ -1,0 +1,40 @@
+gdsc_drug_id,gdsc_drug_name,tahoe_drug,match_rule,pathway,putative_target,gdsc_max_conc_uM,in_thyroid_panel_142,in_a549_prereg3_24
+1073,5-Fluorouracil,5-Fluorouracil,pubchem_cid,Other,Antimetabolite (DNA & RNA),32.0,1,1
+2156,5-azacytidine,5-Azacytidine,pubchem_cid,Other,DNA methyltransferases,20.0,0,0
+1916,AZD5363,Capivasertib,pubchem_cid,"Other, kinases","AKT1, AKT2, AKT3, ROCK2",10.0,1,1
+1059,AZD8055,AZD-8055,pubchem_cid,PI3K/MTOR signaling,"MTORC1, MTORC2",2.0,1,1
+1032,Afatinib,Afatinib,pubchem_cid,EGFR signaling,"EGFR, ERBB2",10.0,0,0
+1560,Alpelisib,Alpelisib,pubchem_cid,PI3K/MTOR signaling,PI3Kalpha,10.0,1,1
+1502,Bicalutamide,Bicalutamide,exact_name_extra_gdsc2,Hormone-related,AR,10.0,0,0
+1191,Bortezomib,Bortezomib,pubchem_cid,Protein stability and degradation,Proteasome,0.02,1,1
+1083,Crizotinib,crizotinib,pubchem_cid,RTK signaling,"MET, ALK, ROS1",10.0,1,1
+1006,Cytarabine,Cytarabine,pubchem_cid,Other,Antimetabolite,2.0,0,0
+1373,Dabrafenib,Dabrafenib,pubchem_cid,ERK MAPK signaling,BRAF,10.0,1,1
+1180,Dinaciclib,Dinaciclib,pubchem_cid,Cell cycle,"CDK1, CDK2, CDK5, CDK9",1.0,1,1
+1007,Docetaxel,Docetaxel,pubchem_cid,Mitosis,Microtubule stabiliser,0.0125,1,1
+1511,Epirubicin,Epirubicin (hydrochloride),ik14+name,DNA replication,Anthracycline,10.0,1,0
+1168,Erlotinib,Erlotinib,pubchem_cid,EGFR signaling,EGFR,10.0,1,1
+1200,Fulvestrant,Fulvestrant,pubchem_cid,Hormone-related,ESR,1.0,1,1
+1010,Gefitinib,Gefitinib,pubchem_cid,EGFR signaling,EGFR,2.0,0,0
+1190,Gemcitabine,Gemcitabine,pubchem_cid,DNA replication,Pyrimidine antimetabolite,10.0,1,1
+1924,Ipatasertib,Ipatasertib,pubchem_cid,PI3K/MTOR signaling,"AKT1, AKT, AKT3",10.0,1,1
+1088,Irinotecan,Irinotecan,pubchem_cid,DNA replication,TOP1,10.0,1,1
+2107,LJI308,LJI308,pubchem_cid,PI3K/MTOR signaling,"RSK2, RSK1, RSK3",10.0,1,1
+1558,Lapatinib,Lapatinib ditosylate,ik_full,EGFR signaling,"EGFR, ERBB2",10.0,1,0
+1020,Lenalidomide,Lenalidomide (hemihydrate),ik_full,Protein stability and degradation,CRBN,10.0,1,0
+1008,Methotrexate,Methotrexate,pubchem_cid,DNA replication,Antimetabolite,1.0,1,1
+1810,Mitoxantrone,Mitoxantrone (dihydrochloride),ik_full,DNA replication,TOP2,3.0,1,0
+1017,Olaparib,olaparib,pubchem_cid,Genome integrity,"PARP1, PARP2",10.0,1,1
+1919,Osimertinib,Osimertinib (mesylate),ik_full,EGFR signaling,EGFR,1.0,0,0
+1806,Oxaliplatin,Oxaliplatin,exact_name_extra_gdsc2,DNA replication,DNA alkylating agent,20.0,0,0
+1080,Paclitaxel,Paclitaxel,pubchem_cid,Mitosis,Microtubule stabiliser,0.1,1,1
+1054,Palbociclib,palbociclib,pubchem_cid,Cell cycle,"CDK4, CDK6",10.0,1,1
+1632,Ribociclib,Ribociclib,pubchem_cid,Cell cycle,"CDK4, CDK6",2.0,1,1
+1175,Rucaparib,Rucaparib (phosphate),pubchem_cid,Genome integrity,"PARP1, PARP2",5.0,1,1
+1016,Temsirolimus,Temsirolimus,pubchem_cid,PI3K/MTOR signaling,MTOR,1.0,0,0
+1808,Topotecan,Topotecan (hydrochloride),ik14_unique,DNA replication,TOP1,3.0,1,0
+1372,Trametinib,Trametinib (DMSO_TF solvate),pubchem_cid,ERK MAPK signaling,"MEK1, MEK2",1.0,1,1
+1909,Venetoclax,venetoclax,pubchem_cid,Apoptosis regulation,BCL2,1.0,1,1
+1004,Vinblastine,Vinblastine (sulfate),ik14_unique,Mitosis,Microtubule destabiliser,0.1,0,0
+1033,Vismodegib,Vismodegib,pubchem_cid,Other,SMO,10.0,1,1
+2498,alpha-lipoic acid,Lipoic acid,ik_full,Metabolism,Metabolism,121.0,0,0
