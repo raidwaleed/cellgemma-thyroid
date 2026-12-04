@@ -1,0 +1,361 @@
+{
+  "status": "EXPLORATORY_STUDY3D_COMPLETE",
+  "n_generations": 242,
+  "all_finite": true,
+  "h2h_tests": {
+    "Palbo_vs_DRUG_Abemaciclib": {
+      "HLA-A": {
+        "palbo_minus_other": 0.2002,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-B": {
+        "palbo_minus_other": 0.23723,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-C": {
+        "palbo_minus_other": 0.2274,
+        "n_palbo_gt": 13,
+        "wilcoxon_p": 0.000244140625
+      },
+      "B2M": {
+        "palbo_minus_other": 0.2284,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.0009765625
+      },
+      "TAP1": {
+        "palbo_minus_other": 0.01002,
+        "n_palbo_gt": 3,
+        "wilcoxon_p": 0.25
+      },
+      "IDO1": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "CD274": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "palbo_minus_other": 0.04841,
+        "n_palbo_gt": 9,
+        "wilcoxon_p": 0.00390625
+      },
+      "PLAUR": {
+        "palbo_minus_other": -0.00435,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "MKI67": {
+        "palbo_minus_other": -0.05002,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 0.00048828125
+      },
+      "CDK1": {
+        "palbo_minus_other": -0.01875,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 0.000244140625
+      },
+      "TG": {
+        "palbo_minus_other": 0.00084,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "Palbo_vs_DRUG_Ribociclib": {
+      "HLA-A": {
+        "palbo_minus_other": 0.2209,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-B": {
+        "palbo_minus_other": 0.21791,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-C": {
+        "palbo_minus_other": 0.23038,
+        "n_palbo_gt": 13,
+        "wilcoxon_p": 0.000244140625
+      },
+      "B2M": {
+        "palbo_minus_other": 0.24686,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "TAP1": {
+        "palbo_minus_other": 0.01002,
+        "n_palbo_gt": 3,
+        "wilcoxon_p": 0.25
+      },
+      "IDO1": {
+        "palbo_minus_other": 0.00116,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      },
+      "CD274": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "palbo_minus_other": 0.05087,
+        "n_palbo_gt": 8,
+        "wilcoxon_p": 0.009765625
+      },
+      "PLAUR": {
+        "palbo_minus_other": 0.00661,
+        "n_palbo_gt": 5,
+        "wilcoxon_p": 0.375
+      },
+      "MKI67": {
+        "palbo_minus_other": -0.05002,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 0.00048828125
+      },
+      "CDK1": {
+        "palbo_minus_other": -0.01875,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 0.000244140625
+      },
+      "TG": {
+        "palbo_minus_other": 0.00086,
+        "n_palbo_gt": 2,
+        "wilcoxon_p": 0.5
+      }
+    },
+    "Palbo_vs_COMBO_Palbociclib_Trametinib": {
+      "HLA-A": {
+        "palbo_minus_other": 0.08662,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-B": {
+        "palbo_minus_other": 0.07196,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.00244140625
+      },
+      "HLA-C": {
+        "palbo_minus_other": 0.10081,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.000732421875
+      },
+      "B2M": {
+        "palbo_minus_other": 0.16029,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.0009765625
+      },
+      "TAP1": {
+        "palbo_minus_other": -0.00611,
+        "n_palbo_gt": 2,
+        "wilcoxon_p": 0.625
+      },
+      "IDO1": {
+        "palbo_minus_other": -0.00589,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 0.125
+      },
+      "CD274": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "palbo_minus_other": 0.03921,
+        "n_palbo_gt": 7,
+        "wilcoxon_p": 0.015625
+      },
+      "PLAUR": {
+        "palbo_minus_other": 0.096,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.00146484375
+      },
+      "MKI67": {
+        "palbo_minus_other": -0.0399,
+        "n_palbo_gt": 2,
+        "wilcoxon_p": 0.001708984375
+      },
+      "CDK1": {
+        "palbo_minus_other": -0.01407,
+        "n_palbo_gt": 2,
+        "wilcoxon_p": 0.006103515625
+      },
+      "TG": {
+        "palbo_minus_other": 0.00084,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "Palbo_vs_COMBO_Palbociclib_Dabrafenib_Trametinib": {
+      "HLA-A": {
+        "palbo_minus_other": 0.15653,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-B": {
+        "palbo_minus_other": 0.16372,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-C": {
+        "palbo_minus_other": 0.13214,
+        "n_palbo_gt": 13,
+        "wilcoxon_p": 0.000244140625
+      },
+      "B2M": {
+        "palbo_minus_other": 0.22636,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.0009765625
+      },
+      "TAP1": {
+        "palbo_minus_other": 0.00896,
+        "n_palbo_gt": 3,
+        "wilcoxon_p": 0.25
+      },
+      "IDO1": {
+        "palbo_minus_other": -0.00156,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "CD274": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "palbo_minus_other": 0.04905,
+        "n_palbo_gt": 8,
+        "wilcoxon_p": 0.0078125
+      },
+      "PLAUR": {
+        "palbo_minus_other": 0.08176,
+        "n_palbo_gt": 11,
+        "wilcoxon_p": 0.00244140625
+      },
+      "MKI67": {
+        "palbo_minus_other": -0.04216,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 0.00048828125
+      },
+      "CDK1": {
+        "palbo_minus_other": -0.01863,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 0.000244140625
+      },
+      "TG": {
+        "palbo_minus_other": -0.00076,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      }
+    },
+    "Palbo_vs_COMBO_Tazemetostat_Decitabine_Vorinostat": {
+      "HLA-A": {
+        "palbo_minus_other": 0.19921,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-B": {
+        "palbo_minus_other": 0.1964,
+        "n_palbo_gt": 12,
+        "wilcoxon_p": 0.00048828125
+      },
+      "HLA-C": {
+        "palbo_minus_other": 0.24703,
+        "n_palbo_gt": 13,
+        "wilcoxon_p": 0.000244140625
+      },
+      "B2M": {
+        "palbo_minus_other": 0.33334,
+        "n_palbo_gt": 13,
+        "wilcoxon_p": 0.000244140625
+      },
+      "TAP1": {
+        "palbo_minus_other": 0.01002,
+        "n_palbo_gt": 3,
+        "wilcoxon_p": 0.25
+      },
+      "IDO1": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "CD274": {
+        "palbo_minus_other": 0.0,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 1.0
+      },
+      "GPNMB": {
+        "palbo_minus_other": 0.04933,
+        "n_palbo_gt": 9,
+        "wilcoxon_p": 0.00390625
+      },
+      "PLAUR": {
+        "palbo_minus_other": -0.00123,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      },
+      "MKI67": {
+        "palbo_minus_other": -0.05002,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 0.00048828125
+      },
+      "CDK1": {
+        "palbo_minus_other": -0.01875,
+        "n_palbo_gt": 0,
+        "wilcoxon_p": 0.000244140625
+      },
+      "TG": {
+        "palbo_minus_other": 0.00084,
+        "n_palbo_gt": 1,
+        "wilcoxon_p": 1.0
+      }
+    }
+  },
+  "hospital_concordance": [
+    {
+      "cond_id": "COMBO_Dabrafenib_Trametinib_Tazemetostat",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.9044,
+      "top100_sign_agree_pct": 100.0
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Dabrafenib_Trametinib",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.8701,
+      "top100_sign_agree_pct": 100.0
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Trametinib",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.8427,
+      "top100_sign_agree_pct": 99.0
+    },
+    {
+      "cond_id": "COMBO_Tazemetostat_Decitabine_Vorinostat",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.8716,
+      "top100_sign_agree_pct": 100.0
+    },
+    {
+      "cond_id": "DRUG_Abemaciclib",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.9175,
+      "top100_sign_agree_pct": 100.0
+    },
+    {
+      "cond_id": "DRUG_Ribociclib",
+      "decoder": "tahoe",
+      "pearson_r_full_genome": 0.8262,
+      "top100_sign_agree_pct": 98.0
+    },
+    {
+      "cond_id": "KO_CBX2_EZH2",
+      "decoder": "k562",
+      "pearson_r_full_genome": 0.549,
+      "top100_sign_agree_pct": 96.0
+    }
+  ]
+}

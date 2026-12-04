@@ -1,0 +1,52 @@
+{
+  "run_id": "study3d_class_safety_combos_runpod",
+  "label": "EXPLORATORY Study #3D (FDA CDK4/6i Class + Normal Healthy Thyroid Safety Controls + Triple-Lock Combos + Dual CBX2+EZH2 KO)",
+  "approved": "Raidh Shaaz Waleed, 5 Dec 2026: explicit approval <= $0.60 on Runpod ('3')",
+  "grid": "13 primary human ATC patients (8 GSE193581 + 5 External MD Anderson GSE148673) x 7 targeted perturbations (Abemaciclib, Ribociclib, Taz+Decit+Vorin, Dab+Tram+Taz, Palbo+Tram, Palbo+Dab+Tram, CBX2+EZH2 KO) + 5 primary healthy human Normal thyroid epithelial patients (GSE193581 NORM03/07/18/19/20) x 6 safety controls (DMSO, Palbociclib, Abemaciclib, Palbo+Taz, Dab+Tram, Taz+Decit+Vorin) x 2 reps = 242 bf16 generations",
+  "settings": {
+    "model": "google/cellgemma-e4b",
+    "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_k": 64,
+    "top_p": 0.95,
+    "max_new_tokens": 1024,
+    "base_seed": 20261209,
+    "dtype": "bf16 native",
+    "batch_sizes": {
+      "short": 54,
+      "medium": 32,
+      "long": 26
+    },
+    "libs": "transformers 5.25.0; torch 2.8.0+cu128"
+  },
+  "pod": {
+    "pod_id": "[redacted]",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "cloud": "SECURE",
+    "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+    "min_cuda_version": "12.8",
+    "container_disk_gb": 50,
+    "usd_per_h": 2.19,
+    "created_utc": "2026-12-04T20:39:18+00:00",
+    "terminated_utc": "2026-12-04T20:48:15+00:00",
+    "wall_total_s": 540.9,
+    "load_s": 71.2,
+    "gen_wall_s": 413.0,
+    "n_gpu_calls": 5,
+    "all_finite_ok": true,
+    "peak_mem_gb_range": [
+      39.77,
+      55.43
+    ]
+  },
+  "pod_vs_local_sha256_match": true,
+  "csv_sha256": "40ab6d83b9dc784c7b3a8e8d04aa39ddd650d7a3404e3afaa260a229178582ea",
+  "rows_written": 242,
+  "rows_expected": 242,
+  "list_pods_after": "empty",
+  "cost": {
+    "approved_cap_usd": 0.6,
+    "est_gpu_cost_from_wall_usd": 0.329
+  }
+}

@@ -3,7 +3,7 @@
 **Label:** STRICTLY EXPLORATORY (zero edits to frozen Study #1 files in `FROZEN_SHA256SUMS.txt` or locked Study #2 pre-registration `notes/STUDY2_PREREG_SHA256.txt`; zero ML models trained on AlphaGenome 2 outputs; strictly non-clinical computational biology research — no wet-lab or clinical validation).  
 **Date:** 5 December 2026 (WITA / UTC+8)  
 **Cohorts:** 31 real primary human states across **2 independent hospitals**:
-- **Hospital 1 (`GSE193581`, Lu et al., *Nature Communications* 2023):** `5` Normal thyroid, `6` PTC, `8` ATC (`ATC08–ATC15`), `4` Fibroblasts, `3` Tumor-infiltrating T cells (`71,831` total annotated cells).
+- **Hospital 1 (`GSE193581`, Lu et al., *J Clin Invest* 2023, `PMID:37053016`):** `5` Normal thyroid, `6` PTC, `8` ATC (`ATC08–ATC15`), `4` Fibroblasts, `3` Tumor-infiltrating T cells (`71,831` total annotated cells).
 - **Hospital 2 (`GSE148673`, MD Anderson, Gao et al., *Nature Biotechnology* 2021):** `5` independent primary human ATC tumors (`Ext_ATC1–Ext_ATC5`, consensus aneuploid malignant cells, `19,568` total cells).  
 **Total Cost:**
 - **Study #3A (AlphaGenome 2 full multi-omics):** **`$0.00`** (CPU-only free non-commercial API, `507.5 s`).

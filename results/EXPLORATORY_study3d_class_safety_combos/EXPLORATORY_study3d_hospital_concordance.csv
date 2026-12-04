@@ -1,0 +1,8 @@
+cond_id,decoder,pearson_r_full_genome,top100_sign_agree_pct
+COMBO_Dabrafenib_Trametinib_Tazemetostat,tahoe,0.9044,100.0
+COMBO_Palbociclib_Dabrafenib_Trametinib,tahoe,0.8701,100.0
+COMBO_Palbociclib_Trametinib,tahoe,0.8427,99.0
+COMBO_Tazemetostat_Decitabine_Vorinostat,tahoe,0.8716,100.0
+DRUG_Abemaciclib,tahoe,0.9175,100.0
+DRUG_Ribociclib,tahoe,0.8262,98.0
+KO_CBX2_EZH2,k562,0.549,96.0

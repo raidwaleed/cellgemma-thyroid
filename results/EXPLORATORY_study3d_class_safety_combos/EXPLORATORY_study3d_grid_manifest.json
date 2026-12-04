@@ -1,0 +1,367 @@
+{
+  "study": "EXPLORATORY_study3d_class_safety_combos",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "n_atc_patients": 13,
+  "n_normal_patients": 5,
+  "n_reps": 2,
+  "total_generations": 242,
+  "n_short": 216,
+  "n_long": 26,
+  "base_seed": 20261209,
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_k": 64,
+    "top_p": 0.95,
+    "max_new_tokens": 1024
+  },
+  "patients": [
+    {
+      "patient_id": "ATC08",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 235,
+      "total_raw_umi": 300824,
+      "n_expressed_genes_raw": 12800,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC09",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 933,
+      "total_raw_umi": 14274578,
+      "n_expressed_genes_raw": 21403,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC10",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 70,
+      "total_raw_umi": 1041636,
+      "n_expressed_genes_raw": 14855,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC11",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 200,
+      "total_raw_umi": 3775877,
+      "n_expressed_genes_raw": 16852,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC12",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 1395,
+      "total_raw_umi": 24754936,
+      "n_expressed_genes_raw": 19464,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC13",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 3824,
+      "total_raw_umi": 52515889,
+      "n_expressed_genes_raw": 23814,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC14",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 23,
+      "total_raw_umi": 94326,
+      "n_expressed_genes_raw": 9427,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "ATC15",
+      "hospital_cohort": "GSE193581_Lu2023",
+      "n_malignant_cells": 56,
+      "total_raw_umi": 156469,
+      "n_expressed_genes_raw": 11631,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "Ext_ATC1",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 1072,
+      "total_raw_umi": 23338829,
+      "n_expressed_genes_raw": 22507,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "Ext_ATC2",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 123,
+      "total_raw_umi": 3104383,
+      "n_expressed_genes_raw": 16902,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "Ext_ATC3",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 400,
+      "total_raw_umi": 12132603,
+      "n_expressed_genes_raw": 18386,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "Ext_ATC4",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 1384,
+      "total_raw_umi": 28850762,
+      "n_expressed_genes_raw": 19783,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "Ext_ATC5",
+      "hospital_cohort": "GSE148673_MDAnderson2021",
+      "n_malignant_cells": 2266,
+      "total_raw_umi": 55730373,
+      "n_expressed_genes_raw": 23172,
+      "tissue_group": "ATC"
+    },
+    {
+      "patient_id": "NORM03",
+      "hospital_cohort": "GSE193581_NormalThyroid",
+      "tissue_group": "Normal",
+      "n_malignant_cells": 168,
+      "total_raw_umi": 2057353,
+      "n_expressed_genes_raw": 17506
+    },
+    {
+      "patient_id": "NORM07",
+      "hospital_cohort": "GSE193581_NormalThyroid",
+      "tissue_group": "Normal",
+      "n_malignant_cells": 165,
+      "total_raw_umi": 1892061,
+      "n_expressed_genes_raw": 17031
+    },
+    {
+      "patient_id": "NORM18",
+      "hospital_cohort": "GSE193581_NormalThyroid",
+      "tissue_group": "Normal",
+      "n_malignant_cells": 127,
+      "total_raw_umi": 1887788,
+      "n_expressed_genes_raw": 15979
+    },
+    {
+      "patient_id": "NORM19",
+      "hospital_cohort": "GSE193581_NormalThyroid",
+      "tissue_group": "Normal",
+      "n_malignant_cells": 297,
+      "total_raw_umi": 2036469,
+      "n_expressed_genes_raw": 16097
+    },
+    {
+      "patient_id": "NORM20",
+      "hospital_cohort": "GSE193581_NormalThyroid",
+      "tissue_group": "Normal",
+      "n_malignant_cells": 29,
+      "total_raw_umi": 499513,
+      "n_expressed_genes_raw": 13780
+    }
+  ],
+  "decoders": {
+    "tahoe": {
+      "n_genes": 19720,
+      "target_depth": 1543.0,
+      "n_patients": 18
+    },
+    "k562": {
+      "n_genes": 18238,
+      "target_depth": 12142.0,
+      "n_patients": 13
+    }
+  },
+  "conditions": [
+    {
+      "cond_id": "DRUG_Abemaciclib",
+      "label": "Abemaciclib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "FDA CDK4/6i #2 head-to-head vs Palbociclib in 13 ATCs",
+      "pubchem_cids": [
+        46220502
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "DRUG_Ribociclib",
+      "label": "Ribociclib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "FDA CDK4/6i #3 head-to-head vs Palbociclib in 13 ATCs",
+      "pubchem_cids": [
+        44631912
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "COMBO_Tazemetostat_Decitabine_Vorinostat",
+      "label": "Taz+Decit+Vorin",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "Triple Epigenetic Lock Breaker (EZH2i + DNMT1i + HDACi) targeting Study #3A PAX8 triple lock",
+      "pubchem_cids": [
+        66558664,
+        451668,
+        5311
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "COMBO_Dabrafenib_Trametinib_Tazemetostat",
+      "label": "Dab+Tram+Taz",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "BRAF+MEK + EZH2i clinical redifferentiation triple therapy",
+      "pubchem_cids": [
+        44462760,
+        11707110,
+        66558664
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Trametinib",
+      "label": "Palbo+Tram",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "CDK4/6i + MEKi synergy test (pan-MHC-I + oncogenic suppression)",
+      "pubchem_cids": [
+        5330286,
+        11707110
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Dabrafenib_Trametinib",
+      "label": "Palbo+Dab+Tram",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "ATC standard-of-care BRAF+MEK + Palbociclib immune-priming triple",
+      "pubchem_cids": [
+        5330286,
+        44462760,
+        11707110
+      ],
+      "batch_group": "short",
+      "target_group": "ATC"
+    },
+    {
+      "cond_id": "DRUG_DMSO",
+      "label": "DMSO",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "Normal healthy thyroid vehicle control",
+      "pubchem_cids": [
+        679
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "DRUG_Palbociclib",
+      "label": "Palbociclib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "Normal healthy thyroid safety specificity test for Palbociclib",
+      "pubchem_cids": [
+        5330286
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "DRUG_Abemaciclib",
+      "label": "Abemaciclib",
+      "modality": "small_molecule",
+      "decoder": "tahoe",
+      "is_combo": false,
+      "rationale": "Normal healthy thyroid safety specificity test for Abemaciclib",
+      "pubchem_cids": [
+        46220502
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "COMBO_Palbociclib_Tazemetostat",
+      "label": "Palbo+Taz",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "Normal healthy thyroid safety check for Palbo+Taz",
+      "pubchem_cids": [
+        5330286,
+        66558664
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "COMBO_Dabrafenib_Trametinib",
+      "label": "Dab+Tram",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "Normal healthy thyroid safety check for Dab+Tram",
+      "pubchem_cids": [
+        44462760,
+        11707110
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "COMBO_Tazemetostat_Decitabine_Vorinostat",
+      "label": "Taz+Decit+Vorin",
+      "modality": "drug_combo",
+      "decoder": "tahoe",
+      "is_combo": true,
+      "rationale": "Normal healthy thyroid safety check for Triple Epigenetic combo",
+      "pubchem_cids": [
+        66558664,
+        451668,
+        5311
+      ],
+      "batch_group": "short",
+      "target_group": "Normal"
+    },
+    {
+      "cond_id": "KO_CBX2_EZH2",
+      "label": "CBX2+EZH2 KO",
+      "modality": "crispri_combo",
+      "decoder": "k562",
+      "is_combo": true,
+      "rationale": "Dual PRC1 (CBX2) + PRC2 (EZH2) genetic knockdown testing Study #3A dual Polycomb lock & KO_EZH2 EMT flag",
+      "target_genes": [
+        "CBX2",
+        "EZH2"
+      ],
+      "batch_group": "long",
+      "target_group": "ATC"
+    }
+  ],
+  "artifacts": {
+    "prompts_jsonl_sha256": "1f273bc9115d0a0c8651f7e6cb5d597c6ce75e89729d1bcac6fa651cc2c058ee",
+    "worker_py_sha256": "b0b64885980afa7dd5aee23bd1bf412ffc6a18dd544e9d96efc2c232cacf958d",
+    "bundle_tgz_sha256": "ca1edac612949054d5df4caee6f5c6539597b0259ceec2c67e7dc9c011a69c68",
+    "bundle_tgz_bytes": 1094689,
+    "baselines_npz_sha256": "3762dcccf26498adcf90e0b97a1617c36495958c7556a4a761abc9b75c281336"
+  }
+}
