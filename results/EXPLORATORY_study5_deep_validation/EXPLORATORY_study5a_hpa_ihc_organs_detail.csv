@@ -1,0 +1,1050 @@
+Gene,Gene name,Tissue,IHC tissue name,Cell type,Level,Reliability
+ENSG00000011422,PLAUR,Adipose tissue,Adipose tissue,adipocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Adrenal gland,Adrenal gland,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Appendix,Appendix,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Appendix,Appendix,lymphoid tissue,Not detected,Uncertain
+ENSG00000011422,PLAUR,Bone marrow,Bone marrow,hematopoietic cells,Medium,Uncertain
+ENSG00000011422,PLAUR,Breast,Breast,adipocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Breast,Breast,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Breast,Breast,myoepithelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Bronchus,Bronchus,respiratory epithelial cells,High,Uncertain
+ENSG00000011422,PLAUR,Caudate,Caudate,glial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Caudate,Caudate,neuronal cells,Low,Uncertain
+ENSG00000011422,PLAUR,Cerebellum,Cerebellum,cells in granular layer,Low,Uncertain
+ENSG00000011422,PLAUR,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cerebellum,Cerebellum,Purkinje cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cerebral cortex,Cerebral cortex,neuropil,Low,Uncertain
+ENSG00000011422,PLAUR,Cervix,Cervix,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Cervix,Cervix,squamous epithelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Colon,Colon,endothelial cells,Low,Uncertain
+ENSG00000011422,PLAUR,Colon,Colon,glandular cells,Low,Uncertain
+ENSG00000011422,PLAUR,Colon,Colon,peripheral nerve/ganglion,Medium,Uncertain
+ENSG00000011422,PLAUR,Duodenum,Duodenum,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Uncertain
+ENSG00000011422,PLAUR,Endometrium,Endometrium 1,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Uncertain
+ENSG00000011422,PLAUR,Endometrium,Endometrium 2,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Epididymis,Epididymis,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Esophagus,Esophagus,squamous epithelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Fallopian tube,Fallopian tube,glandular cells,Low,Uncertain
+ENSG00000011422,PLAUR,Gallbladder,Gallbladder,glandular cells,Low,Uncertain
+ENSG00000011422,PLAUR,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Hippocampus,Hippocampus,glial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Hippocampus,Hippocampus,neuronal cells,Low,Uncertain
+ENSG00000011422,PLAUR,Kidney,Kidney,cells in glomeruli,Not detected,Uncertain
+ENSG00000011422,PLAUR,Kidney,Kidney,cells in tubules,Low,Uncertain
+ENSG00000011422,PLAUR,Liver,Liver,cholangiocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Liver,Liver,hepatocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Lung,Lung,alveolar cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Lung,Lung,macrophages,Not detected,Uncertain
+ENSG00000011422,PLAUR,Lymph node,Lymph node,germinal center cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Lymph node,Lymph node,non-germinal center cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Nasopharynx,Nasopharynx,respiratory epithelial cells,High,Uncertain
+ENSG00000011422,PLAUR,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Ovary,Ovary,ovarian stroma cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Pancreas,Pancreas,exocrine glandular cells,Low,Uncertain
+ENSG00000011422,PLAUR,Pancreas,Pancreas,pancreatic endocrine cells,Low,Uncertain
+ENSG00000011422,PLAUR,Parathyroid gland,Parathyroid gland,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Placenta,Placenta,decidual cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Placenta,Placenta,trophoblastic cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Prostate,Prostate,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Rectum,Rectum,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Salivary gland,Salivary gland,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skin,Skin 1,fibroblasts,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skin,Skin 1,keratinocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skin,Skin 1,Langerhans,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skin,Skin 1,melanocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Skin,Skin 2,epidermal cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Small intestine,Small intestine,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Smooth muscle,Smooth muscle,smooth muscle cells,Low,Uncertain
+ENSG00000011422,PLAUR,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Uncertain
+ENSG00000011422,PLAUR,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Uncertain
+ENSG00000011422,PLAUR,Soft tissue,Soft tissue 1,peripheral nerve,Low,Uncertain
+ENSG00000011422,PLAUR,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Uncertain
+ENSG00000011422,PLAUR,Soft tissue,Soft tissue 2,peripheral nerve,Low,Uncertain
+ENSG00000011422,PLAUR,Spleen,Spleen,cells in red pulp,Not detected,Uncertain
+ENSG00000011422,PLAUR,Spleen,Spleen,cells in white pulp,Not detected,Uncertain
+ENSG00000011422,PLAUR,Stomach,Stomach 1,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Stomach,Stomach 2,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Testis,Testis,cells in seminiferous ducts,Low,Uncertain
+ENSG00000011422,PLAUR,Testis,Testis,Leydig cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Thyroid gland,Thyroid gland,glandular cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Tonsil,Tonsil,germinal center cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Tonsil,Tonsil,non-germinal center cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Tonsil,Tonsil,squamous epithelial cells,Not detected,Uncertain
+ENSG00000011422,PLAUR,Urinary bladder,Urinary bladder,urothelial cells,Low,Uncertain
+ENSG00000011422,PLAUR,Vagina,Vagina,squamous epithelial cells,Not detected,Uncertain
+ENSG00000090339,ICAM1,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Adrenal gland,Adrenal gland,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Appendix,Appendix,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Appendix,Appendix,lymphoid tissue,Medium,Enhanced
+ENSG00000090339,ICAM1,Bone marrow,Bone marrow,hematopoietic cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Breast,Breast,adipocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Breast,Breast,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Breast,Breast,myoepithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Bronchus,Bronchus,respiratory epithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Caudate,Caudate,glial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Caudate,Caudate,neuronal cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebral cortex,Cerebral cortex,endothelial cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cervix,Cervix,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Cervix,Cervix,squamous epithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Colon,Colon,endothelial cells,High,Enhanced
+ENSG00000090339,ICAM1,Colon,Colon,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced
+ENSG00000090339,ICAM1,Duodenum,Duodenum,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,ciliated epithelial cells,Low,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,endothelial cells,High,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,lymphocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,macrophages,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,nonciliated glandular epithelial cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,nonciliated luminal epithelial cells,Low,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,smooth muscle cells,Low,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium,stromal fibroblasts,Low,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium 1,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000090339,ICAM1,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Epididymis,Epididymis,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Esophagus,Esophagus,squamous epithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Fallopian tube,Fallopian tube,glandular cells,Low,Enhanced
+ENSG00000090339,ICAM1,Gallbladder,Gallbladder,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,bowman's capsule,High,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,cells in glomeruli,High,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,collecting ducts,Not detected,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,distal tubules,Not detected,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,proximal tubules (cell body),Not detected,Enhanced
+ENSG00000090339,ICAM1,Kidney,Kidney,proximal tubules (microvilli),Not detected,Enhanced
+ENSG00000090339,ICAM1,Liver,Liver,cholangiocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Liver,Liver,hepatocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Lung,Lung,alveolar cells type I,High,Enhanced
+ENSG00000090339,ICAM1,Lung,Lung,alveolar cells type II,High,Enhanced
+ENSG00000090339,ICAM1,Lung,Lung,endothelial cells,High,Enhanced
+ENSG00000090339,ICAM1,Lung,Lung,macrophages,Not detected,Enhanced
+ENSG00000090339,ICAM1,Lymph node,Lymph node,germinal center cells,Low,Enhanced
+ENSG00000090339,ICAM1,Lymph node,Lymph node,non-germinal center cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Nasopharynx,Nasopharynx,respiratory epithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Pancreas,Pancreas,exocrine glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Pancreas,Pancreas,pancreatic endocrine cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Parathyroid gland,Parathyroid gland,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Placenta,Placenta,decidual cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Placenta,Placenta,trophoblastic cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Prostate,Prostate,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Rectum,Rectum,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Salivary gland,Salivary gland,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,cells in basal layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,cells in granular layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,endothelial cells,Low,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,extracellular matrix,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,fibrohistiocytic cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,hair follicles,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,langerhans cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,lymphocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,melanocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 1,vascular mural cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,arrector pili muscle cells,Low,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,cells in basal layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,cells in granular layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,cells in spinous layer,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,endothelial cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,extracellular matrix,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,fibrohistiocytic cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,langerhans cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,lymphocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,melanocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Skin,Skin 2,vascular mural cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Small intestine,Small intestine,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced
+ENSG00000090339,ICAM1,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Enhanced
+ENSG00000090339,ICAM1,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced
+ENSG00000090339,ICAM1,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced
+ENSG00000090339,ICAM1,Spleen,Spleen,cells in red pulp,Medium,Enhanced
+ENSG00000090339,ICAM1,Spleen,Spleen,cells in white pulp,Medium,Enhanced
+ENSG00000090339,ICAM1,Stomach,Stomach 1,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Stomach,Stomach 2,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,elongated or late spermatids,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,Leydig cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,pachytene spermatocytes,Medium,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,peritubular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,preleptotene spermatocytes,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,round or early spermatids,Medium,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,sertoli cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Testis,Testis,spermatogonia cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Thyroid gland,Thyroid gland,glandular cells,Not detected,Enhanced
+ENSG00000090339,ICAM1,Tonsil,Tonsil,germinal center cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Tonsil,Tonsil,non-germinal center cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Tonsil,Tonsil,squamous epithelial cells,Medium,Enhanced
+ENSG00000090339,ICAM1,Urinary bladder,Urinary bladder,urothelial cells,Low,Enhanced
+ENSG00000090339,ICAM1,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced
+ENSG00000103855,CD276,Adipose tissue,Adipose tissue,adipocytes,Medium,Enhanced
+ENSG00000103855,CD276,Adrenal gland,Adrenal gland,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Appendix,Appendix,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Appendix,Appendix,lymphoid tissue,Low,Enhanced
+ENSG00000103855,CD276,Bone marrow,Bone marrow,hematopoietic cells,Low,Enhanced
+ENSG00000103855,CD276,Breast,Breast,adipocytes,Medium,Enhanced
+ENSG00000103855,CD276,Breast,Breast,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Breast,Breast,myoepithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Bronchus,Bronchus,respiratory epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Caudate,Caudate,glial cells,Low,Enhanced
+ENSG00000103855,CD276,Caudate,Caudate,neuronal cells,Low,Enhanced
+ENSG00000103855,CD276,Cerebellum,Cerebellum,cells in granular layer,Low,Enhanced
+ENSG00000103855,CD276,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced
+ENSG00000103855,CD276,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced
+ENSG00000103855,CD276,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced
+ENSG00000103855,CD276,Cerebral cortex,Cerebral cortex,glial cells,Low,Enhanced
+ENSG00000103855,CD276,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced
+ENSG00000103855,CD276,Cerebral cortex,Cerebral cortex,neuropil,Low,Enhanced
+ENSG00000103855,CD276,Cervix,Cervix,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Cervix,Cervix,squamous epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Colon,Colon,endothelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Colon,Colon,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Colon,Colon,peripheral nerve/ganglion,Medium,Enhanced
+ENSG00000103855,CD276,Duodenum,Duodenum,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Endometrium,Endometrium 1,cells in endometrial stroma,Medium,Enhanced
+ENSG00000103855,CD276,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Endometrium,Endometrium 2,cells in endometrial stroma,Low,Enhanced
+ENSG00000103855,CD276,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Epididymis,Epididymis,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Esophagus,Esophagus,squamous epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Fallopian tube,Fallopian tube,glandular cells,Low,Enhanced
+ENSG00000103855,CD276,Gallbladder,Gallbladder,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced
+ENSG00000103855,CD276,Hippocampus,Hippocampus,glial cells,Low,Enhanced
+ENSG00000103855,CD276,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced
+ENSG00000103855,CD276,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced
+ENSG00000103855,CD276,Kidney,Kidney,cells in tubules,Low,Enhanced
+ENSG00000103855,CD276,Liver,Liver,cholangiocytes,Low,Enhanced
+ENSG00000103855,CD276,Liver,Liver,hepatocytes,Medium,Enhanced
+ENSG00000103855,CD276,Lung,Lung,alveolar cells type I,Not detected,Enhanced
+ENSG00000103855,CD276,Lung,Lung,alveolar cells type II,Not detected,Enhanced
+ENSG00000103855,CD276,Lung,Lung,endothelial cells,Not detected,Enhanced
+ENSG00000103855,CD276,Lung,Lung,macrophages,Medium,Enhanced
+ENSG00000103855,CD276,Lymph node,Lymph node,germinal center cells,Medium,Enhanced
+ENSG00000103855,CD276,Lymph node,Lymph node,non-germinal center cells,Low,Enhanced
+ENSG00000103855,CD276,Nasopharynx,Nasopharynx,respiratory epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Oral mucosa,Oral mucosa,squamous epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Ovary,Ovary,ovarian stroma cells,Medium,Enhanced
+ENSG00000103855,CD276,Pancreas,Pancreas,exocrine glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced
+ENSG00000103855,CD276,Parathyroid gland,Parathyroid gland,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Placenta,Placenta,decidual cells,Medium,Enhanced
+ENSG00000103855,CD276,Placenta,Placenta,trophoblastic cells,Medium,Enhanced
+ENSG00000103855,CD276,Prostate,Prostate,glandular cells,High,Enhanced
+ENSG00000103855,CD276,Rectum,Rectum,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Salivary gland,Salivary gland,glandular cells,Low,Enhanced
+ENSG00000103855,CD276,Seminal vesicle,Seminal vesicle,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,cells in basal layer,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,cells in granular layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,endothelial cells,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,extracellular matrix,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,fibrohistiocytic cells,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,hair follicles,Low,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,langerhans cells,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,lymphocytes,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,melanocytes,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 1,vascular mural cells,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,cells in basal layer,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,cells in granular layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,cells in spinous layer,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,endothelial cells,Low,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,extracellular matrix,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,fibrohistiocytic cells,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,langerhans cells,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,lymphocytes,Not detected,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,melanocytes,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,sebaceous glands,Medium,Enhanced
+ENSG00000103855,CD276,Skin,Skin 2,vascular mural cells,Not detected,Enhanced
+ENSG00000103855,CD276,Small intestine,Small intestine,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced
+ENSG00000103855,CD276,Soft tissue,Soft tissue 1,chondrocytes,Medium,Enhanced
+ENSG00000103855,CD276,Soft tissue,Soft tissue 1,fibroblasts,Medium,Enhanced
+ENSG00000103855,CD276,Soft tissue,Soft tissue 1,peripheral nerve,Low,Enhanced
+ENSG00000103855,CD276,Soft tissue,Soft tissue 2,fibroblasts,Low,Enhanced
+ENSG00000103855,CD276,Soft tissue,Soft tissue 2,peripheral nerve,Low,Enhanced
+ENSG00000103855,CD276,Spleen,Spleen,cells in red pulp,Low,Enhanced
+ENSG00000103855,CD276,Spleen,Spleen,cells in white pulp,Not detected,Enhanced
+ENSG00000103855,CD276,Stomach,Stomach 1,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Stomach,Stomach 2,glandular cells,Medium,Enhanced
+ENSG00000103855,CD276,Testis,Testis,cells in seminiferous ducts,Low,Enhanced
+ENSG00000103855,CD276,Testis,Testis,Leydig cells,Medium,Enhanced
+ENSG00000103855,CD276,Thyroid gland,Thyroid gland,glandular cells,Low,Enhanced
+ENSG00000103855,CD276,Tonsil,Tonsil,germinal center cells,Medium,Enhanced
+ENSG00000103855,CD276,Tonsil,Tonsil,non-germinal center cells,Low,Enhanced
+ENSG00000103855,CD276,Tonsil,Tonsil,squamous epithelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Urinary bladder,Urinary bladder,urothelial cells,Medium,Enhanced
+ENSG00000103855,CD276,Vagina,Vagina,squamous epithelial cells,Medium,Enhanced
+ENSG00000123384,LRP1,Adipose tissue,Adipose tissue,adipocytes,Medium,Supported
+ENSG00000123384,LRP1,Adrenal gland,Adrenal gland,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,enterocytes,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,enterocytes - Microvilli,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,goblet cells,Not detected,Supported
+ENSG00000123384,LRP1,Appendix,Appendix,non-germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Supported
+ENSG00000123384,LRP1,Breast,Breast,adipocytes,Low,Supported
+ENSG00000123384,LRP1,Breast,Breast,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Breast,Breast,myoepithelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Bronchus,Bronchus,respiratory epithelial cells,Low,Supported
+ENSG00000123384,LRP1,Caudate,Caudate,glial cells,Low,Supported
+ENSG00000123384,LRP1,Caudate,Caudate,neuronal cells,Medium,Supported
+ENSG00000123384,LRP1,Cerebellum,Cerebellum,cells in granular layer,Low,Supported
+ENSG00000123384,LRP1,Cerebellum,Cerebellum,cells in molecular layer,Low,Supported
+ENSG00000123384,LRP1,Cerebellum,Cerebellum,Purkinje cells,Low,Supported
+ENSG00000123384,LRP1,Cerebral cortex,Cerebral cortex,endothelial cells,Low,Supported
+ENSG00000123384,LRP1,Cerebral cortex,Cerebral cortex,glial cells,Low,Supported
+ENSG00000123384,LRP1,Cerebral cortex,Cerebral cortex,neuronal cells,Medium,Supported
+ENSG00000123384,LRP1,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Supported
+ENSG00000123384,LRP1,Cervix,Cervix,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Cervix,Cervix,squamous epithelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,endothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,enterocytes,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,enterocytes - Microvilli,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,fibroblasts,High,Supported
+ENSG00000123384,LRP1,Colon,Colon,goblet cells,Not detected,Supported
+ENSG00000123384,LRP1,Colon,Colon,mucosal lymphoid cells,Medium,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,enterocytes,Not detected,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,enterocytes - Microvilli,Not detected,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,glands of Brunner,Not detected,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,goblet cells,Not detected,Supported
+ENSG00000123384,LRP1,Duodenum,Duodenum,paneth cells,Not detected,Supported
+ENSG00000123384,LRP1,Endometrium,Endometrium 1,cells in endometrial stroma,Medium,Supported
+ENSG00000123384,LRP1,Endometrium,Endometrium 1,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Endometrium,Endometrium 2,cells in endometrial stroma,Medium,Supported
+ENSG00000123384,LRP1,Endometrium,Endometrium 2,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Epididymis,Epididymis,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Esophagus,Esophagus,squamous epithelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Fallopian tube,Fallopian tube,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Gallbladder,Gallbladder,glandular cells,Low,Supported
+ENSG00000123384,LRP1,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Supported
+ENSG00000123384,LRP1,Hippocampus,Hippocampus,glial cells,Not detected,Supported
+ENSG00000123384,LRP1,Hippocampus,Hippocampus,neuronal cells,Medium,Supported
+ENSG00000123384,LRP1,Kidney,Kidney,cells in glomeruli,Not detected,Supported
+ENSG00000123384,LRP1,Kidney,Kidney,cells in tubules,Not detected,Supported
+ENSG00000123384,LRP1,Liver,Liver,cholangiocytes,Not detected,Supported
+ENSG00000123384,LRP1,Liver,Liver,hepatocytes,Medium,Supported
+ENSG00000123384,LRP1,Lung,Lung,alveolar cells type I,Low,Supported
+ENSG00000123384,LRP1,Lung,Lung,alveolar cells type II,Low,Supported
+ENSG00000123384,LRP1,Lung,Lung,endothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Lung,Lung,macrophages,High,Supported
+ENSG00000123384,LRP1,Lymph node,Lymph node,germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Lymph node,Lymph node,non-germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Nasopharynx,Nasopharynx,respiratory epithelial cells,Low,Supported
+ENSG00000123384,LRP1,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Ovary,Ovary,follicle cells,Not detected,Supported
+ENSG00000123384,LRP1,Ovary,Ovary,ovarian stroma cells,Medium,Supported
+ENSG00000123384,LRP1,Pancreas,Pancreas,exocrine glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Pancreas,Pancreas,pancreatic endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Parathyroid gland,Parathyroid gland,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Placenta,Placenta,decidual cells,Medium,Supported
+ENSG00000123384,LRP1,Placenta,Placenta,trophoblastic cells,Medium,Supported
+ENSG00000123384,LRP1,Prostate,Prostate,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,endothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,enterocytes,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,enterocytes - Microvilli,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,fibroblasts,High,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,goblet cells,Not detected,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,mucosal lymphoid cells,Medium,Supported
+ENSG00000123384,LRP1,Rectum,Rectum,peripheral nerve/ganglion,Not detected,Supported
+ENSG00000123384,LRP1,Salivary gland,Salivary gland,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,arrector pili muscle cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,cells in basal layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,cells in corneal layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,cells in granular layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,cells in spinous layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,endothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,extracellular matrix,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,fibrohistiocytic cells,High,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,langerhans cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,lymphocytes,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,melanocytes,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 1,vascular mural cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,arrector pili muscle cells,Low,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,cells in basal layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,cells in corneal layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,cells in granular layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,cells in spinous layer,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,endothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,extracellular matrix,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,fibrohistiocytic cells,High,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,langerhans cells,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,lymphocytes,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,melanocytes,Not detected,Supported
+ENSG00000123384,LRP1,Skin,Skin 2,vascular mural cells,Not detected,Supported
+ENSG00000123384,LRP1,Small intestine,Small intestine,endocrine cells,Not detected,Supported
+ENSG00000123384,LRP1,Small intestine,Small intestine,enterocytes,Not detected,Supported
+ENSG00000123384,LRP1,Small intestine,Small intestine,enterocytes - Microvilli,Not detected,Supported
+ENSG00000123384,LRP1,Small intestine,Small intestine,goblet cells,Not detected,Supported
+ENSG00000123384,LRP1,Small intestine,Small intestine,paneth cells,Not detected,Supported
+ENSG00000123384,LRP1,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Supported
+ENSG00000123384,LRP1,Soft tissue,Soft tissue 1,fibroblasts,Medium,Supported
+ENSG00000123384,LRP1,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Supported
+ENSG00000123384,LRP1,Soft tissue,Soft tissue 2,fibroblasts,Medium,Supported
+ENSG00000123384,LRP1,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Supported
+ENSG00000123384,LRP1,Spleen,Spleen,cells in red pulp,Not detected,Supported
+ENSG00000123384,LRP1,Spleen,Spleen,cells in white pulp,Not detected,Supported
+ENSG00000123384,LRP1,Stomach,Stomach 1,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Stomach,Stomach 2,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Testis,Testis,cells in seminiferous ducts,Not detected,Supported
+ENSG00000123384,LRP1,Testis,Testis,Leydig cells,Medium,Supported
+ENSG00000123384,LRP1,Thyroid gland,Thyroid gland,glandular cells,Not detected,Supported
+ENSG00000123384,LRP1,Tonsil,Tonsil,germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Tonsil,Tonsil,non-germinal center cells,Not detected,Supported
+ENSG00000123384,LRP1,Tonsil,Tonsil,squamous epithelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Supported
+ENSG00000123384,LRP1,Vagina,Vagina,squamous epithelial cells,Not detected,Supported
+ENSG00000133216,EPHB2,Adipose tissue,Adipose tissue,adipocytes,Medium,Approved
+ENSG00000133216,EPHB2,Adrenal gland,Adrenal gland,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Appendix,Appendix,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Appendix,Appendix,lymphoid tissue,Low,Approved
+ENSG00000133216,EPHB2,Bone marrow,Bone marrow,hematopoietic cells,Low,Approved
+ENSG00000133216,EPHB2,Breast,Breast,adipocytes,Medium,Approved
+ENSG00000133216,EPHB2,Breast,Breast,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Breast,Breast,myoepithelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Bronchus,Bronchus,respiratory epithelial cells,High,Approved
+ENSG00000133216,EPHB2,Caudate,Caudate,glial cells,Medium,Approved
+ENSG00000133216,EPHB2,Caudate,Caudate,neuronal cells,High,Approved
+ENSG00000133216,EPHB2,Cerebellum,Cerebellum,cells in granular layer,Medium,Approved
+ENSG00000133216,EPHB2,Cerebellum,Cerebellum,cells in molecular layer,Medium,Approved
+ENSG00000133216,EPHB2,Cerebellum,Cerebellum,Purkinje cells,High,Approved
+ENSG00000133216,EPHB2,Cerebral cortex,Cerebral cortex,endothelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Cerebral cortex,Cerebral cortex,glial cells,Medium,Approved
+ENSG00000133216,EPHB2,Cerebral cortex,Cerebral cortex,neuronal cells,High,Approved
+ENSG00000133216,EPHB2,Cerebral cortex,Cerebral cortex,neuropil,Medium,Approved
+ENSG00000133216,EPHB2,Cervix,Cervix,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Cervix,Cervix,squamous epithelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Colon,Colon,endothelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Colon,Colon,glandular cells,High,Approved
+ENSG00000133216,EPHB2,Colon,Colon,peripheral nerve/ganglion,Medium,Approved
+ENSG00000133216,EPHB2,Duodenum,Duodenum,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Endometrium,Endometrium 1,cells in endometrial stroma,Medium,Approved
+ENSG00000133216,EPHB2,Endometrium,Endometrium 1,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Endometrium,Endometrium 2,cells in endometrial stroma,Low,Approved
+ENSG00000133216,EPHB2,Endometrium,Endometrium 2,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Epididymis,Epididymis,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Esophagus,Esophagus,squamous epithelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Fallopian tube,Fallopian tube,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Gallbladder,Gallbladder,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Heart muscle,Heart muscle,cardiomyocytes,Medium,Approved
+ENSG00000133216,EPHB2,Hippocampus,Hippocampus,glial cells,Low,Approved
+ENSG00000133216,EPHB2,Hippocampus,Hippocampus,neuronal cells,High,Approved
+ENSG00000133216,EPHB2,Kidney,Kidney,cells in glomeruli,Low,Approved
+ENSG00000133216,EPHB2,Kidney,Kidney,cells in tubules,Medium,Approved
+ENSG00000133216,EPHB2,Liver,Liver,cholangiocytes,Low,Approved
+ENSG00000133216,EPHB2,Liver,Liver,hepatocytes,Medium,Approved
+ENSG00000133216,EPHB2,Lung,Lung,alveolar cells,Low,Approved
+ENSG00000133216,EPHB2,Lung,Lung,macrophages,Medium,Approved
+ENSG00000133216,EPHB2,Lymph node,Lymph node,germinal center cells,Medium,Approved
+ENSG00000133216,EPHB2,Lymph node,Lymph node,non-germinal center cells,Medium,Approved
+ENSG00000133216,EPHB2,Nasopharynx,Nasopharynx,respiratory epithelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Oral mucosa,Oral mucosa,squamous epithelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Ovary,Ovary,ovarian stroma cells,Medium,Approved
+ENSG00000133216,EPHB2,Pancreas,Pancreas,exocrine glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Pancreas,Pancreas,pancreatic endocrine cells,Low,Approved
+ENSG00000133216,EPHB2,Parathyroid gland,Parathyroid gland,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Placenta,Placenta,decidual cells,Medium,Approved
+ENSG00000133216,EPHB2,Placenta,Placenta,trophoblastic cells,Medium,Approved
+ENSG00000133216,EPHB2,Prostate,Prostate,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Rectum,Rectum,glandular cells,High,Approved
+ENSG00000133216,EPHB2,Salivary gland,Salivary gland,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Seminal vesicle,Seminal vesicle,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Skeletal muscle,Skeletal muscle,myocytes,Medium,Approved
+ENSG00000133216,EPHB2,Skin,Skin 1,fibroblasts,Medium,Approved
+ENSG00000133216,EPHB2,Skin,Skin 1,keratinocytes,Medium,Approved
+ENSG00000133216,EPHB2,Skin,Skin 1,Langerhans,Medium,Approved
+ENSG00000133216,EPHB2,Skin,Skin 1,melanocytes,Medium,Approved
+ENSG00000133216,EPHB2,Skin,Skin 2,epidermal cells,Medium,Approved
+ENSG00000133216,EPHB2,Small intestine,Small intestine,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Smooth muscle,Smooth muscle,smooth muscle cells,Low,Approved
+ENSG00000133216,EPHB2,Soft tissue,Soft tissue 1,chondrocytes,Medium,Approved
+ENSG00000133216,EPHB2,Soft tissue,Soft tissue 1,fibroblasts,Medium,Approved
+ENSG00000133216,EPHB2,Soft tissue,Soft tissue 1,peripheral nerve,Medium,Approved
+ENSG00000133216,EPHB2,Soft tissue,Soft tissue 2,fibroblasts,Medium,Approved
+ENSG00000133216,EPHB2,Soft tissue,Soft tissue 2,peripheral nerve,Medium,Approved
+ENSG00000133216,EPHB2,Spleen,Spleen,cells in red pulp,Medium,Approved
+ENSG00000133216,EPHB2,Spleen,Spleen,cells in white pulp,Medium,Approved
+ENSG00000133216,EPHB2,Stomach,Stomach 1,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Stomach,Stomach 2,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Testis,Testis,cells in seminiferous ducts,Medium,Approved
+ENSG00000133216,EPHB2,Testis,Testis,Leydig cells,Medium,Approved
+ENSG00000133216,EPHB2,Thyroid gland,Thyroid gland,glandular cells,Medium,Approved
+ENSG00000133216,EPHB2,Tonsil,Tonsil,germinal center cells,Medium,Approved
+ENSG00000133216,EPHB2,Tonsil,Tonsil,non-germinal center cells,Medium,Approved
+ENSG00000133216,EPHB2,Urinary bladder,Urinary bladder,urothelial cells,Medium,Approved
+ENSG00000133216,EPHB2,Vagina,Vagina,squamous epithelial cells,Medium,Approved
+ENSG00000139292,LGR5,Adipose tissue,Adipose tissue,adipocytes,Not detected,Approved
+ENSG00000139292,LGR5,Adrenal gland,Adrenal gland,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Appendix,Appendix,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Appendix,Appendix,lymphoid tissue,Not detected,Approved
+ENSG00000139292,LGR5,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Approved
+ENSG00000139292,LGR5,Breast,Breast,adipocytes,Not detected,Approved
+ENSG00000139292,LGR5,Breast,Breast,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Breast,Breast,myoepithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,basal epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,cilia axoneme,High,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,cilia tip,Not detected,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,ciliary rootlet,High,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,ciliated cells (cytoplasm/nucleus),Not detected,Approved
+ENSG00000139292,LGR5,Bronchus,Bronchus,goblet cells,Low,Approved
+ENSG00000139292,LGR5,Caudate,Caudate,glial cells,Not detected,Approved
+ENSG00000139292,LGR5,Caudate,Caudate,neuronal cells,Not detected,Approved
+ENSG00000139292,LGR5,Cerebellum,Cerebellum,cells in granular layer,Not detected,Approved
+ENSG00000139292,LGR5,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Approved
+ENSG00000139292,LGR5,Cerebellum,Cerebellum,Purkinje cells,Not detected,Approved
+ENSG00000139292,LGR5,Cerebral cortex,Cerebral cortex,endothelial cells,Medium,Approved
+ENSG00000139292,LGR5,Cerebral cortex,Cerebral cortex,glial cells,Medium,Approved
+ENSG00000139292,LGR5,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Approved
+ENSG00000139292,LGR5,Cerebral cortex,Cerebral cortex,neuropil,Medium,Approved
+ENSG00000139292,LGR5,Cervix,Cervix,glandular cells,Medium,Approved
+ENSG00000139292,LGR5,Cervix,Cervix,squamous epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Choroid plexus,Choroid plexus,ependymal cells,Not detected,Approved
+ENSG00000139292,LGR5,Colon,Colon,endothelial cells,Low,Approved
+ENSG00000139292,LGR5,Colon,Colon,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Colon,Colon,peripheral nerve/ganglion,Low,Approved
+ENSG00000139292,LGR5,Duodenum,Duodenum,glandular cells,Medium,Approved
+ENSG00000139292,LGR5,Efferent ducts,Efferent ducts,ciliated cells,Not detected,Approved
+ENSG00000139292,LGR5,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Approved
+ENSG00000139292,LGR5,Endometrium,Endometrium 1,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Approved
+ENSG00000139292,LGR5,Endometrium,Endometrium 2,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Epididymis,Epididymis,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Esophagus,Esophagus,squamous epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Fallopian tube,Fallopian tube,cilia axoneme,High,Approved
+ENSG00000139292,LGR5,Fallopian tube,Fallopian tube,cilia tip,High,Approved
+ENSG00000139292,LGR5,Fallopian tube,Fallopian tube,ciliary rootlet,Not detected,Approved
+ENSG00000139292,LGR5,Fallopian tube,Fallopian tube,ciliated cells (cytoplasm/nucleus),Not detected,Approved
+ENSG00000139292,LGR5,Fallopian tube,Fallopian tube,non-ciliated epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Gallbladder,Gallbladder,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Approved
+ENSG00000139292,LGR5,Hippocampus,Hippocampus,glial cells,Not detected,Approved
+ENSG00000139292,LGR5,Hippocampus,Hippocampus,neuronal cells,Not detected,Approved
+ENSG00000139292,LGR5,Kidney,Kidney,cells in glomeruli,Not detected,Approved
+ENSG00000139292,LGR5,Kidney,Kidney,cells in tubules,Not detected,Approved
+ENSG00000139292,LGR5,Liver,Liver,cholangiocytes,Not detected,Approved
+ENSG00000139292,LGR5,Liver,Liver,hepatocytes,Not detected,Approved
+ENSG00000139292,LGR5,Lung,Lung,alveolar cells,Low,Approved
+ENSG00000139292,LGR5,Lung,Lung,macrophages,Not detected,Approved
+ENSG00000139292,LGR5,Lymph node,Lymph node,germinal center cells,Not detected,Approved
+ENSG00000139292,LGR5,Lymph node,Lymph node,non-germinal center cells,Not detected,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,basal epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,cilia axoneme,High,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,cilia tip,Not detected,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,ciliary rootlet,High,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,ciliated cells (cytoplasm/nucleus),Not detected,Approved
+ENSG00000139292,LGR5,Nasopharynx,Nasopharynx,goblet cells,Not detected,Approved
+ENSG00000139292,LGR5,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Ovary,Ovary,follicle cells,Not detected,Approved
+ENSG00000139292,LGR5,Ovary,Ovary,ovarian stroma cells,Not detected,Approved
+ENSG00000139292,LGR5,Pancreas,Pancreas,exocrine glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Pancreas,Pancreas,pancreatic endocrine cells,Not detected,Approved
+ENSG00000139292,LGR5,Parathyroid gland,Parathyroid gland,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Placenta,Placenta,decidual cells,Not detected,Approved
+ENSG00000139292,LGR5,Placenta,Placenta,trophoblastic cells,Medium,Approved
+ENSG00000139292,LGR5,Prostate,Prostate,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Rectum,Rectum,glandular cells,Low,Approved
+ENSG00000139292,LGR5,Salivary gland,Salivary gland,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Approved
+ENSG00000139292,LGR5,Skin,Skin 1,fibroblasts,Not detected,Approved
+ENSG00000139292,LGR5,Skin,Skin 1,keratinocytes,Not detected,Approved
+ENSG00000139292,LGR5,Skin,Skin 1,Langerhans,Not detected,Approved
+ENSG00000139292,LGR5,Skin,Skin 1,melanocytes,Not detected,Approved
+ENSG00000139292,LGR5,Skin,Skin 2,epidermal cells,Not detected,Approved
+ENSG00000139292,LGR5,Small intestine,Small intestine,glandular cells,Medium,Approved
+ENSG00000139292,LGR5,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 2,chondrocytes,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Approved
+ENSG00000139292,LGR5,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Approved
+ENSG00000139292,LGR5,Spleen,Spleen,cells in red pulp,Not detected,Approved
+ENSG00000139292,LGR5,Spleen,Spleen,cells in white pulp,Not detected,Approved
+ENSG00000139292,LGR5,Stomach,Stomach 1,glandular cells,Medium,Approved
+ENSG00000139292,LGR5,Stomach,Stomach 2,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Testis,Testis,cells in seminiferous ducts,Not detected,Approved
+ENSG00000139292,LGR5,Testis,Testis,Leydig cells,Not detected,Approved
+ENSG00000139292,LGR5,Thyroid gland,Thyroid gland,glandular cells,Not detected,Approved
+ENSG00000139292,LGR5,Tonsil,Tonsil,germinal center cells,Not detected,Approved
+ENSG00000139292,LGR5,Tonsil,Tonsil,non-germinal center cells,Not detected,Approved
+ENSG00000139292,LGR5,Tonsil,Tonsil,squamous epithelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Approved
+ENSG00000139292,LGR5,Vagina,Vagina,squamous epithelial cells,Not detected,Approved
+ENSG00000146242,TPBG,Adipose tissue,Adipose tissue,adipocytes,Low,Enhanced
+ENSG00000146242,TPBG,Adrenal gland,Adrenal gland,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Appendix,Appendix,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Appendix,Appendix,lymphoid tissue,Low,Enhanced
+ENSG00000146242,TPBG,Bone marrow,Bone marrow,hematopoietic cells,Low,Enhanced
+ENSG00000146242,TPBG,Breast,Breast,adipocytes,Low,Enhanced
+ENSG00000146242,TPBG,Breast,Breast,glandular cells,Low,Enhanced
+ENSG00000146242,TPBG,Breast,Breast,myoepithelial cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Bronchus,Bronchus,respiratory epithelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Caudate,Caudate,glial cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Caudate,Caudate,neuronal cells,Medium,Enhanced
+ENSG00000146242,TPBG,Cerebellum,Cerebellum,cells in granular layer,Medium,Enhanced
+ENSG00000146242,TPBG,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced
+ENSG00000146242,TPBG,Cerebellum,Cerebellum,Purkinje cells,Medium,Enhanced
+ENSG00000146242,TPBG,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Cerebral cortex,Cerebral cortex,neuropil,Medium,Enhanced
+ENSG00000146242,TPBG,Cervix,Cervix,squamous epithelial cells,Low,Enhanced
+ENSG00000146242,TPBG,Colon,Colon,endothelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Colon,Colon,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Colon,Colon,peripheral nerve/ganglion,High,Enhanced
+ENSG00000146242,TPBG,Duodenum,Duodenum,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Endometrium,Endometrium 1,cells in endometrial stroma,Medium,Enhanced
+ENSG00000146242,TPBG,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Endometrium,Endometrium 2,cells in endometrial stroma,Low,Enhanced
+ENSG00000146242,TPBG,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Epididymis,Epididymis,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Esophagus,Esophagus,squamous epithelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Fallopian tube,Fallopian tube,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Gallbladder,Gallbladder,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Heart muscle,Heart muscle,cardiomyocytes,Medium,Enhanced
+ENSG00000146242,TPBG,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Kidney,Kidney,cells in glomeruli,Medium,Enhanced
+ENSG00000146242,TPBG,Kidney,Kidney,cells in tubules,High,Enhanced
+ENSG00000146242,TPBG,Liver,Liver,cholangiocytes,Medium,Enhanced
+ENSG00000146242,TPBG,Liver,Liver,hepatocytes,Medium,Enhanced
+ENSG00000146242,TPBG,Lung,Lung,alveolar cells type I,High,Enhanced
+ENSG00000146242,TPBG,Lung,Lung,alveolar cells type II,Not detected,Enhanced
+ENSG00000146242,TPBG,Lung,Lung,endothelial cells,High,Enhanced
+ENSG00000146242,TPBG,Lung,Lung,macrophages,Not detected,Enhanced
+ENSG00000146242,TPBG,Lymph node,Lymph node,germinal center cells,Low,Enhanced
+ENSG00000146242,TPBG,Lymph node,Lymph node,non-germinal center cells,Medium,Enhanced
+ENSG00000146242,TPBG,Nasopharynx,Nasopharynx,respiratory epithelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Oral mucosa,Oral mucosa,squamous epithelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Ovary,Ovary,ovarian stroma cells,Medium,Enhanced
+ENSG00000146242,TPBG,Pancreas,Pancreas,exocrine glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced
+ENSG00000146242,TPBG,Parathyroid gland,Parathyroid gland,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Placenta,Placenta,decidual cells,Medium,Enhanced
+ENSG00000146242,TPBG,Placenta,Placenta,trophoblastic cells,Medium,Enhanced
+ENSG00000146242,TPBG,Prostate,Prostate,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Rectum,Rectum,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Salivary gland,Salivary gland,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Seminal vesicle,Seminal vesicle,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Skeletal muscle,Skeletal muscle,myocytes,Low,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,cells in basal layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,cells in granular layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,cells in spinous layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,eccrine glands,High,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,endothelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,extracellular matrix,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,fibrohistiocytic cells,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,langerhans cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,lymphocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,melanocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 1,vascular mural cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,cells in basal layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,cells in granular layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,cells in spinous layer,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,endothelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,extracellular matrix,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,fibrohistiocytic cells,Medium,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,langerhans cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,lymphocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,melanocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Skin,Skin 2,vascular mural cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Small intestine,Small intestine,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Smooth muscle,Smooth muscle,smooth muscle cells,Low,Enhanced
+ENSG00000146242,TPBG,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced
+ENSG00000146242,TPBG,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced
+ENSG00000146242,TPBG,Spleen,Spleen,cells in red pulp,Medium,Enhanced
+ENSG00000146242,TPBG,Spleen,Spleen,cells in white pulp,Low,Enhanced
+ENSG00000146242,TPBG,Stomach,Stomach 1,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Stomach,Stomach 2,glandular cells,High,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,elongated or late spermatids,Low,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,Leydig cells,Medium,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,pachytene spermatocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,peritubular cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,preleptotene spermatocytes,Not detected,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,round or early spermatids,Not detected,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,sertoli cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Testis,Testis,spermatogonia cells,Not detected,Enhanced
+ENSG00000146242,TPBG,Thyroid gland,Thyroid gland,glandular cells,Medium,Enhanced
+ENSG00000146242,TPBG,Tonsil,Tonsil,germinal center cells,Low,Enhanced
+ENSG00000146242,TPBG,Tonsil,Tonsil,non-germinal center cells,Medium,Enhanced
+ENSG00000146242,TPBG,Tonsil,Tonsil,squamous epithelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Urinary bladder,Urinary bladder,urothelial cells,Medium,Enhanced
+ENSG00000146242,TPBG,Vagina,Vagina,squamous epithelial cells,Medium,Enhanced
+ENSG00000153233,PTPRR,Adipose tissue,Adipose tissue,adipocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Adrenal gland,Adrenal gland,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Appendix,Appendix,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Appendix,Appendix,lymphoid tissue,Low,Uncertain
+ENSG00000153233,PTPRR,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Breast,Breast,adipocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Breast,Breast,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Breast,Breast,myoepithelial cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Bronchus,Bronchus,respiratory epithelial cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Caudate,Caudate,glial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Caudate,Caudate,neuronal cells,Medium,Uncertain
+ENSG00000153233,PTPRR,Cerebellum,Cerebellum,cells in granular layer,Medium,Uncertain
+ENSG00000153233,PTPRR,Cerebellum,Cerebellum,cells in molecular layer,Low,Uncertain
+ENSG00000153233,PTPRR,Cerebellum,Cerebellum,Purkinje cells,Low,Uncertain
+ENSG00000153233,PTPRR,Cerebral cortex,Cerebral cortex,endothelial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Cerebral cortex,Cerebral cortex,glial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Cerebral cortex,Cerebral cortex,neuronal cells,Low,Uncertain
+ENSG00000153233,PTPRR,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Uncertain
+ENSG00000153233,PTPRR,Cervix,Cervix,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Cervix,Cervix,squamous epithelial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Colon,Colon,endothelial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Colon,Colon,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Colon,Colon,peripheral nerve/ganglion,Low,Uncertain
+ENSG00000153233,PTPRR,Duodenum,Duodenum,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Endometrium,Endometrium 1,cells in endometrial stroma,Low,Uncertain
+ENSG00000153233,PTPRR,Endometrium,Endometrium 1,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Endometrium,Endometrium 2,cells in endometrial stroma,Low,Uncertain
+ENSG00000153233,PTPRR,Endometrium,Endometrium 2,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Epididymis,Epididymis,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Esophagus,Esophagus,squamous epithelial cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Fallopian tube,Fallopian tube,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Gallbladder,Gallbladder,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Hippocampus,Hippocampus,glial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Hippocampus,Hippocampus,neuronal cells,Low,Uncertain
+ENSG00000153233,PTPRR,Kidney,Kidney,cells in glomeruli,Not detected,Uncertain
+ENSG00000153233,PTPRR,Kidney,Kidney,cells in tubules,Not detected,Uncertain
+ENSG00000153233,PTPRR,Liver,Liver,cholangiocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Liver,Liver,hepatocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Lung,Lung,alveolar cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Lung,Lung,macrophages,Not detected,Uncertain
+ENSG00000153233,PTPRR,Lymph node,Lymph node,germinal center cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Lymph node,Lymph node,non-germinal center cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Nasopharynx,Nasopharynx,respiratory epithelial cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Oral mucosa,Oral mucosa,squamous epithelial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Ovary,Ovary,follicle cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Ovary,Ovary,ovarian stroma cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Pancreas,Pancreas,exocrine glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Pancreas,Pancreas,pancreatic endocrine cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Parathyroid gland,Parathyroid gland,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Placenta,Placenta,decidual cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Placenta,Placenta,trophoblastic cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Prostate,Prostate,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Rectum,Rectum,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Salivary gland,Salivary gland,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skin,Skin 1,fibroblasts,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skin,Skin 1,keratinocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skin,Skin 1,Langerhans,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skin,Skin 1,melanocytes,Not detected,Uncertain
+ENSG00000153233,PTPRR,Skin,Skin 2,epidermal cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Small intestine,Small intestine,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Smooth muscle,Smooth muscle,smooth muscle cells,Low,Uncertain
+ENSG00000153233,PTPRR,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Uncertain
+ENSG00000153233,PTPRR,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Uncertain
+ENSG00000153233,PTPRR,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Uncertain
+ENSG00000153233,PTPRR,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Uncertain
+ENSG00000153233,PTPRR,Spleen,Spleen,cells in red pulp,Not detected,Uncertain
+ENSG00000153233,PTPRR,Spleen,Spleen,cells in white pulp,Not detected,Uncertain
+ENSG00000153233,PTPRR,Stomach,Stomach 1,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Stomach,Stomach 2,glandular cells,Low,Uncertain
+ENSG00000153233,PTPRR,Testis,Testis,cells in seminiferous ducts,Not detected,Uncertain
+ENSG00000153233,PTPRR,Testis,Testis,Leydig cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Thyroid gland,Thyroid gland,glandular cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Tonsil,Tonsil,germinal center cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Tonsil,Tonsil,non-germinal center cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Tonsil,Tonsil,squamous epithelial cells,Not detected,Uncertain
+ENSG00000153233,PTPRR,Urinary bladder,Urinary bladder,urothelial cells,Low,Uncertain
+ENSG00000153233,PTPRR,Vagina,Vagina,squamous epithelial cells,Low,Uncertain
+ENSG00000160886,LY6K,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Adrenal gland,Adrenal gland,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Appendix,Appendix,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Appendix,Appendix,lymphoid tissue,Not detected,Enhanced
+ENSG00000160886,LY6K,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Breast,Breast,adipocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Breast,Breast,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Breast,Breast,myoepithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Bronchus,Bronchus,respiratory epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Caudate,Caudate,glial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Caudate,Caudate,neuronal cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Enhanced
+ENSG00000160886,LY6K,Cervix,Cervix,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Cervix,Cervix,squamous epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Colon,Colon,endothelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Colon,Colon,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced
+ENSG00000160886,LY6K,Duodenum,Duodenum,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000160886,LY6K,Endometrium,Endometrium 1,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000160886,LY6K,Endometrium,Endometrium 2,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Epididymis,Epididymis,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Esophagus,Esophagus,squamous epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Fallopian tube,Fallopian tube,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Gallbladder,Gallbladder,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced
+ENSG00000160886,LY6K,Kidney,Kidney,cells in tubules,Not detected,Enhanced
+ENSG00000160886,LY6K,Liver,Liver,cholangiocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Liver,Liver,hepatocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Lung,Lung,alveolar cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Lung,Lung,macrophages,Not detected,Enhanced
+ENSG00000160886,LY6K,Lymph node,Lymph node,germinal center cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Lymph node,Lymph node,non-germinal center cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Nasopharynx,Nasopharynx,respiratory epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Ovary,Ovary,follicle cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Pancreas,Pancreas,exocrine glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Pancreas,Pancreas,pancreatic endocrine cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Parathyroid gland,Parathyroid gland,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Placenta,Placenta,decidual cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Placenta,Placenta,trophoblastic cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Prostate,Prostate,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Rectum,Rectum,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Salivary gland,Salivary gland,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Seminal vesicle,Seminal vesicle,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Skin,Skin 1,fibroblasts,Not detected,Enhanced
+ENSG00000160886,LY6K,Skin,Skin 1,keratinocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Skin,Skin 1,Langerhans,Not detected,Enhanced
+ENSG00000160886,LY6K,Skin,Skin 1,melanocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Skin,Skin 2,epidermal cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Small intestine,Small intestine,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced
+ENSG00000160886,LY6K,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced
+ENSG00000160886,LY6K,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced
+ENSG00000160886,LY6K,Spleen,Spleen,cells in red pulp,Not detected,Enhanced
+ENSG00000160886,LY6K,Spleen,Spleen,cells in white pulp,Not detected,Enhanced
+ENSG00000160886,LY6K,Stomach,Stomach 1,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Stomach,Stomach 2,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,elongated or late spermatids,Low,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,Leydig cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,pachytene spermatocytes,High,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,peritubular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,preleptotene spermatocytes,Not detected,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,round or early spermatids,Low,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,sertoli cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Testis,Testis,spermatogonia cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Thyroid gland,Thyroid gland,glandular cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Tonsil,Tonsil,germinal center cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Tonsil,Tonsil,non-germinal center cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Tonsil,Tonsil,squamous epithelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Enhanced
+ENSG00000160886,LY6K,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Adrenal gland,Adrenal gland,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Appendix,Appendix,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Appendix,Appendix,lymphoid tissue,Not detected,Enhanced
+ENSG00000163814,CDCP1,Bone marrow,Bone marrow,hematopoietic cells,Low,Enhanced
+ENSG00000163814,CDCP1,Breast,Breast,adipocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Breast,Breast,glandular cells,Low,Enhanced
+ENSG00000163814,CDCP1,Breast,Breast,myoepithelial cells,Low,Enhanced
+ENSG00000163814,CDCP1,Bronchus,Bronchus,respiratory epithelial cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Caudate,Caudate,glial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Caudate,Caudate,neuronal cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cerebellum,Cerebellum,Purkinje cells,Low,Enhanced
+ENSG00000163814,CDCP1,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cerebral cortex,Cerebral cortex,neuronal cells,Low,Enhanced
+ENSG00000163814,CDCP1,Cerebral cortex,Cerebral cortex,neuropil,Low,Enhanced
+ENSG00000163814,CDCP1,Cervix,Cervix,glandular cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Cervix,Cervix,squamous epithelial cells,Low,Enhanced
+ENSG00000163814,CDCP1,Colon,Colon,endothelial cells,Low,Enhanced
+ENSG00000163814,CDCP1,Colon,Colon,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced
+ENSG00000163814,CDCP1,Duodenum,Duodenum,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000163814,CDCP1,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced
+ENSG00000163814,CDCP1,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Epididymis,Epididymis,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Esophagus,Esophagus,squamous epithelial cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Fallopian tube,Fallopian tube,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Gallbladder,Gallbladder,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Heart muscle,Heart muscle,cardiomyocytes,Medium,Enhanced
+ENSG00000163814,CDCP1,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced
+ENSG00000163814,CDCP1,Kidney,Kidney,cells in tubules,Medium,Enhanced
+ENSG00000163814,CDCP1,Liver,Liver,cholangiocytes,Low,Enhanced
+ENSG00000163814,CDCP1,Liver,Liver,hepatocytes,Low,Enhanced
+ENSG00000163814,CDCP1,Lung,Lung,alveolar cells type I,Not detected,Enhanced
+ENSG00000163814,CDCP1,Lung,Lung,alveolar cells type II,Not detected,Enhanced
+ENSG00000163814,CDCP1,Lung,Lung,endothelial cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Lung,Lung,macrophages,Medium,Enhanced
+ENSG00000163814,CDCP1,Lymph node,Lymph node,germinal center cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Lymph node,Lymph node,non-germinal center cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Nasopharynx,Nasopharynx,respiratory epithelial cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Oral mucosa,Oral mucosa,squamous epithelial cells,Low,Enhanced
+ENSG00000163814,CDCP1,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Pancreas,Pancreas,exocrine glandular cells,Low,Enhanced
+ENSG00000163814,CDCP1,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced
+ENSG00000163814,CDCP1,Parathyroid gland,Parathyroid gland,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Placenta,Placenta,trophoblastic cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Prostate,Prostate,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Salivary gland,Salivary gland,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Seminal vesicle,Seminal vesicle,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Skeletal muscle,Skeletal muscle,myocytes,Medium,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,cells in basal layer,Medium,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,cells in granular layer,Medium,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,endothelial cells,High,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,extracellular matrix,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,fibrohistiocytic cells,High,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,langerhans cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,lymphocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,melanocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 1,vascular mural cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,cells in basal layer,High,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,cells in granular layer,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,cells in spinous layer,Medium,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,endothelial cells,High,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,extracellular matrix,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,fibrohistiocytic cells,High,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,langerhans cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,lymphocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,melanocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Skin,Skin 2,vascular mural cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Small intestine,Small intestine,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Smooth muscle,Smooth muscle,smooth muscle cells,Low,Enhanced
+ENSG00000163814,CDCP1,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced
+ENSG00000163814,CDCP1,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced
+ENSG00000163814,CDCP1,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced
+ENSG00000163814,CDCP1,Spleen,Spleen,cells in red pulp,Low,Enhanced
+ENSG00000163814,CDCP1,Spleen,Spleen,cells in white pulp,Not detected,Enhanced
+ENSG00000163814,CDCP1,Stomach,Stomach 1,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Stomach,Stomach 2,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,elongated or late spermatids,Medium,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,Leydig cells,Low,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,pachytene spermatocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,peritubular cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,preleptotene spermatocytes,Not detected,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,round or early spermatids,Not detected,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,sertoli cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Testis,Testis,spermatogonia cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Thyroid gland,Thyroid gland,glandular cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Tonsil,Tonsil,germinal center cells,Not detected,Enhanced
+ENSG00000163814,CDCP1,Tonsil,Tonsil,non-germinal center cells,Low,Enhanced
+ENSG00000163814,CDCP1,Tonsil,Tonsil,squamous epithelial cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Urinary bladder,Urinary bladder,urothelial cells,Medium,Enhanced
+ENSG00000163814,CDCP1,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced
+ENSG00000184113,CLDN5,Adipose tissue,Adipose tissue,adipocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Adrenal gland,Adrenal gland,glandular cells,Not detected,Approved
+ENSG00000184113,CLDN5,Appendix,Appendix,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Appendix,Appendix,lymphoid tissue,Not detected,Approved
+ENSG00000184113,CLDN5,Bone marrow,Bone marrow,hematopoietic cells,Low,Approved
+ENSG00000184113,CLDN5,Breast,Breast,adipocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Breast,Breast,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Breast,Breast,myoepithelial cells,Low,Approved
+ENSG00000184113,CLDN5,Bronchus,Bronchus,respiratory epithelial cells,Medium,Approved
+ENSG00000184113,CLDN5,Caudate,Caudate,glial cells,Not detected,Approved
+ENSG00000184113,CLDN5,Caudate,Caudate,neuronal cells,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebellum,Cerebellum,cells in granular layer,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebellum,Cerebellum,Purkinje cells,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebral cortex,Cerebral cortex,endothelial cells,High,Approved
+ENSG00000184113,CLDN5,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Approved
+ENSG00000184113,CLDN5,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Approved
+ENSG00000184113,CLDN5,Cervix,Cervix,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Cervix,Cervix,squamous epithelial cells,Not detected,Approved
+ENSG00000184113,CLDN5,Colon,Colon,endothelial cells,Medium,Approved
+ENSG00000184113,CLDN5,Colon,Colon,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Colon,Colon,peripheral nerve/ganglion,Low,Approved
+ENSG00000184113,CLDN5,Duodenum,Duodenum,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Approved
+ENSG00000184113,CLDN5,Endometrium,Endometrium 1,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Approved
+ENSG00000184113,CLDN5,Endometrium,Endometrium 2,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Epididymis,Epididymis,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Esophagus,Esophagus,squamous epithelial cells,Medium,Approved
+ENSG00000184113,CLDN5,Fallopian tube,Fallopian tube,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Gallbladder,Gallbladder,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Hippocampus,Hippocampus,glial cells,Not detected,Approved
+ENSG00000184113,CLDN5,Hippocampus,Hippocampus,neuronal cells,Not detected,Approved
+ENSG00000184113,CLDN5,Kidney,Kidney,cells in glomeruli,Medium,Approved
+ENSG00000184113,CLDN5,Kidney,Kidney,cells in tubules,Low,Approved
+ENSG00000184113,CLDN5,Liver,Liver,cholangiocytes,Low,Approved
+ENSG00000184113,CLDN5,Liver,Liver,hepatocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Lung,Lung,alveolar cells,Medium,Approved
+ENSG00000184113,CLDN5,Lung,Lung,macrophages,Not detected,Approved
+ENSG00000184113,CLDN5,Lymph node,Lymph node,non-germinal center cells,Not detected,Approved
+ENSG00000184113,CLDN5,Oral mucosa,Oral mucosa,squamous epithelial cells,Low,Approved
+ENSG00000184113,CLDN5,Ovary,Ovary,follicle cells,Medium,Approved
+ENSG00000184113,CLDN5,Ovary,Ovary,ovarian stroma cells,Not detected,Approved
+ENSG00000184113,CLDN5,Pancreas,Pancreas,exocrine glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Pancreas,Pancreas,pancreatic endocrine cells,Medium,Approved
+ENSG00000184113,CLDN5,Parathyroid gland,Parathyroid gland,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Placenta,Placenta,decidual cells,Not detected,Approved
+ENSG00000184113,CLDN5,Placenta,Placenta,trophoblastic cells,Medium,Approved
+ENSG00000184113,CLDN5,Prostate,Prostate,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Rectum,Rectum,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Salivary gland,Salivary gland,glandular cells,Low,Approved
+ENSG00000184113,CLDN5,Seminal vesicle,Seminal vesicle,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Skin,Skin 1,fibroblasts,Low,Approved
+ENSG00000184113,CLDN5,Skin,Skin 1,keratinocytes,Medium,Approved
+ENSG00000184113,CLDN5,Skin,Skin 1,Langerhans,Low,Approved
+ENSG00000184113,CLDN5,Skin,Skin 1,melanocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Skin,Skin 2,epidermal cells,Not detected,Approved
+ENSG00000184113,CLDN5,Small intestine,Small intestine,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Approved
+ENSG00000184113,CLDN5,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Approved
+ENSG00000184113,CLDN5,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Approved
+ENSG00000184113,CLDN5,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Approved
+ENSG00000184113,CLDN5,Spleen,Spleen,cells in red pulp,Not detected,Approved
+ENSG00000184113,CLDN5,Spleen,Spleen,cells in white pulp,Not detected,Approved
+ENSG00000184113,CLDN5,Stomach,Stomach 1,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Stomach,Stomach 2,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Testis,Testis,cells in seminiferous ducts,Not detected,Approved
+ENSG00000184113,CLDN5,Testis,Testis,Leydig cells,Not detected,Approved
+ENSG00000184113,CLDN5,Thyroid gland,Thyroid gland,glandular cells,Medium,Approved
+ENSG00000184113,CLDN5,Tonsil,Tonsil,germinal center cells,Not detected,Approved
+ENSG00000184113,CLDN5,Tonsil,Tonsil,non-germinal center cells,Low,Approved
+ENSG00000184113,CLDN5,Tonsil,Tonsil,squamous epithelial cells,Medium,Approved
+ENSG00000184113,CLDN5,Urinary bladder,Urinary bladder,urothelial cells,Medium,Approved
+ENSG00000184113,CLDN5,Vagina,Vagina,squamous epithelial cells,Not detected,Approved
