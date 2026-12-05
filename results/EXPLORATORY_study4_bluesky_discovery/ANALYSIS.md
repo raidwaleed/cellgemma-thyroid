@@ -18,7 +18,7 @@
      - **9-compartment TME Therapeutic Index:** **`TI_all = TI_post_thyroidectomy = 1.527×`** vs `CD276`'s `0.685×` (**`2.23×` cleaner**; Myeloid expression `2.77%` vs `CD276`'s `15.61%` — **`5.6×` cleaner in macrophages!**).
      - **HPA Whole-Body Vital-Organ Safety (`50` normal human organs):** **`9.4 nTPM`** max across 8 critical vital organs (`kidney`), **43% lower than `CD276`'s `16.6 nTPM`** (`heart muscle`); non-reproductive 39-organ max `32.5 nTPM` (`urinary bladder`; `CD276` `26.8 nTPM` `adipose`).
      - **5/5 Independent Hospitals Replicated (`p ≤ 4.0×10⁻⁵` in every bulk hospital):** Brussels `GSE33630` `+1.145 log2FC (p = 1.39×10⁻⁶)`, Mayo Clinic `GSE65144` `+1.748 (p = 4.0×10⁻⁵)`, MSKCC `GSE76039` `+1.704 (p = 1.9×10⁻⁵)`, plus `12.4%` focal DNA amplification in `GATCI 2024` (`n = 190` real ATCs).
-     - **Novelty:** **`0` PubMed papers** on `TPBG`/5T4 in anaplastic thyroid cancer (`2` CAR-T/ADC trials globally in other solid tumors, `0` in ATC).
+     - **Novelty (alias-aware `TPBG` + `5T4`):** **`0` PubMed papers** and **`0` clinical trials** in any thyroid cancer or ATC! *(Note: `5T4` is NOT patent-free — it has `31` CAR-T/ADC papers and `7` CAR-T/ADC clinical trials in **other** solid tumors, e.g. `TUB-030` `NCT06657222`, `ALG.APV-527` `NCT05934539`, `ASN004` `NCT04410224`, `PF-06263507` `NCT01891669`, none of which include thyroid/ATC — making this a fast-track indication-expansion / repurposing discovery rather than an unpatented molecule.)*
      - **Strictly Masked AlphaGenome 2 8-Compartment Epigenetic Verification (`37` human states, target RNA strictly zeroed):** **`H3K27ac` jumps `2.50×`** (`Normal 254.0 → ATC13 634.4, MW p = 0.0098`; `SC_ATAC 1.70×`) driven by **Polycomb (`H3K27me3`/`EZH2`/`CBX2`) evacuation + AP-1 (`FOSL1`/`JUN`) + Hippo (`TEAD4`) + `EP300` invasion**, while remaining **Polycomb-locked shut in Myeloid (`H3K27me3 = 451.2, H3K27ac = 53.3`, `11.9×` lower than ATC!), T cells (`H3K27ac = 62.1`, `10.2×` lower!), and Endothelial (`H3K27ac = 145.7`, `4.4×` lower!)** (`Epi-TI = 1.03×` vs `CD276`'s `0.95×`).
      - *Honest caveat:* Like `CD276` (`Fibro 34.0%`), `TPBG` is shared with cancer-associated fibroblasts (`Fibro 33.7%`, masked AG2 `H3K27ac = 616.5`) and urinary bladder epithelium (`32.5 nTPM`).
 
@@ -27,7 +27,7 @@
      - **9-compartment TME Therapeutic Index:** **`TI_all = TI_post_thyroidectomy = 5.547×`** — **`8.1×` cleaner than `CD276`** (`Fibro 6.9%`, `Myeloid 1.5%`, `Endo 2.1%`, `Normal Epi 1.1%`).
      - **HPA Whole-Body Safety:** **`2.5 nTPM`** max across all 8 vital organs (`cerebral cortex` — **`6.6×` safer than `CD276`!**), **`12.0 nTPM`** across all 39 non-reproductive organs (`esophagus` — **`2.2×` safer than `CD276`!**), with high normal expression restricted to immunoprivileged `testis` (`35.1 nTPM`).
      - **Genomic Driver & Clinical Replication:** **`24.8%` focal DNA amplification** in `GATCI 2024` (`n = 190` real ATCs, chromosome `8q24.3`), replicated in `4/5` hospitals (`Brussels +1.42 p = 3.7×10⁻⁵`, `MSKCC +2.37 p = 0.0022`, `Mayo +1.14 p = 0.087`).
-     - **Complete Whitespace Novelty:** **`0` PubMed ATC papers** and **`0` ClinicalTrials.gov CAR-T or ADC trials** in any cancer!
+     - **Novelty (alias-aware `LY6K` + `URLC10`):** **`0` PubMed papers** and **`0` clinical trials** in any thyroid cancer or ATC, and **`0` clinical CAR-T or ADC trials** in any cancer! *(Note: `LY6K`/`URLC10` is NOT unknown to oncology overall — it has `25` prior trials, primarily Japanese HLA-A24 peptide vaccines like `LY6K-177` `NCT00845611` and `S-588210` `NCT04316689`, plus diagnostic/antibody patent `WO2009016691A1` in lung/esophageal/gastric/HNSCC; prior HNSCC lab work `PMC8825543` independently confirmed AP-1 `Fra1/FOSL1 + JunD` drives `LY6K`, validating our masked AG2 prediction!)*
      - **Strictly Masked AlphaGenome 2 8-Compartment Verification:** **#1 strongest epigenetic opening of all 7 tested loci — `H3K27ac` explodes `5.12×`** (`Normal 171.7 → ATC13 878.8, MW p = 0.00444`; `SC_ATAC 3.54×`, `H3K27me3` cut >50% `150.7 → 76.1/63.4`, `FOSL1 121 → 227`, `Epi-TI = 1.29×`, `T_cell H3K27ac = 54.0` [`16.3×` lower] and `Endothelial = 110.6`).
      - *Honest clinical caveat:* **Biomarker-selected subset target, NOT pan-ATC** (`2/13` ATC patients `≥ 50 CPM`, `35.1%` pooled GSE19 ATC cells / `41.6%` MD Anderson ATC cells; mirrors its `24.8%` `8q24.3` amplification frequency).
 
@@ -103,6 +103,20 @@
 | **`PAX8 rs1694016599`** | **dbSNP (`-1 bp` Inr)** | `chr2:113279002:G>T` | **−0.586 → −0.236** (`+0.34, 0.026`) | −0.178 → −0.108 | NA | `ZNF585B` / `POLR2G` | **Normal Pol-II Inr vulnerability (already closed in ATC)** |
 | **`FOXE1 rs1830612404`** | **dbSNP (`-28 bp` TATA-box)** | `chr9:97853198:T>C` | **−0.422 → −0.261** (`+0.53, 0.0098`) | **−0.301 → −0.629** | NA | `COPS2` / `POLR2G` | **Canonical `TTTAA` TATA-box cis-switch** |
 | `CD276 rs1211800283` | dbSNP (`-142 bp` Reg) | `chr15:73683824:G>A` | −0.173 → −0.185 (`-0.12, 0.34`) | −0.052 → −0.019 | NA | **`CBX2`** / `SAP130` | Cis-variant recruiting Polycomb (`CBX2`) to `CD276` |
+
+---
+
+## Alias-Aware Novelty, Clinical-Trial & Prior-Art Audit (Verified Live, 5 Dec 2026)
+
+Because automated gene-symbol queries miss biotech aliases (`5T4` for `TPBG`, `URLC10` for `LY6K`, `CD318` for `CDCP1`), we ran an explicit alias-aware audit across **NCBI PubMed**, **PMC full text**, **ClinicalTrials.gov v2**, and **Google Patents** to separate genuine thyroid/ATC novelty from already-known pan-cancer biology:
+
+| Finding / Target (All Aliases Checked) | PubMed Thyroid / ATC | ClinicalTrials Thyroid | ClinicalTrials Any Cancer (CAR-T / ADC / Vaccine) | Honest Novelty Verdict |
+|---|---:|---:|---|---|
+| **`TPBG` / `5T4`** | **0 / 0** | **0** | `7` CAR-T/ADC trials in *other* solid tumors (`TUB-030` `NCT06657222`, `ALG.APV-527` `NCT05934539`, `ASN004` `NCT04410224`, `PF-06263507` `NCT01891669`; `31` CAR-T/ADC papers) | **NOVEL INDICATION FOR ATC** (NOT patent-free; fast-track repurposing of existing clinical `5T4` ADCs/CAR-T to forgotten lethal ATC!) |
+| **`LY6K` / `URLC10`** | **0 / 0** | **0** | `25` trials total (mostly HLA-A24 peptide vaccines `NCT00845611`, `NCT04316689`; `WO2009016691A1`); **`0` CAR-T/ADC trials in any cancer** | **NOVEL IN THYROID/ATC & NOVEL CAR-T/ADC MODALITY** (prior HNSCC `PMC8825543` confirms AP-1 `Fra1/FOSL1+JunD` regulation!) |
+| **`CDCP1` / `CD318`** | **0 / 0** | **0** | `1` CAR-T trial (`NCT07153289` pancreatic) + prostate RLT & patents (`US12138313B2`) | **NOVEL IN THYROID/ATC** (8/13 ATC pts, `19.5%` GATCI amp, TCGA `-0.430` demethylation) |
+| **91k-Cell 2-Antigen ATC Logic Gates (`EPHB2+TPBG`, `PTPRR & NOT CLDN5`, `LY6K+ART4`)** | **0 / 0** | **0** | `0` (`PMC12372207` Aug 2025 proposed `B7-H3+CSPG4` AND-gating conceptually, not unbiased genome-wide scRNA) | **GENUINELY NOVEL** (`0` PubMed co-mentions for all hero pairs) |
+| **`TERT C228T/C250T` & `EIF1AX A113_splice`** | Well-known | N/A | Established thyroid cancer drivers (Landa et al. *JCI* 2016; Krishnamoorthy et al. *Cancer Discov* 2018) | **KNOWN VALIDATION BENCHMARKS** — our novelty is proving `0/871` somatic promoter hits on `PAX8`/`FOXE1`/`CD276`/`PLAUR`/`B2M`, rejecting `MAP2K5`/`CCDC122` passengers, and mapping 1-bp switches (`PAX8 -58 bp`, `FOXE1 -24 bp`, `PLAUR rs1286952600`) |
 
 ---
 
