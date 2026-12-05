@@ -1,0 +1,640 @@
+{
+  "status": "EXPLORATORY_STUDY4B_NONCODING_REGULATORY",
+  "cost_usd": 0.0,
+  "ml_models_trained_on_ag2": 0,
+  "strictly_masked_ag2": true,
+  "n_atlas_saturation_snvs": 19500,
+  "n_elements_scanned": 7,
+  "n_real_human_promoter_variants_matched": 3590,
+  "n_unique_somatic_noncoding_splice_snvs_823tumors": 394,
+  "cohort_and_gene_audit": {
+    "cohort_counts": {
+      "GATCI_2024_ATC": {
+        "total_mutations": 15112,
+        "noncoding_or_splice": 244
+      },
+      "MSKCC_2016_PDTC_ATC": {
+        "total_mutations": 563,
+        "noncoding_or_splice": 86
+      },
+      "TCGA_THCA_PTC": {
+        "total_mutations": 5036,
+        "noncoding_or_splice": 165
+      },
+      "PCAWG_2020_THCA_WGS": {
+        "n_thyroid_samples": 48,
+        "total_mutations": 632,
+        "noncoding_or_splice": 19
+      }
+    },
+    "n_atlas_ref_skipped": 0,
+    "target_gene_somatic_audit": {
+      "B2M": {
+        "total_hits_all_cohorts": 1,
+        "by_type": {
+          "Splice_Site": 1
+        },
+        "by_cohort": {
+          "MSKCC_2016_PDTC_ATC": 1
+        }
+      },
+      "CBX2": {
+        "total_hits_all_cohorts": 1,
+        "by_type": {
+          "Missense_Mutation": 1
+        },
+        "by_cohort": {
+          "GATCI_2024_ATC": 1
+        }
+      },
+      "CD276": {
+        "total_hits_all_cohorts": 1,
+        "by_type": {
+          "Translation_Start_Site": 1
+        },
+        "by_cohort": {
+          "MSKCC_2016_PDTC_ATC": 1
+        }
+      },
+      "EIF1AX": {
+        "total_hits_all_cohorts": 25,
+        "by_type": {
+          "Splice_Site": 15,
+          "Missense_Mutation": 10
+        },
+        "by_cohort": {
+          "MSKCC_2016_PDTC_ATC": 13,
+          "GATCI_2024_ATC": 6,
+          "TCGA_THCA_PTC": 6
+        }
+      },
+      "EZH2": {
+        "total_hits_all_cohorts": 1,
+        "by_type": {
+          "Missense_Mutation": 1
+        },
+        "by_cohort": {
+          "GATCI_2024_ATC": 1
+        }
+      },
+      "FOXE1": {
+        "total_hits_all_cohorts": 2,
+        "by_type": {
+          "Missense_Mutation": 2
+        },
+        "by_cohort": {
+          "GATCI_2024_ATC": 2
+        }
+      },
+      "HLA-A": {
+        "total_hits_all_cohorts": 8,
+        "by_type": {
+          "Missense_Mutation": 8
+        },
+        "by_cohort": {
+          "GATCI_2024_ATC": 8
+        }
+      },
+      "HLA-B": {
+        "total_hits_all_cohorts": 0,
+        "by_type": {},
+        "by_cohort": {}
+      },
+      "HLA-C": {
+        "total_hits_all_cohorts": 0,
+        "by_type": {},
+        "by_cohort": {}
+      },
+      "PAX8": {
+        "total_hits_all_cohorts": 1,
+        "by_type": {
+          "Missense_Mutation": 1
+        },
+        "by_cohort": {
+          "GATCI_2024_ATC": 1
+        }
+      },
+      "PLAUR": {
+        "total_hits_all_cohorts": 0,
+        "by_type": {},
+        "by_cohort": {}
+      },
+      "TERT": {
+        "total_hits_all_cohorts": 64,
+        "by_type": {
+          "5'Flank": 60,
+          "Missense_Mutation": 4
+        },
+        "by_cohort": {
+          "MSKCC_2016_PDTC_ATC": 61,
+          "TCGA_THCA_PTC": 2,
+          "GATCI_2024_ATC": 1
+        }
+      }
+    }
+  },
+  "top_somatic_noncoding_hits": [
+    {
+      "gene": "TERT",
+      "mutationType": "5'Flank",
+      "proteinChange": "Promoter",
+      "var_key": "chr5:1295113:G>A",
+      "n_tumors_total": 49,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 49,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 0.6463603377342224,
+      "atlas_atac": 0.9709548950195312,
+      "atlas_splice_site_maxabs": NaN,
+      "atlas_splice_usage_maxabs": NaN
+    },
+    {
+      "gene": "TERT",
+      "mutationType": "5'Flank",
+      "proteinChange": "Promoter",
+      "var_key": "chr5:1295135:G>A",
+      "n_tumors_total": 9,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 9,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 0.7724061012268066,
+      "atlas_atac": 1.4652061462402344,
+      "atlas_splice_site_maxabs": NaN,
+      "atlas_splice_usage_maxabs": NaN
+    },
+    {
+      "gene": "MAP2K5",
+      "mutationType": "Splice_Region",
+      "proteinChange": "X283_splice",
+      "var_key": "chr15:67692480:C>T",
+      "n_tumors_total": 4,
+      "n_gatci_atc": 4,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 0.2528766393661499,
+      "atlas_atac": 0.0010950565338134766,
+      "atlas_splice_site_maxabs": 0.015625,
+      "atlas_splice_usage_maxabs": 0.015625
+    },
+    {
+      "gene": "TFAP2E-AS1",
+      "mutationType": "Splice_Region",
+      "proteinChange": "X266_splice",
+      "var_key": "chr1:35574361:T>G",
+      "n_tumors_total": 4,
+      "n_gatci_atc": 4,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 0.08555144816637039,
+      "atlas_atac": 0.04437732696533203,
+      "atlas_splice_site_maxabs": 0.0078125,
+      "atlas_splice_usage_maxabs": 0.009765625
+    },
+    {
+      "gene": "EIF1AX",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X113_splice",
+      "var_key": "chrX:20130608:C>T",
+      "n_tumors_total": 3,
+      "n_gatci_atc": 1,
+      "n_mskcc_pdtc_atc": 2,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 1.5462640523910522,
+      "atlas_atac": 0.007588386535644531,
+      "atlas_splice_site_maxabs": 0.9958324432373047,
+      "atlas_splice_usage_maxabs": 0.8671293258666992
+    },
+    {
+      "gene": "EIF1AX",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X113_splice",
+      "var_key": "chrX:20130608:C>G",
+      "n_tumors_total": 3,
+      "n_gatci_atc": 2,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 1,
+      "atlas_avi": 1.4666515588760376,
+      "atlas_atac": 0.018951416015625,
+      "atlas_splice_site_maxabs": 0.983642578125,
+      "atlas_splice_usage_maxabs": 0.8633575439453125
+    },
+    {
+      "gene": "EIF1AX",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X113_splice",
+      "var_key": "chrX:20130609:T>C",
+      "n_tumors_total": 3,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 3,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 1.358493685722351,
+      "atlas_atac": 0.04876112937927246,
+      "atlas_splice_site_maxabs": 0.9918212890625,
+      "atlas_splice_usage_maxabs": 0.8662757873535156
+    },
+    {
+      "gene": "CCDC122",
+      "mutationType": "Splice_Region",
+      "proteinChange": "X225_splice",
+      "var_key": "chr13:43837427:T>C",
+      "n_tumors_total": 3,
+      "n_gatci_atc": 3,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 0.16918009519577026,
+      "atlas_atac": 0.009856224060058594,
+      "atlas_splice_site_maxabs": 0.0126953125,
+      "atlas_splice_usage_maxabs": 0.0078125
+    },
+    {
+      "gene": "LCMT1",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X295_splice",
+      "var_key": "chr16:25170806:G>A",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 1,
+      "atlas_avi": 1.81304931640625,
+      "atlas_atac": 0.003981590270996094,
+      "atlas_splice_site_maxabs": 0.9997539520263672,
+      "atlas_splice_usage_maxabs": 0.9374485015869141
+    },
+    {
+      "gene": "MOB3B",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X140_splice",
+      "var_key": "chr9:27359238:T>C",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 1,
+      "atlas_avi": 1.7608375549316406,
+      "atlas_atac": -0.026747703552246094,
+      "atlas_splice_site_maxabs": 0.9957447052001953,
+      "atlas_splice_usage_maxabs": 0.8788161277770996
+    },
+    {
+      "gene": "GBF1",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X1626_splice",
+      "var_key": "chr10:102380247:A>C",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 1,
+      "atlas_avi": 1.636431336402893,
+      "atlas_atac": -0.016488075256347656,
+      "atlas_splice_site_maxabs": 0.9959535598754883,
+      "atlas_splice_usage_maxabs": 0.9046554565429688
+    },
+    {
+      "gene": "ABCA5",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X1049_splice",
+      "var_key": "chr17:69264906:C>G",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 0,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 1,
+      "atlas_avi": 1.6754225492477417,
+      "atlas_atac": -0.0005233287811279297,
+      "atlas_splice_site_maxabs": 0.9921462535858154,
+      "atlas_splice_usage_maxabs": 0.8515381813049316
+    },
+    {
+      "gene": "PRPH",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X332_splice",
+      "var_key": "chr12:49297274:G>A",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 2,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 1.7599058151245117,
+      "atlas_atac": -0.07030916213989258,
+      "atlas_splice_site_maxabs": 0.97979736328125,
+      "atlas_splice_usage_maxabs": 0.6638317108154297
+    },
+    {
+      "gene": "EIF1AX",
+      "mutationType": "Splice_Site",
+      "proteinChange": "X113_splice",
+      "var_key": "chrX:20130608:C>A",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 1,
+      "n_mskcc_pdtc_atc": 1,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 1.5193123817443848,
+      "atlas_atac": 0.01822948455810547,
+      "atlas_splice_site_maxabs": 0.994781494140625,
+      "atlas_splice_usage_maxabs": 0.866729736328125
+    },
+    {
+      "gene": "LRRFIP1",
+      "mutationType": "Splice_Region",
+      "proteinChange": "X66_splice",
+      "var_key": "chr2:237719567:G>A",
+      "n_tumors_total": 2,
+      "n_gatci_atc": 2,
+      "n_mskcc_pdtc_atc": 0,
+      "n_tcga_ptc": 0,
+      "atlas_avi": 1.4081202745437622,
+      "atlas_atac": 0.030482053756713867,
+      "atlas_splice_site_maxabs": 0.2646484375,
+      "atlas_splice_usage_maxabs": 0.4443359375
+    }
+  ],
+  "patient_conditioned_ag2_variants": [
+    {
+      "variant_label": "PROM_B2M_rs863225287",
+      "category": "REAL_CATALOGED_CIS_SWITCH",
+      "target_gene": "B2M",
+      "var_key": "chr15:44711614:G>T",
+      "source_info": "B2M_promoter:rs863225287(dbSNP,rel=361bp)",
+      "sc_atac_norm": 0.0262,
+      "sc_atac_atc13": 0.0365,
+      "sc_atac_stage19_rho": 0.3454,
+      "sc_atac_mw_p": 0.04598506069094305,
+      "sc_expr_target_norm": -0.0009,
+      "sc_expr_target_atc13": 0.0121,
+      "hist_H3K27ac_norm": 0.115,
+      "hist_H3K27ac_atc13": 0.1354,
+      "splice_usage_norm": 0.8749,
+      "splice_usage_atc13": 0.9398,
+      "top_gained_tf_atc13": "POLR2G",
+      "top_gained_tf_score_atc13": 0.0933,
+      "top_lost_tf_atc13": "SAP30",
+      "top_lost_tf_score_atc13": -0.0339
+    },
+    {
+      "variant_label": "PROM_CD276_rs1211800283",
+      "category": "REAL_CATALOGED_CIS_SWITCH",
+      "target_gene": "CD276",
+      "var_key": "chr15:73683824:G>A",
+      "source_info": "CD276_promoter:rs1211800283(dbSNP,rel=-142bp)",
+      "sc_atac_norm": -0.1729,
+      "sc_atac_atc13": -0.185,
+      "sc_atac_stage19_rho": -0.1189,
+      "sc_atac_mw_p": 0.3359010270774977,
+      "sc_expr_target_norm": -0.0518,
+      "sc_expr_target_atc13": -0.0191,
+      "hist_H3K27ac_norm": -0.2572,
+      "hist_H3K27ac_atc13": -0.2258,
+      "splice_usage_norm": null,
+      "splice_usage_atc13": null,
+      "top_gained_tf_atc13": "CBX2",
+      "top_gained_tf_score_atc13": 0.095,
+      "top_lost_tf_atc13": "SAP130",
+      "top_lost_tf_score_atc13": -0.29
+    },
+    {
+      "variant_label": "PROM_FOXE1_rs1830612404",
+      "category": "REAL_CATALOGED_CIS_SWITCH",
+      "target_gene": "FOXE1",
+      "var_key": "chr9:97853198:T>C",
+      "source_info": "FOXE1_promoter:rs1830612404(dbSNP,rel=-28bp)",
+      "sc_atac_norm": -0.4223,
+      "sc_atac_atc13": -0.2607,
+      "sc_atac_stage19_rho": 0.5345,
+      "sc_atac_mw_p": 0.00980392156862745,
+      "sc_expr_target_norm": -0.3008,
+      "sc_expr_target_atc13": -0.6285,
+      "hist_H3K27ac_norm": -0.2976,
+      "hist_H3K27ac_atc13": -0.1908,
+      "splice_usage_norm": null,
+      "splice_usage_atc13": null,
+      "top_gained_tf_atc13": "COPS2",
+      "top_gained_tf_score_atc13": 0.0076,
+      "top_lost_tf_atc13": "POLR2G",
+      "top_lost_tf_score_atc13": -0.3629
+    },
+    {
+      "variant_label": "PROM_PAX8_rs1694016599",
+      "category": "REAL_CATALOGED_CIS_SWITCH",
+      "target_gene": "PAX8",
+      "var_key": "chr2:113279002:G>T",
+      "source_info": "PAX8_promoter:rs1694016599(dbSNP,rel=-1bp)",
+      "sc_atac_norm": -0.5862,
+      "sc_atac_atc13": -0.2363,
+      "sc_atac_stage19_rho": 0.3417,
+      "sc_atac_mw_p": 0.026377217553688142,
+      "sc_expr_target_norm": -0.1783,
+      "sc_expr_target_atc13": -0.1079,
+      "hist_H3K27ac_norm": 0.0575,
+      "hist_H3K27ac_atc13": -0.1317,
+      "splice_usage_norm": null,
+      "splice_usage_atc13": null,
+      "top_gained_tf_atc13": "ZNF585B",
+      "top_gained_tf_score_atc13": 0.0281,
+      "top_lost_tf_atc13": "POLR2G",
+      "top_lost_tf_score_atc13": -0.3165
+    },
+    {
+      "variant_label": "PROM_PLAUR_rs1286952600",
+      "category": "REAL_CATALOGED_CIS_SWITCH",
+      "target_gene": "PLAUR",
+      "var_key": "chr19:43670065:C>G",
+      "source_info": "PLAUR_promoter:rs1286952600(dbSNP,rel=482bp)",
+      "sc_atac_norm": 0.1979,
+      "sc_atac_atc13": 0.2841,
+      "sc_atac_stage19_rho": 0.5504,
+      "sc_atac_mw_p": 0.004435107376283847,
+      "sc_expr_target_norm": -0.7587,
+      "sc_expr_target_atc13": -1.6446,
+      "hist_H3K27ac_norm": 0.308,
+      "hist_H3K27ac_atc13": 0.466,
+      "splice_usage_norm": 0.1604,
+      "splice_usage_atc13": 0.4482,
+      "top_gained_tf_atc13": "EBF1",
+      "top_gained_tf_score_atc13": 0.466,
+      "top_lost_tf_atc13": "SAP30",
+      "top_lost_tf_score_atc13": -0.385
+    },
+    {
+      "variant_label": "SOMATIC_B2M_B2M_Splice_Site",
+      "category": "REAL_THYROID_SOMATIC",
+      "target_gene": "B2M",
+      "var_key": "chr15:44715422:G>A",
+      "source_info": "n=1(MSKCC_2016_PDTC_ATC)",
+      "sc_atac_norm": 0.0438,
+      "sc_atac_atc13": 0.078,
+      "sc_atac_stage19_rho": 0.5008,
+      "sc_atac_mw_p": 0.019374416433239963,
+      "sc_expr_target_norm": -0.0074,
+      "sc_expr_target_atc13": -0.0087,
+      "hist_H3K27ac_norm": 0.0154,
+      "hist_H3K27ac_atc13": 0.0286,
+      "splice_usage_norm": 0.9769,
+      "splice_usage_atc13": 0.99,
+      "top_gained_tf_atc13": "ZBTB17",
+      "top_gained_tf_score_atc13": 0.0576,
+      "top_lost_tf_atc13": "ZNF280B",
+      "top_lost_tf_score_atc13": -0.054
+    },
+    {
+      "variant_label": "SOMATIC_CD276_CD276_Translation_Start_Site",
+      "category": "REAL_THYROID_SOMATIC",
+      "target_gene": "CD276",
+      "var_key": "chr15:73699642:G>A",
+      "source_info": "n=1(MSKCC_2016_PDTC_ATC)",
+      "sc_atac_norm": 0.0071,
+      "sc_atac_atc13": 0.0088,
+      "sc_atac_stage19_rho": 0.337,
+      "sc_atac_mw_p": 0.20751633986928106,
+      "sc_expr_target_norm": -0.0074,
+      "sc_expr_target_atc13": -0.002,
+      "hist_H3K27ac_norm": 0.0054,
+      "hist_H3K27ac_atc13": 0.012,
+      "splice_usage_norm": 0.0163,
+      "splice_usage_atc13": 0.013,
+      "top_gained_tf_atc13": "EGR2",
+      "top_gained_tf_score_atc13": 0.0114,
+      "top_lost_tf_atc13": "MAFK",
+      "top_lost_tf_score_atc13": -0.1024
+    },
+    {
+      "variant_label": "SOMATIC_EIF1AX_EIF1AX_Splice_Site",
+      "category": "REAL_THYROID_SOMATIC",
+      "target_gene": "EIF1AX",
+      "var_key": "chrX:20130608:C>T",
+      "source_info": "n=3(GATCI_2024_ATC,MSKCC_2016_PDTC_ATC)",
+      "sc_atac_norm": 0.0019,
+      "sc_atac_atc13": 0.0005,
+      "sc_atac_stage19_rho": -0.1928,
+      "sc_atac_mw_p": 0.7028478057889822,
+      "sc_expr_target_norm": -0.0136,
+      "sc_expr_target_atc13": -0.0178,
+      "hist_H3K27ac_norm": -0.0244,
+      "hist_H3K27ac_atc13": -0.018,
+      "splice_usage_norm": 0.5622,
+      "splice_usage_atc13": 0.5542,
+      "top_gained_tf_atc13": "KDM4A",
+      "top_gained_tf_score_atc13": 0.0305,
+      "top_lost_tf_atc13": "EZH2phosphoT487",
+      "top_lost_tf_score_atc13": -0.0488
+    },
+    {
+      "variant_label": "SOMATIC_PTEN_PTEN_Splice_Site",
+      "category": "REAL_THYROID_SOMATIC",
+      "target_gene": "PTEN",
+      "var_key": "chr10:87925558:G>A",
+      "source_info": "n=1(MSKCC_2016_PDTC_ATC)",
+      "sc_atac_norm": 0.174,
+      "sc_atac_atc13": 0.2594,
+      "sc_atac_stage19_rho": 0.8584,
+      "sc_atac_mw_p": 0.00023342670401493932,
+      "sc_expr_target_norm": -0.013,
+      "sc_expr_target_atc13": -0.0151,
+      "hist_H3K27ac_norm": -0.0239,
+      "hist_H3K27ac_atc13": 0.0042,
+      "splice_usage_norm": 0.4578,
+      "splice_usage_atc13": 0.472,
+      "top_gained_tf_atc13": "CBX3",
+      "top_gained_tf_score_atc13": 0.0962,
+      "top_lost_tf_atc13": "EZH2phosphoT487",
+      "top_lost_tf_score_atc13": -0.1468
+    },
+    {
+      "variant_label": "TERT_C228T_ctrl",
+      "category": "POSITIVE_CONTROL",
+      "target_gene": "TERT",
+      "var_key": "chr5:1295113:G>A",
+      "source_info": "MSKCC_TERT_5Flank_n49",
+      "sc_atac_norm": 0.6045,
+      "sc_atac_atc13": 0.7612,
+      "sc_atac_stage19_rho": 0.7339,
+      "sc_atac_mw_p": 0.0009337068160597573,
+      "sc_expr_target_norm": 0.3627,
+      "sc_expr_target_atc13": 0.4715,
+      "hist_H3K27ac_norm": 0.1584,
+      "hist_H3K27ac_atc13": 0.3307,
+      "splice_usage_norm": null,
+      "splice_usage_atc13": null,
+      "top_gained_tf_atc13": "POLR2G",
+      "top_gained_tf_score_atc13": 0.724,
+      "top_lost_tf_atc13": "CBX2",
+      "top_lost_tf_score_atc13": -0.1067
+    }
+  ],
+  "noncoding_survival": [
+    {
+      "cohort": "MSKCC_2016_PDTC_ATC",
+      "gene_noncoding_splice": "TERT",
+      "n_mut": 58,
+      "n_wt": 57,
+      "median_os_mut_months": 16.25,
+      "median_os_wt_months": 72.37,
+      "logrank_stat": 8.811,
+      "logrank_p": 0.0029948002654549455,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "GATCI_2024_ATC",
+      "gene_noncoding_splice": "CCDC122",
+      "n_mut": 3,
+      "n_wt": 139,
+      "median_os_mut_months": 1.35,
+      "median_os_wt_months": 4.21,
+      "logrank_stat": 2.804,
+      "logrank_p": 0.09402479598680798,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "GATCI_2024_ATC",
+      "gene_noncoding_splice": "MAP2K5",
+      "n_mut": 3,
+      "n_wt": 139,
+      "median_os_mut_months": 2.1,
+      "median_os_wt_months": 4.21,
+      "logrank_stat": 1.765,
+      "logrank_p": 0.1839543799868297,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "MSKCC_2016_PDTC_ATC",
+      "gene_noncoding_splice": "EIF1AX",
+      "n_mut": 8,
+      "n_wt": 107,
+      "median_os_mut_months": 29.57,
+      "median_os_wt_months": 33.19,
+      "logrank_stat": 1.693,
+      "logrank_p": 0.1932579875079603,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "GATCI_2024_ATC",
+      "gene_noncoding_splice": "EIF1AX",
+      "n_mut": 4,
+      "n_wt": 138,
+      "median_os_mut_months": 3.83,
+      "median_os_wt_months": 4.12,
+      "logrank_stat": 0.951,
+      "logrank_p": 0.3293696363338002,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "MSKCC_2016_PDTC_ATC",
+      "gene_noncoding_splice": "PTEN",
+      "n_mut": 3,
+      "n_wt": 112,
+      "median_os_mut_months": 9.97,
+      "median_os_wt_months": 38.52,
+      "logrank_stat": 0.393,
+      "logrank_p": 0.5309632527928239,
+      "direction": "MUT=WORSE"
+    },
+    {
+      "cohort": "GATCI_2024_ATC",
+      "gene_noncoding_splice": "TFAP2E-AS1",
+      "n_mut": 4,
+      "n_wt": 138,
+      "median_os_mut_months": 9.35,
+      "median_os_wt_months": 4.12,
+      "logrank_stat": 0.388,
+      "logrank_p": 0.5335980720497182,
+      "direction": "MUT=BETTER"
+    }
+  ],
+  "elapsed_seconds": 192.9
+}
