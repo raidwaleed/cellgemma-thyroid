@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATC Multi-Omic Research Explorer (Studies #2–#5)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-full font-semibold border border-[var(--border)] text-[var(--warning)]">PRIVATE RESEARCH EXPLORER</span>
+            <span class="text-[var(--muted-foreground)]">Strictly Non-Clinical Computational Biology • 6 Hospitals + TCGA + GATCI + HPA v25 + Tahoe-100M</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            Anaplastic Thyroid Cancer (ATC) Multi-Omic &amp; Immunotherapy Explorer
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Interactive companion to Paper #2 (<span class="font-mono">Studies #2–#5</span>) — explore real 2D human Visium spatial tissue, whole-body HPA protein &amp; 155-cell safety, 13-patient dual CAR-T <span class="font-mono">OR</span>-gates, and wet-lab drug sequencing.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs shrink-0">
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+            <div class="text-[var(--muted-foreground)]">Hospitals</div>
+            <div class="font-bold text-sm tabular-nums">6 + TCGA</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+            <div class="text-[var(--muted-foreground)]">Single Cells</div>
+            <div class="font-bold text-sm tabular-nums">91,399</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+            <div class="text-[var(--muted-foreground)]">ATC Visium</div>
+            <div class="font-bold text-sm tabular-nums">10,415 spots</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+            <div class="text-[var(--muted-foreground)]">Unit Tests</div>
+            <div class="font-bold text-sm tabular-nums text-[var(--success)]">48 / 48</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm" role="tablist">
+        <button id="tab-btn-visium" onclick="switchTab('visium')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
+          1. 2D Spatial Tissue (GSE250521)
+        </button>
+        <button id="tab-btn-safety" onclick="switchTab('safety')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
+          2. Whole-Body HPA Safety (IHC + 155 Cells)
+        </button>
+        <button id="tab-btn-orgates" onclick="switchTab('orgates')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
+          3. 13-Patient Dual OR-Gate Simulator
+        </button>
+        <button id="tab-btn-drugs" onclick="switchTab('drugs')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
+          4. Wet-Lab Drug-Sequencing Matrix
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: REAL 2D HUMAN VISIUM SPATIAL TISSUE                          -->
+    <!-- =================================================================== -->
+    <section id="panel-visium" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">Real 2D Human ATC 10x Visium Tissue Slice</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">6th Independent Hospital (Liao et al., <em>Cell Rep Med</em> 2025, PMID:40157360)</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button id="btn-slice-ATC-1" onclick="setVisSlice('ATC-1')" class="px-2.5 py-1.5 rounded-md font-semibold border border-[var(--border)]">ATC-1 (4,579 spots)</button>
+              <button id="btn-slice-ATC-3" onclick="setVisSlice('ATC-3')" class="px-2.5 py-1.5 rounded-md font-semibold border border-[var(--border)]">ATC-3 (1,620 spots)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-xs" id="vis-gene-pills"></div>
+
+          <div class="relative w-full bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 flex flex-col items-center">
+            <canvas id="visiumCanvas" width="520" height="440" class="w-full max-w-[520px] h-auto rounded"></canvas>
+            <div id="vis-caption" class="w-full flex flex-wrap items-center justify-between gap-2 pt-2 mt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">2D Tumor-Core vs. Fibroblast-Stroma Selectivity</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Pooled across all 4 human ATC Visium slices (<span class="font-mono">n = 10,415</span> spots)</p>
+          </div>
+          <div id="coloc-bars" class="space-y-2 text-xs"></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Key 6th-Hospital Spatial Takeaways</div>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>LY6K</strong> is the sharpest broad-coverage tumor-core target (<span class="font-mono">4.17×</span> tumor/fibro, anti-correlated with scar stroma <span class="font-mono">ρ = −0.235</span>; high in 3/4 slices).
+            </p>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>TPBG (5T4)</strong> replicates in <strong>4/4 ATC slices</strong> (<span class="font-mono">91.7%</span> in ATC-3, BH <span class="font-mono">q = 0.0015</span>) and is <span class="font-mono">57%</span> more tumor-enriched than <span class="font-mono">CD276</span> (<span class="font-mono">1.07×</span> vs <span class="font-mono">0.68×</span>).
+            </p>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>Honest Rejection:</strong> <span class="font-mono">LGR5 (0.2%)</span> and <span class="font-mono">PTPRR (0.5%)</span> failed spatially — confirming strictly masked AlphaGenome 2's prior chromatin rejection!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: WHOLE-BODY HPA SAFETY SCORECARD                              -->
+    <!-- =================================================================== -->
+    <section id="panel-safety" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Human Protein Atlas v25: 155 Normal Single-Cell Types vs. Real Antibody IHC</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any row to inspect exact high-staining normal organs &amp; masked AlphaGenome 2 epigenetic status</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+              Sort:
+              <select id="safety-sort" onchange="renderSafety()" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-md px-2 py-1 text-xs">
+                <option value="default">Lead Order</option>
+                <option value="ihc">Cleanest Antibody IHC</option>
+                <option value="cardio">Lowest Cardiomyocytes</option>
+                <option value="sc_max">Lowest 155-Cell Max nCPM</option>
+              </select>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+              Filter:
+              <select id="safety-filter" onchange="renderSafety()" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-md px-2 py-1 text-xs">
+                <option value="all">All 10 Targets</option>
+                <option value="leads">Lead Candidates (LY6K, TPBG, CD276, CDCP1)</option>
+                <option value="flags">High Off-Tumor Hazards</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5">Target</th>
+                <th class="py-2 px-2.5">HPA IHC (High / Med / ND)</th>
+                <th class="py-2 px-2.5">155-Cell Max (nCPM)</th>
+                <th class="py-2 px-2.5">Cardiomyocytes</th>
+                <th class="py-2 px-2.5">Macrophages</th>
+                <th class="py-2 px-2.5">Urothelial</th>
+                <th class="py-2 px-2.5">T Cells</th>
+                <th class="py-2 px-2.5">Safety Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="safety-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+
+        <div id="safety-detail" class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: PER-PATIENT DUAL OR-GATE SIMULATOR (13 REAL ATCs)            -->
+    <!-- =================================================================== -->
+    <section id="panel-orgates" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">Per-Patient Malignant Cell Coverage Simulator (13 Real Human ATCs)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Toggle antigens to simulate single, dual <span class="font-mono">OR</span>-gate, or triple <span class="font-mono">OR</span>-gate coverage across GSE193581 (n=8) &amp; MD Anderson (n=5)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
+            <span class="font-semibold text-[var(--muted-foreground)]">Active Antigens:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer font-semibold"><input type="checkbox" id="chk-TPBG" checked onchange="renderOrGates()" class="accent-[var(--primary)]" /> TPBG (5T4)</label>
+            <label class="flex items-center gap-1.5 cursor-pointer font-semibold"><input type="checkbox" id="chk-CD276" checked onchange="renderOrGates()" class="accent-[var(--primary)]" /> CD276 (B7-H3)</label>
+            <label class="flex items-center gap-1.5 cursor-pointer font-semibold"><input type="checkbox" id="chk-LY6K" onchange="renderOrGates()" class="accent-[var(--primary)]" /> LY6K (8q24 subtype)</label>
+            <label class="flex items-center gap-1.5 cursor-pointer font-semibold"><input type="checkbox" id="chk-CDCP1" onchange="renderOrGates()" class="accent-[var(--primary)]" /> CDCP1</label>
+            <span id="orgate-exact-badge" class="ml-auto px-2 py-0.5 rounded font-mono border border-[var(--border)]"></span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-xs" id="orgate-kpis"></div>
+
+          <div id="orgate-bars" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+            <h3 class="text-sm font-bold">Companion Biomarker: MYC 8q24 Co-Amp</h3>
+            <p class="text-[var(--muted-foreground)]">Patient-deduplicated <span class="font-mono">GATCI 2024</span> (<span class="font-mono">n = 113</span> unique ATC patients, 36-test BH-FDR):</p>
+            <div class="space-y-2 pt-1">
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>MYC 8q24 Amplified (n=33)</span><span class="font-mono text-[var(--success)]">78.8% LY6K+</span></div>
+                <div class="w-full h-3 rounded bg-[var(--content)] overflow-hidden"><div class="h-full rounded bg-[var(--chart-1)]" style="width:78.8%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1"><span>MYC 8q24 Diploid (n=80)</span><span class="font-mono text-[var(--muted-foreground)]">2.5% LY6K+</span></div>
+                <div class="w-full h-3 rounded bg-[var(--content)] overflow-hidden"><div class="h-full rounded bg-[var(--chart-4)]" style="width:2.5%"></div></div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] font-mono">
+              OR = 144.86 • p = 5.2×10⁻¹⁷ • BH q = 1.9×10⁻¹⁵
+            </div>
+            <p class="text-[var(--muted-foreground)]">
+              <strong>Driver Mut (BH q &lt; 0.05):</strong> <span class="font-mono">TP53</span>-mut enriches <span class="font-mono">LY6K</span> (<span class="font-mono">+2.14, q = 0.045</span>); <span class="font-mono">BRAF</span>-mut enriches <span class="font-mono">CD276 (+1.29, q = 0.004)</span> &amp; <span class="font-mono">CDCP1 (+1.48, q = 0.045)</span>; <span class="font-mono">TPBG</span> shows nominal <span class="font-mono">BRAF/TERT</span> trend (<span class="font-mono">p = 0.019, q = 0.077</span>).
+            </p>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="text-sm font-bold">Zero Splicing Escape + Promoter Switch</h3>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>TPBG Exon 2</strong> encodes the entire ectodomain + transmembrane domain in a <em>single intronless exon</em> (immune to CD19-style exon-skipping escape; 10-exon BH <span class="font-mono">q = 0.014</span>).
+            </p>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>TPBG <span class="font-mono">rs2127869406</span> (−132 bp):</strong> amplifies chromatin opening <strong>4.42× stronger in ATC</strong> (<span class="font-mono">+0.526 vs +0.119, p = 0.0044</span>) by evicting <span class="font-mono">CBX2</span> (24/24 pts) &amp; recruiting <span class="font-mono">BATF</span> AP-1 (22/24 pts).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: WET-LAB TAHOE-100M & REAL-ATC CELLGEMMA DRUG SEQUENCING      -->
+    <!-- =================================================================== -->
+    <section id="panel-drugs" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Real Wet-Lab Tahoe-100M Drug-Sequencing Safety Matrix (~50 Human Cancer Lines)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any cell to inspect exact wet-lab log2FC, Wilcoxon p-value, and real-ATC CellGemma concordance (814 generations)</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button id="btn-dose-0.5" onclick="setDose('0.5')" class="px-3 py-1.5 rounded-md font-semibold border border-[var(--border)]">0.5 µM (Clinical Plasma)</button>
+            <button id="btn-dose-5.0" onclick="setDose('5.0')" class="px-3 py-1.5 rounded-md font-semibold border border-[var(--border)]">5.0 µM (High Bench)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5 text-left">Drug (Class)</th>
+                <th class="py-2 px-2">TPBG</th>
+                <th class="py-2 px-2">LY6K</th>
+                <th class="py-2 px-2">CDCP1</th>
+                <th class="py-2 px-2">CD276</th>
+                <th class="py-2 px-2">PLAUR</th>
+                <th class="py-2 px-2">GPNMB</th>
+                <th class="py-2 px-2 border-l-2 border-[var(--border)]">HLA-A</th>
+                <th class="py-2 px-2">B2M</th>
+              </tr>
+            </thead>
+            <tbody id="drug-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+
+        <div id="drug-detail" class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1.5"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-bold text-[var(--success)]">SAFE PRIMERS (BOOST / PRESERVE)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Palbociclib 0.5 µM:</strong> boosts pan-MHC-I (<span class="font-mono">q ≤ 1.1e-4</span>, <span class="font-mono">IDO1 −0.34</span>) while keeping <span class="font-mono">TPBG/CD276</span> intact (beats Abema &amp; Ribo in real ATC, <span class="font-mono">p ≤ 0.00098</span>).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">ANTIGEN INDUCERS (SYNERGY)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Decitabine 0.5 µM</strong> turns ON <span class="font-mono">LY6K (+0.95, q = 1.8e-4)</span> — causally replicated by genetic <span class="font-mono">KO_DNMT1 (+34.6%)</span>. <strong>Dabrafenib 0.5 µM</strong> induces <span class="font-mono">TPBG (+0.37; CG +34.6%)</span>!</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-bold text-[var(--error)]">ANTIGEN-STRIPPING HAZARDS</div>
+            <p class="text-[var(--muted-foreground)]"><strong>HDACi (Panobinostat / Vorinostat)</strong> wipe out EVERY CAR-T target + MHC-I (<span class="font-mono">−0.65 to −2.16</span>). <strong>Trametinib</strong> strips <span class="font-mono">PLAUR (−85% CG)</span>, <span class="font-mono">CDCP1 (−50%)</span>, &amp; <span class="font-mono">CD276</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] text-center pb-2">
+      Strictly non-clinical computational biology research • All numbers verified directly from committed repository artifacts (<span class="font-mono">raidwaleed/cellgemma-thyroid</span>) • Prospective wet-lab validation mandatory.
+    </footer>
+  </div>
+
+<script>
+const VISIUM = {"ATC-1":{"n_total":4579,"n_plot":417,"x":[12,90,71,72,40,4,42,33,65,11,92,73,48,51,42,57,57,20,8,30,6,63,24,21,45,31,29,64,4,19,93,58,76,43,23,66,72,23,27,34,0,84,10,61,99,88,81,65,98,70,3,7,97,79,12,30,5,27,42,11,75,72,83,10,75,30,14,31,27,90,9,20,1,51,75,8,51,48,80,43,60,72,45,61,25,68,21,34,6,81,9,93,65,51,10,44,2,34,29,0,89,89,27,65,52,61,30,94,71,80,87,6,65,56,56,40,40,45,58,28,57,23,40,24,73,12,33,54,66,41,60,96,72,85,28,41,79,32,69,87,32,3,83,28,87,76,7,88,16,86,89,9,72,6,57,26,89,85,54,23,69,20,23,31,22,44,16,9,66,79,41,47,69,53,43,62,23,53,38,97,94,48,46,27,27,44,80,34,3,43,92,2,91,75,86,71,79,38,57,10,91,12,76,3,9,86,78,52,14,57,41,7,31,47,86,71,56,39,87,24,34,62,31,95,38,83,91,1,35,63,25,5,30,17,59,32,33,59,48,92,11,28,20,24,90,82,42,22,37,61,79,99,81,19,25,18,24,69,21,86,52,96,57,79,59,96,58,68,99,72,27,67,15,4,42,6,88,3,56,7,1,16,68,31,86,50,30,62,72,17,60,48,64,64,48,52,87,59,66,9,6,1,72,59,9,90,93,28,69,73,3,58,23,31,74,13,41,4,76,23,46,33,63,75,81,20,40,75,34,32,28,5,62,13,16,8,88,23,89,16,72,2,19,71,44,83,89,28,50,55,23,24,29,9,68,85,60,42,52,50,87,11,98,27,51,94,64,2,42,6,83,32,51,92,75,16,9,79,99,36,53,10,90,8,53,89,71,79,67,0,4,82,60,41,29,35,99,50,35,42,3,79,53,5,82,66,86,59,81,70,14,75,67,50,63,47,21],"y":[99,41,14,99,86,25,96,62,1,26,52,29,27,73,21,22,53,21,62,31,66,0,36,27,13,0,61,63,79,31,74,87,14,95,20,37,52,57,16,51,99,76,6,96,85,30,57,89,86,52,9,19,28,89,86,47,84,59,10,34,89,96,48,92,39,62,68,10,17,43,53,23,9,68,31,81,43,38,64,87,27,64,46,95,75,25,43,91,55,99,9,44,74,52,9,69,99,75,22,21,73,89,27,83,82,79,57,42,87,27,21,47,86,73,68,53,14,33,18,4,35,94,61,14,14,79,85,91,72,65,92,38,74,46,31,64,60,90,55,30,74,42,34,96,25,96,48,64,8,77,31,32,18,49,69,7,52,28,81,4,69,69,27,13,65,64,68,68,5,48,13,29,85,94,46,65,87,70,85,46,37,14,82,20,62,53,56,7,18,85,89,64,28,5,68,1,59,79,7,32,51,69,86,32,43,34,8,69,57,82,60,45,81,13,76,79,60,31,34,85,64,39,49,44,10,17,33,38,40,48,34,31,99,32,78,53,68,5,51,26,62,7,35,18,48,89,36,23,43,8,55,25,44,73,26,22,59,53,0,21,33,25,90,77,7,28,8,43,30,59,98,11,27,56,68,91,17,91,55,82,90,64,38,17,26,52,85,96,94,31,48,61,24,86,39,21,42,14,18,82,51,53,89,29,60,69,22,99,57,9,30,3,64,78,30,66,98,69,56,35,27,18,72,60,50,70,33,52,20,95,75,60,27,26,98,29,12,30,24,62,79,18,70,12,59,59,63,8,34,26,49,5,87,92,66,59,64,31,64,70,31,91,34,33,57,24,13,49,75,26,64,59,91,94,94,78,71,12,64,81,91,26,78,88,89,65,22,86,99,44,97,9,82,68,92,20,38,65,90,49,78,72,31,10,69,31,47,55,39,68,18,81,26,10,64,75,40],"PAX8":[49,47,0,60,90,0,0,0,0,18,0,0,0,66,51,70,14,39,70,58,0,0,0,28,0,0,99,55,0,48,0,0,43,0,21,20,28,52,26,52,34,0,0,0,0,0,60,0,80,17,99,0,0,0,17,0,0,67,0,26,0,0,0,23,0,77,73,73,0,0,59,0,99,36,47,30,55,52,0,0,0,0,0,0,0,0,12,0,45,0,0,0,39,30,0,35,61,0,0,27,0,0,0,0,80,0,39,83,79,0,0,0,0,0,0,33,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,0,0,0,16,0,0,0,0,0,67,0,29,0,36,0,0,13,0,0,22,37,66,0,0,69,0,20,35,0,20,72,0,29,90,0,99,0,0,0,0,0,0,0,0,99,0,0,0,78,0,20,55,0,66,92,0,22,0,0,89,0,49,80,0,36,63,41,38,24,13,0,0,18,0,0,0,0,68,0,0,85,22,0,60,0,84,0,32,0,0,0,0,0,24,50,0,24,0,40,0,52,0,0,33,0,34,0,46,0,30,0,90,0,46,0,0,0,55,62,0,27,41,0,0,0,25,0,0,0,99,0,0,66,0,45,0,0,31,0,49,39,0,46,32,0,0,0,0,0,0,16,0,0,0,29,25,35,0,0,0,97,0,0,0,0,0,0,87,0,0,0,0,0,39,0,43,0,0,0,0,73,0,43,50,48,0,75,0,68,99,33,66,42,98,0,56,50,0,17,51,16,0,0,0,51,0,0,27,0,0,0,88,0,0,78,43,0,81,54,0,0,57,0,0,0,0,0,0,0,0,67,0,0,71,0,0,0,0,0,0,0,56,0,0,65,0,53,0,0,0,0,0,81,0,14,0,0,0,0,0,0,99,45,0,32,42,0,0,43,0,0,0,25,0,0,30,0,0,0,0,53,21],"PAX8_pct":37.4,"LY6K":[49,29,0,84,0,80,0,0,0,84,0,0,94,80,89,0,64,93,47,52,0,99,63,75,0,0,0,54,51,65,0,99,0,0,73,44,57,65,77,75,66,0,0,45,0,0,39,0,80,38,0,62,0,0,46,61,57,92,0,53,0,0,0,38,0,0,99,0,52,0,58,72,0,21,94,60,86,0,0,0,90,0,0,0,84,0,50,0,67,0,0,0,0,60,0,45,0,0,66,0,0,0,45,0,0,0,0,0,0,0,0,51,0,0,45,33,0,0,73,78,44,0,94,33,0,43,0,0,94,73,0,84,0,98,74,0,73,99,45,81,43,70,0,0,0,0,29,0,69,0,0,62,99,82,0,56,0,0,49,69,0,60,0,0,59,38,83,59,0,63,0,89,0,0,67,0,55,51,0,99,46,0,0,53,0,43,0,0,0,0,0,56,0,0,0,0,37,0,99,58,0,0,38,32,24,0,0,61,23,0,0,47,67,99,0,0,62,93,60,77,33,63,50,0,0,0,0,40,59,59,57,33,47,68,0,0,0,0,60,99,84,0,62,37,30,0,64,90,38,0,0,0,0,0,0,43,0,32,0,0,41,0,0,96,0,0,0,80,0,67,0,99,71,68,79,59,0,0,42,0,0,75,61,0,0,47,39,0,0,46,47,0,0,0,0,0,0,0,0,42,54,45,0,86,51,0,75,43,92,0,69,0,89,0,73,0,0,0,73,47,0,74,46,93,82,47,43,25,97,0,55,59,82,59,0,51,0,38,0,89,56,68,44,74,51,0,0,0,20,77,64,0,0,0,0,0,0,0,65,0,0,28,97,0,64,67,91,47,0,0,0,43,99,0,0,0,40,0,0,65,0,73,0,58,0,0,0,0,66,62,48,0,0,68,0,65,0,0,0,51,0,0,0,55,0,0,67,41,0,0,18,0,0,0,81,0,35],"LY6K_pct":53.5,"TPBG":[0,0,0,0,0,0,0,0,0,33,0,0,0,0,0,0,14,0,0,17,54,0,52,0,99,0,0,57,53,0,0,0,67,0,0,21,29,0,0,0,36,0,0,0,0,89,0,80,0,30,0,43,0,0,0,0,0,70,99,0,0,0,88,0,0,0,0,0,0,68,0,0,0,0,0,31,57,0,0,0,0,0,65,0,0,0,22,0,0,0,0,0,0,18,0,0,0,0,35,27,0,97,48,0,0,94,40,0,0,0,0,25,86,0,0,54,99,0,0,45,28,42,0,34,0,27,65,0,0,0,0,0,0,75,34,0,77,0,0,0,45,38,0,99,0,0,0,0,0,0,0,33,0,75,0,0,45,99,51,99,0,21,36,65,21,0,0,49,0,52,0,0,0,0,0,0,57,0,0,0,0,0,0,0,0,45,57,0,68,0,0,0,0,0,0,0,39,0,0,10,0,0,40,25,25,63,0,19,0,0,0,38,0,0,99,0,22,71,0,0,0,27,85,0,0,0,0,0,14,0,0,14,0,0,0,79,95,0,14,0,0,0,0,0,32,0,67,34,47,0,0,0,57,0,0,0,42,0,0,0,0,0,0,0,0,0,0,46,0,0,0,86,32,48,51,25,0,47,20,0,0,0,42,0,0,16,41,0,0,49,49,36,0,0,0,50,0,99,0,0,37,0,0,0,41,0,0,0,40,0,20,0,0,0,76,0,0,0,0,62,0,0,0,0,0,28,0,27,75,0,0,24,60,18,77,17,0,24,0,53,84,71,46,0,0,0,0,67,21,0,0,0,0,0,0,99,23,0,0,0,0,17,0,0,20,0,0,0,50,30,0,0,0,0,0,74,32,0,0,0,0,26,0,24,0,0,37,0,0,43,0,0,0,98,0,0,0,0,0,0,0,99,0,0,0,81,0,36,0,0,18,0,0,0,0,0,37],"TPBG_pct":29.9,"CD276":[0,0,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,36,20,0,0,39,34,0,0,0,0,0,21,0,0,0,0,25,0,33,0,31,0,64,0,0,99,0,0,0,0,0,20,0,74,0,0,0,0,0,0,0,0,0,0,99,0,66,92,0,0,0,0,0,0,99,0,0,57,0,0,96,0,0,0,50,86,0,0,14,0,0,0,0,0,47,0,0,25,48,0,0,52,0,0,0,0,0,0,46,0,0,0,0,0,0,0,0,0,0,0,0,0,33,0,0,0,0,0,0,0,0,0,0,0,0,0,39,0,0,0,20,99,52,0,0,0,0,0,0,0,43,0,0,0,0,0,26,0,0,0,0,0,0,24,42,0,0,46,0,0,0,38,0,0,0,79,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,99,0,0,0,27,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,81,0,99,0,0,0,0,0,0,31,0,0,0,0,0,21,16,28,69,17,83,29,0,63,0,0,17,0,0,0,55,45,37,0,0,0,20,0,0,0,0,0,65,0,0,0,0,0,50,0,0,0,0,0,99,0,0,0,0,0,21,56,0,0,0,55,23,0,0,0,0,0,0,0,47,0,99,35,17,0,0,0,0,0,0,0,0,0,42,42,0,0,0,70,0,0,0,0,0,0,77,90,88,0,0,0,0,0,0,0,56,0,0,0,0,0,0,0,0,0,0,36,0,0,0,28,0,89,0,82,0,0,0,0,0,0,42,0,52,0,0,65,0,0,27,0,40,0,0,0,0,0,23,0,0,0,58,0,0,0,0,0,0,0,21,0,0,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,0,0,0,0,99,94,0,0,0,0,0,0,0,0,0,0,26],"CD276_pct":20.2,"CDCP1":[26,40,63,95,0,0,95,71,0,42,0,0,0,0,0,0,39,34,41,54,64,0,63,49,0,0,0,30,63,40,0,0,55,98,18,29,32,56,46,77,29,0,0,0,0,0,72,66,68,76,0,74,0,67,40,35,31,0,0,29,0,48,72,50,0,65,62,0,65,0,0,0,0,58,0,25,67,0,0,0,0,0,0,0,0,0,39,0,57,66,99,0,0,61,0,18,52,52,45,55,0,99,80,84,91,77,0,71,0,0,98,12,0,56,29,28,0,0,0,36,23,0,40,64,0,55,0,0,0,0,0,0,0,98,49,42,0,96,39,70,0,32,73,0,57,0,40,0,31,0,73,38,0,32,40,31,0,99,0,0,0,29,30,75,17,32,0,40,77,0,0,77,0,0,39,0,67,28,0,0,59,66,0,0,0,50,47,0,0,0,0,54,0,0,75,95,55,0,0,50,54,35,33,20,0,0,0,15,0,61,0,31,57,0,0,0,18,0,0,0,72,36,43,0,94,0,0,26,41,50,0,44,0,40,80,64,78,0,52,0,29,0,53,32,52,0,0,0,44,0,58,0,47,52,46,47,45,43,0,0,0,0,0,82,99,0,99,37,0,0,0,0,41,39,26,0,99,0,49,51,0,44,64,0,0,27,51,0,0,25,35,46,0,0,66,73,0,97,0,0,58,62,0,0,44,0,64,0,50,0,36,0,0,0,62,0,0,37,0,51,99,0,39,39,0,41,37,54,61,0,0,33,70,15,93,53,0,32,0,43,92,0,48,63,43,0,0,0,46,46,37,0,48,46,0,0,19,75,44,52,0,49,0,0,43,0,78,25,0,39,0,37,0,80,0,0,0,99,0,37,0,35,0,19,0,69,47,0,56,0,41,0,0,0,0,56,0,69,0,28,54,0,0,23,0,0,57,22,0,74,15,0,0,99,0,65,18],"CDCP1_pct":57.0,"score_fibroblast":[60,59,77,99,31,48,73,27,29,27,73,69,44,40,39,70,9,18,21,46,64,79,29,20,0,70,20,13,50,29,41,25,15,97,24,20,17,8,35,39,84,44,23,88,29,69,58,48,37,11,23,33,0,28,12,14,16,16,52,16,57,99,46,24,22,49,34,53,21,64,61,23,0,18,27,28,25,55,47,0,51,40,34,97,56,24,24,98,35,89,0,35,54,2,41,20,74,14,8,31,54,57,26,73,43,59,31,52,50,65,60,18,64,40,26,12,23,60,44,39,7,40,21,29,14,23,39,99,22,34,77,0,37,67,15,56,40,0,13,59,30,16,53,51,41,20,14,64,42,46,14,24,0,18,25,26,58,38,46,16,30,17,29,35,17,67,41,18,21,26,34,42,29,99,16,54,26,25,51,0,38,42,53,13,52,14,22,34,28,74,20,20,85,0,63,0,38,56,60,2,42,0,48,14,41,40,0,25,45,76,11,11,22,0,61,69,21,38,34,44,38,50,31,29,52,74,69,47,5,20,46,19,60,17,61,18,21,0,13,23,41,52,11,39,76,21,36,8,25,0,45,32,49,24,35,25,47,19,28,34,37,35,99,52,0,60,0,31,37,39,63,19,28,60,23,27,33,72,31,20,44,21,0,19,74,4,23,96,76,28,14,8,38,99,52,0,0,26,53,25,33,8,20,17,9,55,24,64,26,70,16,0,30,72,74,27,99,52,29,28,62,67,7,48,69,5,33,50,58,30,43,11,13,41,38,10,0,55,74,12,38,32,6,17,24,60,51,42,27,31,10,0,13,50,18,51,0,35,20,40,67,13,23,36,19,22,28,40,40,38,59,15,85,28,73,52,17,28,56,10,99,30,30,11,37,19,37,58,99,24,47,38,68,54,70,43,27,58,88,37,23,62,0,12,57,37,50,18,26,51,28,38,20,31,49,30,10],"score_fibroblast_pct":93.3},"ATC-3":{"n_total":1620,"n_plot":405,"x":[95,83,52,59,45,86,18,60,63,84,65,85,14,82,58,79,72,97,5,90,36,2,83,73,13,67,45,61,79,52,51,86,12,93,84,17,95,64,52,49,89,87,59,69,74,44,41,66,64,15,34,94,73,43,6,41,84,77,75,55,26,55,53,70,82,27,41,38,83,10,39,51,66,68,69,51,37,89,95,98,89,55,30,25,13,46,57,32,39,66,67,83,48,61,58,11,92,95,61,39,26,86,55,14,89,82,48,75,31,40,37,39,69,82,31,92,40,18,68,84,70,94,56,41,25,30,38,8,42,52,90,27,20,8,99,61,67,13,19,68,81,72,95,65,24,51,29,64,38,30,80,61,85,88,20,91,46,6,88,66,37,90,33,71,98,83,78,73,90,40,74,94,65,52,95,94,85,65,60,57,59,73,52,92,58,47,67,52,42,81,70,80,81,33,68,85,86,75,86,40,18,42,57,50,36,54,58,68,77,41,24,31,71,28,62,85,81,80,72,81,87,58,3,85,10,29,86,51,48,0,82,70,48,90,75,53,55,79,26,55,10,36,88,69,47,63,54,81,87,1,57,42,83,42,96,79,48,20,70,50,31,47,39,59,36,43,42,75,8,24,95,24,74,44,2,70,84,18,57,73,66,52,82,97,68,46,21,93,72,98,67,63,45,42,37,54,47,48,60,38,28,85,76,40,59,56,47,19,88,97,89,76,40,43,20,42,5,93,11,51,47,73,77,34,40,87,6,33,2,37,83,60,37,71,54,65,54,81,67,87,91,25,81,15,88,12,68,56,54,85,75,70,83,88,55,36,26,29,29,50,82,67,53,34,31,56,71,78,67,14,65,44,20,17,24,51,87,94,58,88,11,43,77,13,54,53,60,59,87,79,32,82,59,70,67,69,79,20,22,46,98,25,72,65,48],"y":[32,4,82,38,44,78,72,82,27,32,59,61,76,78,32,76,80,44,84,25,84,71,84,32,71,44,82,69,27,48,31,36,80,55,59,67,59,95,63,29,49,4,80,59,38,65,55,76,76,86,74,30,40,59,63,86,82,29,89,27,74,61,65,80,36,80,44,42,11,88,70,38,80,11,51,88,78,80,55,57,61,65,44,80,55,80,23,78,44,69,13,42,46,57,21,78,65,25,91,90,67,51,72,80,19,93,76,82,69,61,63,32,74,74,53,80,72,57,99,25,15,23,78,78,69,63,53,84,76,93,21,65,53,80,32,34,59,67,82,65,34,23,74,93,63,42,57,91,34,59,6,72,57,86,84,53,76,82,6,88,55,36,38,13,46,34,67,93,82,38,99,38,44,44,17,19,72,48,17,27,61,59,86,84,36,25,32,51,72,57,46,40,23,69,15,53,86,32,13,42,80,46,15,63,53,48,63,80,48,51,55,76,40,55,29,34,76,44,53,95,76,74,84,23,80,61,21,57,57,74,86,76,50,13,2,61,50,95,55,95,84,88,21,25,82,50,25,61,65,80,46,91,61,50,30,46,38,69,34,67,38,74,36,65,61,51,65,67,76,74,40,78,57,76,82,95,6,84,57,17,53,40,32,70,50,42,48,59,99,69,25,23,36,57,82,36,70,27,55,46,40,80,15,34,30,44,51,51,70,55,15,65,31,86,72,53,88,82,71,80,67,70,25,82,80,11,74,84,86,40,0,51,70,44,93,21,32,72,51,34,42,42,91,71,17,57,38,36,86,11,21,50,88,67,88,65,48,42,69,70,51,89,19,40,46,55,10,86,74,84,29,84,61,63,82,34,69,46,70,78,82,44,40,63,78,50,40,23,84,42,82,63,34,88,63,82,23,76,59,91,30,84,76,13,31],"PAX8":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0],"PAX8_pct":1.9,"LY6K":[0,0,44,32,0,64,63,0,0,0,43,52,28,35,33,0,57,52,45,36,0,62,50,45,30,34,0,0,28,35,37,33,31,0,53,33,0,57,64,35,80,76,0,99,38,0,0,35,0,0,85,40,36,0,0,63,30,0,42,0,51,69,0,0,35,0,31,25,37,0,38,29,26,37,58,99,42,63,95,0,71,45,28,41,74,43,0,0,80,41,56,36,35,36,0,61,30,0,70,74,54,57,0,30,0,84,0,22,33,0,33,0,34,28,26,65,0,80,0,0,72,0,55,0,27,51,0,0,67,69,34,68,38,76,61,0,36,78,0,0,27,29,0,0,0,85,63,37,61,63,83,56,0,68,38,34,0,0,99,64,53,36,0,26,55,30,0,32,80,0,0,0,86,0,0,68,48,57,42,0,86,38,88,99,66,45,30,32,67,0,66,52,39,0,0,62,49,62,35,28,69,28,46,37,0,0,0,49,52,0,53,31,54,59,80,42,27,0,57,99,44,0,35,61,58,0,34,36,39,37,46,27,35,59,0,41,0,69,50,0,0,0,82,29,99,99,26,30,62,42,30,0,56,36,41,53,33,25,27,31,33,70,0,86,33,36,35,33,54,43,0,0,57,42,79,39,0,0,32,0,52,31,35,99,0,53,0,27,41,0,43,57,24,34,34,22,71,29,65,31,41,99,78,0,24,99,57,50,67,60,0,93,36,0,27,69,86,0,52,0,63,0,32,99,0,45,0,73,30,0,0,77,34,0,41,60,0,66,0,33,0,0,65,0,73,53,0,86,0,0,46,59,95,59,55,31,0,51,27,0,0,61,0,75,62,39,72,82,59,34,26,0,0,72,39,28,34,37,73,0,56,56,0,58,40,35,31,76,69,0,0,0,41,28,50,30,33,33,52,52,53,0,49,0,75],"LY6K_pct":68.0,"TPBG":[54,46,52,63,61,65,35,76,38,53,65,68,35,43,73,56,71,60,68,86,57,0,49,69,60,65,72,68,65,56,45,86,61,69,51,53,58,42,28,56,58,0,83,62,70,77,99,42,61,80,70,29,44,69,65,46,50,68,57,75,49,38,28,35,83,49,51,32,59,0,80,67,75,27,55,41,65,77,33,0,62,33,20,92,0,87,98,42,21,74,41,77,83,57,43,69,49,51,39,0,52,25,62,60,84,61,57,38,53,30,54,78,55,57,61,99,73,27,0,24,40,66,52,99,34,59,60,62,92,50,55,60,0,42,85,96,57,73,68,72,76,36,0,61,53,85,88,27,44,64,61,81,38,75,60,55,50,30,47,56,51,57,24,69,99,50,27,23,80,65,0,50,92,62,81,30,20,54,64,50,48,60,50,0,21,98,76,71,63,75,73,50,82,67,65,69,47,70,76,99,51,73,54,58,59,60,66,65,60,26,22,69,52,73,78,30,34,60,54,0,52,62,76,92,66,57,42,57,47,70,70,34,43,43,0,30,46,61,74,26,53,0,38,21,61,56,69,49,94,50,49,0,64,85,84,62,73,68,63,51,24,31,22,0,65,26,56,53,62,51,31,48,65,76,58,29,60,40,72,53,60,51,96,0,49,22,54,46,30,99,66,81,41,74,25,66,32,67,47,38,49,67,79,37,82,80,65,37,74,84,63,74,68,86,54,38,40,0,88,51,70,80,72,62,0,33,39,33,99,68,0,90,89,47,63,68,86,67,72,65,99,76,85,24,89,0,0,72,47,29,62,43,62,67,40,69,98,75,63,83,57,45,30,0,62,61,72,66,43,74,80,58,64,61,47,57,55,78,64,54,54,40,68,66,48,43,99,55,0,89,58,84,74,57,86,22,24,53,61,76,0,75,73,28,42],"TPBG_pct":91.7,"CD276":[0,75,52,38,0,0,56,0,36,0,0,61,76,0,39,56,28,0,0,43,0,73,60,0,0,40,0,54,57,0,44,39,37,0,63,0,59,68,0,0,43,99,41,37,0,71,0,0,46,0,0,48,0,43,0,45,35,71,28,35,0,36,0,0,0,0,83,53,44,0,0,34,31,0,90,66,0,75,54,0,37,0,0,0,0,0,0,41,60,48,0,71,0,42,41,0,60,51,63,0,0,68,0,62,0,0,43,46,39,0,0,72,41,92,0,77,0,43,0,0,38,0,38,0,32,0,0,64,99,81,69,61,0,0,0,0,42,0,0,57,89,0,0,0,39,0,32,0,43,56,46,39,62,49,45,0,0,49,0,56,37,71,65,31,0,82,0,0,78,33,80,0,79,0,87,0,76,40,0,0,0,0,0,0,0,0,61,38,80,0,47,99,47,0,58,44,93,32,42,0,99,34,54,0,35,36,51,34,36,0,0,0,0,70,0,67,0,0,0,0,0,0,0,72,69,76,40,42,76,74,32,55,41,0,0,99,0,0,0,0,65,0,0,79,0,0,54,0,0,49,35,0,67,72,0,0,39,30,55,0,39,51,62,79,88,71,41,0,38,29,83,34,89,81,0,47,0,0,86,39,0,63,0,99,0,36,0,32,0,0,0,40,28,0,40,62,0,0,46,62,49,0,0,0,50,0,40,0,60,0,48,30,71,43,55,0,0,0,82,0,45,0,38,0,0,53,0,0,0,0,56,41,0,0,48,0,38,34,0,40,37,0,58,39,53,63,0,38,46,47,0,0,0,0,0,36,0,35,56,99,42,0,0,0,31,99,65,51,42,40,30,0,39,30,76,34,41,44,39,0,39,0,43,41,78,70,37,41,36,0,0,99,27,33,59,61,0,39,36,0,0,0,0,99,0],"CD276_pct":57.6,"CDCP1":[41,34,39,29,58,43,57,53,0,50,38,27,58,53,50,0,62,47,99,33,32,0,72,23,46,0,89,84,0,31,0,29,48,55,0,98,0,52,58,32,0,42,52,0,0,54,0,31,75,66,28,60,0,0,81,0,0,0,37,0,73,27,34,43,31,60,28,40,0,0,0,0,0,33,0,79,0,43,67,99,0,66,0,60,0,95,32,31,92,60,0,32,52,0,0,72,46,96,28,0,49,0,90,0,0,0,32,58,29,61,0,0,52,58,65,76,51,33,86,30,29,39,0,0,56,27,0,48,78,62,52,27,74,31,55,0,32,25,32,0,24,26,0,75,79,0,25,33,33,25,58,79,47,99,74,31,38,0,58,43,48,70,29,41,0,27,0,29,59,44,61,0,0,49,66,37,25,51,0,47,60,34,38,78,26,40,27,29,0,0,0,0,59,0,0,0,44,42,70,59,63,59,0,33,46,27,64,0,27,0,47,47,28,65,0,38,24,27,30,0,74,29,70,33,52,58,0,32,35,34,56,0,53,53,0,61,0,62,45,0,50,0,74,0,75,70,0,27,34,38,27,99,51,55,37,0,0,65,24,0,51,39,47,0,30,54,82,30,77,39,0,26,0,62,84,0,0,0,0,0,0,63,31,99,0,47,67,25,0,0,0,67,71,51,31,19,96,26,0,47,0,53,44,46,0,0,30,99,0,0,0,40,32,33,56,47,0,99,0,0,0,50,0,59,99,41,49,40,99,46,69,53,52,25,60,0,0,60,0,30,64,61,44,66,65,0,0,0,0,0,41,32,67,32,65,0,0,27,56,77,32,55,60,67,55,35,0,22,83,0,66,71,29,23,35,26,52,0,66,51,30,29,33,52,36,0,48,0,28,0,45,0,37,58,45,27,0,78,0,0,0,0,0,35,0],"CDCP1_pct":66.7,"score_fibroblast":[44,77,51,61,40,65,80,67,80,62,62,64,66,45,91,51,60,70,80,89,73,70,60,77,80,88,63,50,79,76,89,77,81,52,73,96,70,49,45,75,65,63,46,61,63,66,60,59,57,81,72,47,73,59,45,99,75,89,44,85,99,41,49,53,75,34,81,63,71,78,89,63,46,77,58,68,84,46,38,49,64,38,82,97,27,85,78,77,60,48,80,45,58,52,84,75,35,55,48,75,77,76,38,87,87,30,63,49,77,62,61,55,64,80,63,48,78,86,37,76,81,33,49,43,85,95,69,74,86,95,82,99,38,88,52,63,67,84,70,84,73,72,80,50,88,52,79,61,65,89,79,50,68,62,56,71,75,81,99,49,66,96,86,81,61,46,65,41,53,66,14,99,62,66,63,53,46,72,82,98,58,61,60,61,72,69,70,60,69,61,72,71,71,99,75,65,54,66,64,49,96,46,48,50,69,65,65,50,61,52,56,99,73,98,71,67,50,68,68,66,66,71,50,65,77,91,76,57,58,64,65,46,52,78,71,44,63,37,91,75,81,62,70,77,66,91,73,60,56,67,71,24,69,49,58,58,71,86,65,49,57,69,72,64,74,50,65,67,74,88,90,88,79,77,96,52,72,76,56,87,63,50,65,87,66,43,78,68,21,39,74,99,52,71,72,75,64,66,57,63,65,42,80,64,79,71,68,80,52,39,96,75,71,93,97,76,70,62,95,46,56,61,76,84,41,77,76,70,46,59,52,59,99,69,75,80,70,48,65,80,83,49,42,83,82,50,56,85,68,81,67,64,53,58,49,69,91,70,74,44,65,56,27,61,84,37,65,36,64,95,84,53,91,78,90,75,66,90,47,60,83,53,86,68,60,61,71,83,56,69,44,47,77,50,55,51,55,84,77,77,59,56,57,75,79],"score_fibroblast_pct":99.8}};
+
+const COLOC = [
+  {gene:"IL13RA2", pct:21.7, ratio:6.20, rhoM:0.327, rhoF:-0.278},
+  {gene:"LY6K", pct:41.5, ratio:4.17, rhoM:0.363, rhoF:-0.235},
+  {gene:"CDCP1", pct:47.9, ratio:2.68, rhoM:0.305, rhoF:-0.188},
+  {gene:"ICAM1", pct:57.5, ratio:1.86, rhoM:0.258, rhoF:-0.152},
+  {gene:"TPBG", pct:35.2, ratio:1.07, rhoM:0.037, rhoF:0.016},
+  {gene:"PLAUR", pct:42.5, ratio:0.95, rhoM:0.033, rhoF:0.052},
+  {gene:"CD276", pct:27.8, ratio:0.68, rhoM:0.031, rhoF:0.072},
+  {gene:"GPNMB", pct:41.7, ratio:0.51, rhoM:-0.036, rhoF:0.149},
+  {gene:"EPHB2", pct:13.4, ratio:0.51, rhoM:-0.082, rhoF:0.069},
+  {gene:"LRP1", pct:35.2, ratio:0.21, rhoM:-0.166, rhoF:0.316},
+];
+
+const HPA = [
+  {gene:"LY6K", rel:"Enhanced", h:0, m:0, nd:63, sc_max:429.7, sc_cell:"early primary spermatocytes (non-germ max: 108.0 esophageal)", cardio:0.0, macro:4.1, uro:14.3, tcell:0.4, status:"clean", verdict:"CLEANEST (0/63 IHC)", high_org:"None (63/63 non-repro Not Detected!)", ag2:"Masked AG2: H3K27ac 5.12× UP in ATC (p=0.0044), SC_ATAC 3.54×, T-cell 16.3× lower."},
+  {gene:"TPBG", rel:"Enhanced", h:11, m:37, nd:24, sc_max:33.6, sc_cell:"papillary tip epithelial", cardio:0.1, macro:0.4, uro:0.0, tcell:0.3, status:"warn", verdict:"RNA CLEAN / IHC FLAG", high_org:"Lung (alveolar I, endo), Kidney tubules, Adrenal, Gallbladder, Colon nerve (Med: Cerebellum Purkinje)", ag2:"Masked AG2: H3K27ac 2.50× UP in ATC (p=0.0098), Polycomb-locked in Myeloid (11.9×) & T-cells (10.2× lower). Resolve IHC discrepancy via clinical mAb TMA!"},
+  {gene:"CD276", rel:"Enhanced", h:0, m:36, nd:28, sc_max:63.5, sc_cell:"adrenal cortex cells (fibroblasts 47.7)", cardio:43.6, macro:30.4, uro:13.3, tcell:0.8, status:"bench", verdict:"BENCHMARK (Cardio 43.6)", high_org:"None High (36 Medium: adrenal, endothelial, colon, adipocytes, etc.)", ag2:"Masked AG2: 7.0× Polycomb-locked in T-cells, 2.7× lower Endo; active ATC preclinical B7-H3 CAR-T."},
+  {gene:"CDCP1", rel:"Enhanced", h:5, m:24, nd:38, sc_max:458.6, sc_cell:"ocular epithelial (320.6 keratinocytes)", cardio:0.4, macro:56.6, uro:120.6, tcell:4.4, status:"warn", verdict:"OCULAR / SKIN WATCH", high_org:"Skin (basal layer, endo, fibrohistiocytic)", ag2:"Replicated 6/6 hospitals (2.68× spatial tumor core), but high ocular/keratinocyte RNA & cleaved isoform watch."},
+  {gene:"ICAM1", rel:"Enhanced", h:7, m:12, nd:70, sc_max:1195.1, sc_cell:"neutrophils (934.4 alveolar I, 758.4 II)", cardio:0.4, macro:307.8, uro:36.5, tcell:25.4, status:"hazard", verdict:"LUNG / NEUTROPHIL TRAP", high_org:"Lung (alveolar I & II), Kidney glomeruli, Colon/Endo endothelium", ag2:"Masked AG2: Promoter H3K27ac is 2.3–3.1× HIGHER in T/Endo/Myeloid than ATC (explaining AIC100 affinity tuning!)."},
+  {gene:"PLAUR", rel:"Uncertain", h:2, m:2, nd:46, sc_max:5559.8, sc_cell:"neutrophils (2,877 monocytes)", cardio:0.8, macro:861.7, uro:803.1, tcell:24.2, status:"hazard", verdict:"MYELOID / NEUTROPHIL TRAP", high_org:"Bronchus & Nasopharynx respiratory epi (Med: Bone marrow)", ag2:"Masked AG2: Complete PRC1+PRC2 eviction in ATC, but Myeloid H3K27ac = 1.44× ATC."},
+  {gene:"GPNMB", rel:"No IHC", h:0, m:0, nd:0, sc_max:1153.3, sc_cell:"melanocytes (411.5 macrophages)", cardio:62.6, macro:411.5, uro:83.4, tcell:3.7, status:"hazard", verdict:"MELANOCYTE / MACRO TRAP", high_org:"No HPA IHC (HPA bulk: 302 nTPM heart, 548 skin)", ag2:"Strong Palbociclib tumor-specific induction (+0.061 vs −0.019 Normal, p=0.0083), but heavy myeloid/stromal baseline."},
+  {gene:"EPHB2", rel:"Approved", h:7, m:47, nd:0, sc_max:437.5, sc_cell:"Paneth cells (346.9 enteric stem)", cardio:1.7, macro:30.6, uro:16.8, tcell:1.1, status:"hazard", verdict:"GI / CNS BROAD (0 ND)", high_org:"Cerebellum Purkinje, Brain neurons, Colon glandular, Bronchus", ag2:"Moderate AG2 opening (1.55×), but 0/63 Not Detected in normal organs."},
+  {gene:"PTPRR", rel:"Uncertain", h:0, m:2, nd:33, sc_max:386.2, sc_cell:"brain excitatory neurons (279 retina)", cardio:0.2, macro:1.0, uro:73.7, tcell:0.9, status:"hazard", verdict:"CNS NEURON HAZARD + FAIL", high_org:"Medium: Caudate neurons, Cerebellum granular", ag2:"REJECTED by BOTH masked AG2 (0.93× flat) AND 6th-hospital Visium (0.5% spots)!"},
+  {gene:"LGR5", rel:"Approved", h:4, m:6, nd:58, sc_max:512.4, sc_cell:"skeletal myonuclei (291 pituicytes)", cardio:0.0, macro:0.6, uro:0.6, tcell:0.7, status:"hazard", verdict:"MUSCLE / GI + SPATIAL FAIL", high_org:"Bronchus & Nasopharynx cilia (Med: GI glandular, Brain endo)", ag2:"REJECTED by BOTH masked AG2 (0.67× repressed) AND 6th-hospital Visium (0.2% spots)!"}
+];
+
+const PATIENTS13 = [
+  {id:"ATC08", hosp:"GSE193581", n:235, TPBG:2.1, CD276:1.3, LY6K:1.7, CDCP1:5.5, OR_TPBG_CD276:3.4, OR_TPBG_LY6K:3.8, OR_TPBG_CDCP1:7.2, OR_TPBG_CD276_LY6K:5.1},
+  {id:"ATC09", hosp:"GSE193581", n:933, TPBG:57.3, CD276:23.3, LY6K:1.3, CDCP1:68.4, OR_TPBG_CD276:62.7, OR_TPBG_LY6K:57.6, OR_TPBG_CDCP1:75.8, OR_TPBG_CD276_LY6K:62.8},
+  {id:"ATC10", hosp:"GSE193581", n:70, TPBG:27.1, CD276:47.1, LY6K:5.7, CDCP1:40.0, OR_TPBG_CD276:55.7, OR_TPBG_LY6K:28.6, OR_TPBG_CDCP1:50.0, OR_TPBG_CD276_LY6K:55.7},
+  {id:"ATC11", hosp:"GSE193581", n:200, TPBG:59.5, CD276:44.0, LY6K:3.0, CDCP1:39.5, OR_TPBG_CD276:73.5, OR_TPBG_LY6K:60.0, OR_TPBG_CDCP1:70.5, OR_TPBG_CD276_LY6K:73.5},
+  {id:"ATC12", hosp:"GSE193581", n:1395, TPBG:71.0, CD276:57.6, LY6K:1.4, CDCP1:61.7, OR_TPBG_CD276:80.7, OR_TPBG_LY6K:71.4, OR_TPBG_CDCP1:80.4, OR_TPBG_CD276_LY6K:81.0},
+  {id:"ATC13", hosp:"GSE193581", n:3824, TPBG:55.4, CD276:30.4, LY6K:60.7, CDCP1:0.1, OR_TPBG_CD276:62.8, OR_TPBG_LY6K:71.5, OR_TPBG_CDCP1:55.5, OR_TPBG_CD276_LY6K:74.5},
+  {id:"ATC14", hosp:"GSE193581", n:23, TPBG:13.0, CD276:17.4, LY6K:4.3, CDCP1:8.7, OR_TPBG_CD276:26.1, OR_TPBG_LY6K:17.4, OR_TPBG_CDCP1:17.4, OR_TPBG_CD276_LY6K:30.4},
+  {id:"ATC15", hosp:"GSE193581", n:56, TPBG:3.6, CD276:3.6, LY6K:0.0, CDCP1:3.6, OR_TPBG_CD276:7.1, OR_TPBG_LY6K:3.6, OR_TPBG_CDCP1:7.1, OR_TPBG_CD276_LY6K:7.1},
+  {id:"Ext_ATC1", hosp:"MD Anderson", n:1072, TPBG:68.4, CD276:31.6, LY6K:2.4, CDCP1:78.5, OR_TPBG_CD276:73.7, OR_TPBG_LY6K:68.5, OR_TPBG_CDCP1:85.4, OR_TPBG_CD276_LY6K:73.7},
+  {id:"Ext_ATC2", hosp:"MD Anderson", n:123, TPBG:39.0, CD276:66.7, LY6K:7.3, CDCP1:65.9, OR_TPBG_CD276:79.7, OR_TPBG_LY6K:41.5, OR_TPBG_CDCP1:75.6, OR_TPBG_CD276_LY6K:79.7},
+  {id:"Ext_ATC3", hosp:"MD Anderson", n:400, TPBG:73.2, CD276:57.8, LY6K:2.5, CDCP1:55.5, OR_TPBG_CD276:86.2, OR_TPBG_LY6K:73.5, OR_TPBG_CDCP1:83.5, OR_TPBG_CD276_LY6K:86.2},
+  {id:"Ext_ATC4", hosp:"MD Anderson", n:1384, TPBG:78.2, CD276:64.9, LY6K:1.7, CDCP1:69.0, OR_TPBG_CD276:87.7, OR_TPBG_LY6K:78.5, OR_TPBG_CDCP1:87.3, OR_TPBG_CD276_LY6K:87.9},
+  {id:"Ext_ATC5", hosp:"MD Anderson", n:2266, TPBG:87.1, CD276:50.8, LY6K:93.2, CDCP1:0.0, OR_TPBG_CD276:93.4, OR_TPBG_LY6K:98.8, OR_TPBG_CDCP1:87.1, OR_TPBG_CD276_LY6K:99.5}
+];
+
+const TAHOE = {
+  "0.5": [
+    {drug:"Palbociclib", cls:"CDK4/6i", TPBG:-0.008, TPBG_p:0.976, LY6K:-0.253, LY6K_p:0.035, CDCP1:-0.130, CDCP1_p:0.081, CD276:-0.040, CD276_p:0.148, PLAUR:0.000, PLAUR_p:0.674, GPNMB:-0.076, GPNMB_p:0.992, "HLA-A":0.115, "HLA-A_p":3.5e-5, B2M:0.141, B2M_p:3.1e-9, cg:"Real-ATC CellGemma: Pan-MHC-I UP in 13/13 ATCs (p=0.00024), GPNMB +57.7%, TPBG/CD276 preserved, 0/26 IDO1/PD-L1; beats Abema & Ribo (p≤0.00098)!"},
+    {drug:"Dabrafenib", cls:"BRAFi", TPBG:0.373, TPBG_p:4.8e-6, LY6K:0.065, LY6K_p:0.628, CDCP1:0.030, CDCP1_p:0.878, CD276:-0.088, CD276_p:0.639, PLAUR:-0.082, PLAUR_p:0.789, GPNMB:0.392, GPNMB_p:0.011, "HLA-A":0.378, "HLA-A_p":3.7e-13, B2M:0.548, B2M_p:1.6e-13, cg:"Real-ATC CellGemma: Induces TPBG (+34.6%, 9/26 UP, 0/26 DN) matching wet-lab Tahoe (+0.373, BH q=1.6e-5)! Also reduces PLAUR (−30.8%)."},
+    {drug:"Decitabine", cls:"DNMTi", TPBG:0.255, TPBG_p:4.9e-4, LY6K:0.945, LY6K_p:6.0e-5, CDCP1:0.041, CDCP1_p:0.962, CD276:0.013, CD276_p:0.931, PLAUR:0.292, PLAUR_p:3.8e-6, GPNMB:0.344, GPNMB_p:0.099, "HLA-A":0.469, "HLA-A_p":5.6e-11, B2M:0.599, B2M_p:3.6e-15, cg:"Causal Concordance: Genetic KO_DNMT1 in 13 real ATCs turns ON LY6K (+34.6%, 10/26 UP) — mirroring wet-lab Decitabine 0.5 µM (+0.945, BH q=1.8e-4) + TPBG (+0.255) + MHC-I!"},
+    {drug:"Ribociclib", cls:"CDK4/6i", TPBG:0.258, TPBG_p:6.4e-4, LY6K:0.538, LY6K_p:0.029, CDCP1:-0.212, CDCP1_p:4.0e-7, CD276:-0.152, CD276_p:0.013, PLAUR:-0.062, PLAUR_p:0.0037, GPNMB:-0.079, GPNMB_p:0.730, "HLA-A":0.175, "HLA-A_p":2.2e-6, B2M:-0.185, B2M_p:3.1e-9, cg:"Real-ATC CellGemma (Study #3D): Null MHC-I (+0.0025, p=0.50) and significantly weaker than Palbociclib across all 4 MHC-I genes (p≤0.00049)."},
+    {drug:"Abemaciclib", cls:"CDK4/6i", TPBG:0.183, TPBG_p:0.114, LY6K:0.249, LY6K_p:0.957, CDCP1:0.048, CDCP1_p:0.472, CD276:-0.104, CD276_p:0.016, PLAUR:0.341, PLAUR_p:2.8e-6, GPNMB:-0.087, GPNMB_p:0.890, "HLA-A":-0.052, "HLA-A_p":0.789, B2M:0.133, B2M_p:7.5e-4, cg:"Real-ATC CellGemma (Study #3D): 0/26 MHC-I hits; triggers acute mTORC1/MYC/UPR stress; at 0.05 µM Tahoe spikes IDO1 (+1.33) & PD-L1 (+0.74)."},
+    {drug:"Trametinib", cls:"MEKi", TPBG:-0.042, TPBG_p:0.385, LY6K:0.311, LY6K_p:0.088, CDCP1:-0.895, CDCP1_p:4.5e-13, CD276:-0.464, CD276_p:2.3e-9, PLAUR:-0.517, PLAUR_p:2.3e-10, GPNMB:0.451, GPNMB_p:0.0014, "HLA-A":0.242, "HLA-A_p":3.1e-10, B2M:0.676, B2M_p:1.8e-15, cg:"ANTIGEN-LOSS WARNING: Strips PLAUR (−84.6% CG), CDCP1 (−50.0% CG), and CD276 (−26.9% CG), matching wet-lab Tahoe (all q≤1.4e-8)!"},
+    {drug:"Panobinostat", cls:"HDACi", TPBG:-1.238, TPBG_p:2.0e-9, LY6K:-0.867, LY6K_p:3.8e-4, CDCP1:-2.047, CDCP1_p:3.6e-15, CD276:-0.710, CD276_p:8.4e-8, PLAUR:-1.323, PLAUR_p:2.6e-12, GPNMB:0.166, GPNMB_p:0.499, "HLA-A":-0.648, "HLA-A_p":1.3e-10, B2M:-0.711, B2M_p:4.4e-14, cg:"CLASS-WIDE HAZARD: HDACi Vorinostat strips TPBG (−46.2%, 12/26 DN) in real-ATC CellGemma, mirroring Panobinostat wiping ALL CAR-T targets + MHC-I in wet-lab Tahoe!"}
+  ],
+  "5.0": [
+    {drug:"Palbociclib", cls:"CDK4/6i", TPBG:-0.135, TPBG_p:0.082, LY6K:-0.356, LY6K_p:0.062, CDCP1:-0.499, CDCP1_p:1.8e-8, CD276:-0.161, CD276_p:0.085, PLAUR:-0.452, PLAUR_p:6.8e-7, GPNMB:0.221, GPNMB_p:0.249, "HLA-A":0.362, "HLA-A_p":2.0e-7, B2M:0.505, B2M_p:2.2e-12, cg:"At 5.0 µM Tahoe, pan-MHC-I climbs further (+0.36/+0.51) while TPBG/CD276 remain non-significant (p>0.08); note mild high-dose IDO1 bump (+0.72, p=0.0076) vs 0.5 µM."},
+    {drug:"Dabrafenib", cls:"BRAFi", TPBG:0.270, TPBG_p:1.9e-4, LY6K:-1.423, LY6K_p:6.9e-7, CDCP1:-0.074, CDCP1_p:0.811, CD276:0.034, CD276_p:0.818, PLAUR:-0.172, PLAUR_p:0.042, GPNMB:-0.369, GPNMB_p:0.196, "HLA-A":-0.623, "HLA-A_p":1.2e-14, B2M:-0.725, B2M_p:3.6e-15, cg:"At supraphysiologic 5.0 µM, Dabrafenib still raises TPBG (+0.270, q=5.1e-4) but suppresses LY6K (−1.423) & MHC-I — avoid 5 µM with LY6K immunotherapy!"},
+    {drug:"Decitabine", cls:"DNMTi", TPBG:-0.254, TPBG_p:0.047, LY6K:0.121, LY6K_p:0.980, CDCP1:-0.238, CDCP1_p:0.0021, CD276:0.230, CD276_p:0.0022, PLAUR:-0.069, PLAUR_p:0.388, GPNMB:-0.415, GPNMB_p:0.045, "HLA-A":-0.198, "HLA-A_p":9.4e-7, B2M:-0.343, B2M_p:4.4e-14, cg:"High-dose 5.0 µM Decitabine causes acute cytotoxicity/shutdown — epigenetic LY6K/TPBG/MHC-I priming requires low-dose 0.2–0.5 µM!"},
+    {drug:"Ribociclib", cls:"CDK4/6i", TPBG:0.112, TPBG_p:0.512, LY6K:0.547, LY6K_p:0.011, CDCP1:-0.041, CDCP1_p:0.089, CD276:0.080, CD276_p:0.0045, PLAUR:-0.199, PLAUR_p:2.5e-6, GPNMB:-0.084, GPNMB_p:0.664, "HLA-A":-0.049, "HLA-A_p":0.065, B2M:0.051, B2M_p:0.022, cg:"Weak 24h arrest & weak MHC-I at 5.0 µM Tahoe, with elevated CD47 (+0.30)."},
+    {drug:"Abemaciclib", cls:"CDK4/6i", TPBG:0.325, TPBG_p:0.020, LY6K:-0.923, LY6K_p:1.8e-4, CDCP1:0.251, CDCP1_p:8.2e-4, CD276:-0.133, CD276_p:0.028, PLAUR:0.081, PLAUR_p:0.095, GPNMB:0.057, GPNMB_p:0.546, "HLA-A":-0.157, "HLA-A_p":0.107, B2M:-0.059, B2M_p:0.282, cg:"Suppresses LY6K (−0.923) and fails to induce MHC-I at 5.0 µM."},
+    {drug:"Trametinib", cls:"MEKi", TPBG:-0.372, TPBG_p:3.1e-4, LY6K:-0.733, LY6K_p:3.8e-5, CDCP1:-1.151, CDCP1_p:3.6e-15, CD276:-0.337, CD276_p:1.9e-6, PLAUR:-0.880, PLAUR_p:2.6e-11, GPNMB:0.453, GPNMB_p:6.6e-4, "HLA-A":-0.256, "HLA-A_p":4.4e-9, B2M:0.084, B2M_p:0.059, cg:"At 5.0 µM, Trametinib strips ALL 5 surface targets (CDCP1 −1.15, PLAUR −0.88, LY6K −0.73, TPBG −0.37, CD276 −0.34) except GPNMB (+0.45)."},
+    {drug:"Panobinostat", cls:"HDACi", TPBG:-1.276, TPBG_p:1.8e-8, LY6K:-0.820, LY6K_p:8.2e-4, CDCP1:-2.157, CDCP1_p:3.7e-13, CD276:-0.971, CD276_p:3.2e-12, PLAUR:-1.445, PLAUR_p:3.5e-10, GPNMB:0.096, GPNMB_p:0.749, "HLA-A":-0.771, "HLA-A_p":3.6e-12, B2M:-0.827, B2M_p:2.5e-14, cg:"Total surfaceome & MHC-I collapse across both 0.5 µM and 5.0 µM."}
+  ]
+};
+
+// State
+let activeTab = "visium";
+let visSlice = "ATC-1";
+let visGene = "LY6K";
+let selectedHpaGene = "LY6K";
+let activeDose = "0.5";
+let selectedDrugCell = {drug:"Decitabine", gene:"LY6K"};
+
+const VIS_GENES = [
+  {key:"LY6K", label:"LY6K (Tumor Core 4.17×)", palette:"purple"},
+  {key:"TPBG", label:"TPBG / 5T4 (4/4 ATCs)", palette:"teal"},
+  {key:"PAX8", label:"PAX8 (Lineage Lost)", palette:"blue"},
+  {key:"CD276", label:"CD276 (B7-H3)", palette:"indigo"},
+  {key:"CDCP1", label:"CDCP1", palette:"cyan"},
+  {key:"score_fibroblast", label:"Fibroblast Stroma", palette:"amber"}
+];
+
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+  document.getElementById("panel-" + id).classList.remove("hidden");
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.remove("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+    btn.classList.add("bg-[var(--content)]", "text-[var(--foreground)]");
+  });
+  const activeBtn = document.getElementById("tab-btn-" + id);
+  activeBtn.classList.remove("bg-[var(--content)]", "text-[var(--foreground)]");
+  activeBtn.classList.add("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+  if (id === "visium") drawVisium();
+}
+
+// --- TAB 1: VISIUM ---
+function setVisSlice(s) {
+  visSlice = s;
+  ["ATC-1","ATC-3"].forEach(k => {
+    const b = document.getElementById("btn-slice-" + k);
+    if (k === s) {
+      b.classList.add("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+      b.classList.remove("bg-[var(--content)]");
+    } else {
+      b.classList.remove("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+      b.classList.add("bg-[var(--content)]");
+    }
+  });
+  drawVisium();
+}
+
+function setVisGene(g) {
+  visGene = g;
+  renderVisPills();
+  drawVisium();
+}
+
+function renderVisPills() {
+  const wrap = document.getElementById("vis-gene-pills");
+  wrap.innerHTML = VIS_GENES.map(g => {
+    const active = g.key === visGene;
+    const cls = active
+      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+      : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
+    return `<button onclick="setVisGene('${g.key}')" class="px-2.5 py-1 rounded-full border font-medium transition ${cls}">${g.label}</button>`;
+  }).join("");
+}
+
+function lerpColor(t, palette, isLight) {
+  const zeroRgb = isLight ? [226, 232, 240] : [51, 65, 85];
+  const stops = {
+    purple: [[192,132,252], [124,58,237]],
+    teal:   [[94,234,212],  [13,148,136]],
+    blue:   [[147,197,253], [29,78,216]],
+    indigo: [[165,180,252], [67,56,202]],
+    cyan:   [[103,232,249], [8,145,178]],
+    amber:  [[253,224,71],  [217,119,6]]
+  }[palette];
+  if (t <= 0.01) return `rgb(${zeroRgb[0]},${zeroRgb[1]},${zeroRgb[2]})`;
+  const r = Math.round(stops[0][0] + (stops[1][0] - stops[0][0]) * t);
+  const g = Math.round(stops[0][1] + (stops[1][1] - stops[0][1]) * t);
+  const b = Math.round(stops[0][2] + (stops[1][2] - stops[0][2]) * t);
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawVisium() {
+  const canvas = document.getElementById("visiumCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const isLight = document.documentElement.classList.contains("light");
+  const cs = getComputedStyle(document.documentElement);
+  const bg = cs.getPropertyValue("--content").trim() || (isLight ? "#f8fafc" : "#0f172a");
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const d = VISIUM[visSlice];
+  const vals = d[visGene];
+  const meta = VIS_GENES.find(x => x.key === visGene);
+  const pad = 26;
+  const W = canvas.width - 2 * pad;
+  const H = canvas.height - 2 * pad;
+
+  // Draw low values first, high values on top
+  const idxs = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  for (const [v, i] of idxs) {
+    const px = pad + (d.x[i] / 99) * W;
+    const py = pad + (1 - d.y[i] / 99) * H;
+    const t = v / 99;
+    ctx.beginPath();
+    ctx.arc(px, py, t > 0 ? 4.4 : 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = lerpColor(t, meta.palette, isLight);
+    ctx.fill();
+  }
+
+  document.getElementById("vis-caption").innerHTML = `
+    <span><strong>${visSlice}</strong> • Showing ${d.n_plot} representative spots of ${d.n_total.toLocaleString()} total</span>
+    <span class="font-mono font-semibold text-[var(--foreground)]">${visGene} positive: ${d[visGene + "_pct"]}% of spots</span>
+  `;
+}
+
+function renderColocBars() {
+  const maxR = 6.5;
+  document.getElementById("coloc-bars").innerHTML = COLOC.map(c => {
+    const w = Math.min(100, (c.ratio / maxR) * 100);
+    const barCls = c.gene === "LY6K" ? "bg-[var(--chart-1)]" : (c.gene === "TPBG" ? "bg-[var(--chart-2)]" : (c.gene === "CD276" ? "bg-[var(--chart-3)]" : "bg-[var(--muted-foreground)]"));
+    const tag = c.ratio >= 1.0 ? "text-[var(--success)]" : "text-[var(--muted-foreground)]";
+    return `
+      <div class="space-y-0.5">
+        <div class="flex justify-between">
+          <span class="font-semibold">${c.gene} <span class="font-normal text-[var(--muted-foreground)]">(${c.pct}% spots)</span></span>
+          <span class="font-mono font-bold ${tag}">${c.ratio.toFixed(2)}×</span>
+        </div>
+        <div class="w-full h-2.5 rounded bg-[var(--content)] overflow-hidden relative">
+          <div class="h-full rounded ${barCls}" style="width:${w}%"></div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// --- TAB 2: HPA SAFETY ---
+function renderSafety() {
+  const sortKey = document.getElementById("safety-sort").value;
+  const filt = document.getElementById("safety-filter").value;
+  let rows = [...HPA];
+  if (filt === "leads") rows = rows.filter(r => ["LY6K","TPBG","CD276","CDCP1"].includes(r.gene));
+  if (filt === "flags") rows = rows.filter(r => r.status === "hazard" || r.status === "warn");
+
+  if (sortKey === "ihc") rows.sort((a,b) => (a.h*100 + a.m - (a.rel==="No IHC"? -9999 : 0)) - (b.h*100 + b.m - (b.rel==="No IHC"? -9999 : 0)));
+  if (sortKey === "cardio") rows.sort((a,b) => a.cardio - b.cardio);
+  if (sortKey === "sc_max") rows.sort((a,b) => a.sc_max - b.sc_max);
+
+  document.getElementById("safety-tbody").innerHTML = rows.map(r => {
+    const sel = r.gene === selectedHpaGene ? "bg-[var(--content)]" : "";
+    const badgeCls = r.status === "clean" ? "text-[var(--success)]" : (r.status === "warn" ? "text-[var(--warning)]" : (r.status === "bench" ? "text-[var(--primary)]" : "text-[var(--error)]"));
+    const ihcTxt = r.rel === "No IHC" ? "No HPA IHC" : `${r.h}H / ${r.m}M / ${r.nd} ND [${r.rel.slice(0,3)}]`;
+    return `
+      <tr onclick="selectHpa('${r.gene}')" class="cursor-pointer hover:bg-[var(--content)] transition ${sel}">
+        <td class="py-2 px-2.5 font-bold font-mono">${r.gene}</td>
+        <td class="py-2 px-2.5 font-mono">${ihcTxt}</td>
+        <td class="py-2 px-2.5 font-mono tabular-nums">${r.sc_max.toLocaleString()}</td>
+        <td class="py-2 px-2.5 font-mono tabular-nums">${r.cardio.toFixed(1)}</td>
+        <td class="py-2 px-2.5 font-mono tabular-nums">${r.macro.toFixed(1)}</td>
+        <td class="py-2 px-2.5 font-mono tabular-nums">${r.uro.toFixed(1)}</td>
+        <td class="py-2 px-2.5 font-mono tabular-nums">${r.tcell.toFixed(1)}</td>
+        <td class="py-2 px-2.5 font-semibold ${badgeCls}">${r.verdict}</td>
+      </tr>`;
+  }).join("");
+
+  const cur = HPA.find(r => r.gene === selectedHpaGene) || HPA[0];
+  document.getElementById("safety-detail").innerHTML = `
+    <div class="font-bold text-sm">${cur.gene} — Detailed Multi-Modal Safety Profile</div>
+    <div><strong>Highest Normal Single-Cell Type (155 types):</strong> ${cur.sc_cell} (<span class="font-mono">${cur.sc_max} nCPM</span>)</div>
+    <div><strong>HPA Antibody IHC High/Med Normal Organs:</strong> ${cur.high_org}</div>
+    <div><strong>Masked AlphaGenome 2 &amp; Spatial Context:</strong> ${cur.ag2}</div>
+  `;
+}
+
+function selectHpa(g) { selectedHpaGene = g; renderSafety(); }
+
+// --- TAB 3: DUAL OR-GATE SIMULATOR ---
+function renderOrGates() {
+  const picks = ["TPBG","CD276","LY6K","CDCP1"].filter(g => document.getElementById("chk-" + g).checked);
+  const key = picks.join("+");
+  let exactMode = true;
+
+  const vals = PATIENTS13.map(p => {
+    if (picks.length === 0) return {p, val: 0};
+    if (picks.length === 1) return {p, val: p[picks[0]]};
+    if (key === "TPBG+CD276") return {p, val: p.OR_TPBG_CD276};
+    if (key === "TPBG+LY6K") return {p, val: p.OR_TPBG_LY6K};
+    if (key === "TPBG+CDCP1") return {p, val: p.OR_TPBG_CDCP1};
+    if (key === "TPBG+CD276+LY6K") return {p, val: p.OR_TPBG_CD276_LY6K};
+    // Exact upper/independence estimate for custom unchecked combos
+    exactMode = false;
+    let miss = 1.0;
+    for (const g of picks) miss *= (1.0 - p[g] / 100.0);
+    const est = Math.min(100, Math.max(...picks.map(g => p[g]), (1.0 - miss) * 100));
+    return {p, val: Math.round(est * 10) / 10};
+  });
+
+  const badge = document.getElementById("orgate-exact-badge");
+  badge.textContent = picks.length === 0 ? "Select ≥1 target" : (exactMode ? "EXACT single-cell union" : "Indep. union est.");
+
+  const ge50 = vals.filter(x => x.val >= 50).length;
+  const sorted = vals.map(x => x.val).sort((a,b) => a - b);
+  const med = sorted[Math.floor(sorted.length / 2)];
+  const peak = Math.max(...sorted);
+
+  document.getElementById("orgate-kpis").innerHTML = `
+    <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+      <div class="text-[var(--muted-foreground)]">ATCs ≥ 50% Covered</div>
+      <div class="text-base font-bold font-mono text-[var(--success)]">${ge50} / 13</div>
+    </div>
+    <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+      <div class="text-[var(--muted-foreground)]">Median Tumor Coverage</div>
+      <div class="text-base font-bold font-mono">${med.toFixed(1)}%</div>
+    </div>
+    <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+      <div class="text-[var(--muted-foreground)]">Peak Patient Coverage</div>
+      <div class="text-base font-bold font-mono">${peak.toFixed(1)}%</div>
+    </div>
+  `;
+
+  document.getElementById("orgate-bars").innerHTML = vals.map(({p, val}) => {
+    const barColor = val >= 55 ? "bg-[var(--chart-2)]" : (val >= 25 ? "bg-[var(--chart-3)]" : "bg-[var(--muted-foreground)]");
+    return `
+      <div class="grid grid-cols-12 items-center gap-2">
+        <div class="col-span-3 sm:col-span-2 font-mono font-semibold truncate">${p.id}</div>
+        <div class="col-span-2 text-[var(--muted-foreground)] hidden sm:block truncate">${p.hosp}</div>
+        <div class="col-span-7 sm:col-span-6 h-3 rounded bg-[var(--content)] overflow-hidden">
+          <div class="h-full rounded transition-all duration-300 ${barColor}" style="width:${val}%"></div>
+        </div>
+        <div class="col-span-2 font-mono font-bold text-right tabular-nums">${val.toFixed(1)}%</div>
+      </div>`;
+  }).join("");
+}
+
+// --- TAB 4: TAHOE DRUG SEQUENCING ---
+function setDose(d) {
+  activeDose = d;
+  ["0.5","5.0"].forEach(k => {
+    const b = document.getElementById("btn-dose-" + k);
+    if (k === d) {
+      b.classList.add("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+      b.classList.remove("bg-[var(--content)]");
+    } else {
+      b.classList.remove("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+      b.classList.add("bg-[var(--content)]");
+    }
+  });
+  renderDrugs();
+}
+
+function heatStyle(val) {
+  if (val >= 0.45) return "bg-red-500/30 font-bold text-[var(--foreground)]";
+  if (val >= 0.15) return "bg-red-500/15 text-[var(--foreground)]";
+  if (val <= -0.70) return "bg-blue-500/35 font-bold text-[var(--foreground)]";
+  if (val <= -0.25) return "bg-blue-500/15 text-[var(--foreground)]";
+  return "text-[var(--muted-foreground)]";
+}
+
+function renderDrugs() {
+  const genes = ["TPBG","LY6K","CDCP1","CD276","PLAUR","GPNMB","HLA-A","B2M"];
+  const rows = TAHOE[activeDose];
+  document.getElementById("drug-tbody").innerHTML = rows.map(r => {
+    const cells = genes.map((g, idx) => {
+      const v = r[g];
+      const p = r[g + "_p"];
+      const star = p < 1e-4 ? "**" : (p < 0.01 ? "*" : "");
+      const sep = idx === 6 ? "border-l-2 border-[var(--border)]" : "";
+      const ring = (selectedDrugCell.drug === r.drug && selectedDrugCell.gene === g) ? "ring-2 ring-[var(--primary)]" : "";
+      return `<td onclick="selectDrug('${r.drug}','${g}')" class="py-2 px-2 font-mono tabular-nums cursor-pointer transition ${heatStyle(v)} ${sep} ${ring}">${v >= 0 ? "+" : ""}${v.toFixed(2)}${star}</td>`;
+    }).join("");
+    return `<tr><td class="py-2 px-2.5 text-left font-semibold">${r.drug} <span class="text-[var(--muted-foreground)] font-normal">(${r.cls})</span></td>${cells}</tr>`;
+  }).join("");
+
+  const curRow = rows.find(r => r.drug === selectedDrugCell.drug) || rows[0];
+  const g = selectedDrugCell.gene;
+  const v = curRow[g];
+  const p = curRow[g + "_p"];
+  document.getElementById("drug-detail").innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="font-bold text-sm">${curRow.drug} (${activeDose} µM) → ${g}</div>
+      <div class="font-mono font-semibold">Wet-lab mean log2FC = ${v >= 0 ? "+" : ""}${v.toFixed(3)} • Wilcoxon p = ${p.toExponential(2)}</div>
+    </div>
+    <p class="text-[var(--muted-foreground)]">${curRow.cg}</p>
+  `;
+}
+
+function selectDrug(drug, gene) { selectedDrugCell = {drug, gene}; renderDrugs(); }
+
+// Init
+renderVisPills();
+renderColocBars();
+setVisSlice("ATC-1");
+renderSafety();
+renderOrGates();
+setDose("0.5");
+switchTab("visium");
+window.addEventListener("themechange", drawVisium);
+</script>
+</body>
+</html>
