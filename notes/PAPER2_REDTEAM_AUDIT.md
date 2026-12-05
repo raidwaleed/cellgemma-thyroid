@@ -11,7 +11,7 @@
 
 An adversarial "Reviewer #2" audit (*Nature Medicine* / *JCI* / *Cell Reports Medicine* standards) was run programmatically across all raw committed CSV/JSON outputs, cBioPortal API metadata, figure assets, multiple-testing corrections (Benjamini-Hochberg FDR), cohort-independence boundaries, and markdown formatting.
 
-**Result:** **Zero primary findings failed.** Every headline result in Studies #2–#5 survived strict BH-FDR correction and patient deduplication. Four high-value refinements were identified and immediately patched into Paper #2 (and 1 KaTeX escaping bug patched in Paper #1):
+**Result:** All per-table headline statistics in Studies #2–#5 passed per-table BH-FDR adjustment and patient deduplication (while study-wide exploratory multiplicity and Study #2's joint-commit timestamp caveat are explicitly documented in Audit Finding #4 below and in Paper #2). Four refinements were identified and patched into Paper #2 (and 1 KaTeX escaping bug patched in Paper #1):
 
 ---
 
@@ -71,3 +71,16 @@ A strict reviewer will immediately ask whether nominal `p < 0.05` claims in Stud
 | Frozen checksums (`FROZEN_SHA256SUMS.txt` + `STUDY2_PREREG_SHA256.txt`) | **10/10 OK + 1/1 OK** | Verified |
 | Secret hygiene (`AIza`, `rpa_`, `treg_live_`) across all docs & scripts | **0 leaks** | Verified |
 | Active Runpod pods (`runpodctl pod list`) | **`[]` (`0` pods, `\$0.00/hr`)** | Verified |
+
+---
+
+## Audit Finding #4 — Follow-Up External Review Cleanup (5 Dec 2026, WITA)
+
+An independent external review of the entire repository identified five substantive polish items — all resolved cleanly with **zero data deletion**:
+
+1. **Centering on Paper #1:** `README.md`, `CONTEXT.md`, `RELEASE_READINESS_CHECKLIST.md`, and Paper #2 now explicitly frame **Paper #1 (`notes/PAPER_DRAFT.md`, locked in `d9698d1`)** as the repository's single independently verifiable pre-registered core, and treat **Paper #2 (Studies #2–#5)** strictly as exploratory hypothesis generation.
+2. **Study #2 Pre-Registration Timestamp Honesty:** Explicitly documented across Paper #2, `README.md`, `CONTEXT.md`, and `RELEASE_READINESS_CHECKLIST.md` that `notes/PREREG_ALPHAGENOME2.md` was locally SHA-256 hashed before execution **but committed jointly with its outputs in `e378163` (01:29 WITA)**, so it cannot be independently verified from git history and is treated as exploratory.
+3. **Study-Wide Multiplicity Warning & Tone-Down:** Added an explicit *Garden of Forking Paths* warning (`2,770` proteins, `1,455` logic gates, `25,500+` variants) to Paper #2 and removed overclaiming phrases (`"real-patient findings"`, `"wet-lab validation"`, `"tumor-selective pharmacology"`, `"proves"`, `"causally"`) across Paper #2, the Collaborator Pack, the PDFs, and the interactive HTML explorer.
+4. **Docs, Portability & Upstream Licenses:** Added `requirements.txt`, replaced all hardcoded `/home/antigravity/...` paths across `19` scripts + `EXPLORATORY_fetch_manifest.json` with `$CELLGEMMA_CACHE_DIR`, and updated `notes/DATA_PROVENANCE.md` with post-2 Dec datasets, upstream licenses (GEO, TCGA, GATCI, PCAWG, HPA v25 `CC BY 4.0`, UniProt, Tahoe-100M `CC0 1.0`, DepMap Public 26Q3 `CC BY 4.0`, AlphaGenome non-commercial terms), and a tracked `data/` redistribution audit.
+5. **Leak Hygiene (Zero Data Lost):** Redacted `132` expired third-party Valyu presigned S3 URLs (`X-Amz-*`) in the two Treg audit JSONs and redacted Runpod account balances (`balance_before_usd` / `balance_after_usd`) in `results/{tierA,rest_gdsc2}_runpod/run_state.json`, keeping all experimental results and run costs intact.
+

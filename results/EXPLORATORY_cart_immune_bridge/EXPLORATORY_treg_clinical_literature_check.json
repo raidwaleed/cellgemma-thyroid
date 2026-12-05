@@ -74,11 +74,11 @@
           "source": "valyu/valyu-biorxiv",
           "length": 6832,
           "image_url": {
-            "157800v1_fig2.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_fig2.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_fig2.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=c2bd71d4ec1e1e59ce31a931c413cf3e3b25987191dfa47746347ba8bc600ae0",
-            "157800v1_figS2.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_figS2.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_figS2.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=035ec0527710ec0425cdc17f8b6ecdb7955becf9aedff927514f7a99ebb6d506",
-            "157800v1_figS1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_figS1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_figS1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=67abb58dcb024bf3ffeee25d1cb0578dacd05d0c8a96c8ae234713460bb96780",
-            "157800v1_fig3.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_fig3.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_fig3.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=f58c4a49e44ccc0af2e2d2df94792b0b793f2176fafd18bf241f190bfaaf9130",
-            "157800v1_tbl1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_tbl1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_tbl1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=4f0747e7f6704c79ad80bfb20dd927501c6e8d7dfc32900d4499287f634fd195"
+            "157800v1_fig2.tif": "[redacted_presigned_url]",
+            "157800v1_figS2.tif": "[redacted_presigned_url]",
+            "157800v1_figS1.tif": "[redacted_presigned_url]",
+            "157800v1_fig3.tif": "[redacted_presigned_url]",
+            "157800v1_tbl1.tif": "[redacted_presigned_url]"
           },
           "publication_date": "2020-06-19",
           "doi": "10.1101/2020.06.18.157800",
@@ -112,8 +112,8 @@
           "source": "valyu/valyu-biorxiv",
           "length": 6438,
           "image_url": {
-            "157800v1_figS1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_figS1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_figS1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=67abb58dcb024bf3ffeee25d1cb0578dacd05d0c8a96c8ae234713460bb96780",
-            "157800v1_fig1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/aa12b249-6c3b-1014-ba5d-884fcce52beb/images/157800v1_fig1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22157800v1_fig1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=fa1cebf2b798f405567d9d4d62113662611cae57527e295d89e2089c2798a9fe"
+            "157800v1_figS1.tif": "[redacted_presigned_url]",
+            "157800v1_fig1.tif": "[redacted_presigned_url]"
           },
           "publication_date": "2020-06-19",
           "doi": "10.1101/2020.06.18.157800",
@@ -183,10 +183,10 @@
           "source": "valyu/valyu-biorxiv",
           "length": 9235,
           "image_url": {
-            "549445v1_figs1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/75305821-6ebf-1014-87b1-95eedb4acddd/images/549445v1_figs1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22549445v1_figs1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=e5f0deb3ac4ff8156413c48fd457df4aa7997676c543b627fa9b40a443925812",
-            "549445v1_fig1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/75305821-6ebf-1014-87b1-95eedb4acddd/images/549445v1_fig1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22549445v1_fig1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=6849693a55e481e56e8ab333dfc745867e5bc933fda17a14086d6f9f414d34bc",
-            "549445v1_figs2.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/75305821-6ebf-1014-87b1-95eedb4acddd/images/549445v1_figs2.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22549445v1_figs2.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=9bbb625e6f36761bf0c797d2756dc03fa6ae619e0d2c21601af64b41a8a3a6bd",
-            "549445v1_figs3.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/75305821-6ebf-1014-87b1-95eedb4acddd/images/549445v1_figs3.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22549445v1_figs3.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=833846a1d88d378b4cca59401cc6bf6b1dacab9f11427b50c62f3cd7a0dedef4"
+            "549445v1_figs1.tif": "[redacted_presigned_url]",
+            "549445v1_fig1.tif": "[redacted_presigned_url]",
+            "549445v1_figs2.tif": "[redacted_presigned_url]",
+            "549445v1_figs3.tif": "[redacted_presigned_url]"
           },
           "publication_date": "2023-07-19",
           "doi": "10.1101/2023.07.18.549445",
@@ -225,7 +225,7 @@
           "source": "valyu/valyu-pubmed",
           "length": 10431,
           "image_url": {
-            "fimmu-15-1285049-g007.jpg": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-pubmed/3f762283-4fa7-58e3-a238-7458a3f57cb7/fimmu-15-1285049-g007.jpg?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22fimmu-15-1285049-g007.jpg%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162046Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=87ec590311f99bcdd0887f5cbe1ec695c332b01169821f475b3958b2eeb579c9"
+            "fimmu-15-1285049-g007.jpg": "[redacted_presigned_url]"
           },
           "publication_date": "2024-02-22",
           "doi": "10.3389/fimmu.2024.1285049",
@@ -319,7 +319,7 @@
           "source": "valyu/valyu-pubmed",
           "length": 5441,
           "image_url": {
-            "ADVS-12-e13243-g008.jpg": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-pubmed/4884e66e-a932-5524-a0f1-3158be644460/ADVS-12-e13243-g008.jpg?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22ADVS-12-e13243-g008.jpg%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=2b152a3151e6c7cd6ce67d497ac2121aa9f884462b299dc779e7a98b0a56886a"
+            "ADVS-12-e13243-g008.jpg": "[redacted_presigned_url]"
           },
           "publication_date": "2025-09-23",
           "doi": "10.1002/advs.202513243",
@@ -440,7 +440,7 @@
           "source": "valyu/valyu-pubmed",
           "length": 4348,
           "image_url": {
-            "fimmu-15-1411300-g001.jpg": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-pubmed/2d8010bc-caec-524f-b7ee-c2e1fdbef426/fimmu-15-1411300-g001.jpg?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22fimmu-15-1411300-g001.jpg%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d97a3ddeed3f90aa435c770f3784476bfd12b543a48373cb2cd4dbbb36c63893"
+            "fimmu-15-1411300-g001.jpg": "[redacted_presigned_url]"
           },
           "publication_date": "2024-06-07",
           "doi": "10.3389/fimmu.2024.1411300",
@@ -470,9 +470,9 @@
           "source": "valyu/valyu-biorxiv",
           "length": 11337,
           "image_url": {
-            "585286v3_fig1.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/e6542850-74e0-1014-9205-d1eff4ec7b43/585286v3_fig1.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22585286v3_fig1.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=e23a379f6c11a9acfbba4de1e05846981c81ffe17b42012f24ac46417aa3e6a3",
-            "585286v3_fig2.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/e6542850-74e0-1014-9205-d1eff4ec7b43/585286v3_fig2.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22585286v3_fig2.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=1697e6f37ff80507440979428213baea755a27c153d6c6baa8cc5a4e1206f552",
-            "585286v3_fig3.tif": "https://prod-s3-vyplatform-processeddata.s3.amazonaws.com/valyu-v5/valyu-biorxiv/e6542850-74e0-1014-9205-d1eff4ec7b43/585286v3_fig3.tif?response-content-type=image%2Fjpeg&response-content-disposition=inline%3B%20filename%3D%22585286v3_fig3.tif%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZEI6M4QPZ2AIQUGF%2F20261204%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T162218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=38bb8f1f35dfdf61b9f532dc73ce7915d1956c21b69040252c527f2d49f6cc1a"
+            "585286v3_fig1.tif": "[redacted_presigned_url]",
+            "585286v3_fig2.tif": "[redacted_presigned_url]",
+            "585286v3_fig3.tif": "[redacted_presigned_url]"
           },
           "publication_date": "2024-03-17",
           "doi": "10.1101/2024.03.15.585286",

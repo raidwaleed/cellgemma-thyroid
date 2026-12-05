@@ -1,25 +1,80 @@
 {
- "run_id": "tierA_runpod",
- "approved": "Raidh, 2 Dec 2026 ~23:52 WITA; cap $6.00 (stop at est. $5.50)",
- "grid": "rc.load_conditions(max_run_order=50, controls=True) = 663 conditions (50 drugs x 13 lines + 13 DMSO); shard k = conds[k::2]",
- "settings": {"conc_uM": 5.0, "temperature": 0.7, "max_new_tokens": 1024, "seed": 20261202, "repeats": 3, "dtype": "bf16 native", "conds_per_call": 16},
- "pods": [
-  {"shard": 0, "pod_id": "[redacted]", "gpu": "NVIDIA A100-SXM4-80GB", "cloud": "COMMUNITY", "usd_per_h": 1.39,
-   "created_utc": "2026-12-02T15:54:27Z", "terminated_utc_approx": "2026-12-02T16:26:30Z",
-   "setup_s": {"boot_to_setup_end": 43, "weights_download_s": 30, "pip_s": 37, "model_load_s": 40.6},
-   "gen": {"conditions": 332, "rows": 996, "calls": 21, "shard_wall_s": 1798.6, "start_utc": "2026-12-02T15:56:35Z", "end_utc": "2026-12-02T16:25:49Z"},
-   "shard_csv_sha256": "72bda0fcfc4a3aca7dae3125323738dd9edcd19039888a989070243a58c53ae7"},
-  {"shard": 1, "pod_id": "[redacted]", "gpu": "NVIDIA A100-SXM4-80GB", "cloud": "SECURE", "usd_per_h": 2.19,
-   "note": "community A100 SXM create failed (no instances) for the 2nd pod",
-   "created_utc": "2026-12-02T15:54:44Z", "terminated_utc_approx": "2026-12-02T16:28:10Z",
-   "setup_s": {"boot_to_setup_end": 79, "weights_download_s": 67, "pip_s": 34, "model_load_s": 29.4},
-   "gen": {"conditions": 331, "rows": 993, "calls": 21, "shard_wall_s": 1803.4, "start_utc": "2026-12-02T15:57:50Z", "end_utc": "2026-12-02T16:27:20Z"},
-   "shard_csv_sha256": "09abcf2ab1f41feb56d488a4fa4076a1f95fcf4ad9d70669c3a83019c179296a"}
- ],
- "cost": {"balance_before_usd": 14.4610, "balance_after_usd": 12.6437, "tierA_cost_usd_measured_from_balance": 1.8173,
-          "speedtest_cost_usd_separate": 0.54},
- "completeness": {"expected_rows": 1989, "present": 1989, "missing": 0, "extra": 0},
- "frozen_hashes_unchanged": true,
- "bundle_verified_on_pods": true,
- "list_pods_after": "empty"
+  "run_id": "tierA_runpod",
+  "approved": "Raidh, 2 Dec 2026 ~23:52 WITA; cap $6.00 (stop at est. $5.50)",
+  "grid": "rc.load_conditions(max_run_order=50, controls=True) = 663 conditions (50 drugs x 13 lines + 13 DMSO); shard k = conds[k::2]",
+  "settings": {
+    "conc_uM": 5.0,
+    "temperature": 0.7,
+    "max_new_tokens": 1024,
+    "seed": 20261202,
+    "repeats": 3,
+    "dtype": "bf16 native",
+    "conds_per_call": 16
+  },
+  "pods": [
+    {
+      "shard": 0,
+      "pod_id": "[redacted]",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "cloud": "COMMUNITY",
+      "usd_per_h": 1.39,
+      "created_utc": "2026-12-02T15:54:27Z",
+      "terminated_utc_approx": "2026-12-02T16:26:30Z",
+      "setup_s": {
+        "boot_to_setup_end": 43,
+        "weights_download_s": 30,
+        "pip_s": 37,
+        "model_load_s": 40.6
+      },
+      "gen": {
+        "conditions": 332,
+        "rows": 996,
+        "calls": 21,
+        "shard_wall_s": 1798.6,
+        "start_utc": "2026-12-02T15:56:35Z",
+        "end_utc": "2026-12-02T16:25:49Z"
+      },
+      "shard_csv_sha256": "72bda0fcfc4a3aca7dae3125323738dd9edcd19039888a989070243a58c53ae7"
+    },
+    {
+      "shard": 1,
+      "pod_id": "[redacted]",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "cloud": "SECURE",
+      "usd_per_h": 2.19,
+      "note": "community A100 SXM create failed (no instances) for the 2nd pod",
+      "created_utc": "2026-12-02T15:54:44Z",
+      "terminated_utc_approx": "2026-12-02T16:28:10Z",
+      "setup_s": {
+        "boot_to_setup_end": 79,
+        "weights_download_s": 67,
+        "pip_s": 34,
+        "model_load_s": 29.4
+      },
+      "gen": {
+        "conditions": 331,
+        "rows": 993,
+        "calls": 21,
+        "shard_wall_s": 1803.4,
+        "start_utc": "2026-12-02T15:57:50Z",
+        "end_utc": "2026-12-02T16:27:20Z"
+      },
+      "shard_csv_sha256": "09abcf2ab1f41feb56d488a4fa4076a1f95fcf4ad9d70669c3a83019c179296a"
+    }
+  ],
+  "cost": {
+    "balance_before_usd": "[redacted]",
+    "balance_after_usd": "[redacted]",
+    "tierA_cost_usd_measured_from_balance": 1.8173,
+    "speedtest_cost_usd_separate": 0.54
+  },
+  "completeness": {
+    "expected_rows": 1989,
+    "present": 1989,
+    "missing": 0,
+    "extra": 0
+  },
+  "frozen_hashes_unchanged": true,
+  "bundle_verified_on_pods": true,
+  "list_pods_after": "empty"
 }

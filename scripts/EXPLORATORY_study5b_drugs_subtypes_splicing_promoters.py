@@ -66,14 +66,8 @@ from scripts.STUDY2_alphagenome2_thyroid_patients import (
     load_gene_metadata,
 )
 
-SCRATCH_S4 = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/study4_bluesky_cache"
-)
-SCRATCH_S5 = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/study5_deep_cache"
-)
+SCRATCH_S4 = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "study4_bluesky_cache"
+SCRATCH_S5 = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "study5_deep_cache"
 OUT_DIR = REPO_ROOT / "results" / "EXPLORATORY_study5_deep_validation"
 
 TOKEN_RE = re.compile(r"([+-])([A-Za-z0-9_.-]+)")

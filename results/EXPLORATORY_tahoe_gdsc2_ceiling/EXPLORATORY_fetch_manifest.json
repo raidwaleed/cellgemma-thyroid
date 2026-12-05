@@ -8,7 +8,7 @@
  "n_dose_matched_jobs": 1674,
  "n_shards_read": 738,
  "scores_csv_sha256": "725b9ff00e45f366bb28cf6b2baf0326a14c24ad6a5436d2ae49950ed6dcb8c8",
- "cache_npz_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz",
+ "cache_npz_path": "$CELLGEMMA_CACHE_DIR/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz",
  "cache_npz_size_bytes": 126843265,
  "straddling_rows_repaired": 39,
  "n_genes_matched_min_after_repair": 19720

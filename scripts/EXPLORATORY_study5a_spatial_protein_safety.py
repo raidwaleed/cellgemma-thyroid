@@ -25,6 +25,7 @@ Modules:
 """
 
 from __future__ import annotations
+import os
 
 import concurrent.futures
 import gzip
@@ -47,10 +48,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.EXPLORATORY_study3c_wetlab_validation import download_cached
 
-SCRATCH_S5 = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/study5_deep_cache"
-)
+SCRATCH_S5 = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "study5_deep_cache"
 OUT_DIR = REPO_ROOT / "results" / "EXPLORATORY_study5_deep_validation"
 
 HPA_IHC_URL = "https://www.proteinatlas.org/download/tsv/normal_ihc_data.tsv.zip"

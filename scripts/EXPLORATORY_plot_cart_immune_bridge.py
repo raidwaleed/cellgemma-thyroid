@@ -10,6 +10,7 @@ Outputs (in results/EXPLORATORY_cart_immune_bridge/):
 """
 
 from __future__ import annotations
+import os
 
 from pathlib import Path
 import numpy as np
@@ -22,10 +23,7 @@ from matplotlib.lines import Line2D
 from scipy.stats import pearsonr, spearmanr
 
 OUT_DIR = Path("results/EXPLORATORY_cart_immune_bridge")
-TAHOE_NPZ = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
-)
+TAHOE_NPZ = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
 
 # Verified histological subtypes from data/processed/thyroid_13_cell_lines.csv & DepMap
 THYROID_SUBTYPE = {

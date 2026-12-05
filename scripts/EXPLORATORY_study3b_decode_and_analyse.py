@@ -19,6 +19,7 @@ Outputs saved to results/EXPLORATORY_study3_full_scope_multiomic/:
 """
 
 from __future__ import annotations
+import os
 
 import json
 import pathlib
@@ -33,9 +34,7 @@ from torch import nn
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCRATCH_ROOT = (
-    pathlib.Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox")
-    / "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707"
-    / "scratch"
+    pathlib.Path(os.environ.get("CELLGEMMA_CACHE_DIR", pathlib.Path(__file__).resolve().parents[1] / ".cache"))
 )
 DECODER_DIR = SCRATCH_ROOT / "cellgemma_decoders"
 BASELINES_NPZ = SCRATCH_ROOT / "study3b_runpod_staging" / "study3b_patient_baselines.npz"

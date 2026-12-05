@@ -480,40 +480,40 @@ def main() -> None:
 
     # 2. PAPER #2
     render_pdf(
-        title="Closed-loop zero-shot multi-omic chromatin, surfaceome, and perturbation modeling of human anaplastic thyroid cancer dedifferentiation, CAR-T safety, and MHC-I immune priming across six hospital cohorts",
-        subtitle="**Author:** Raidh Shaaz Waleed (Bali, Indonesia; WITA / UTC+8)  |  **Status:** Private Manuscript Draft #2 — Reviewer #2 Audited (5 Dec 2026)  |  **Scope:** Pre-Registered Study #2 (Confirmatory) + EXPLORATORY Studies #2B–#5 across 6 Independent Hospitals + TCGA + GATCI + PCAWG + HPA v25 + Tahoe-100M",
+        title="Exploratory zero-shot chromatin, surfaceome, and perturbation modeling of anaplastic thyroid cancer dedifferentiation, surface-antigen safety, and MHC-I priming hypotheses across public human cohorts",
+        subtitle="**Author:** Raidh Shaaz Waleed (Bali, Indonesia; WITA / UTC+8)  |  **Status:** Private Exploratory Hypothesis-Generation Draft #2 (Updated 5 Dec 2026)  |  **Scope:** Locally hashed Study #2 (committed jointly with results in `e378163` — treat as exploratory) + EXPLORATORY Studies #2B–#5 across 6 Public Cohorts + TCGA + GATCI + PCAWG + HPA v25 + public Tahoe-100M (No new wet-lab experiments)",
         md_path=REPO / "notes/PAPER2_HUMAN_THYROID_FOUNDATION_MODELS.md",
         figures=[
             ("Figure 1", REPO / "results/STUDY2_alphagenome2_thyroid_patients/fig_study2_patient_progression.png",
-             "Pre-Registered Study #2 (CONFIRMATORY, GSE193581, N = 19 patients): encode_cells 100% LOO stage separation & bulk ATC cliff (H1), strictly 13-gene-masked TDS SC_ATAC collapse (ρ = −0.924, p = 8.2×10⁻⁹; RNA ρ = +0.895) (H2a), CAR-T/MHC-I chromatin (H2b), and TERT C228T ATC amplification & Atlas saturation (H3)."),
+             "Study #2 (Locally Hashed; Committed Jointly with Results — Treat as Exploratory; GSE193581, N = 19 profiles): encode_cells 100% LOO stage separation & bulk ATC shift (H1), strictly 13-gene-masked predicted TDS SC_ATAC decline (ρ = −0.924, p = 8.2×10⁻⁹; held-out RNA ρ = +0.895) (H2a), CAR-T/MHC-I predicted chromatin (H2b), and TERT C228T ATC magnitude & Atlas saturation (H3)."),
             ("Figure 2", REPO / "results/EXPLORATORY_study2b_enhancer_surfaceome_replication/fig_study2b_replication_enhancer_surfaceome.png",
-             "EXPLORATORY Study #2B: Zero-refit MD Anderson external ATC replication (GSE148673, n = 5, cosine = 0.962, 5/5 TDS & TERT C228T), SLC5A5 distal scan (re-audited in Study #3C for RPL18A overlap), and 91,399-cell 9-compartment curated CAR-T safety screen."),
+             "EXPLORATORY Study #2B: Zero-refit MD Anderson external ATC replication (GSE148673, n = 5, cosine = 0.962, 5/5 TDS & TERT C228T), SLC5A5 distal scan (re-audited in Study #3C for RPL18A overlap), and 91,399-cell 9-compartment curated CAR-T screen."),
             ("Figure 3", REPO / "results/EXPLORATORY_study3_full_scope_multiomic/fig_study3a_ag2_multiomic_epigenetics.png",
-             "EXPLORATORY Study #3A: Full-scope 5-modality AlphaGenome 2 multi-omics across 31 states uncovering the Triple Epigenetic Lock on PAX8, complete PRC1+PRC2 eviction on PLAUR/CD44, TERT C228T GABPA/MYC/H3K4me3 cascade, 3D Hi-C loop collapse, and CD44v6 T-cell splicing vs CD276 7.1× T-cell Polycomb shield."),
+             "EXPLORATORY Study #3A: 5-modality AlphaGenome 2 in-silico predictions across 31 states nominating the hypothesized PAX8 Triple Epigenetic Lock, PRC1+PRC2 loss at PLAUR/CD44, TERT C228T GABPA/MYC/H3K4me3 cascade, 3D Hi-C loop attenuation, and predicted CD44v6 T-cell splicing vs CD276 7.1× T-cell Polycomb ratio."),
             ("Figure 4", REPO / "results/EXPLORATORY_study3_full_scope_multiomic/fig_study3b_real_patient_cellgemma.png",
-             "EXPLORATORY Study #3B: 4-modality real-human-ATC CellGemma + Stage-2 ExpressionDecoder (572 native bf16 generations across 13 primary ATCs): Palbociclib vs IFN-γ MHC-I/IDO1 decoupling, PAX8+FOXE1 dual CRISPRa TDS rescue, Dabrafenib+Trametinib synergy, and cross-hospital reproducibility (r = 0.79–0.94)."),
+             "EXPLORATORY Study #3B: 4-modality Primary-Tumor-Profile CellGemma + Stage-2 ExpressionDecoder predictions (572 native bf16 generations across 13 public ATC profiles): predicted Palbociclib vs IFN-γ MHC-I/IDO1 decoupling, PAX8+FOXE1 dual CRISPRa TDS rise, Dabrafenib+Trametinib shifts, and cross-hospital agreement (r = 0.79–0.94)."),
             ("Figure 5", REPO / "results/EXPLORATORY_study3c_reviewer_proofing/fig_study3c_wetlab_and_reviewer_proofing.png",
-             "EXPLORATORY Study #3C: Real wet-lab Tahoe-100M 3-dose CDK4/6i validation, TCGA-THCA (n = 501) 450K bisulfite methylation, 3 additional bulk ATC hospitals (Brussels/Mayo/MSKCC) & unconfounded within-PDTC survival, 8-compartment AG2 safety audit, and unbiased 50-Hallmark pathway profiling."),
+             "EXPLORATORY Study #3C: Pre-existing public Tahoe-100M 3-dose CDK4/6i pan-cancer comparison, TCGA-THCA (n = 501) 450K methylation, 3 additional bulk ATC cohorts (Brussels/Mayo/MSKCC) & exploratory survival, 8-compartment AG2 predicted safety screen, and unbiased 50-Hallmark pathway profiling."),
             ("Figure 6", REPO / "results/EXPLORATORY_study3d_class_safety_combos/fig_study3d_class_safety_combos.png",
-             "EXPLORATORY Study #3D: FDA CDK4/6i class head-to-head in 13 real ATCs (Palbociclib beats Abemaciclib & Ribociclib, p ≤ 0.00098), 5 Healthy Normal Thyroid vs 13 ATC safety controls, combinatorial regimens (Palbo+Dab+Tram, Taz+Decit+Vorin), and dual KO_CBX2_EZH2."),
+             "EXPLORATORY Study #3D: In-silico CDK4/6i class comparison across 13 ATC profiles (Palbociclib vs Abemaciclib & Ribociclib, p ≤ 0.00098), 5 Normal-Thyrocyte vs 13 ATC profile controls, combinatorial regimen predictions (Palbo+Dab+Tram, Taz+Decit+Vorin), and dual KO_CBX2_EZH2."),
             ("Figure 7", REPO / "results/EXPLORATORY_study4_bluesky_discovery/fig_study4a_unbiased_surfaceome.png",
-             "EXPLORATORY Study #4A: Unbiased 2,770-protein UniProt plasma-membrane surfaceome screen across 91,399 cells, HPA 50 organs, 5 hospitals, GATCI, and masked AG2 37 states (TPBG/5T4 & LY6K beat CD276; AG2 pre-emptively rejects LGR5/PTPRR) plus 1,455 2-antigen CAR-T logic gates."),
+             "EXPLORATORY Study #4A: High-multiplicity 2,770-protein UniProt plasma-membrane screen across 91,399 cells, HPA 50 organs, 5 cohorts, GATCI, and masked AG2 37 states (nominating TPBG/5T4 & LY6K hypotheses; AG2 rejecting LGR5/PTPRR) plus 1,455 2-antigen logic-gate scan."),
             ("Figure 8", REPO / "results/EXPLORATORY_study4_bluesky_discovery/fig_study4b_noncoding_regulatory.png",
-             "EXPLORATORY Study #4B: 871-tumor somatic non-coding/splice discovery (0/871 promoter null on PAX8/FOXE1/CD276/PLAUR/B2M; EIF1AX X113_splice #2 driver; GATCI passenger rejection) + 19,500-SNV blind 1-bp AlphaGenome Atlas saturation and 24-patient masked AG2 verification."),
+             "EXPLORATORY Study #4B: 871-tumor somatic non-coding/splice scan (0/871 promoter null on PAX8/FOXE1/CD276/PLAUR/B2M; EIF1AX X113_splice #2 driver; GATCI passenger filtering) + 19,500-SNV AlphaGenome Atlas saturation and 24-profile masked AG2 check."),
             ("Figure 9", REPO / "results/EXPLORATORY_study5_deep_validation/fig_study5_deep_validation.png",
-             "EXPLORATORY Study #5: 5-pillar deep validation — 6th-hospital real 2D Visium ATC tissue maps (GSE250521, 10,415 spots; LY6K 4.17× tumor core; spatial rejection of LGR5/PTPRR), HPA v25 155-cell atlas vs real antibody IHC (LY6K 0/63 clean vs TPBG 11H/37M flag), wet-lab Tahoe-100M drug-sequencing matrix, per-patient dual TPBG OR CD276 rescue (10/13 ATCs 56–93%), MYC 8q24→LY6K (OR = 144.9), and TPBG rs2127869406 (−CBX2/+BATF)."),
+             "EXPLORATORY Study #5: 5-pillar public-atlas cross-checks — 6th-hospital 2D Visium ATC maps (GSE250521, 10,415 spots; LY6K 4.17× tumor core; spatial failure of LGR5/PTPRR), HPA v25 155-cell RNA vs antibody IHC (LY6K 0/63 clean vs TPBG 11H/37M safety flag), public Tahoe-100M + CellGemma drug-sequencing matrix, simulated dual TPBG OR CD276 coverage (10/13 ATCs 56–93%), MYC 8q24→LY6K (OR = 144.9), and in-silico TPBG rs2127869406 (−CBX2/+BATF)."),
         ],
         out_pdf=REPO / "notes/PAPER2_HUMAN_THYROID_FOUNDATION_MODELS.pdf",
     )
 
     # 3. WET-LAB COLLABORATOR PACK
     render_pdf(
-        title="Wet-Lab Validation Pack: Falsifiable Bench Experiments for ATC Surfaceome (TPBG/5T4, LY6K), Drug-Sequencing & Palbociclib MHC-I Priming",
-        subtitle="**Prepared by:** Raidh Shaaz Waleed (5 Dec 2026, WITA)  |  **Status:** Private Collaborator Protocol Brief (4 Bench Experiments + Go/No-Go Criteria + Draft Outreach Template)",
+        title="Wet-Lab Validation Pack: Falsifiable Bench Experiments Testing Exploratory ATC Surfaceome (TPBG/5T4, LY6K) & Drug-Sequencing Hypotheses",
+        subtitle="**Prepared by:** Raidh Shaaz Waleed (5 Dec 2026, WITA)  |  **Status:** Private Collaborator Protocol Brief (4 Bench Experiments + Go/No-Go Criteria; Exploratory Computational Hypotheses — Zero New Wet-Lab Data Yet)",
         md_path=REPO / "notes/WETLAB_COLLABORATOR_PACK.md",
         figures=[
             ("Summary Figure", REPO / "results/EXPLORATORY_study5_deep_validation/fig_study5_deep_validation.png",
-             "Multi-modal computational evidence motivating Experiments 1–4: 6th-hospital 2D Visium spatial maps (Panel A), HPA v25 155-cell RNA vs real antibody IHC flagging TPBG's RNA-vs-IHC discrepancy and LY6K's 0/63 clean profile (Panel B), real wet-lab Tahoe-100M drug-sequencing priming vs stripping matrix (Panel C), and per-patient dual TPBG OR CD276 rescue + MYC 8q24 companion biomarker (Panel D)."),
+             "Multi-modal public-atlas and model-prediction summary motivating Experiments 1–4: 6th-hospital 2D Visium spatial maps (Panel A), HPA v25 155-cell RNA vs antibody IHC flagging TPBG's RNA-vs-IHC discrepancy and LY6K's 0/63 profile (Panel B), pre-existing public Tahoe-100M drug-sequencing matrix (Panel C), and simulated dual TPBG OR CD276 coverage + MYC 8q24 co-amplification association (Panel D)."),
         ],
         out_pdf=REPO / "notes/WETLAB_COLLABORATOR_PACK.pdf",
     )

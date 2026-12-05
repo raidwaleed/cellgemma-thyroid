@@ -72,10 +72,7 @@ from alphagenome.models.v2 import dna_client, dna_output, variant_scorers
 # Constants & verified GRCh38 genomic definitions (Ensembl REST verified)
 # ---------------------------------------------------------------------------
 
-DEFAULT_CACHE_DIR = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/ag2_gate0_cache"
-)
+DEFAULT_CACHE_DIR = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "ag2_gate0_cache"
 DEFAULT_OUT_DIR = Path("results/EXPLORATORY_alphagenome2_gate0")
 
 TAHOE_HF_BASE = "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/main"

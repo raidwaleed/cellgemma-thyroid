@@ -45,6 +45,7 @@ Hardware note on Google TabFM 1.0.0 (`google/tabfm-1.0.0-pytorch`):
 """
 
 from __future__ import annotations
+import os
 
 import json
 import time
@@ -66,10 +67,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 OUT_DIR = Path("results/EXPLORATORY_nonlinear_viability_ceiling")
 MEASURED_CSV = Path("results/EXPLORATORY_tahoe_gdsc2_ceiling/EXPLORATORY_tahoe_gdsc2_measured_scores.csv")
-TAHOE_NPZ = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
-)
+TAHOE_NPZ = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
 
 
 def make_models(seed: int = 42) -> dict[str, Any]:

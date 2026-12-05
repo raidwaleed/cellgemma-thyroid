@@ -43,14 +43,8 @@ from alphagenome.models.v2 import dna_client, dna_output, variant_scorers
 # Locked Study #2 Cohort & Genomic Definitions (notes/PREREG_ALPHAGENOME2.md)
 # ---------------------------------------------------------------------------
 
-SCRATCH_GEO = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/study2_thyroid_sc"
-)
-GENE_META_PATH = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/ag2_gate0_cache/gene_metadata.parquet"
-)
+SCRATCH_GEO = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "study2_thyroid_sc"
+GENE_META_PATH = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "ag2_gate0_cache/gene_metadata.parquet"
 DEFAULT_OUT_DIR = Path("results/STUDY2_alphagenome2_thyroid_patients")
 
 # Locked primary patient cohort (N = 19 independent human patients with n >= 20 target cells)

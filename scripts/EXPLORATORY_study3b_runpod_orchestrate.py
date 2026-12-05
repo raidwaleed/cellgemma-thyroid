@@ -28,9 +28,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRATCH_STAGING = (
-    Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox")
-    / "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707"
-    / "scratch"
+    Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache"))
     / "study3b_runpod_staging"
 )
 OUT_DIR = REPO_ROOT / "results" / "EXPLORATORY_study3_full_scope_multiomic"

@@ -7,6 +7,7 @@ and Palbociclib (both real Tahoe 45-line 5 uM / 0.5 uM and CellGemma thyroid).
 Strictly labelled EXPLORATORY; touches ZERO frozen files.
 """
 from __future__ import annotations
+import os
 
 import importlib.util
 import json
@@ -18,10 +19,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRATCH = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache"
-)
+SCRATCH = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "tahoe_gdsc2_cache"
 OUT_DIR = ROOT / "results/EXPLORATORY_tahoe_gdsc2_ceiling"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

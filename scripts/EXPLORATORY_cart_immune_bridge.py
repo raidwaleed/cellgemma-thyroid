@@ -57,10 +57,7 @@ from scripts.EXPLORATORY_alphagenome2_gate0 import (
 )
 
 OUT_DIR = Path("results/EXPLORATORY_cart_immune_bridge")
-TAHOE_NPZ = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
-)
+TAHOE_NPZ = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
 
 PANEL_GENES = [
     {"gene": "GPNMB",  "group": "CAR_T_antigen",   "ensembl_id": "ENSG00000136235", "chrom": "chr7",  "start": 23235967,  "end": 23275111,  "strand": "+", "tss": 23235967},

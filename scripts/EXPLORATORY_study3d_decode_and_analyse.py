@@ -14,6 +14,7 @@ Official Stage 2 CellGemma ExpressionDecoder Reconstruction & Complete Analysis:
 """
 
 from __future__ import annotations
+import os
 
 import json
 import pathlib
@@ -37,9 +38,7 @@ from scripts.EXPLORATORY_study3b_decode_and_analyse import (
 from scripts.EXPLORATORY_study3c_unbiased_study3b_deepdive import load_gmt
 
 SCRATCH_ROOT = (
-    pathlib.Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox")
-    / "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707"
-    / "scratch"
+    pathlib.Path(os.environ.get("CELLGEMMA_CACHE_DIR", pathlib.Path(__file__).resolve().parents[1] / ".cache"))
 )
 BASELINES_3D = SCRATCH_ROOT / "study3d_runpod_staging" / "study3d_patient_baselines.npz"
 OUT_DIR = REPO_ROOT / "results" / "EXPLORATORY_study3d_class_safety_combos"

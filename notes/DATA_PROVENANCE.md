@@ -67,3 +67,50 @@ T-T (esophagus, SIDM00322). Authoritative counts:
 ## Step 3: GDSC 8.5 sensitivity table (2 Dec 2026, Asia/Makassar)
 Measured AUC / LN_IC50 / RMSE / official Z_SCORE for the 13 thyroid lines × 158 panel drugs, assigned dataset only, matched on SANGER_MODEL_ID. See `notes/GDSC_SENSITIVITY_TABLE.md`. The preregistration file was not changed. No model-output comparison was done.
 Fitted-data column definitions: https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/GDSC_Fitted_Data_Description.pdf (saved as `notes/GDSC_Fitted_Data_Description.pdf`) and https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/.
+
+---
+
+## Post-2 Dec 2026 Additions: Exploratory Human Cohorts, Reference Atlases & Upstream Licenses (Updated 5 Dec 2026, WITA)
+
+All exploratory analyses added after Study #1 (`Studies #2–#5` and the 45-line `Tahoe-100M × GDSC2` ceiling analysis) download public datasets into `$CELLGEMMA_CACHE_DIR` (default `<repo>/.cache`, excluded from git) or query public read-only APIs. None of these raw cohorts are redistributed in git.
+
+### Upstream Dataset & Model License Summary
+
+| Resource | Source / Access | Version / Scope Used | Upstream License / Terms of Use |
+|---|---|---|---|
+| **CellGemma (`google/cellgemma-e4b`)** | Hugging Face (`google/cellgemma-e4b`, rev `6212145e0131...`) + Stage-2 decoders | `7.73B` bf16 + `tahoe/k562/norman/parse` MLPs | **Apache-2.0** (not gated) |
+| **AlphaGenome 2 (`v2.1.0`) & AlphaGenome Atlas** | Google DeepMind API (`alphagenome==2.1.0`) & public Atlas tracks | Zero-shot `encode_cells`, `predict_interval`, `predict_variant`, thyroid saturation | **AlphaGenome Non-Commercial API Terms** — **`0` ML models trained on outputs**; no proprietary weights redistributed; strictly non-commercial research |
+| **DepMap Public 26Q3** | Broad Institute DepMap Portal (`depmap.org/portal/data_page/`) | `Model.csv`, `OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` | **CC BY 4.0** (plus DepMap Portal Terms: non-clinical research use, attribution required, respect underlying third-party rights) |
+| **Broad CCLE 2019 (Legacy Fallback)** | Broad Institute (`data.broadinstitute.org/ccle/`) | `Cell_lines_annotations_20181226.txt`, `CCLE_RNAseq_rsem_genes_tpm_20180929.txt.gz` | **Legacy Broad CCLE Terms** (not explicitly marked CC BY 4.0; see Redistribution Audit below) |
+| **GDSC / Cell Model Passports (Rel. 8.4 / 8.5)** | Wellcome Sanger Institute (`cancerrxgene.org`, `cellmodelpassports.sanger.ac.uk`) | Fitted dose-response `8.5`, `Cell_Lines_Details.xlsx`, compound/model tables | **Open-access academic/research portal terms** (Sanger Institute / GDSC; attribution required; check Sanger redistribution terms before public bundling) |
+| **Tahoe-100M** | Hugging Face (`tahoebio/Tahoe-100M`) | `45–50` human cancer cell lines (`0.05 / 0.50 / 5.0 µM` pseudobulk DE & metadata) | **CC0 1.0** (public domain dedication; cite Zhang et al. / Tahoe Therapeutics) |
+| **NCBI GEO Human Cohorts (6 Hospitals)** | `GSE193581` (Lu et al. 2023, `PMID:37053016`), `GSE148673` (Gao et al. 2021, `PMID:33462507`), `GSE33630` (Tomás/Dom et al. 2012, `PMID:22266856`), `GSE65144` (von Roemeling et al. 2015, `PMID:25675381`), `GSE76039` (Landa et al. 2016, `PMID:26878173`), `GSE250521` (Liao et al. 2025, `PMID:40157360`) | Publicly deposited de-identified single-cell RNA-seq (`91,399` cells), bulk microarrays (`n = 167`), and 10x Visium 2D spatial transcriptomics (`16` slices, `10,415` ATC spots) | **NCBI GEO Open-Access Public Data** (de-identified research deposits; cite primary publications; no redistribution of raw matrices in git) |
+| **TCGA-THCA (`thca_tcga`)** | cBioPortal Firehose Legacy / GDC (`PMID:25417114`) | `n = 501` 450K methylation + mRNA + survival; `n = 516` somatic mutations | **TCGA Open-Access Tier** (NIH/NCI Genomic Data Sharing Policy; open-access processed somatic/expression/methylation data; cite TCGA Research Network) |
+| **MSKCC Thyroid (`thyroid_mskcc_2016`)** | cBioPortal (`PMID:26878173`) | `n = 117` MSK-IMPACT genomic cohort (`n = 37` linked to `GSE76039`) | **cBioPortal Open-Access Public Study** (cite Landa et al., *JCI* 2016) |
+| **GATCI 2024 (`thyroid_gatci_2024`)** | cBioPortal (`PMID:38412093`) | `n = 190` ATC samples (`158` unique patients; `n = 113` unique patients with GISTIC CNA) | **cBioPortal Open-Access Public Study** (harmonized multi-center meta-cohort; cite Zeng et al., *Cell Reports* 2024) |
+| **PCAWG Thyroid WGS** | ICGC/TCGA PCAWG public somatic summary (`PMID:32025007`, `PMID:32025015`) | `n = 48` thyroid whole genomes (open-tier somatic non-coding/splice calls) | **ICGC/TCGA Open-Access Tier** (cite PCAWG Consortium, *Nature* 2020) |
+| **Human Protein Atlas (HPA v25)** | `v25.proteinatlas.org` (`PMID:25613900`, `PMID:34321199`) | `proteinatlas.tsv.zip`, `rna_single_cell_type.tsv.zip` (`155` cell types), `normal_ihc_data.tsv.zip` | **CC BY-SA 3.0 / CC BY 4.0** (HPA v25 explicitly uses **CC BY 4.0**; requires version attribution `v25.proteinatlas.org` and primary citations) |
+| **UniProtKB (Reviewed Human)** | `rest.uniprot.org` (`SL-0039` / `KW-1003` plasma membrane) | `2,770` reviewed human plasma-membrane protein entries | **CC BY 4.0** (UniProt Consortium) |
+| **MSigDB `2026.1.Hs`** | Broad Institute (`gsea-msigdb.org`) | `h.all` (50 Hallmarks) & `c2.cgp` | **CC BY 4.0** (Broad Institute MSigDB; cite Liberzon et al. 2015) |
+| **PubChem / Ensembl / ClinVar / ClinicalTrials.gov / DailyMed** | Public REST APIs (NIH/NLM, EBI, FDA) | SMILES, GRCh38 coordinates/dbSNP, clinical trial & FDA label metadata | **Public Domain / Open API** (US Government public domain for NIH/NLM/FDA; EMBL-EBI open data for Ensembl) |
+
+---
+
+### Tracked `data/` Redistribution Terms Audit (Action Required Before Making Repo Public)
+
+While this repository remains **PRIVATE**, all tracked files under `data/` are preserved intact so Study #1 and all unit tests remain 100% reproducible. **Before ever flipping this repository to public**, review the following tracked upstream files against their redistribution terms:
+
+1. **DepMap Public 26Q3 (`CC BY 4.0` — attribution required, check portal terms):**
+   - `data/depmap_26q3/Model.csv` and `data/depmap_26q3/A549_26Q3.csv` (note: the 395 MB expression matrix `OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv` is already excluded from git).
+   - Derived thyroid subsets under `data/processed/depmap_26q3_*`, `data/processed/cellgemma_inputs_tahoe_scale/*`, and `data/processed/cellgemma_source_26q3/*` (note: `data/processed/cellgemma_inputs_tahoe_scale/*` is read-only under Study #1's frozen protocol; retain clear Broad DepMap CC BY 4.0 attribution if published).
+2. **Legacy CCLE 2019 & Community DepMap Mirror (Flagged — verify or omit before public release):**
+   - `data/ccle2019/Cell_lines_annotations_20181226.txt` and `data/processed/ccle2019_*`: Broad CCLE 2019 predates DepMap's explicit CC BY 4.0 portal license; if publishing the repo publicly, replace with download instructions or verify redistribution permission.
+   - `data/depmap/Model.csv` and `data/depmap/ChanghaoKan_Model.csv`: retained only for historical comparison against official 26Q3; not needed for Study #1 reproduction and can be replaced with a provenance note before a public release.
+3. **Sanger GDSC & Cell Model Passports Metadata (Flagged — check Sanger redistribution terms before public release):**
+   - `data/gdsc/Cell_Lines_Details.xlsx`, `data/gdsc/screened_compounds_rel_8.4.csv`, `data/gdsc/screened_compounds_rel_8.5_inchi.csv`
+   - `data/passports/model_dataset_availability_20260727.csv`, `data/passports/model_list_20261013.csv`, `data/passports/model_list_latest.csv.gz`
+   - Derived thyroid GDSC tables under `data/processed/gdsc85_*` (raw fitted dose-response matrices `GDSC*_fitted_dose_response_27Oct23.*` are already excluded from git).
+4. **MSigDB (`CC BY 4.0`) & Tahoe/L1000/SciPlex Metadata:**
+   - `data/genesets/*.gmt` (MSigDB `2026.1.Hs`, CC BY 4.0 — include Broad MSigDB attribution; `preregistered_genesets_frozen.json` is part of `FROZEN_SHA256SUMS.txt`).
+   - `data/seen_sets/` (Tahoe-100M metadata is CC0 1.0; `l1000_*` and `sciplex3_*` are NCBI GEO public metadata tables).
+

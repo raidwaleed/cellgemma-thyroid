@@ -20,6 +20,7 @@ Independent Real Wet-Lab & Multi-Hospital Clinical Validation of Study #3A & #3B
 """
 
 from __future__ import annotations
+import os
 
 import gzip
 import json
@@ -45,9 +46,7 @@ from scripts.EXPLORATORY_tahoe_gdsc2_fetch import (
 )
 
 SCRATCH_VAL = (
-    pathlib.Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox")
-    / "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707"
-    / "scratch"
+    pathlib.Path(os.environ.get("CELLGEMMA_CACHE_DIR", pathlib.Path(__file__).resolve().parents[1] / ".cache"))
     / "study3c_wetlab_cache"
 )
 OUT_DIR = REPO_ROOT / "results" / "EXPLORATORY_study3c_reviewer_proofing"

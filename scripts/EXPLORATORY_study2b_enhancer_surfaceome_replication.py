@@ -86,14 +86,8 @@ from scripts.STUDY2_alphagenome2_thyroid_patients import (
 # Paths & Curated Panels (Locked Before Screening)
 # ---------------------------------------------------------------------------
 
-SCRATCH_EXT = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/study3_external_atc"
-)
-TAHOE_NPZ = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "b24fe4fb-30d4-4d58-b1f7-854d8f9d4707/scratch/tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
-)
+SCRATCH_EXT = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "study3_external_atc"
+TAHOE_NPZ = Path(os.environ.get("CELLGEMMA_CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache")) / "tahoe_gdsc2_cache/tahoe_gdsc2_matrices.npz"
 STUDY2_DIR = Path("results/STUDY2_alphagenome2_thyroid_patients")
 OUT_DIR = Path("results/EXPLORATORY_study2b_enhancer_surfaceome_replication")
 

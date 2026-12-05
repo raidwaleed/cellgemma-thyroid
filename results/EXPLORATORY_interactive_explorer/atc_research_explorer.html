@@ -14,14 +14,14 @@
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="px-2 py-0.5 rounded-full font-semibold border border-[var(--border)] text-[var(--warning)]">PRIVATE RESEARCH EXPLORER</span>
-            <span class="text-[var(--muted-foreground)]">Strictly Non-Clinical Computational Biology • 6 Hospitals + TCGA + GATCI + HPA v25 + Tahoe-100M</span>
+            <span class="px-2 py-0.5 rounded-full font-semibold border border-[var(--border)] text-[var(--warning)]">PRIVATE EXPLORATORY HYPOTHESIS EXPLORER</span>
+            <span class="text-[var(--muted-foreground)]">Strictly Non-Clinical Computational Biology • No New Wet-Lab Experiments • 6 Public Cohorts + TCGA + GATCI + HPA v25 + Public Tahoe-100M</span>
           </div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
-            Anaplastic Thyroid Cancer (ATC) Multi-Omic &amp; Immunotherapy Explorer
+            Anaplastic Thyroid Cancer (ATC) Exploratory Multi-Omic &amp; Surfaceome Explorer
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            Interactive companion to Paper #2 (<span class="font-mono">Studies #2–#5</span>) — explore real 2D human Visium spatial tissue, whole-body HPA protein &amp; 155-cell safety, 13-patient dual CAR-T <span class="font-mono">OR</span>-gates, and wet-lab drug sequencing.
+            Interactive companion to exploratory Paper #2 (<span class="font-mono">Studies #2–#5</span>; companion to primary pre-registered Paper #1) — browse public 2D Visium spatial tissue, HPA v25 IHC &amp; 155-cell safety, simulated 13-profile <span class="font-mono">OR</span>-gates, and public <span class="font-mono">Tahoe-100M</span> drug-sequencing profiles.
           </p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs shrink-0">
@@ -53,10 +53,10 @@
           2. Whole-Body HPA Safety (IHC + 155 Cells)
         </button>
         <button id="tab-btn-orgates" onclick="switchTab('orgates')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
-          3. 13-Patient Dual OR-Gate Simulator
+          3. 13-Profile Dual OR-Gate Simulator
         </button>
         <button id="tab-btn-drugs" onclick="switchTab('drugs')" class="tab-btn px-3.5 py-2 rounded-lg font-semibold transition border border-[var(--border)]">
-          4. Wet-Lab Drug-Sequencing Matrix
+          4. Public Tahoe-100M Drug Matrix
         </button>
       </nav>
     </header>
@@ -101,7 +101,7 @@
               • <strong>TPBG (5T4)</strong> replicates in <strong>4/4 ATC slices</strong> (<span class="font-mono">91.7%</span> in ATC-3, BH <span class="font-mono">q = 0.0015</span>) and is <span class="font-mono">57%</span> more tumor-enriched than <span class="font-mono">CD276</span> (<span class="font-mono">1.07×</span> vs <span class="font-mono">0.68×</span>).
             </p>
             <p class="text-[var(--muted-foreground)]">
-              • <strong>Honest Rejection:</strong> <span class="font-mono">LGR5 (0.2%)</span> and <span class="font-mono">PTPRR (0.5%)</span> failed spatially — confirming strictly masked AlphaGenome 2's prior chromatin rejection!
+              • <strong>Honest Rejection:</strong> <span class="font-mono">LGR5 (0.2%)</span> and <span class="font-mono">PTPRR (0.5%)</span> failed spatially — aligning with strictly masked AlphaGenome 2's prior chromatin rejection.
             </p>
           </div>
         </div>
@@ -169,8 +169,8 @@
         <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm sm:text-base font-bold">Per-Patient Malignant Cell Coverage Simulator (13 Real Human ATCs)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Toggle antigens to simulate single, dual <span class="font-mono">OR</span>-gate, or triple <span class="font-mono">OR</span>-gate coverage across GSE193581 (n=8) &amp; MD Anderson (n=5)</p>
+              <h2 class="text-sm sm:text-base font-bold">Simulated Malignant-Cell Transcript Coverage (13 Public ATC Profiles)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Toggle antigens to simulate single, dual <span class="font-mono">OR</span>-gate, or triple <span class="font-mono">OR</span>-gate mRNA coverage across public GSE193581 (n=8) &amp; MD Anderson (n=5)</p>
             </div>
           </div>
 
@@ -224,14 +224,14 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: WET-LAB TAHOE-100M & REAL-ATC CELLGEMMA DRUG SEQUENCING      -->
+    <!-- TAB 4: PUBLIC TAHOE-100M & CELLGEMMA DRUG SEQUENCING HYPOTHESES    -->
     <!-- =================================================================== -->
     <section id="panel-drugs" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm sm:text-base font-bold">Real Wet-Lab Tahoe-100M Drug-Sequencing Safety Matrix (~50 Human Cancer Lines)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Click any cell to inspect exact wet-lab log2FC, Wilcoxon p-value, and real-ATC CellGemma concordance (814 generations)</p>
+            <h2 class="text-sm sm:text-base font-bold">Pre-Existing Public Tahoe-100M Drug Matrix (~50 Pan-Cancer Lines) &amp; CellGemma Predictions</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any cell to inspect public Tahoe-100M log2FC, Wilcoxon p-value, and CellGemma in-silico concordance (814 generations)</p>
           </div>
           <div class="flex items-center gap-1.5 text-xs">
             <button id="btn-dose-0.5" onclick="setDose('0.5')" class="px-3 py-1.5 rounded-md font-semibold border border-[var(--border)]">0.5 µM (Clinical Plasma)</button>
@@ -262,23 +262,23 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="font-bold text-[var(--success)]">SAFE PRIMERS (BOOST / PRESERVE)</div>
-            <p class="text-[var(--muted-foreground)]"><strong>Palbociclib 0.5 µM:</strong> boosts pan-MHC-I (<span class="font-mono">q ≤ 1.1e-4</span>, <span class="font-mono">IDO1 −0.34</span>) while keeping <span class="font-mono">TPBG/CD276</span> intact (beats Abema &amp; Ribo in real ATC, <span class="font-mono">p ≤ 0.00098</span>).</p>
+            <div class="font-bold text-[var(--success)]">PRIMING HYPOTHESIS (PRESERVES TARGETS)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Palbociclib 0.5 µM:</strong> elevates pan-MHC-I (<span class="font-mono">q ≤ 1.1e-4</span>, <span class="font-mono">IDO1 −0.34</span>) while keeping <span class="font-mono">TPBG/CD276</span> intact (ranks above Abema &amp; Ribo in CellGemma, <span class="font-mono">p ≤ 0.00098</span>).</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">ANTIGEN INDUCERS (SYNERGY)</div>
-            <p class="text-[var(--muted-foreground)]"><strong>Decitabine 0.5 µM</strong> turns ON <span class="font-mono">LY6K (+0.95, q = 1.8e-4)</span> — causally replicated by genetic <span class="font-mono">KO_DNMT1 (+34.6%)</span>. <strong>Dabrafenib 0.5 µM</strong> induces <span class="font-mono">TPBG (+0.37; CG +34.6%)</span>!</p>
+            <div class="font-bold text-[var(--primary)]">INDUCTION HYPOTHESES (SYNERGY)</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Decitabine 0.5 µM</strong> elevates <span class="font-mono">LY6K (+0.95, q = 1.8e-4)</span> — aligned with CellGemma <span class="font-mono">KO_DNMT1 (+34.6%)</span>. <strong>Dabrafenib 0.5 µM</strong> elevates <span class="font-mono">TPBG (+0.37; CG +34.6%)</span>.</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-            <div class="font-bold text-[var(--error)]">ANTIGEN-STRIPPING HAZARDS</div>
-            <p class="text-[var(--muted-foreground)]"><strong>HDACi (Panobinostat / Vorinostat)</strong> wipe out EVERY CAR-T target + MHC-I (<span class="font-mono">−0.65 to −2.16</span>). <strong>Trametinib</strong> strips <span class="font-mono">PLAUR (−85% CG)</span>, <span class="font-mono">CDCP1 (−50%)</span>, &amp; <span class="font-mono">CD276</span>.</p>
+            <div class="font-bold text-[var(--error)]">PREDICTED ANTIGEN-LOSS WARNINGS</div>
+            <p class="text-[var(--muted-foreground)]"><strong>HDACi (Panobinostat / Vorinostat)</strong> lower all candidate CAR-T targets + MHC-I (<span class="font-mono">−0.65 to −2.16</span>). <strong>Trametinib</strong> lowers <span class="font-mono">PLAUR (−85% CG)</span>, <span class="font-mono">CDCP1 (−50%)</span>, &amp; <span class="font-mono">CD276</span>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <footer class="text-xs text-[var(--muted-foreground)] text-center pb-2">
-      Strictly non-clinical computational biology research • All numbers verified directly from committed repository artifacts (<span class="font-mono">raidwaleed/cellgemma-thyroid</span>) • Prospective wet-lab validation mandatory.
+      Strictly non-clinical exploratory computational biology • Zero new wet-lab experiments performed • Numbers transcribed from committed artifacts (<span class="font-mono">raidwaleed/cellgemma-thyroid</span>) • Prospective bench testing required.
     </footer>
   </div>
 
@@ -305,10 +305,10 @@ const HPA = [
   {gene:"CDCP1", rel:"Enhanced", h:5, m:24, nd:38, sc_max:458.6, sc_cell:"ocular epithelial (320.6 keratinocytes)", cardio:0.4, macro:56.6, uro:120.6, tcell:4.4, status:"warn", verdict:"OCULAR / SKIN WATCH", high_org:"Skin (basal layer, endo, fibrohistiocytic)", ag2:"Replicated 6/6 hospitals (2.68× spatial tumor core), but high ocular/keratinocyte RNA & cleaved isoform watch."},
   {gene:"ICAM1", rel:"Enhanced", h:7, m:12, nd:70, sc_max:1195.1, sc_cell:"neutrophils (934.4 alveolar I, 758.4 II)", cardio:0.4, macro:307.8, uro:36.5, tcell:25.4, status:"hazard", verdict:"LUNG / NEUTROPHIL TRAP", high_org:"Lung (alveolar I & II), Kidney glomeruli, Colon/Endo endothelium", ag2:"Masked AG2: Promoter H3K27ac is 2.3–3.1× HIGHER in T/Endo/Myeloid than ATC (explaining AIC100 affinity tuning!)."},
   {gene:"PLAUR", rel:"Uncertain", h:2, m:2, nd:46, sc_max:5559.8, sc_cell:"neutrophils (2,877 monocytes)", cardio:0.8, macro:861.7, uro:803.1, tcell:24.2, status:"hazard", verdict:"MYELOID / NEUTROPHIL TRAP", high_org:"Bronchus & Nasopharynx respiratory epi (Med: Bone marrow)", ag2:"Masked AG2: Complete PRC1+PRC2 eviction in ATC, but Myeloid H3K27ac = 1.44× ATC."},
-  {gene:"GPNMB", rel:"No IHC", h:0, m:0, nd:0, sc_max:1153.3, sc_cell:"melanocytes (411.5 macrophages)", cardio:62.6, macro:411.5, uro:83.4, tcell:3.7, status:"hazard", verdict:"MELANOCYTE / MACRO TRAP", high_org:"No HPA IHC (HPA bulk: 302 nTPM heart, 548 skin)", ag2:"Strong Palbociclib tumor-specific induction (+0.061 vs −0.019 Normal, p=0.0083), but heavy myeloid/stromal baseline."},
-  {gene:"EPHB2", rel:"Approved", h:7, m:47, nd:0, sc_max:437.5, sc_cell:"Paneth cells (346.9 enteric stem)", cardio:1.7, macro:30.6, uro:16.8, tcell:1.1, status:"hazard", verdict:"GI / CNS BROAD (0 ND)", high_org:"Cerebellum Purkinje, Brain neurons, Colon glandular, Bronchus", ag2:"Moderate AG2 opening (1.55×), but 0/63 Not Detected in normal organs."},
-  {gene:"PTPRR", rel:"Uncertain", h:0, m:2, nd:33, sc_max:386.2, sc_cell:"brain excitatory neurons (279 retina)", cardio:0.2, macro:1.0, uro:73.7, tcell:0.9, status:"hazard", verdict:"CNS NEURON HAZARD + FAIL", high_org:"Medium: Caudate neurons, Cerebellum granular", ag2:"REJECTED by BOTH masked AG2 (0.93× flat) AND 6th-hospital Visium (0.5% spots)!"},
-  {gene:"LGR5", rel:"Approved", h:4, m:6, nd:58, sc_max:512.4, sc_cell:"skeletal myonuclei (291 pituicytes)", cardio:0.0, macro:0.6, uro:0.6, tcell:0.7, status:"hazard", verdict:"MUSCLE / GI + SPATIAL FAIL", high_org:"Bronchus & Nasopharynx cilia (Med: GI glandular, Brain endo)", ag2:"REJECTED by BOTH masked AG2 (0.67× repressed) AND 6th-hospital Visium (0.2% spots)!"}
+  {gene:"GPNMB", rel:"No IHC", h:0, m:0, nd:0, sc_max:1153.3, sc_cell:"melanocytes (411.5 macrophages)", cardio:62.6, macro:411.5, uro:83.4, tcell:3.7, status:"hazard", verdict:"MELANOCYTE / MACRO TRAP", high_org:"No HPA IHC (HPA bulk: 302 nTPM heart, 548 skin)", ag2:"CellGemma predicts differential Palbociclib shift (+0.061 ATC vs −0.019 Normal, p=0.0083), but heavy myeloid/stromal baseline."},
+  {gene:"EPHB2", rel:"Approved", h:7, m:47, nd:0, sc_max:437.5, sc_cell:"Paneth cells (346.9 enteric stem)", cardio:1.7, macro:30.6, uro:16.8, tcell:1.1, status:"hazard", verdict:"GI / CNS BROAD (0 ND)", high_org:"Cerebellum Purkinje, Brain neurons, Colon glandular, Bronchus", ag2:"Moderate AG2 predicted opening (1.55×), but 0/63 Not Detected in normal organs."},
+  {gene:"PTPRR", rel:"Uncertain", h:0, m:2, nd:33, sc_max:386.2, sc_cell:"brain excitatory neurons (279 retina)", cardio:0.2, macro:1.0, uro:73.7, tcell:0.9, status:"hazard", verdict:"CNS NEURON HAZARD + FAIL", high_org:"Medium: Caudate neurons, Cerebellum granular", ag2:"REJECTED by BOTH masked AG2 (0.93× flat) AND 6th-hospital Visium (0.5% spots)."},
+  {gene:"LGR5", rel:"Approved", h:4, m:6, nd:58, sc_max:512.4, sc_cell:"skeletal myonuclei (291 pituicytes)", cardio:0.0, macro:0.6, uro:0.6, tcell:0.7, status:"hazard", verdict:"MUSCLE / GI + SPATIAL FAIL", high_org:"Bronchus & Nasopharynx cilia (Med: GI glandular, Brain endo)", ag2:"REJECTED by BOTH masked AG2 (0.67× repressed) AND 6th-hospital Visium (0.2% spots)."}
 ];
 
 const PATIENTS13 = [
@@ -329,13 +329,13 @@ const PATIENTS13 = [
 
 const TAHOE = {
   "0.5": [
-    {drug:"Palbociclib", cls:"CDK4/6i", TPBG:-0.008, TPBG_p:0.976, LY6K:-0.253, LY6K_p:0.035, CDCP1:-0.130, CDCP1_p:0.081, CD276:-0.040, CD276_p:0.148, PLAUR:0.000, PLAUR_p:0.674, GPNMB:-0.076, GPNMB_p:0.992, "HLA-A":0.115, "HLA-A_p":3.5e-5, B2M:0.141, B2M_p:3.1e-9, cg:"Real-ATC CellGemma: Pan-MHC-I UP in 13/13 ATCs (p=0.00024), GPNMB +57.7%, TPBG/CD276 preserved, 0/26 IDO1/PD-L1; beats Abema & Ribo (p≤0.00098)!"},
-    {drug:"Dabrafenib", cls:"BRAFi", TPBG:0.373, TPBG_p:4.8e-6, LY6K:0.065, LY6K_p:0.628, CDCP1:0.030, CDCP1_p:0.878, CD276:-0.088, CD276_p:0.639, PLAUR:-0.082, PLAUR_p:0.789, GPNMB:0.392, GPNMB_p:0.011, "HLA-A":0.378, "HLA-A_p":3.7e-13, B2M:0.548, B2M_p:1.6e-13, cg:"Real-ATC CellGemma: Induces TPBG (+34.6%, 9/26 UP, 0/26 DN) matching wet-lab Tahoe (+0.373, BH q=1.6e-5)! Also reduces PLAUR (−30.8%)."},
-    {drug:"Decitabine", cls:"DNMTi", TPBG:0.255, TPBG_p:4.9e-4, LY6K:0.945, LY6K_p:6.0e-5, CDCP1:0.041, CDCP1_p:0.962, CD276:0.013, CD276_p:0.931, PLAUR:0.292, PLAUR_p:3.8e-6, GPNMB:0.344, GPNMB_p:0.099, "HLA-A":0.469, "HLA-A_p":5.6e-11, B2M:0.599, B2M_p:3.6e-15, cg:"Causal Concordance: Genetic KO_DNMT1 in 13 real ATCs turns ON LY6K (+34.6%, 10/26 UP) — mirroring wet-lab Decitabine 0.5 µM (+0.945, BH q=1.8e-4) + TPBG (+0.255) + MHC-I!"},
-    {drug:"Ribociclib", cls:"CDK4/6i", TPBG:0.258, TPBG_p:6.4e-4, LY6K:0.538, LY6K_p:0.029, CDCP1:-0.212, CDCP1_p:4.0e-7, CD276:-0.152, CD276_p:0.013, PLAUR:-0.062, PLAUR_p:0.0037, GPNMB:-0.079, GPNMB_p:0.730, "HLA-A":0.175, "HLA-A_p":2.2e-6, B2M:-0.185, B2M_p:3.1e-9, cg:"Real-ATC CellGemma (Study #3D): Null MHC-I (+0.0025, p=0.50) and significantly weaker than Palbociclib across all 4 MHC-I genes (p≤0.00049)."},
-    {drug:"Abemaciclib", cls:"CDK4/6i", TPBG:0.183, TPBG_p:0.114, LY6K:0.249, LY6K_p:0.957, CDCP1:0.048, CDCP1_p:0.472, CD276:-0.104, CD276_p:0.016, PLAUR:0.341, PLAUR_p:2.8e-6, GPNMB:-0.087, GPNMB_p:0.890, "HLA-A":-0.052, "HLA-A_p":0.789, B2M:0.133, B2M_p:7.5e-4, cg:"Real-ATC CellGemma (Study #3D): 0/26 MHC-I hits; triggers acute mTORC1/MYC/UPR stress; at 0.05 µM Tahoe spikes IDO1 (+1.33) & PD-L1 (+0.74)."},
-    {drug:"Trametinib", cls:"MEKi", TPBG:-0.042, TPBG_p:0.385, LY6K:0.311, LY6K_p:0.088, CDCP1:-0.895, CDCP1_p:4.5e-13, CD276:-0.464, CD276_p:2.3e-9, PLAUR:-0.517, PLAUR_p:2.3e-10, GPNMB:0.451, GPNMB_p:0.0014, "HLA-A":0.242, "HLA-A_p":3.1e-10, B2M:0.676, B2M_p:1.8e-15, cg:"ANTIGEN-LOSS WARNING: Strips PLAUR (−84.6% CG), CDCP1 (−50.0% CG), and CD276 (−26.9% CG), matching wet-lab Tahoe (all q≤1.4e-8)!"},
-    {drug:"Panobinostat", cls:"HDACi", TPBG:-1.238, TPBG_p:2.0e-9, LY6K:-0.867, LY6K_p:3.8e-4, CDCP1:-2.047, CDCP1_p:3.6e-15, CD276:-0.710, CD276_p:8.4e-8, PLAUR:-1.323, PLAUR_p:2.6e-12, GPNMB:0.166, GPNMB_p:0.499, "HLA-A":-0.648, "HLA-A_p":1.3e-10, B2M:-0.711, B2M_p:4.4e-14, cg:"CLASS-WIDE HAZARD: HDACi Vorinostat strips TPBG (−46.2%, 12/26 DN) in real-ATC CellGemma, mirroring Panobinostat wiping ALL CAR-T targets + MHC-I in wet-lab Tahoe!"}
+    {drug:"Palbociclib", cls:"CDK4/6i", TPBG:-0.008, TPBG_p:0.976, LY6K:-0.253, LY6K_p:0.035, CDCP1:-0.130, CDCP1_p:0.081, CD276:-0.040, CD276_p:0.148, PLAUR:0.000, PLAUR_p:0.674, GPNMB:-0.076, GPNMB_p:0.992, "HLA-A":0.115, "HLA-A_p":3.5e-5, B2M:0.141, B2M_p:3.1e-9, cg:"CellGemma prediction (13 ATC profiles): Pan-MHC-I UP in 13/13 profiles (p=0.00024), GPNMB +57.7%, TPBG/CD276 preserved, 0/26 IDO1/PD-L1; ranks above Abema & Ribo (p≤0.00098)."},
+    {drug:"Dabrafenib", cls:"BRAFi", TPBG:0.373, TPBG_p:4.8e-6, LY6K:0.065, LY6K_p:0.628, CDCP1:0.030, CDCP1_p:0.878, CD276:-0.088, CD276_p:0.639, PLAUR:-0.082, PLAUR_p:0.789, GPNMB:0.392, GPNMB_p:0.011, "HLA-A":0.378, "HLA-A_p":3.7e-13, B2M:0.548, B2M_p:1.6e-13, cg:"CellGemma prediction: Elevates TPBG (+34.6%, 9/26 UP, 0/26 DN) concordant with public Tahoe-100M (+0.373, BH q=1.6e-5); also lowers PLAUR (−30.8%)."},
+    {drug:"Decitabine", cls:"DNMTi", TPBG:0.255, TPBG_p:4.9e-4, LY6K:0.945, LY6K_p:6.0e-5, CDCP1:0.041, CDCP1_p:0.962, CD276:0.013, CD276_p:0.931, PLAUR:0.292, PLAUR_p:3.8e-6, GPNMB:0.344, GPNMB_p:0.099, "HLA-A":0.469, "HLA-A_p":5.6e-11, B2M:0.599, B2M_p:3.6e-15, cg:"Concordant Hypothesis: Predicted KO_DNMT1 across 13 ATC profiles elevates LY6K (+34.6%, 10/26 UP) — aligned with public Tahoe Decitabine 0.5 µM (+0.945, BH q=1.8e-4) + TPBG (+0.255) + MHC-I."},
+    {drug:"Ribociclib", cls:"CDK4/6i", TPBG:0.258, TPBG_p:6.4e-4, LY6K:0.538, LY6K_p:0.029, CDCP1:-0.212, CDCP1_p:4.0e-7, CD276:-0.152, CD276_p:0.013, PLAUR:-0.062, PLAUR_p:0.0037, GPNMB:-0.079, GPNMB_p:0.730, "HLA-A":0.175, "HLA-A_p":2.2e-6, B2M:-0.185, B2M_p:3.1e-9, cg:"CellGemma prediction (Study #3D): Null MHC-I (+0.0025, p=0.50) and weaker than Palbociclib across all 4 MHC-I genes (p≤0.00049)."},
+    {drug:"Abemaciclib", cls:"CDK4/6i", TPBG:0.183, TPBG_p:0.114, LY6K:0.249, LY6K_p:0.957, CDCP1:0.048, CDCP1_p:0.472, CD276:-0.104, CD276_p:0.016, PLAUR:0.341, PLAUR_p:2.8e-6, GPNMB:-0.087, GPNMB_p:0.890, "HLA-A":-0.052, "HLA-A_p":0.789, B2M:0.133, B2M_p:7.5e-4, cg:"CellGemma prediction (Study #3D): 0/26 MHC-I hits; predicts acute mTORC1/MYC/UPR stress; at 0.05 µM public Tahoe raises IDO1 (+1.33) & PD-L1 (+0.74)."},
+    {drug:"Trametinib", cls:"MEKi", TPBG:-0.042, TPBG_p:0.385, LY6K:0.311, LY6K_p:0.088, CDCP1:-0.895, CDCP1_p:4.5e-13, CD276:-0.464, CD276_p:2.3e-9, PLAUR:-0.517, PLAUR_p:2.3e-10, GPNMB:0.451, GPNMB_p:0.0014, "HLA-A":0.242, "HLA-A_p":3.1e-10, B2M:0.676, B2M_p:1.8e-15, cg:"ANTIGEN-LOSS WARNING: Lowers PLAUR (−84.6% CG), CDCP1 (−50.0% CG), and CD276 (−26.9% CG), matching public Tahoe-100M (all q≤1.4e-8)."},
+    {drug:"Panobinostat", cls:"HDACi", TPBG:-1.238, TPBG_p:2.0e-9, LY6K:-0.867, LY6K_p:3.8e-4, CDCP1:-2.047, CDCP1_p:3.6e-15, CD276:-0.710, CD276_p:8.4e-8, PLAUR:-1.323, PLAUR_p:2.6e-12, GPNMB:0.166, GPNMB_p:0.499, "HLA-A":-0.648, "HLA-A_p":1.3e-10, B2M:-0.711, B2M_p:4.4e-14, cg:"CLASS-WIDE WARNING: HDACi Vorinostat lowers TPBG (−46.2%, 12/26 DN) in CellGemma, mirroring Panobinostat lowering candidate CAR-T targets + MHC-I in public Tahoe-100M."}
   ],
   "5.0": [
     {drug:"Palbociclib", cls:"CDK4/6i", TPBG:-0.135, TPBG_p:0.082, LY6K:-0.356, LY6K_p:0.062, CDCP1:-0.499, CDCP1_p:1.8e-8, CD276:-0.161, CD276_p:0.085, PLAUR:-0.452, PLAUR_p:6.8e-7, GPNMB:0.221, GPNMB_p:0.249, "HLA-A":0.362, "HLA-A_p":2.0e-7, B2M:0.505, B2M_p:2.2e-12, cg:"At 5.0 µM Tahoe, pan-MHC-I climbs further (+0.36/+0.51) while TPBG/CD276 remain non-significant (p>0.08); note mild high-dose IDO1 bump (+0.72, p=0.0076) vs 0.5 µM."},
@@ -629,7 +629,7 @@ function renderDrugs() {
   document.getElementById("drug-detail").innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="font-bold text-sm">${curRow.drug} (${activeDose} µM) → ${g}</div>
-      <div class="font-mono font-semibold">Wet-lab mean log2FC = ${v >= 0 ? "+" : ""}${v.toFixed(3)} • Wilcoxon p = ${p.toExponential(2)}</div>
+      <div class="font-mono font-semibold">Public Tahoe-100M mean log2FC = ${v >= 0 ? "+" : ""}${v.toFixed(3)} • Wilcoxon p = ${p.toExponential(2)}</div>
     </div>
     <p class="text-[var(--muted-foreground)]">${curRow.cg}</p>
   `;
