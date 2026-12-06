@@ -1,0 +1,26 @@
+{
+  "exploratory": true,
+  "drug": "NVP-BHG712",
+  "gene": "GPNMB",
+  "n_lines_5uM": 50,
+  "gpnmb_log2fc_5uM_median": -0.24464016407728195,
+  "gpnmb_log2fc_5uM_mean": -0.18660828898039958,
+  "gpnmb_log2fc_5uM_min": -3.5604445934295654,
+  "gpnmb_log2fc_5uM_max": 4.195073127746582,
+  "frac_lines_gpnmb_up_5uM": 0.42,
+  "within_drug_pct_upreg_5uM_median": 0.38080186374695957,
+  "a549": {
+    "dose_response_log2fc": {
+      "0.05uM": -0.04490649700164795,
+      "0.5uM": 0.9721040725708008,
+      "5uM": 0.4464569687843323
+    },
+    "nvp_gpnmb_log2fc_5uM": 0.4464569687843323,
+    "across_drug_null_n": 24,
+    "across_drug_null_median": -0.4890792667865753,
+    "across_drug_null_max": 1.7096892595291138,
+    "nvp_percentile_in_null_5uM": 0.8333333333333334,
+    "within_drug_pct_upreg_5uM": 0.7581239098132955,
+    "within_drug_rank_from_top_5uM": 3744
+  }
+}
