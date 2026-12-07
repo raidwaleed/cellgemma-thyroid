@@ -1,0 +1,7 @@
+expt,condition,normal,doublet,empty_droplet,low_quality,total_barcodes,low_confidence
+3,DMSO,6075,540,179.0,93,6887,
+3,Trametinib,10657,1469,,112,12239,1.0
+3,Dabrafenib,10867,1628,197.0,122,12814,
+10,DMSO,4452,363,153.0,236,5205,1.0
+10,Trametinib,2619,251,106.0,185,3167,6.0
+10,Gemcitabine,1576,214,46.0,256,2093,1.0
