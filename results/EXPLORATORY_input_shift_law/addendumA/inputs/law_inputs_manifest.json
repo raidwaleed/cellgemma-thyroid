@@ -1,0 +1,15 @@
+{
+  "prereg": "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md",
+  "asset_hashes": {
+    "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "tahoe/mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407"
+  },
+  "n_profiles": 20,
+  "points": [
+    "u3",
+    "u10",
+    "u30",
+    "u100"
+  ],
+  "law_profiles_json_sha256": "46fa420223fb0b51411e6eb078113f83aacc0edd58c48927e1ccab8334b07169"
+}
