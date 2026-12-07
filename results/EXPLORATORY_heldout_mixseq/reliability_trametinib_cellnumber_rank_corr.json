@@ -1,0 +1,12 @@
+{
+ "spearman_M1_mean_vs_min_cells_F0": -0.16132402653479838,
+ "spearman_spearman_vs_min_cells_F0": -0.18510897916492894,
+ "spearman_M1_mean_vs_min_cells_F20": -0.14684622928167548,
+ "spearman_spearman_vs_min_cells_F20": -0.2264741141738516,
+ "spearman_M1_mean_vs_min_cells_F50": -0.124095405026768,
+ "spearman_spearman_vs_min_cells_F50": -0.20579154666939026,
+ "spearman_M1_mean_vs_min_cells_F100": 0.04550164850981494,
+ "spearman_spearman_vs_min_cells_F100": -0.23061062767474386,
+ "spearman_M1_mean_vs_min_cells_F200": -0.06721834438949933,
+ "spearman_spearman_vs_min_cells_F200": -0.31023851256692003
+}
