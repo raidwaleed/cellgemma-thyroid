@@ -1,0 +1,25 @@
+tahoe_drug,pathway_group,gdsc_pathway,gdsc_putative_target
+5-Fluorouracil,Other / unclassified,Other,Antimetabolite (DNA & RNA)
+AZD-8055,PI3K/AKT/mTOR,PI3K/MTOR signaling,"MTORC1, MTORC2"
+Alpelisib,PI3K/AKT/mTOR,PI3K/MTOR signaling,PI3Kalpha
+Bortezomib,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",Protein stability and degradation,Proteasome
+Capivasertib,Other kinases,"Other, kinases","AKT1, AKT2, AKT3, ROCK2"
+Dabrafenib,MAPK (ERK/BRAF/MEK) & stress kinases,ERK MAPK signaling,BRAF
+Dinaciclib,Cell cycle & mitosis,Cell cycle,"CDK1, CDK2, CDK5, CDK9"
+Docetaxel,Cell cycle & mitosis,Mitosis,Microtubule stabiliser
+Erlotinib,RTK / EGFR / IGF1R / ABL,EGFR signaling,EGFR
+Fulvestrant,"Other mechanisms (proteostasis, WNT, metabolism, cytoskeleton, hormone)",Hormone-related,ESR
+Gemcitabine,Chemo / DNA replication,DNA replication,Pyrimidine antimetabolite
+Ipatasertib,PI3K/AKT/mTOR,PI3K/MTOR signaling,"AKT1, AKT, AKT3"
+Irinotecan,Chemo / DNA replication,DNA replication,TOP1
+LJI308,PI3K/AKT/mTOR,PI3K/MTOR signaling,"RSK2, RSK1, RSK3"
+Methotrexate,Chemo / DNA replication,DNA replication,Antimetabolite
+Paclitaxel,Cell cycle & mitosis,Mitosis,Microtubule stabiliser
+Ribociclib,Cell cycle & mitosis,Cell cycle,"CDK4, CDK6"
+Rucaparib (phosphate),Genome integrity / DDR / PARP,Genome integrity,"PARP1, PARP2"
+Trametinib (DMSO_TF solvate),MAPK (ERK/BRAF/MEK) & stress kinases,ERK MAPK signaling,"MEK1, MEK2"
+Vismodegib,Other / unclassified,Other,SMO
+crizotinib,RTK / EGFR / IGF1R / ABL,RTK signaling,"MET, ALK, ROS1"
+olaparib,Genome integrity / DDR / PARP,Genome integrity,"PARP1, PARP2"
+palbociclib,Cell cycle & mitosis,Cell cycle,"CDK4, CDK6"
+venetoclax,Apoptosis & p53,Apoptosis regulation,BCL2
