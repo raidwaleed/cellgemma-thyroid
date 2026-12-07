@@ -1,0 +1,26 @@
+{
+ "A549gen_vs_A549truth": 0.9323773015385693,
+ "A549gen_vs_HT29truth": 0.8020353821466618,
+ "HT29gen_vs_HT29truth": 0.9223633736650946,
+ "HT29gen_vs_A549truth": 0.814682657879576,
+ "own_minus_other_A549gen": {
+  "mean": 0.13034191939190756,
+  "lo": 0.10369411678030467,
+  "hi": 0.15752733170876143,
+  "n": 24
+ },
+ "own_minus_other_HT29gen": {
+  "mean": 0.10768071578551842,
+  "lo": 0.08340636968230883,
+  "hi": 0.13360271096003018,
+  "n": 24
+ },
+ "frac_drugs_own_line_wins": {
+  "A549gen": 0.9583333333333334,
+  "HT29gen": 0.9583333333333334
+ },
+ "truth_sign_agreement_same_drug_across_lines": 0.587815922696322,
+ "output_jaccard_same_drug_across_lines": 0.1294057673854535,
+ "output_jaccard_same_drug_within_HT29": 0.41024349734626503,
+ "output_jaccard_diff_drug_within_HT29": 0.07721225579244265
+}

@@ -1,0 +1,24 @@
+[2026-12-07T17:39:18+00:00] bundle verified (15 files + MANIFEST); total slots=960; already done=0; fake=False
+[2026-12-07T17:39:36+00:00] model loaded on NVIDIA A100-SXM4-80GB | transformers 5.25.0; torch 2.8.0+cu128 | load 14.8 s | top_k=64 top_p=0.95
+[2026-12-07T17:39:39+00:00] pending slots=960 in 20 calls of <= 48
+[2026-12-07T17:41:01+00:00] call 1: 48 seqs in 80.6s (1.68s/gen), peak 40.4 GB, finite=True; total 48/960
+[2026-12-07T17:42:23+00:00] call 2: 48 seqs in 80.5s (1.68s/gen), peak 40.6 GB, finite=True; total 96/960
+[2026-12-07T17:43:48+00:00] call 3: 48 seqs in 83.1s (1.73s/gen), peak 49.5 GB, finite=True; total 144/960
+[2026-12-07T17:45:13+00:00] call 4: 48 seqs in 84.0s (1.75s/gen), peak 49.6 GB, finite=True; total 192/960
+[2026-12-07T17:46:38+00:00] call 5: 48 seqs in 83.3s (1.73s/gen), peak 49.6 GB, finite=True; total 240/960
+[2026-12-07T17:48:03+00:00] call 6: 48 seqs in 84.0s (1.75s/gen), peak 49.6 GB, finite=True; total 288/960
+[2026-12-07T17:49:28+00:00] call 7: 48 seqs in 83.2s (1.73s/gen), peak 49.6 GB, finite=True; total 336/960
+[2026-12-07T17:50:53+00:00] call 8: 48 seqs in 83.6s (1.74s/gen), peak 49.6 GB, finite=True; total 384/960
+[2026-12-07T17:52:18+00:00] call 9: 48 seqs in 83.2s (1.73s/gen), peak 49.7 GB, finite=True; total 432/960
+[2026-12-07T17:53:43+00:00] call 10: 48 seqs in 83.9s (1.75s/gen), peak 49.7 GB, finite=True; total 480/960
+[2026-12-07T17:55:08+00:00] call 11: 48 seqs in 83.7s (1.74s/gen), peak 49.7 GB, finite=True; total 528/960
+[2026-12-07T17:56:34+00:00] call 12: 48 seqs in 84.3s (1.76s/gen), peak 49.7 GB, finite=True; total 576/960
+[2026-12-07T17:57:58+00:00] call 13: 48 seqs in 83.1s (1.73s/gen), peak 49.7 GB, finite=True; total 624/960
+[2026-12-07T17:59:23+00:00] call 14: 48 seqs in 83.8s (1.74s/gen), peak 49.7 GB, finite=True; total 672/960
+[2026-12-07T18:00:48+00:00] call 15: 48 seqs in 83.3s (1.73s/gen), peak 49.8 GB, finite=True; total 720/960
+[2026-12-07T18:02:13+00:00] call 16: 48 seqs in 83.8s (1.75s/gen), peak 49.8 GB, finite=True; total 768/960
+[2026-12-07T18:03:37+00:00] call 17: 48 seqs in 82.0s (1.71s/gen), peak 48.2 GB, finite=True; total 816/960
+[2026-12-07T18:05:02+00:00] call 18: 48 seqs in 83.4s (1.74s/gen), peak 50.0 GB, finite=True; total 864/960
+[2026-12-07T18:06:28+00:00] call 19: 48 seqs in 84.9s (1.77s/gen), peak 50.3 GB, finite=True; total 912/960
+[2026-12-07T18:07:53+00:00] call 20: 48 seqs in 83.6s (1.74s/gen), peak 50.3 GB, finite=True; total 960/960
+[2026-12-07T18:07:53+00:00] DONE rows=960/960 missing=0 wall=1714.8s sha256=f9b38a8c2819e67d3d37ababc98d2a8d6968e27830bc1ec5f6f06929eecfce8d

@@ -1,0 +1,201 @@
+{
+ "base_seed": 20261206,
+ "calls": [
+  {
+   "finite_ok": true,
+   "padded_len": 3056,
+   "peak_gb": 40.41,
+   "rows": 48,
+   "seconds": 80.63,
+   "seed": 1790061979,
+   "utc": "2026-12-07T17:41:01+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 3074,
+   "peak_gb": 40.56,
+   "rows": 48,
+   "seconds": 80.54,
+   "seed": 965683274,
+   "utc": "2026-12-07T17:42:23+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4119,
+   "peak_gb": 49.5,
+   "rows": 48,
+   "seconds": 83.15,
+   "seed": 1166036586,
+   "utc": "2026-12-07T17:43:48+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4128,
+   "peak_gb": 49.58,
+   "rows": 48,
+   "seconds": 83.97,
+   "seed": 2008180967,
+   "utc": "2026-12-07T17:45:13+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4129,
+   "peak_gb": 49.59,
+   "rows": 48,
+   "seconds": 83.25,
+   "seed": 90831468,
+   "utc": "2026-12-07T17:46:38+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4132,
+   "peak_gb": 49.61,
+   "rows": 48,
+   "seconds": 84.04,
+   "seed": 1443566289,
+   "utc": "2026-12-07T17:48:03+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4134,
+   "peak_gb": 49.63,
+   "rows": 48,
+   "seconds": 83.18,
+   "seed": 1111570929,
+   "utc": "2026-12-07T17:49:28+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4136,
+   "peak_gb": 49.65,
+   "rows": 48,
+   "seconds": 83.64,
+   "seed": 648535753,
+   "utc": "2026-12-07T17:50:53+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4137,
+   "peak_gb": 49.65,
+   "rows": 48,
+   "seconds": 83.21,
+   "seed": 87391686,
+   "utc": "2026-12-07T17:52:18+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4139,
+   "peak_gb": 49.67,
+   "rows": 48,
+   "seconds": 83.93,
+   "seed": 206861279,
+   "utc": "2026-12-07T17:53:43+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4140,
+   "peak_gb": 49.68,
+   "rows": 48,
+   "seconds": 83.74,
+   "seed": 1379334909,
+   "utc": "2026-12-07T17:55:08+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4143,
+   "peak_gb": 49.71,
+   "rows": 48,
+   "seconds": 84.29,
+   "seed": 1056245813,
+   "utc": "2026-12-07T17:56:34+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4144,
+   "peak_gb": 49.72,
+   "rows": 48,
+   "seconds": 83.1,
+   "seed": 732021957,
+   "utc": "2026-12-07T17:57:58+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4145,
+   "peak_gb": 49.72,
+   "rows": 48,
+   "seconds": 83.76,
+   "seed": 1968883638,
+   "utc": "2026-12-07T17:59:23+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4151,
+   "peak_gb": 49.78,
+   "rows": 48,
+   "seconds": 83.27,
+   "seed": 2124859595,
+   "utc": "2026-12-07T18:00:48+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4154,
+   "peak_gb": 49.8,
+   "rows": 48,
+   "seconds": 83.84,
+   "seed": 1362244276,
+   "utc": "2026-12-07T18:02:13+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4154,
+   "peak_gb": 48.16,
+   "rows": 48,
+   "seconds": 82.04,
+   "seed": 598120659,
+   "utc": "2026-12-07T18:03:37+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4177,
+   "peak_gb": 50.0,
+   "rows": 48,
+   "seconds": 83.39,
+   "seed": 148508125,
+   "utc": "2026-12-07T18:05:02+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4212,
+   "peak_gb": 50.3,
+   "rows": 48,
+   "seconds": 84.89,
+   "seed": 1317673129,
+   "utc": "2026-12-07T18:06:28+00:00"
+  },
+  {
+   "finite_ok": true,
+   "padded_len": 4214,
+   "peak_gb": 50.32,
+   "rows": 48,
+   "seconds": 83.63,
+   "seed": 1204271545,
+   "utc": "2026-12-07T18:07:53+00:00"
+  }
+ ],
+ "complete": true,
+ "csv_sha256": "f9b38a8c2819e67d3d37ababc98d2a8d6968e27830bc1ec5f6f06929eecfce8d",
+ "missing_count": 0,
+ "n_slots": 960,
+ "rows_done": 960,
+ "run_id": "input_shift_law_run2",
+ "sessions": [
+  {
+   "end_utc": "2026-12-07T18:07:53+00:00",
+   "load_s": 14.8,
+   "rows_done_at_start": 0,
+   "start_utc": "2026-12-07T17:39:18+00:00",
+   "wall_s": 1714.8
+  }
+ ],
+ "updated_utc": "2026-12-07T18:07:53+00:00"
+}
