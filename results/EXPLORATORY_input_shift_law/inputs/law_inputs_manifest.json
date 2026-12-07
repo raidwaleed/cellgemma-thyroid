@@ -1,0 +1,26 @@
+{
+  "prereg": "notes/PREREG_INPUT_SHIFT_LAW.md (v2)",
+  "asset_hashes": {
+    "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "tahoe/mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407"
+  },
+  "n_profiles": 35,
+  "n_reps": 5,
+  "ladder_ks": [
+    3,
+    10,
+    30
+  ],
+  "depths": [
+    500,
+    1543,
+    5000,
+    20000
+  ],
+  "common_depth": 1543,
+  "reused_from_prereg3": {
+    "k1": "arm_T (10 cells x1)",
+    "D": "arm_D (bulk)"
+  },
+  "law_profiles_json_sha256": "19134461c07e15a84b70c54b8ca2f3cfc759b33cb497cf55d24937d37ba4074a"
+}
