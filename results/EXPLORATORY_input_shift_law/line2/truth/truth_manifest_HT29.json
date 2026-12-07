@@ -4,11 +4,11 @@
  "depmap_id": "ACH-000552",
  "concentration_uM": 5.0,
  "n_drugs": 24,
- "total_rows": 471651,
- "elapsed_s": 105.3,
+ "total_rows": 473280,
+ "elapsed_s": 83.0,
  "source": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/main/metadata/pseudobulk_differential_expression/",
  "output_file": "results/EXPLORATORY_input_shift_law/line2/truth/EXPLORATORY_tahoe_HT29_5uM_24drugs.parquet",
- "output_sha256": "89c36149ef2a74111d83b1eb8c52d728632ece3ddb63d38bd950e3726f01a39d",
+ "output_sha256": "52ec624cb935e911e84d1b10e39b905496c1a3881fdb6d7990f7f286567d97f8",
  "input_sha256": {
   "G2_tahoe_de_index_all.csv.gz": "c6bd06758eca9f598e99b03cd8fd3156e854610150de8aaa12b41e463be8a86a",
   "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
@@ -22,6 +22,14 @@
    "shard": "train-00057-of-01026.parquet",
    "rg_first": 989,
    "rg_last": 1052,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00057-of-01026.parquet",
+     989,
+     1052
+    ]
+   ],
    "n_cells_trt": 2267,
    "n_cells_ctrl": 3703,
    "n_rows_raw_matched": 62710,
@@ -37,6 +45,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 321,
    "rg_last": 384,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     321,
+     384
+    ]
+   ],
    "n_cells_trt": 1516,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -52,6 +68,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 572,
    "rg_last": 635,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     572,
+     635
+    ]
+   ],
    "n_cells_trt": 760,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -67,6 +91,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 1199,
    "rg_last": 1262,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     1199,
+     1262
+    ]
+   ],
    "n_cells_trt": 476,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -82,6 +114,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 1387,
    "rg_last": 1450,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     1387,
+     1450
+    ]
+   ],
    "n_cells_trt": 767,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -97,6 +137,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 1701,
    "rg_last": 1763,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     1701,
+     1763
+    ]
+   ],
    "n_cells_trt": 2882,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -112,6 +160,14 @@
    "shard": "train-00053-of-01026.parquet",
    "rg_first": 880,
    "rg_last": 943,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00053-of-01026.parquet",
+     880,
+     943
+    ]
+   ],
    "n_cells_trt": 309,
    "n_cells_ctrl": 2530,
    "n_rows_raw_matched": 62710,
@@ -127,6 +183,14 @@
    "shard": "train-00060-of-01026.parquet",
    "rg_first": 2638,
    "rg_last": 2701,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00060-of-01026.parquet",
+     2638,
+     2701
+    ]
+   ],
    "n_cells_trt": 2152,
    "n_cells_ctrl": 2387,
    "n_rows_raw_matched": 62710,
@@ -142,6 +206,14 @@
    "shard": "train-00053-of-01026.parquet",
    "rg_first": 1444,
    "rg_last": 1507,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00053-of-01026.parquet",
+     1444,
+     1507
+    ]
+   ],
    "n_cells_trt": 1141,
    "n_cells_ctrl": 2530,
    "n_rows_raw_matched": 62710,
@@ -157,6 +229,14 @@
    "shard": "train-00057-of-01026.parquet",
    "rg_first": 3874,
    "rg_last": 3936,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00057-of-01026.parquet",
+     3874,
+     3936
+    ]
+   ],
    "n_cells_trt": 3702,
    "n_cells_ctrl": 3703,
    "n_rows_raw_matched": 62710,
@@ -172,6 +252,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 2328,
    "rg_last": 2390,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     2328,
+     2390
+    ]
+   ],
    "n_cells_trt": 1978,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -187,6 +275,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 2641,
    "rg_last": 2704,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     2641,
+     2704
+    ]
+   ],
    "n_cells_trt": 2402,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -202,6 +298,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 2704,
    "rg_last": 2767,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     2704,
+     2767
+    ]
+   ],
    "n_cells_trt": 2003,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -217,6 +321,14 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 2892,
    "rg_last": 2955,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     2892,
+     2955
+    ]
+   ],
    "n_cells_trt": 848,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -232,6 +344,14 @@
    "shard": "train-00058-of-01026.parquet",
    "rg_first": 703,
    "rg_last": 765,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00058-of-01026.parquet",
+     703,
+     765
+    ]
+   ],
    "n_cells_trt": 2662,
    "n_cells_ctrl": 3703,
    "n_rows_raw_matched": 62710,
@@ -247,13 +367,26 @@
    "shard": "train-00044-of-01026.parquet",
    "rg_first": 3958,
    "rg_last": 3986,
+   "n_index_chunks": 2,
+   "chunks": [
+    [
+     "train-00044-of-01026.parquet",
+     3958,
+     3986
+    ],
+    [
+     "train-00045-of-01026.parquet",
+     0,
+     35
+    ]
+   ],
    "n_cells_trt": 2838,
    "n_cells_ctrl": 1926,
-   "n_rows_raw_matched": 27545,
-   "n_genes_in_universe": 18163,
-   "n_finite_log2FoldChange": 15606,
-   "n_finite_padj": 12673,
-   "n_finite_baseMean": 18163
+   "n_rows_raw_matched": 62710,
+   "n_genes_in_universe": 19720,
+   "n_finite_log2FoldChange": 16427,
+   "n_finite_padj": 13178,
+   "n_finite_baseMean": 19720
   },
   {
    "tahoe_drug": "Ribociclib",
@@ -262,13 +395,26 @@
    "shard": "train-00059-of-01026.parquet",
    "rg_first": 3928,
    "rg_last": 3986,
+   "n_index_chunks": 2,
+   "chunks": [
+    [
+     "train-00059-of-01026.parquet",
+     3928,
+     3986
+    ],
+    [
+     "train-00060-of-01026.parquet",
+     0,
+     5
+    ]
+   ],
    "n_cells_trt": 1733,
    "n_cells_ctrl": 2578,
-   "n_rows_raw_matched": 57630,
-   "n_genes_in_universe": 19648,
-   "n_finite_log2FoldChange": 15944,
-   "n_finite_padj": 11597,
-   "n_finite_baseMean": 19648
+   "n_rows_raw_matched": 62710,
+   "n_genes_in_universe": 19720,
+   "n_finite_log2FoldChange": 15974,
+   "n_finite_padj": 11606,
+   "n_finite_baseMean": 19720
   },
   {
    "tahoe_drug": "Rucaparib (phosphate)",
@@ -277,6 +423,14 @@
    "shard": "train-00053-of-01026.parquet",
    "rg_first": 3890,
    "rg_last": 3953,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00053-of-01026.parquet",
+     3890,
+     3953
+    ]
+   ],
    "n_cells_trt": 2686,
    "n_cells_ctrl": 2530,
    "n_rows_raw_matched": 62710,
@@ -292,6 +446,14 @@
    "shard": "train-00054-of-01026.parquet",
    "rg_first": 782,
    "rg_last": 844,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00054-of-01026.parquet",
+     782,
+     844
+    ]
+   ],
    "n_cells_trt": 1112,
    "n_cells_ctrl": 2530,
    "n_rows_raw_matched": 62710,
@@ -307,6 +469,14 @@
    "shard": "train-00058-of-01026.parquet",
    "rg_first": 2458,
    "rg_last": 2521,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00058-of-01026.parquet",
+     2458,
+     2521
+    ]
+   ],
    "n_cells_trt": 1695,
    "n_cells_ctrl": 3703,
    "n_rows_raw_matched": 62710,
@@ -322,6 +492,14 @@
    "shard": "train-00054-of-01026.parquet",
    "rg_first": 1033,
    "rg_last": 1095,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00054-of-01026.parquet",
+     1033,
+     1095
+    ]
+   ],
    "n_cells_trt": 1289,
    "n_cells_ctrl": 2530,
    "n_rows_raw_matched": 62710,
@@ -337,6 +515,14 @@
    "shard": "train-00045-of-01026.parquet",
    "rg_first": 1414,
    "rg_last": 1477,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00045-of-01026.parquet",
+     1414,
+     1477
+    ]
+   ],
    "n_cells_trt": 738,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -352,6 +538,14 @@
    "shard": "train-00045-of-01026.parquet",
    "rg_first": 1477,
    "rg_last": 1540,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00045-of-01026.parquet",
+     1477,
+     1540
+    ]
+   ],
    "n_cells_trt": 942,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,
@@ -367,6 +561,14 @@
    "shard": "train-00045-of-01026.parquet",
    "rg_first": 1540,
    "rg_last": 1602,
+   "n_index_chunks": 1,
+   "chunks": [
+    [
+     "train-00045-of-01026.parquet",
+     1540,
+     1602
+    ]
+   ],
    "n_cells_trt": 780,
    "n_cells_ctrl": 1926,
    "n_rows_raw_matched": 62710,

@@ -1,0 +1,37 @@
+{
+ "n_shipped": 100,
+ "n_exact": 94,
+ "n_pool_incomplete": 5,
+ "n_seed_missing": 1,
+ "exact_pool_size_counts": {
+  "20.0": 88,
+  "21.0": 5,
+  "23.0": 1
+ },
+ "exact_max_abs_err_max": 1.115982055654996e-06,
+ "exact_max_abs_err_median": 1.0366668701244919e-06,
+ "pools_disjoint": true,
+ "frac_raw_counts_outside_universe": 0.15940506756305695,
+ "shipped_nnz_mean": 7392.82,
+ "shipped_pairwise_top1000_jaccard": 0.4496033011935291,
+ "knn_recipe_seed0": {
+  "nnz_mean": 7306.5,
+  "pairwise_top1000_jaccard": 0.4509904565179744,
+  "cross_jaccard_vs_shipped": 0.4492928244356146
+ },
+ "knn_recipe_seed1": {
+  "nnz_mean": 7232.89,
+  "pairwise_top1000_jaccard": 0.4461493678245542,
+  "cross_jaccard_vs_shipped": 0.4492244326140148
+ },
+ "random_pools_of_20": {
+  "nnz_mean": 7731.56,
+  "pairwise_top1000_jaccard": 0.5412692504096024,
+  "cross_jaccard_vs_shipped": 0.4881345811969888
+ },
+ "single_raw_cells": {
+  "nnz_mean": 1402.54,
+  "pairwise_top1000_jaccard": 0.14883629919231592,
+  "cross_jaccard_vs_shipped": 0.22198593785992
+ }
+}

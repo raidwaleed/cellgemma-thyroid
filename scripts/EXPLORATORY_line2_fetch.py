@@ -31,28 +31,39 @@ def build_line_drug_table(line: str) -> pd.DataFrame:
     s = (s.sort_values(["drug", "n_cells_trt", "plate"], ascending=[True, False, True])
            .drop_duplicates("drug", keep="first").sort_values("drug").reset_index(drop=True))
     assert len(s) == 24, f"{line}: only {len(s)}/24 panel drugs at 5 uM in index"
+    chunks = {}
+    for _, r in s.iterrows():
+        h = idx[(idx["Cell_Name_Vevo"] == line) & np.isclose(idx["concentration"].astype(float), 5.0, atol=1e-3)
+                & (idx["drug"] == r["drug"]) & (idx["plate"].astype(str) == str(r["plate"]))]
+        chunks[r["drug"]] = [(str(x.shard), int(x.rg_first), int(x.rg_last)) for x in h.itertuples()]
     out = panel[["tahoe_drug", "gdsc_drug_id", "panel_drug_name"]].merge(
         s[["drug", "plate", "n_cells_trt", "n_cells_ctrl", "shard", "rg_first", "rg_last", "Cell_ID_DepMap"]],
         left_on="tahoe_drug", right_on="drug", how="left").drop(columns="drug")
     assert out["shard"].notna().all()
+    # a result may straddle two shards (or consecutive row-group runs): the index then lists several chunks -> fetch all
+    out["chunks"] = out["tahoe_drug"].map(chunks)
     return out
 
 
 def fetch_one(row: dict, line: str, universe: set[str]):
     drug, plate, shard = row["tahoe_drug"], str(row["plate"]).strip(), row["shard"]
     rgs = list(range(int(row["rg_first"]), int(row["rg_last"]) + 1))
-    url = A.TAHOE_BASE_URL + shard
-    tbl, err = None, None
-    for att in range(4):
-        try:
-            with fsspec.filesystem("https").open(url, "rb", block_size=2**16, cache_type="readahead") as fh:
-                tbl = pq.ParquetFile(fh).read_row_groups(rgs, columns=A.READ_COLS)
-            break
-        except Exception as e:
-            err = e; time.sleep(1.5 * (att + 1))
-    if tbl is None:
-        raise RuntimeError(f"{drug}: {err}")
-    df = tbl.to_pandas()
+    tbls = []
+    for sh, r0, r1 in row["chunks"]:
+        url = A.TAHOE_BASE_URL + sh
+        tbl, err = None, None
+        for att in range(4):
+            try:
+                with fsspec.filesystem("https").open(url, "rb", block_size=2**16, cache_type="readahead") as fh:
+                    tbl = pq.ParquetFile(fh).read_row_groups(list(range(r0, r1 + 1)), columns=A.READ_COLS)
+                break
+            except Exception as e:
+                err = e; time.sleep(1.5 * (att + 1))
+        if tbl is None:
+            raise RuntimeError(f"{drug}: {err}")
+        tbls.append(tbl.to_pandas())
+    n_chunks = len(row["chunks"])
+    df = pd.concat(tbls, ignore_index=True)
     m = ((df["drug"].astype(str).str.strip() == drug) & (df["Cell_Name_Vevo"].astype(str).str.strip() == line)
          & np.isclose(df["concentration"].astype(float), 5.0, atol=1e-3) & (df["plate"].astype(str).str.strip() == plate))
     sub = df.loc[m].copy(); n_raw = len(sub)
@@ -61,14 +72,14 @@ def fetch_one(row: dict, line: str, universe: set[str]):
     assert sub["n_cells_ctrl"].dropna().unique().tolist() == [int(row["n_cells_ctrl"])]
     sub["gene_name"] = sub["gene_name"].astype(str).str.strip(); sub["gene_upper"] = sub["gene_name"].str.upper()
     u = sub[sub["gene_upper"].isin(universe)]
-    assert not u["gene_upper"].duplicated().any()
+    u = u.drop_duplicates("gene_upper", keep="first")   # a boundary row group can be read via two chunks
     out = pd.DataFrame({
         "tahoe_drug": drug, "gdsc_drug_id": int(row["gdsc_drug_id"]), "panel_drug_name": str(row["panel_drug_name"]),
         "plate": plate, "gene_name": u["gene_name"].to_numpy(), "gene_upper": u["gene_upper"].to_numpy(),
         "log2FoldChange": u["log2FoldChange"].astype(np.float64).to_numpy(), "padj": u["padj"].astype(np.float64).to_numpy(),
         "baseMean": u["baseMean"].astype(np.float64).to_numpy()}).sort_values("gene_upper").reset_index(drop=True)
     meta = {"tahoe_drug": drug, "panel_drug_name": str(row["panel_drug_name"]), "plate": plate, "shard": shard,
-            "rg_first": rgs[0], "rg_last": rgs[-1], "n_cells_trt": int(row["n_cells_trt"]), "n_cells_ctrl": int(row["n_cells_ctrl"]),
+            "rg_first": rgs[0], "rg_last": rgs[-1], "n_index_chunks": n_chunks, "chunks": [list(c) for c in row["chunks"]], "n_cells_trt": int(row["n_cells_trt"]), "n_cells_ctrl": int(row["n_cells_ctrl"]),
             "n_rows_raw_matched": int(n_raw), "n_genes_in_universe": int(len(out)),
             "n_finite_log2FoldChange": int(np.isfinite(out["log2FoldChange"]).sum()),
             "n_finite_padj": int(np.isfinite(out["padj"]).sum()), "n_finite_baseMean": int(np.isfinite(out["baseMean"]).sum())}
