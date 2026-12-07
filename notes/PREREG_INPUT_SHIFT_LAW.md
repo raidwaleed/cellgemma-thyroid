@@ -23,26 +23,39 @@ do_sample=True, temperature=0.7, top_k=64, top_p=0.95, max_new_tokens=1024; BASE
 the frozen `build_prompt()`/`wrap_turn()` in run_bundle. Per-slot seed derivation identical to PREREG III
 (`slot_key = "20261206|{arm}|{profile_idx}|{gdsc_drug_id}|{rep}"`, crc32 & 0x7FFFFFFF).
 
+## Design amendment v2 (6 Dec 2026, BEFORE any new generation, no truth peeked)
+The model input `source` is a **pure rank-ordered gene list** (top-1000 by value, ties by symbol, value>0;
+see `topk`). Rescaling counts to a different total ("renormalise to depth D") is a strictly monotonic
+transform, so it leaves gene ranks and the value>0 set **unchanged** → an identical cell sentence. The
+original v1 depth axis (renormalise to 500/1543/5000) was therefore a no-op and is **corrected here**:
+sequencing depth is emulated by **seeded multinomial subsampling** of integer-ish counts (which reintroduces
+dropout — low-abundance genes fall to 0 and the tail re-ranks), and depth can only be reduced *below* a
+profile's pooled total, never invented above it. The aggregation ladder is unaffected in spirit (pooling
+more cells genuinely changes dropout and the expressed-gene set) but is likewise built via count pooling +
+subsampling to a **common** depth so aggregation is isolated from depth.
+
 ## Frozen grid (input types)
-Each control input is built from the 100 shipped A549 control cells and rendered as the model's source
-cell-sentence (top-1000), exactly as PREREG III rendered Arms T/M.
+Each input is built from the 100 shipped A549 control cells (counts = `expm1(expression)`, each cell summing
+to 1,543) and rendered as the model source cell-sentence (top-1000) exactly as PREREG III rendered Arms T/M.
+Pooling = elementwise sum of the chosen cells' counts. Subsampling to depth `d` = one draw of
+`rng.multinomial(d, pool/pool.sum())` with `rng = numpy.default_rng(sub_seed)`, then `log1p`.
 
-**Aggregation ladder** (all renormalised to depth 1,543 to isolate aggregation from depth; built in count
-space: expm1 → sum k cells → renormalise to 1,543 → log1p):
-- `k1`  = single cell (REUSE PREREG III Arm T): 10 distinct cells (profile_idx 0..9), 1 rep each.
-- `k3`  : 5 reps, each the mean of a distinct deterministic 3-cell subset.
-- `k10` : 5 reps, distinct deterministic 10-cell subsets.
-- `k30` : 5 reps, distinct deterministic 30-cell subsets.
-- `k100`= all-100 pseudobulk at depth 1,543: 5 reps (reps differ only by decode seed).
-  (Note: PREREG III Arm M averaged on the log1p scale, NOT renormalised; `k100` here is the count-space,
-  depth-1,543 version. Arm M is retained only as a cross-check, not a ladder point.)
+**Aggregation ladder** (every point subsampled to the COMMON depth 1,543, isolating aggregation from depth):
+- `k1`  = single cell (REUSE PREREG III Arm T): 10 distinct cells (profile_idx 0..9), 1 rep each (already at 1,543).
+- `k3`  : 5 reps, each a distinct deterministic 3-cell subset, pooled then subsampled to 1,543.
+- `k10` : 5 reps, distinct 10-cell subsets, pooled → subsample 1,543.
+- `k30` : 5 reps, distinct 30-cell subsets, pooled → subsample 1,543.
+- `k100`: all-100 pool → subsample to 1,543, 5 reps (reps differ by `sub_seed`).
+  (PREREG III Arm M averaged on the log1p scale, NOT subsampled; it is retained only as a cross-check.)
 
-**Depth sweep** (isolate depth at fixed aggregation):
-- `k100@500`, `k100@1543`(=k100), `k100@5000` : all-100 pseudobulk renormalised to 500 / 1,543 / 5,000.
-- `D@500`, `D@1543`(=REUSE PREREG III Arm D), `D@5000` : DepMap bulk renormalised to 500 / 1,543 / 5,000.
+**Depth sweep** (fixed aggregation = all-100 pool, total 153,400 counts; subsample DOWN only):
+- `d500`, `d1543`(=k100 above), `d5000`, `d20000` : all-100 pool subsampled to 500 / 1,543 / 5,000 / 20,000.
+- `D` (DepMap bulk): rendered at its native rank order (REUSE PREREG III Arm D) as the true-bulk anchor; a
+  DepMap depth sweep is deferred (DepMap TPM has no native count depth, so subsampling it is less principled).
 
-Subset membership for k3/k10/k30 reps is fixed by `subset_seed = crc32("20261206|ladder|{k}|{rep}") & 0x7FFFFFFF`
-→ numpy default_rng(subset_seed).choice(100, k, replace=False), recorded in the input manifest.
+Subset membership for k3/k10/k30 reps: `subset_seed = crc32("20261206|ladder|{k}|{rep}") & 0x7FFFFFFF`,
+`default_rng(subset_seed).choice(100, k, replace=False)`. Subsample seed:
+`sub_seed = crc32("20261206|sub|{point}|{rep}") & 0x7FFFFFFF`. Both recorded in the input manifest.
 
 ## Frozen metrics (reuse PREREG III exactly; computed per input type)
 For each (input type, drug): decode → ExpressionDecoder → predicted Δ (pred_expr − source_expr on the tahoe
@@ -54,18 +67,21 @@ scoring, as PREREG III did). Baseline **G** (global prior, drug-agnostic top ±1
 ## Frozen hypotheses & decision rules (set before seeing any new output)
 - **H1 (law):** M1 is non-increasing across k1→k3→k10→k30→k100 at depth 1,543. Declared supported if
   Spearman(M1, log k) < 0 and M1(k100) < M1(k1) − 0.02 (the PREREG III negligible threshold).
-- **H2 (depth):** at k100 and at D, M1 changes monotonically with input depth; the bulk gap decomposes as
-  [k1→k100@1543] (aggregation) + [k100@1543→D@1543] (platform) + depth terms from the sweep. Reported as a
+- **H2 (depth):** on the all-100 pool, M1 changes monotonically with subsample depth across
+  d500→d1543→d5000→d20000; the single-cell→bulk gap decomposes as [k1→k100@d1543] (aggregation, depth held)
+  + [k100@d1543→D] (platform: pseudobulk vs DepMap bulk) + the depth terms from the sweep. Reported as a
   decomposition table; no single pass/fail.
 - **Gate 1 (go/no-go to the correction):** proceed to Phase 2 only if H1 is supported AND
-  M1(k1) − M1(D@1543) > 0.05 (a gap worth correcting). Otherwise stop and report the law alone.
+  M1(k1) − M1(D) > 0.05 (a gap worth correcting). Otherwise stop and report the law alone.
 
 ## Frozen correction C (Phase 2; input-side only, no weight change)
-Given an aggregated/bulk source profile x (log1p), C(x) = log1p( renorm( expm1(x), 1543 ) ) followed by
-rank-dequantised reordering of the cell-sentence toward the median single-cell rank profile R* (R* =
-elementwise median gene rank across the 10 k1 cells; ties broken by a fixed crc32 seed on the gene symbol).
-C is defined fully here; no tuning on truth. **Success (frozen):** C recovers ≥ 50% of the mean
-M1(k1) − M1(D@1543) gap, with sign preserved (recovery > 0) on the held-out half of the 24 drugs
+Given a true-bulk source cell-sentence (DepMap D), C reorders it toward the median single-cell rank profile
+R* (R* = elementwise median gene rank across the 10 k1 cells; ties broken by a fixed crc32 seed on the gene
+symbol): genes present in both keep bulk order broken toward R* by a fixed blend, genes in R* but absent
+from the top of D are promoted, matching the single-cell expressed-gene *set size*. C adds no truth-derived
+information and is fully defined before the Phase-2 run; its exact blend weight is fixed in a one-line
+addendum committed before Phase 2. **Success (frozen):** C recovers ≥ 50% of the mean
+M1(k1) − M1(D) gap, with sign preserved (recovery > 0) on the held-out half of the 24 drugs
 (drugs sorted by gdsc_drug_id; even-indexed = fit-free reference, odd-indexed = held-out). A null/negative
 result is reported as "the penalty is not input-reparameterisable" — still a valid finding.
 
