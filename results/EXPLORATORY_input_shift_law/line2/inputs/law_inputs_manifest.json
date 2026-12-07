@@ -1,0 +1,12 @@
+{
+  "prereg": "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_B.md",
+  "controls_sha256": "ef0207da90627341bd5f244dd33177bed26f70376f124faadd05c911cda4f830",
+  "asset_hashes": {
+    "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "tahoe/mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407"
+  },
+  "n_profiles": 20,
+  "law_profiles_json_sha256": "dfe0b5569ce6fd419f263eec5f305bb326d2ea7082b52f1bffdd4b3357d7ebef",
+  "merged_run_profiles_sha256": "dc80221b04d66fb87093203f52b66920723f8ac85f743c640e994829de05b381",
+  "merged_n_profiles": 40
+}
