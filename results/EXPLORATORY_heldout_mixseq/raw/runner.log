@@ -1,0 +1,11 @@
+[2026-12-08T11:59:58+00:00] bundle verified (15 files + MANIFEST); total slots=328; already done=0; fake=False
+[2026-12-08T12:00:32+00:00] model loaded on NVIDIA A100-SXM4-80GB | transformers 5.25.0; torch 2.8.0+cu128 | load 30.9 s | top_k=64 top_p=0.95
+[2026-12-08T12:00:33+00:00] pending slots=328 in 7 calls of <= 48
+[2026-12-08T12:02:00+00:00] call 1: 48 seqs in 85.5s (1.78s/gen), peak 48.1 GB, finite=True; total 48/328
+[2026-12-08T12:03:27+00:00] call 2: 48 seqs in 85.7s (1.79s/gen), peak 48.1 GB, finite=True; total 96/328
+[2026-12-08T12:04:58+00:00] call 3: 48 seqs in 88.8s (1.85s/gen), peak 49.8 GB, finite=True; total 144/328
+[2026-12-08T12:06:25+00:00] call 4: 48 seqs in 85.4s (1.78s/gen), peak 48.2 GB, finite=True; total 192/328
+[2026-12-08T12:07:52+00:00] call 5: 48 seqs in 85.9s (1.79s/gen), peak 48.2 GB, finite=True; total 240/328
+[2026-12-08T12:09:19+00:00] call 6: 48 seqs in 85.6s (1.78s/gen), peak 48.2 GB, finite=True; total 288/328
+[2026-12-08T12:10:44+00:00] call 7: 40 seqs in 83.9s (2.10s/gen), peak 42.7 GB, finite=True; total 328/328
+[2026-12-08T12:10:44+00:00] DONE rows=328/328 missing=0 wall=646.6s sha256=cef77e6cbebf408b4195a0c1163dbc4e3d2997c5e694a8170e1ab69f588366df

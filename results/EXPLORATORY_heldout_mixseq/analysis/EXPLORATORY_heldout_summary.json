@@ -1,0 +1,294 @@
+{
+ "label": "EXPLORATORY held-out MIX-Seq (notes/PREREG_HELDOUT_MIXSEQ.md)",
+ "integrity": {
+  "expected": 328,
+  "rows": 328,
+  "n_duplicate_keys": 0,
+  "n_missing": 0,
+  "n_extra": 0,
+  "complete": true,
+  "conc_uM_all_0.5": true,
+  "cell_line_matches_grid": true,
+  "model_id_matches_grid": true,
+  "slot_seed_matches_grid": true,
+  "n_error_rows": 0,
+  "finite_ok_all": true,
+  "frac_truncated": 0.9969512195121951
+ },
+ "seeds": {
+  "H1": 20261221,
+  "H2": 20261222,
+  "H2_boot": 20261223,
+  "H3_boot": 20261224,
+  "H5": 20261225,
+  "sens_DM5": 20261226,
+  "sens_H5_no22RV1": 20261227
+ },
+ "n_perm": 10000,
+ "n_boot": 20000,
+ "generation_validity": {
+  "mx_dab": {
+   "n": 130.0,
+   "frac_scorable": 1.0,
+   "mean_n_up": 237.75384615384615,
+   "mean_n_down": 248.16923076923078
+  },
+  "mx_tram": {
+   "n": 198.0,
+   "frac_scorable": 0.98989898989899,
+   "mean_n_up": 236.8989898989899,
+   "mean_n_down": 237.44949494949495
+  }
+ },
+ "primary_population": {
+  "n_held_out_lines_usable": 62,
+  "n_with_scorable_model_output": 62
+ },
+ "H1_model_vs_G": {
+  "n_drugs": 62,
+  "delta": 0.16855389618132974,
+  "sd": 0.11581670765793387,
+  "median": 0.18135990160980708,
+  "p_one_sided": 9.999000099990002e-05,
+  "n_pos": 56,
+  "n_neg": 6,
+  "n_zero": 0,
+  "seed": 20261221,
+  "n_perm": 10000,
+  "supported": true,
+  "negligible_size_lt_0.02": false,
+  "mean_model_M1": 0.6772162607606851,
+  "mean_G_M1": 0.5086623645793553
+ },
+ "H2_model_vs_DM": {
+  "n_drugs": 62,
+  "delta": -0.09427887914782794,
+  "sd": 0.08702091246135145,
+  "median": -0.09442799146784986,
+  "p_one_sided": 1.0,
+  "n_pos": 7,
+  "n_neg": 55,
+  "n_zero": 0,
+  "seed": 20261222,
+  "n_perm": 10000,
+  "supported": false,
+  "negligible_size_lt_0.02": false,
+  "bootstrap_95_diff": {
+   "mean": -0.09427887914782794,
+   "lo": -0.1156087209913082,
+   "hi": -0.07255850951905385,
+   "n": 62,
+   "seed": 20261223,
+   "n_boot": 20000
+  },
+  "mean_model_M1": 0.6772162607606851,
+  "mean_DM_M1": 0.7714951399085129
+ },
+ "sensitivity_model_vs_DM5_not_a_hypothesis": {
+  "n_drugs": 62,
+  "delta": -0.08787531085002662,
+  "sd": 0.08366053699591915,
+  "median": -0.09504017289754818,
+  "p_one_sided": 1.0,
+  "n_pos": 8,
+  "n_neg": 54,
+  "n_zero": 0,
+  "seed": 20261226,
+  "n_perm": 10000,
+  "supported": false,
+  "negligible_size_lt_0.02": false,
+  "mean_DM5_M1": 0.7650915716107115
+ },
+ "H3_line_specificity": {
+  "n_lines": 62,
+  "mean_own_truth_M1": 0.6772162607606851,
+  "mean_other_truth_M1": 0.6486827083752439,
+  "mean_gap": 0.028533552385441058,
+  "bootstrap_95": {
+   "mean": 0.028533552385441058,
+   "lo": 0.009601437930626523,
+   "hi": 0.046452106276621004,
+   "n": 62,
+   "seed": 20261224,
+   "n_boot": 20000
+  },
+  "supported": true,
+  "n_lines_positive_gap": 44,
+  "reference_fixed_DM_list_mean_gap": -2.3278869871172638e-17,
+  "truth_own_specificity_context": {
+   "within_line_M1_median": 0.893,
+   "across_line_M1_median": 0.751,
+   "gap": 0.142
+  }
+ },
+ "H4_descriptive_no_test": {
+  "HELD_OUT": {
+   "n": 62,
+   "mean_model_M1": 0.6772162607606851,
+   "mean_DM_M1": 0.7714951399085129,
+   "mean_G_M1": 0.5086623645793553,
+   "mean_model_minus_DM": -0.09427887914782794,
+   "sd_model_minus_DM": 0.08702091246135145,
+   "mean_model_minus_G": 0.16855389618132974
+  },
+  "IN_TAHOE": {
+   "n": 4,
+   "mean_model_M1": 0.7865233946209985,
+   "mean_DM_M1": 0.8094560404807084,
+   "mean_G_M1": 0.5408488300601566,
+   "mean_model_minus_DM": -0.022932645859709916,
+   "sd_model_minus_DM": 0.05701388565681414,
+   "mean_model_minus_G": 0.24567456456084188
+  },
+  "IN_TAHOE_lines": {
+   "J82_URINARY_TRACT": {
+    "model_M1": 0.7201209208620157,
+    "DM_M1": 0.8235294117647058,
+    "model_minus_DM": -0.10340849090269011
+   },
+   "LOVO_LARGE_INTESTINE": {
+    "model_M1": 0.8194657597954688,
+    "DM_M1": 0.842741935483871,
+    "model_minus_DM": -0.023276175688402234
+   },
+   "MIAPACA2_PANCREAS": {
+    "model_M1": 0.7951970700560927,
+    "DM_M1": 0.77988614800759,
+    "model_minus_DM": 0.015310922048502706
+   },
+   "NCIH23_LUNG": {
+    "model_M1": 0.8113098277704166,
+    "DM_M1": 0.7916666666666666,
+    "model_minus_DM": 0.019643161103749973
+   }
+  },
+  "held_out_minus_in_tahoe": {
+   "model_M1": -0.10930713386031343,
+   "model_minus_DM": -0.07134623328811802
+  }
+ },
+ "H5_dabrafenib": {
+  "braf_flagged_lines": [
+   "22RV1_PROSTATE",
+   "8505C_THYROID",
+   "A375_SKIN",
+   "IGR1_SKIN",
+   "MDAMB435S_SKIN",
+   "SKMEL24_SKIN",
+   "UACC257_SKIN"
+  ],
+  "n_flagged_scored": 7,
+  "n_flagged_total": 7,
+  "underpowered_note": "about 7 lines: the sign-flip test cannot go below p = 1/128 even if every difference is positive",
+  "model_vs_DM": {
+   "n_drugs": 7,
+   "delta": -0.015921518253412186,
+   "sd": 0.11677199533687374,
+   "median": -0.007713254894751276,
+   "p_one_sided": 0.6706329367063294,
+   "n_pos": 2,
+   "n_neg": 5,
+   "n_zero": 0,
+   "seed": 20261225,
+   "n_perm": 10000,
+   "supported": false,
+   "negligible_size_lt_0.02": true,
+   "mean_model_M1": 0.4264068256360858,
+   "mean_DM_M1": 0.442328343889498,
+   "mean_G_M1": 0.5332161751058833
+  },
+  "descriptive_not_hypotheses": {
+   "mean_model_minus_G": -0.1068093494697975,
+   "mean_model_minus_0.5": -0.07359317436391422,
+   "mean_DM_minus_0.5": -0.057671656110502026,
+   "note": "the Tahoe-average dabrafenib list scores below 0.5 in BRAF-flagged lines (known before the run), so model > DM is a weak bar here"
+  },
+  "sensitivity_excluding_22RV1_not_a_hypothesis": {
+   "n_drugs": 6,
+   "delta": -0.050149429692190016,
+   "sd": 0.08075778187688765,
+   "median": -0.02491369965013865,
+   "p_one_sided": 0.9412058794120588,
+   "n_pos": 1,
+   "n_neg": 5,
+   "n_zero": 0,
+   "seed": 20261227,
+   "n_perm": 10000,
+   "supported": false,
+   "negligible_size_lt_0.02": false,
+   "n_lines": 6
+  },
+  "unflagged_lines_NOT_scored_against_truth": 58,
+  "jaccard_top100_descriptive": {
+   "mean_within_groups": 0.11209013255974729,
+   "mean_FF": 0.18139795708734605,
+   "mean_UU": 0.1112096338815382,
+   "mean_between_FU": 0.13127714073464042,
+   "within_minus_between": -0.019187008174893133,
+   "n_pairs": {
+    "FF": 21,
+    "UU": 1653,
+    "FU": 406
+   },
+   "mean_same_line_rep_to_rep": 0.3060705845040107
+  }
+ },
+ "thyroid_lines_descriptive": {
+  "8505C_THYROID": {
+   "trametinib": {
+    "model_M1": 0.6259342164033511,
+    "G_M1": 0.5116723259762309,
+    "DM_M1": 0.7430555555555556,
+    "DM5_M1": 0.7114825581395349,
+    "model_minus_G": 0.1142618904271202,
+    "model_minus_DM": -0.11712133915220446,
+    "H3_gap": -0.014668137438999751,
+    "random_M1": 0.5,
+    "rep_M1": "0.6356;0.6279;0.6143"
+   },
+   "dabrafenib_BRAF_flagged": {
+    "model_M1": 0.4661997885835095,
+    "G_M1": 0.4806459882081517,
+    "DM_M1": 0.4739130434782608,
+    "model_minus_DM": -0.007713254894751276,
+    "rep_M1": "0.4735;0.4589"
+   }
+  },
+  "CAL62_THYROID": {
+   "trametinib": {
+    "model_M1": 0.6416242512564874,
+    "G_M1": 0.4915866808863609,
+    "DM_M1": 0.7389189189189189,
+    "DM5_M1": 0.7261904761904763,
+    "model_minus_G": 0.15003757037012644,
+    "model_minus_DM": -0.09729466766243156,
+    "H3_gap": 0.002563957751788082,
+    "random_M1": 0.5,
+    "rep_M1": "0.6320;0.6654;0.6275"
+   },
+   "dabrafenib": "not scored (line not BRAF-flagged)"
+  }
+ },
+ "decision": {
+  "H1": true,
+  "H2": false,
+  "H3": true,
+  "H5": false,
+  "interpretation_H1_H2_H3": {
+   "code": "NOTHING_BEYOND_GENERIC_DRUG_RESPONSE",
+   "text": "H1 supported, H2 not: on unseen lines the model adds nothing beyond a generic drug response; a line-specific component is detectable (H3) but it does not lift the model above the generic list."
+  },
+  "multiplicity": "5 tests (H1, H2, H3, H5, plus H4 descriptive); uncorrected"
+ },
+ "input_sha256": {
+  "raw_outputs": "cef77e6cbebf408b4195a0c1163dbc4e3d2997c5e694a8170e1ab69f588366df",
+  "run_inputs_MANIFEST.json": "6f1d777adbfe4dd8665c43be9c4bbfb3da25a0a70fc6b26b78ddeaa7f6c2e44d",
+  "baselines_per_line.csv": "4edcb74fa50ae32d7a591923e5aed0b80880659c2224df781c96be4be2c8bfbd",
+  "analysis_script": "cb76f471dc14d43e284d9d66577f71bd177f86bc7740cd28a375cd3106537aea",
+  "controls_mixseq_expt3.json": "4cb17cbb978eb446c1c92a27f471f7fcf33f840ec8aa73b54c48238dce91a5a3",
+  "controls_mixseq_expt3.provenance.json": "92dc47cc8a107f49fe277411e2218bca7b345a75d403003ac4e5bbc041ad66b2",
+  "EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet": "2eb0de0b0c0f930037f9c90a47b08910580058b3fbfdfe45336832b1dc547d00",
+  "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+  "G2_tahoe_de_index_all.csv.gz": "c6bd06758eca9f598e99b03cd8fd3156e854610150de8aaa12b41e463be8a86a"
+ }
+}
