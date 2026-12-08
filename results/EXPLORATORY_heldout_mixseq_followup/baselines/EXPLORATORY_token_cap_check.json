@@ -1,0 +1,30 @@
+{
+ "source": "PREREG V analysis/EXPLORATORY_heldout_per_generation.csv (parsed list lengths after de-duplication) and raw/cellgemma_raw_outputs.csv",
+ "n_generations": 328,
+ "mean_n_up": 237.2378048780488,
+ "mean_n_down": 241.6981707317073,
+ "frac_up_ge100": 0.9878048780487805,
+ "frac_down_ge100": 0.975609756097561,
+ "frac_both_ge100": 0.9664634146341463,
+ "n_both_ge100": 317,
+ "n_lt100_in_at_least_one_direction": 11,
+ "n_unscorable_lt20": 2,
+ "by_arm": {
+  "mx_dab": {
+   "n": 130,
+   "frac_both_ge100": 0.9769230769230769,
+   "mean_n_up": 237.75384615384615,
+   "mean_n_down": 248.16923076923078
+  },
+  "mx_tram": {
+   "n": 198,
+   "frac_both_ge100": 0.9595959595959596,
+   "mean_n_up": 236.8989898989899,
+   "mean_n_down": 237.44949494949495
+  }
+ },
+ "frac_hit_1024_cap": 0.9969512195121951,
+ "frac_finished_eos": 0.003048780487804878,
+ "mean_prompt_tokens": 4152.829268292683,
+ "reading": "M1 uses the first 100 up and first 100 down genes; the cap can change M1 only in the generations that list < 100 genes in a direction."
+}
