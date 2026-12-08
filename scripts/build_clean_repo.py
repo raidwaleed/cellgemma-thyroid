@@ -4,11 +4,16 @@
 Usage:  python3 scripts/build_clean_repo.py --out /path/outside/the/repo
 
 * Copies ONLY the files in ALLOWLIST (explicit paths, no globs) from the repo that holds this script.
-* Writes a drafted README.md and MANIFEST.sha256 (sha256 of every file in the output).
-* Re-screens the OUTPUT and exits non-zero on: any email-like string, secret-like pattern,
-  labelled phone number, PDF file, or any path named in the corrections register.
-* Warns (does not fail) on: AI-assistant names in prose, overstatement words, dangling relative
-  references, files above 50 MB, unverifiable hash companions.
+* Third-party tables and row-level extracts of third-party data are NOT copied (owner decision, 2026-12-08). Instead the
+  output gets THIRD_PARTY_DATA.md and third_party_data.sha256 (path, sha256, size, source dataset, regeneration command
+  per removed file), computed from the source files; DATA_PROVENANCE.md is generated from the same table.
+* Applies the explicit REDACTIONS (exact-match, per file, never to hash-pinned files) for compute-account balances.
+* Writes README.md (the drafted text) and MANIFEST.sha256 (sha256 of every file in the output).
+* Re-screens the OUTPUT and exits non-zero on: any email-like string, secret-like pattern, labelled phone number,
+  PDF file, any path named in the corrections register, any file over 20 MB, any listed third-party file present,
+  or any file under data/ other than the frozen gene-set JSON.
+* Warns (does not fail) on: AI-assistant names in prose, overstatement words, dangling relative references,
+  hash companions that cannot be verified, balance-like figures left in hash-pinned files.
 * Never runs git, never touches the network, never modifies the source repo.
 """
 import argparse, gzip, hashlib, os, re, shutil, sys, zipfile
@@ -26,7 +31,6 @@ ALLOWLIST = (
     'LICENSE-CC-BY-4.0.txt',
     'LICENSING.md',
     'SUMMARY.md',
-    'data/genesets/h.all.v2026.1.Hs.symbols.gmt',
     'data/genesets/preregistered_genesets_frozen.json',
     'drug_panel.csv',
     'modal/cellgemma_core.py',
@@ -85,7 +89,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_summary.json',
     'results/EXPLORATORY_atc_dependencies/design_inputs/check_info.json',
     'results/EXPLORATORY_atc_dependencies/design_inputs/data_manifest.csv',
-    'results/EXPLORATORY_atc_dependencies/design_inputs/thyroid_lines_with_crispr_and_drivers.csv',
     'results/EXPLORATORY_atc_dependencies/exploratory_BRAF_thyroid_all_genes.csv.gz',
     'results/EXPLORATORY_atc_dependencies/exploratory_BRAF_thyroid_all_passing.csv',
     'results/EXPLORATORY_atc_dependencies/exploratory_BRAF_thyroid_top50_by_delta_no_filter.csv',
@@ -111,7 +114,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_calibration_random_sets.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_class_enrichment_ATC.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_class_enrichment_THY.csv',
-    'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_drug_target_table.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_family_calls_ATC.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_family_calls_THY.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_join_ATC_D1.csv',
@@ -144,8 +146,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_coverage_extra.json',
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_positive_control_group_sizes.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_screen_coverage_summary.csv',
-    'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_line_coding_variants_passports.csv',
-    'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_line_genotype_flags.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_by_screen_n_entries.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_long.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/power/EXPLORATORY_power_simulation_synthetic.csv',
@@ -204,8 +204,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_baseline_gene_lists.json',
     'results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_baselines_per_line.csv',
     'results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_baselines_summary.json',
-    'results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_tahoe_dabrafenib_0p5_5uM_DE.parquet',
-    'results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_tahoe_trametinib_0p5_5uM_DE.parquet',
     'results/EXPLORATORY_heldout_mixseq/cross_assay_mixseq_vs_tahoe_all_plates.csv',
     'results/EXPLORATORY_heldout_mixseq/cross_assay_mixseq_vs_tahoe_headline.csv',
     'results/EXPLORATORY_heldout_mixseq/cross_assay_summary_lines_ge40.csv',
@@ -232,10 +230,7 @@ ALLOWLIST = (
     'results/EXPLORATORY_heldout_mixseq/run_inputs/MANIFEST.json',
     'results/EXPLORATORY_heldout_mixseq/run_inputs/drugs_mixseq2.csv',
     'results/EXPLORATORY_heldout_mixseq/run_inputs/line_table.csv',
-    'results/EXPLORATORY_heldout_mixseq/run_inputs/mixseq_profiles.json',
     'results/EXPLORATORY_heldout_mixseq/run_inputs/slot_grid.csv',
-    'results/EXPLORATORY_heldout_mixseq/truth/EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet',
-    'results/EXPLORATORY_heldout_mixseq/truth/EXPLORATORY_tahoe_matched_lines_3drugs_3doses.parquet',
     'results/EXPLORATORY_heldout_mixseq/usable_lines_per_drug.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md',
     'results/EXPLORATORY_heldout_mixseq_followup/PREP_REPORT.md',
@@ -251,9 +246,7 @@ ALLOWLIST = (
     'results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_extra_drug_gate.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_extra_drug_gate_per_line.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_nn_similarity_spearman.csv',
-    'results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_tahoe_trametinib_0p05uM_DE.parquet',
     'results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_token_cap_check.json',
-    'results/EXPLORATORY_heldout_mixseq_followup/crossover_pool_barcodes.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/download_manifest.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/posthoc/posthoc_output_overlap_per_line.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/posthoc/posthoc_summary.json',
@@ -263,7 +256,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/MANIFEST.json',
     'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/crossover_line_table.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/followup_drugs.csv',
-    'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/followup_profiles.json',
     'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/profile_table.csv',
     'results/EXPLORATORY_heldout_mixseq_followup/run_inputs/slot_grid.csv',
     'results/EXPLORATORY_input_shift/ANALYSIS.md',
@@ -274,30 +266,22 @@ ALLOWLIST = (
     'results/EXPLORATORY_input_shift/analysis/EXPLORATORY_per_generation_metrics.csv',
     'results/EXPLORATORY_input_shift/analysis/EXPLORATORY_summary.json',
     'results/EXPLORATORY_input_shift/cellgemma_raw_outputs.csv',
-    'results/EXPLORATORY_input_shift/inputs/arm_D_profile.json',
-    'results/EXPLORATORY_input_shift/inputs/arm_M_profile.json',
-    'results/EXPLORATORY_input_shift/inputs/arm_T_profiles.json',
     'results/EXPLORATORY_input_shift/inputs/drugs_24.csv',
     'results/EXPLORATORY_input_shift/inputs/inputs_manifest.json',
     'results/EXPLORATORY_input_shift/run_state.json',
-    'results/EXPLORATORY_input_shift/truth/EXPLORATORY_tahoe_A549_5uM_24drugs.parquet',
     'results/EXPLORATORY_input_shift/truth/truth_manifest.json',
     'results/EXPLORATORY_input_shift_law/ANALYSIS.md',
     'results/EXPLORATORY_input_shift_law/addendumA/inputs/drugs_24.csv',
     'results/EXPLORATORY_input_shift_law/addendumA/inputs/law_inputs_manifest.json',
-    'results/EXPLORATORY_input_shift_law/addendumA/inputs/law_profiles.json',
     'results/EXPLORATORY_input_shift_law/analysis/EXPLORATORY_law_per_drug_metrics.csv',
     'results/EXPLORATORY_input_shift_law/analysis/EXPLORATORY_law_summary.json',
     'results/EXPLORATORY_input_shift_law/inputs/drugs_24.csv',
     'results/EXPLORATORY_input_shift_law/inputs/law_inputs_manifest.json',
-    'results/EXPLORATORY_input_shift_law/inputs/law_profiles.json',
     'results/EXPLORATORY_input_shift_law/line2/A549_recipe_validation.json',
     'results/EXPLORATORY_input_shift_law/line2/A549_recipe_validation.per_cell.csv',
     'results/EXPLORATORY_input_shift_law/line2/PHASE0_REPORT.md',
     'results/EXPLORATORY_input_shift_law/line2/inputs/drugs_24.csv',
     'results/EXPLORATORY_input_shift_law/line2/inputs/law_inputs_manifest.json',
-    'results/EXPLORATORY_input_shift_law/line2/inputs/law_profiles.json',
-    'results/EXPLORATORY_input_shift_law/line2/truth/EXPLORATORY_tahoe_HT29_5uM_24drugs.parquet',
     'results/EXPLORATORY_input_shift_law/line2/truth/truth_manifest_HT29.json',
     'results/EXPLORATORY_input_shift_law/posthoc/B0_per_generation_positions.csv',
     'results/EXPLORATORY_input_shift_law/posthoc/B0_truncation_reach_summary.csv',
@@ -340,7 +324,6 @@ ALLOWLIST = (
     'results/EXPLORATORY_input_shift_law/run2/raw/runner.log',
     'results/EXPLORATORY_input_shift_law/run2/raw/runner_state.json',
     'results/EXPLORATORY_input_shift_law/run2_inputs/drugs_24.csv',
-    'results/EXPLORATORY_input_shift_law/run2_inputs/law_profiles.json',
     'results/full142_combined/score_stdout.txt',
     'results/full142_combined/scores_per_condition.csv',
     'results/full142_combined/scores_per_generation.csv',
@@ -350,15 +333,12 @@ ALLOWLIST = (
     'results/step4_full142/EXPLORATORY_drug_class_gap.csv',
     'results/step4_full142/EXPLORATORY_drug_level_meanS1_vs_meanAUC.png',
     'results/step4_full142/bar_rho_per_line_CI.png',
-    'results/step4_full142/gdsc1_drugs_descriptive.csv',
     'results/step4_full142/scatter_S1_vs_AUC_per_line.png',
     'results/step4_full142/secondary1_per_drug_rho.csv',
-    'results/step4_full142/step4_long_line_x_drug.csv',
     'results/step4_full142/step4_results_per_line.csv',
     'results/step4_full142/step4_results_tests.csv',
     'results/step4_full142/step4_stdout.txt',
     'results/step4_full142/step4_summary.json',
-    'results/step4_full142/step5_F1_top10_per_line_direction.csv',
     'results/step4_full142/step5_F2_drug_counts.csv',
     'results/step4_full142/step5_F3_line_specific.csv',
     'results/testB_B0/B0_FEASIBILITY.md',
@@ -366,19 +346,6 @@ ALLOWLIST = (
     'results/tierA_runpod/cellgemma_raw_outputs.csv',
     'results/tierA_runpod/merge_report.json',
     'run_bundle.zip',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000058_ML-1.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000174_CAL-62.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000191_BHT-101.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000456_B-CPAP.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000716_TT2609-C02.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-000903_FTC-133.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001306_8305C.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001307_8505C.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001321_TT.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001350_HTC-C3.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001384_RO82-W-1.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001443_ASH-3.json',
-    'run_bundle/cellgemma_inputs_tahoe_scale/ACH-001528_IHH-4.json',
     'run_bundle/drug_panel.csv',
     'run_bundle/run_cellgemma.py',
     'runpod/EXPLORATORY_run_heldout_followup_runpod.py',
@@ -420,7 +387,6 @@ ALLOWLIST = (
     'scripts/step4_summary_table.py',
     'tests/test_EXPLORATORY_input_shift.py',
 )
-
 # Paths named in the "Locations" blocks of notes/CORRECTIONS.md (overstated wording). Must never be in the output.
 CORRECTIONS_LISTED = (
     'CONTEXT.md',
@@ -469,65 +435,11 @@ CORRECTIONS_LISTED = (
     'tests/test_STUDY2_alphagenome2_thyroid_patients.py',
 )
 
-# Present in the source but deliberately NOT copied; the owner must decide (see the manifest). Reported only.
+# Present in the source but deliberately NOT copied; no owner decision yet (decisions 7, 10, 12 untouched; see the manifest).
+# Reported only. Two small documentation files for the not-shipped derived tables are listed here as well.
 OWNER_DECISION = (
     'data/panel/DRUG_PANEL_README.md',
-    'data/panel/candidate_smiles_resolution.csv',
-    'data/panel/candidates_annotated.csv',
-    'data/panel/candidates_blinded.csv',
-    'data/panel/gdsc_thyroid13_curve_counts_blinded.csv',
-    'data/panel/pubchem_cache.json',
     'data/processed/README.txt',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000058_ML-1.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000174_CAL-62.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000191_BHT-101.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000456_B-CPAP.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000716_TT2609-C02.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-000903_FTC-133.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001306_8305C.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001307_8505C.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001321_TT.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001350_HTC-C3.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001384_RO82-W-1.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001443_ASH-3.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/ACH-001528_IHH-4.json',
-    'data/processed/cellgemma_inputs_tahoe_scale/_summary.csv',
-    'data/processed/cellgemma_source_26q3/ACH-000058_ML-1_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000174_CAL-62_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000191_BHT-101_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000456_B-CPAP_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000716_TT2609-C02_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000897_FTC-238_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-000903_FTC-133_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001306_8305C_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001307_8505C_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001321_TT_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001350_HTC-C3_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001356_MB-1_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001384_RO82-W-1_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001443_ASH-3_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001501_FTC-236_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-001528_IHH-4_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-002041_HOTHC_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-002440_CCLF_THYR_0008_T_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-003468_CCLF_THYR_0003_T_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-003469_CCLF_THYR_0004_T_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-003470_CCLF_THYR_0005_T_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-003471_CCLF_THYR_0006_T_source.txt',
-    'data/processed/cellgemma_source_26q3/ACH-003472_CCLF_THYR_0009_T_source.txt',
-    'data/processed/depmap_26q3_model_oncotree_lineage_thyroid.csv',
-    'data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv',
-    'data/processed/depmap_26q3_thyroid_expression_profile_manifest.csv',
-    'data/processed/depmap_26q3_thyroid_gdsc_overlap.csv',
-    'data/processed/gdsc85_panel_maxconc_vs_5uM.csv',
-    'data/processed/gdsc85_thyroid13_panel158_AUC_wide.csv',
-    'data/processed/gdsc85_thyroid13_panel158_LN_IC50_wide.csv',
-    'data/processed/gdsc85_thyroid13_panel158_build_summary.json',
-    'data/processed/gdsc85_thyroid13_panel158_coverage_gaps.csv',
-    'data/processed/gdsc85_thyroid13_panel158_high_rmse_ge0.2.csv',
-    'data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv',
-    'data/processed/gdsc85_thyroid13_panel_unassigned_cross_dataset_curves.csv',
-    'notes/DATA_PROVENANCE.md',
     'notes/EXPLORATORY_GPNMB_AUDIT.md',
     'notes/GDSC_SENSITIVITY_TABLE.md',
     'notes/LITERATURE.md',
@@ -535,7 +447,6 @@ OWNER_DECISION = (
     'results/EXPLORATORY_a549_s1_viability/EXPLORATORY_a549_per_generation_s1.csv',
     'results/EXPLORATORY_a549_s1_viability/EXPLORATORY_a549_s1_summary.json',
     'results/EXPLORATORY_a549_s1_viability/EXPLORATORY_a549_s1_vs_gdsc2_24drugs.csv',
-    'results/EXPLORATORY_atc_genotype_dependencies/design_inputs/patient_level_calls.csv',
     'results/EXPLORATORY_figures/fig1_thyroid142_primary_and_tanimoto.pdf',
     'results/EXPLORATORY_figures/fig1_thyroid142_primary_and_tanimoto.png',
     'results/EXPLORATORY_figures/fig2_a549_input_shift_and_mt_ribo.pdf',
@@ -546,7 +457,6 @@ OWNER_DECISION = (
     'results/EXPLORATORY_gpnmb_audit/EXPLORATORY_gpnmb_audit_summary.json',
     'results/EXPLORATORY_gpnmb_audit/a549_5uM_gpnmb_baseline_24drugs.csv',
     'results/EXPLORATORY_gpnmb_audit/nvp_bhg712_gpnmb_measured.csv',
-    'results/EXPLORATORY_heldout_mixseq/line_features_figshare.csv',
     'results/EXPLORATORY_mechanistic_diagnostics/ANALYSIS.md',
     'results/EXPLORATORY_mechanistic_diagnostics/EXPLORATORY_a549_c1_drop_diagnostics.csv',
     'results/EXPLORATORY_mechanistic_diagnostics/EXPLORATORY_mechanistic_summary.json',
@@ -563,15 +473,12 @@ OWNER_DECISION = (
     'results/step4_comparison/EXPLORATORY_drug_class_gap.csv',
     'results/step4_comparison/EXPLORATORY_drug_level_meanS1_vs_meanAUC.png',
     'results/step4_comparison/bar_rho_per_line_CI.png',
-    'results/step4_comparison/gdsc1_drugs_descriptive.csv',
     'results/step4_comparison/scatter_S1_vs_AUC_per_line.png',
     'results/step4_comparison/secondary1_per_drug_rho.csv',
-    'results/step4_comparison/step4_long_line_x_drug.csv',
     'results/step4_comparison/step4_results_per_line.csv',
     'results/step4_comparison/step4_results_tests.csv',
     'results/step4_comparison/step4_stdout.txt',
     'results/step4_comparison/step4_summary.json',
-    'results/step4_comparison/step5_F1_top10_per_line_direction.csv',
     'results/step4_comparison/step5_F2_drug_counts.csv',
     'results/step4_comparison/step5_F3_line_specific.csv',
     'scripts/EXPLORATORY_a549_s1_vs_gdsc2.py',
@@ -588,8 +495,317 @@ OWNER_DECISION = (
     'tests/test_patches_cpu.py',
 )
 
-README_TEXT = '# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed; scripts fetch them from the providers. Earlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository. Paths named in the corrections register may therefore not exist here.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand.\n\n## Self-tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`; some tests need `torch` and `transformers`).\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\n[owner to complete: author line, contact, and any disclosure of assistance used in producing code and text]\n'
+# ---------------------------------------------------------------------------------------------
+# Decision A (2026-12-08): third-party tables and row-level extracts are NOT shipped. Every file below is left out of the
+# export and listed, with its sha256 and size taken from the source file at build time, in THIRD_PARTY_DATA.md and
+# third_party_data.sha256. (path, recipe key); the recipe says which dataset it comes from and which repo script regenerates it.
+# ---------------------------------------------------------------------------------------------
+THIRD_PARTY_FILES = (
+    ('data/ccle2019/Cell_lines_annotations_20181226.txt', 'raw_ccle'),
+    ('data/depmap/ChanghaoKan_Model.csv', 'raw_depmap_model'),
+    ('data/depmap/Model.csv', 'raw_depmap_model'),
+    ('data/depmap_26q3/A549_26Q3.csv', 'raw_depmap26q3'),
+    ('data/depmap_26q3/Model.csv', 'raw_depmap26q3'),
+    ('data/gdsc/Cell_Lines_Details.xlsx', 'raw_gdsc'),
+    ('data/gdsc/screened_compounds_rel_8.4.csv', 'raw_gdsc'),
+    ('data/gdsc/screened_compounds_rel_8.5_inchi.csv', 'raw_gdsc'),
+    ('data/genesets/c2.cgp.v2026.1.Hs.symbols.gmt', 'raw_msigdb_c2'),
+    ('data/genesets/h.all.v2026.1.Hs.symbols.gmt', 'msigdb_hallmark'),
+    ('data/panel/candidate_smiles_resolution.csv', 'panel_smiles'),
+    ('data/panel/candidates_annotated.csv', 'panel_annotated'),
+    ('data/panel/candidates_blinded.csv', 'panel_blinded'),
+    ('data/panel/gdsc_thyroid13_curve_counts_blinded.csv', 'panel_blinded'),
+    ('data/panel/pubchem_cache.json', 'panel_smiles'),
+    ('data/passports/model_dataset_availability_20260727.csv', 'raw_passports'),
+    ('data/passports/model_list_20261013.csv', 'raw_passports'),
+    ('data/passports/model_list_latest.csv.gz', 'raw_passports'),
+    ('data/processed/ccle2019_annotations_thyroid.csv', 'proc_ccle'),
+    ('data/processed/ccle2019_rsem_genes_tpm_thyroid_subset.csv', 'proc_ccle'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000058_ML-1.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000174_CAL-62.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000191_BHT-101.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000456_B-CPAP.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000716_TT2609-C02.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-000903_FTC-133.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001306_8305C.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001307_8505C.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001321_TT.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001350_HTC-C3.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001384_RO82-W-1.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001443_ASH-3.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/ACH-001528_IHH-4.json', 'proc_model_inputs'),
+    ('data/processed/cellgemma_inputs_tahoe_scale/_summary.csv', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000058_ML-1_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000174_CAL-62_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000191_BHT-101_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000456_B-CPAP_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000716_TT2609-C02_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000897_FTC-238_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-000903_FTC-133_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001306_8305C_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001307_8505C_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001321_TT_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001350_HTC-C3_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001356_MB-1_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001384_RO82-W-1_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001443_ASH-3_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001501_FTC-236_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-001528_IHH-4_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-002041_HOTHC_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-002440_CCLF_THYR_0008_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-003468_CCLF_THYR_0003_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-003469_CCLF_THYR_0004_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-003470_CCLF_THYR_0005_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-003471_CCLF_THYR_0006_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/cellgemma_source_26q3/ACH-003472_CCLF_THYR_0009_T_source.txt', 'proc_model_inputs'),
+    ('data/processed/depmap_26q3_model_oncotree_lineage_thyroid.csv', 'proc_depmap26q3'),
+    ('data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv', 'proc_depmap26q3'),
+    ('data/processed/depmap_26q3_thyroid_expression_profile_manifest.csv', 'proc_depmap26q3'),
+    ('data/processed/depmap_26q3_thyroid_gdsc_overlap.csv', 'proc_depmap26q3'),
+    ('data/processed/depmap_model_csv_oncotree_lineage_thyroid.csv', 'proc_step1'),
+    ('data/processed/gdsc85_panel_maxconc_vs_5uM.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_AUC_wide.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_LN_IC50_wide.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_build_summary.json', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_coverage_gaps.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_high_rmse_ge0.2.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel158_sensitivity_tidy.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc85_thyroid13_panel_unassigned_cross_dataset_curves.csv', 'proc_gdsc85'),
+    ('data/processed/gdsc_cell_lines_details_thyroid.csv', 'proc_step1'),
+    ('data/processed/gdsc_drug_count_summaries.csv', 'proc_step1'),
+    ('data/processed/gdsc_drug_count_summaries_sid_only.csv', 'proc_step1'),
+    ('data/processed/gdsc_per_line_drug_counts.csv', 'proc_step1'),
+    ('data/processed/passports_thyroid_models_20261013.csv', 'proc_step1'),
+    ('data/processed/thyroid_line_identity_and_gdsc_overlap.csv', 'proc_step1'),
+    ('data/seen_sets/l1000_p1_pert_info.txt.gz', 'raw_seen_sets'),
+    ('data/seen_sets/l1000_p2_pert_info.txt.gz', 'raw_seen_sets'),
+    ('data/seen_sets/sciplex3_hash_meta.txt.gz', 'raw_seen_sets'),
+    ('data/seen_sets/seen_compounds_all_sources.csv', 'raw_seen_sets'),
+    ('data/seen_sets/tahoe_cell_line_metadata.parquet', 'raw_seen_sets'),
+    ('data/seen_sets/tahoe_drug_metadata.parquet', 'raw_seen_sets'),
+    ('data/seen_sets/tahoe_sample_metadata.parquet', 'raw_seen_sets'),
+    ('results/EXPLORATORY_atc_dependencies/design_inputs/thyroid_lines_with_crispr_and_drivers.csv', 'atc_dep_lines'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_drug_target_table.csv', 'drug_targets'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_line_coding_variants_passports.csv', 'atc_coverage_lines'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_line_genotype_flags.csv', 'atc_coverage_lines'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/design_inputs/patient_level_calls.csv', 'patient_calls'),
+    ('results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_tahoe_dabrafenib_0p5_5uM_DE.parquet', 'tahoe_de_heldout'),
+    ('results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_tahoe_trametinib_0p5_5uM_DE.parquet', 'tahoe_de_heldout'),
+    ('results/EXPLORATORY_heldout_mixseq/line_features_figshare.csv', 'mixseq_features'),
+    ('results/EXPLORATORY_heldout_mixseq/run_inputs/mixseq_profiles.json', 'prof_mixseq'),
+    ('results/EXPLORATORY_heldout_mixseq/truth/EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet', 'mixseq_truth'),
+    ('results/EXPLORATORY_heldout_mixseq/truth/EXPLORATORY_tahoe_matched_lines_3drugs_3doses.parquet', 'tahoe_matched'),
+    ('results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_tahoe_trametinib_0p05uM_DE.parquet', 'tahoe_de_followup'),
+    ('results/EXPLORATORY_heldout_mixseq_followup/crossover_pool_barcodes.csv', 'barcodes'),
+    ('results/EXPLORATORY_heldout_mixseq_followup/run_inputs/followup_profiles.json', 'prof_followup'),
+    ('results/EXPLORATORY_input_shift/inputs/arm_D_profile.json', 'prof_a549_arms'),
+    ('results/EXPLORATORY_input_shift/inputs/arm_M_profile.json', 'prof_a549_arms'),
+    ('results/EXPLORATORY_input_shift/inputs/arm_T_profiles.json', 'prof_a549_arms'),
+    ('results/EXPLORATORY_input_shift/truth/EXPLORATORY_tahoe_A549_5uM_24drugs.parquet', 'tahoe_a549'),
+    ('results/EXPLORATORY_input_shift_law/addendumA/inputs/law_profiles.json', 'prof_law_addA'),
+    ('results/EXPLORATORY_input_shift_law/inputs/law_profiles.json', 'prof_law_v2'),
+    ('results/EXPLORATORY_input_shift_law/line2/inputs/law_profiles.json', 'prof_law_addB'),
+    ('results/EXPLORATORY_input_shift_law/line2/truth/EXPLORATORY_tahoe_HT29_5uM_24drugs.parquet', 'tahoe_ht29'),
+    ('results/EXPLORATORY_input_shift_law/run2_inputs/law_profiles.json', 'prof_law_addB'),
+    ('results/step4_comparison/gdsc1_drugs_descriptive.csv', 'step4_rows'),
+    ('results/step4_comparison/step4_long_line_x_drug.csv', 'step4_rows'),
+    ('results/step4_comparison/step5_F1_top10_per_line_direction.csv', 'step4_rows'),
+    ('results/step4_full142/gdsc1_drugs_descriptive.csv', 'step4_rows'),
+    ('results/step4_full142/step4_long_line_x_drug.csv', 'step4_rows'),
+    ('results/step4_full142/step5_F1_top10_per_line_direction.csv', 'step4_rows'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000058_ML-1.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000174_CAL-62.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000191_BHT-101.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000456_B-CPAP.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000716_TT2609-C02.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-000903_FTC-133.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001306_8305C.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001307_8505C.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001321_TT.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001350_HTC-C3.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001384_RO82-W-1.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001443_ASH-3.json', 'prof_depmap_thyroid'),
+    ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001528_IHH-4.json', 'prof_depmap_thyroid'),
+)
+NO_SCRIPT = "no fetch script in the repository; obtain from the provider"
+RECIPES = {
+    "msigdb_hallmark": ("MSigDB Hallmark gene sets, release v2026.1.Hs (h.all.v2026.1.Hs.symbols.gmt)", NO_SCRIPT),
+    "raw_msigdb_c2": ("MSigDB c2.cgp gene sets, release v2026.1.Hs (c2.cgp.v2026.1.Hs.symbols.gmt)", NO_SCRIPT),
+    "mixseq_truth": ("MIX-Seq (McFarland et al. 2020), figshare article 10298696: pseudobulk truth built from the downloaded files",
+                     "python3 -I scripts/EXPLORATORY_heldout_mixseq_prep.py --work <scratch dir> core (downloads and md5-verifies the figshare files, then writes this file)"),
+    "mixseq_features": ("MIX-Seq (McFarland et al. 2020), figshare article 10298696: line feature table",
+                        "python3 -I scripts/EXPLORATORY_heldout_mixseq_prep.py --work <scratch dir> all (the features step runs in every mode)"),
+    "tahoe_matched": ("Tahoe-100M pseudobulk differential expression (Hugging Face tahoebio/Tahoe-100M, metadata/pseudobulk_differential_expression/): rows for matched lines, 3 drugs, 3 doses",
+                      "python3 -I scripts/EXPLORATORY_heldout_mixseq_prep.py --work <scratch dir> tahoe (HTTP range reads of the public files)"),
+    "tahoe_de_heldout": ("Tahoe-100M pseudobulk differential expression (Hugging Face tahoebio/Tahoe-100M): cached DE rows for the drug-mean baselines",
+                         "python3 -I scripts/EXPLORATORY_heldout_mixseq_build_inputs.py tahoe"),
+    "tahoe_de_followup": ("Tahoe-100M pseudobulk differential expression (Hugging Face tahoebio/Tahoe-100M): cached DE rows, trametinib 0.05 uM",
+                          "python3 -I scripts/EXPLORATORY_heldout_followup_build_inputs.py tahoe_de"),
+    "tahoe_a549": ("Tahoe-100M pseudobulk differential expression (Hugging Face tahoebio/Tahoe-100M): A549, 5 uM, 24 drugs (filtered rows)",
+                   "python3 -I scripts/EXPLORATORY_input_shift_fetch_truth.py"),
+    "tahoe_ht29": ("Tahoe-100M pseudobulk differential expression (Hugging Face tahoebio/Tahoe-100M): HT-29, 5 uM, 24 drugs (filtered rows)",
+                   "python3 -I scripts/EXPLORATORY_line2_fetch.py --line HT-29"),
+    "prof_mixseq": ("Model-input gene lists derived from MIX-Seq (figshare 10298696) DMSO cell profiles",
+                    "python3 -I scripts/EXPLORATORY_heldout_mixseq_build_inputs.py inputs (needs the prep outputs named in the script header)"),
+    "prof_followup": ("Model-input gene lists derived from MIX-Seq (figshare 10298696) and Tahoe-100M control-cell profiles",
+                      "python3 -I scripts/EXPLORATORY_heldout_followup_build_inputs.py inputs (needs the earlier fetch modes, see the script header)"),
+    "prof_a549_arms": ("Model-input gene lists derived from Tahoe-100M control cells (CellGemma controls_sample.json) and DepMap 26Q3 A549 expression",
+                       "python3 -I scripts/EXPLORATORY_input_shift_build_inputs.py"),
+    "prof_law_v2": ("Model-input gene lists derived from Tahoe-100M control cells (CellGemma controls_sample.json)",
+                    "python3 -I scripts/EXPLORATORY_input_shift_law_build_inputs.py"),
+    "prof_law_addA": ("Model-input gene lists derived from Tahoe-100M control cells (CellGemma controls_sample.json)",
+                      "python3 -I scripts/EXPLORATORY_input_shift_law_addendumA_build_inputs.py"),
+    "prof_law_addB": ("Model-input gene lists derived from Tahoe-100M HT-29 control cells (CellGemma controls_HT-29.json) and the A549 points",
+                      "python3 -I scripts/EXPLORATORY_input_shift_law_addendumB_build_inputs.py (writes this file and the merged run file)"),
+    "prof_depmap_thyroid": ("Model-input gene lists derived from DepMap Public 26Q3 expression (13 thyroid lines); loose copies of the files that remain inside the hash-pinned run_bundle.zip",
+                            "python3 scripts/step2d_build_model_inputs.py (reads data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv; this script is not in the export)"),
+    "drug_targets": ("Drug-target annotations of GDSC, PRISM and CTRPv2 screens (provider annotation tables), row-level table",
+                     "python3 -I scripts/EXPLORATORY_atc_drug_sensitivity_analyse.py analyse (needs data/atc_drug_sensitivity/ from the providers)"),
+    "atc_coverage_lines": ("DepMap / Sanger Cell Model Passports mutation records and genotype flags of thyroid lines (row-level extract)",
+                           "python3 -I scripts/EXPLORATORY_atc_drug_sensitivity_analyse.py coverage"),
+    "atc_dep_lines": ("DepMap 24Q4 / Sanger Cell Model Passports driver-mutation calls of thyroid lines (row-level extract)",
+                      "python3 -I scripts/EXPLORATORY_atc_dependencies_analyse.py --check"),
+    "barcodes": ("Cell barcode lists of Tahoe-100M and MIX-Seq cells (row-level extract)",
+                 "python3 -I scripts/EXPLORATORY_heldout_followup_build_inputs.py inputs"),
+    "step4_rows": ("GDSC release 8.5 AUC and LN_IC50 values per cell line and drug (row-level) next to the project's model scores",
+                   "python3 scripts/step4_compare_gdsc.py (needs data/processed/gdsc85_thyroid13_panel158_*.csv, themselves regenerated by scripts/step3_build_gdsc_sensitivity_table.py, which is not in the export)"),
+    "patient_calls": ("cBioPortal studies thyroid_mskcc_2016 and thyroid_gatci_2024: per-patient genotype calls (patient-level data)",
+                      "python3 -I scripts/EXPLORATORY_atc_genotype_cohort_frequencies.py --fetch, then --tabulate (public cBioPortal API)"),
+    "panel_smiles": ("PubChem (compound names and GDSC InChIKeys resolved to SMILES) and GDSC screened-compound annotation",
+                     "python3 scripts/step2b_resolve_smiles.py (free public PubChem API; script is not in the export)"),
+    "panel_blinded": ("GDSC release 8.5 screened-compound and curve metadata: candidate drug lists and per-drug curve counts",
+                      "python3 scripts/step2a_gdsc_curve_counts_blinded.py (script is not in the export)"),
+    "panel_annotated": ("Candidate drug table annotated with GDSC, PubChem and public training-source flags (Tahoe-100M, LINCS L1000, sci-Plex 3)",
+                        "python3 scripts/step2e_seen_flags.py (script is not in the export; needs data/seen_sets/ from the providers)"),
+    "proc_model_inputs": ("DepMap Public 26Q3 expression, 13 thyroid lines: per-line model-input source and rank-list files",
+                          "python3 scripts/step2d_build_model_inputs.py (script is not in the export)"),
+    "proc_gdsc85": ("GDSC release 8.5 (27 Oct 2023) fitted dose-response values: thyroid lines x panel drugs",
+                    "python3 scripts/step3_build_gdsc_sensitivity_table.py (script is not in the export; needs the GDSC8.5 fitted dose-response files from the provider)"),
+    "proc_depmap26q3": ("DepMap Public 26Q3 (Model.csv, OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv): thyroid-line subsets",
+                        NO_SCRIPT),
+    "proc_step1": ("DepMap / Cell Model Passports / GDSC / CCLE thyroid-line metadata subsets",
+                   "python3 scripts/step1_intersect_gdsc_depmap.py (script is not in the export)"),
+    "proc_ccle": ("CCLE 2019 (Cell_lines_annotations_20181226.txt; RSEM gene TPM 29 Sep 2018): thyroid subsets", NO_SCRIPT),
+    "raw_ccle": ("CCLE 2019 cell line annotations (Cell_lines_annotations_20181226.txt)", NO_SCRIPT),
+    "raw_depmap_model": ("DepMap Model.csv (community-redistributed copies as recorded in the repository notes)", NO_SCRIPT),
+    "raw_depmap26q3": ("DepMap Public 26Q3 (Model.csv; A549_26Q3.csv expression file supplied by the owner)", NO_SCRIPT),
+    "raw_gdsc": ("GDSC (Cell_Lines_Details.xlsx; screened_compounds_rel_8.4.csv; screened_compounds_rel_8.5_inchi.csv)", NO_SCRIPT),
+    "raw_passports": ("Sanger Cell Model Passports (model list and model dataset availability tables)", NO_SCRIPT),
+    "raw_seen_sets": ("Public training-source metadata: LINCS L1000 perturbation info (GSE92742, GSE70138), sci-Plex 3 (GSE139944), Tahoe-100M cell-line, drug and sample metadata; combined list built by scripts/step2c_build_seen_sets.py",
+                      NO_SCRIPT),
+}
 
+# Files that stay in the export although they derive from third-party data, because they are hash-pinned (kept verbatim).
+PINNED_THIRD_PARTY = (
+    ("data/genesets/preregistered_genesets_frozen.json",
+     "gene sets taken from MSigDB Hallmark and c2.cgp v2026.1.Hs; pinned by FROZEN_SHA256SUMS.txt"),
+    ("run_bundle.zip",
+     "contains the frozen per-line model-input gene lists derived from DepMap 26Q3 expression; pinned by FROZEN_SHA256SUMS.txt"),
+)
+
+# Kept, but computed statistics over third-party data (not raw data). Listed for the owner's review (decision A, borderline).
+BORDERLINE_CATEGORIES = {
+    "stat_dep": "per-gene test statistics computed by the project over DepMap 24Q4 CRISPR gene-effect data",
+    "stat_geno": "per-gene adjusted statistics computed by the project over DepMap 24Q4 CRISPR data, by genotype class",
+    "stat_brafi": "per-gene log fold changes computed by the project from GEO GSE178267 expression tables; also carries group-mean FPKM columns",
+    "stat_drug": "per-drug or per-entry selectivity statistics computed by the project over GDSC, PRISM and CTRPv2 response data",
+    "line_meta": "per-line metadata, flags or counts assembled by the project from DepMap, Passports, GDSC or MIX-Seq line annotations",
+    "stat_gdsc": "comparison statistics and ranks computed by the project from GDSC 8.5 measurements and the model scores",
+    "tahoe_index": "index of provider file row-group positions read from Tahoe-100M parquet footers (no expression values)",
+    "stat_lists": "top-gene lists and per-gene counts derived by the project from Tahoe-100M DE and SynLethDB data",
+}
+BORDERLINE_KEPT = (
+    ('results/EXPLORATORY_atc_adhesion_replication_posthoc/primary_per_gene.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C1_res_vs_par_untreated_8505C.csv.gz', 'stat_brafi'),
+    ('results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C1_res_vs_par_untreated_WRO.csv.gz', 'stat_brafi'),
+    ('results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C2_res_vs_par_vemurafenib_8505C.csv.gz', 'stat_brafi'),
+    ('results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C2_res_vs_par_vemurafenib_WRO.csv.gz', 'stat_brafi'),
+    ('results/EXPLORATORY_atc_dependencies/exploratory_BRAF_thyroid_all_genes.csv.gz', 'stat_dep'),
+    ('results/EXPLORATORY_atc_dependencies/exploratory_RAS_thyroid_all_genes.csv.gz', 'stat_dep'),
+    ('results/EXPLORATORY_atc_dependencies/primary_ATC_all_genes.csv.gz', 'stat_dep'),
+    ('results/EXPLORATORY_atc_dependencies/secondary_all_thyroid_all_genes.csv.gz', 'stat_dep'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_class_enrichment_ATC.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_class_enrichment_THY.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_family_calls_ATC.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_family_calls_THY.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_leads_ATC.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_leads_THY.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_ATC_CTRPv2.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_ATC_GDSC1.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_ATC_GDSC2.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_ATC_PRISM_primary.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_ATC_PRISM_secondary.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_THY_CTRPv2.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_THY_GDSC1.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_THY_GDSC2.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_THY_PRISM_primary.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_per_entry_THY_PRISM_secondary.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_positive_controls_pancancer.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_strata_braf_vs_ras_within_thyroid_descriptive.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/EXPLORATORY_strata_vs_nonthyroid_descriptive.csv', 'stat_drug'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_by_screen_n_entries.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_long.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/C2_RAS_hotspot_and_TP53mut_all_genes.csv.gz', 'stat_geno'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/C3_CDKN2A_MTAP_codeleted_all_genes.csv.gz', 'stat_geno'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/C5_PI3K_axis_loss_or_activation_all_genes.csv.gz', 'stat_geno'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/C6_SWI_SNF_loss_all_genes.csv.gz', 'stat_geno'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/C7_NF2_loss_all_genes.csv.gz', 'stat_geno'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/design_inputs/control_and_prior_art_gene_availability.csv', 'stat_lists'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/design_inputs/synlethdb_partner_counts.csv', 'stat_lists'),
+    ('results/EXPLORATORY_atc_genotype_dependencies/design_inputs/thyroid_lines_class_membership.csv', 'line_meta'),
+    ('results/EXPLORATORY_heldout_mixseq/baselines/EXPLORATORY_baseline_gene_lists.json', 'stat_lists'),
+    ('results/EXPLORATORY_heldout_mixseq/line_labels_cell_counts_and_mutation_flags.csv', 'line_meta'),
+    ('results/EXPLORATORY_heldout_mixseq/run_inputs/line_table.csv', 'line_meta'),
+    ('results/EXPLORATORY_heldout_mixseq_followup/baselines/EXPLORATORY_baseline_gene_lists.json', 'stat_lists'),
+    ('results/EXPLORATORY_input_shift/G2_A549_5uM_matched_drugs.csv', 'tahoe_index'),
+    ('results/EXPLORATORY_input_shift/G2_tahoe_de_index_all.csv.gz', 'tahoe_index'),
+    ('results/step4_full142/secondary1_per_drug_rho.csv', 'stat_gdsc'),
+    ('results/step4_full142/step4_results_per_line.csv', 'stat_gdsc'),
+    ('results/step4_full142/step5_F3_line_specific.csv', 'stat_gdsc'),
+)
+
+# Decision C (2026-12-08): compute-account balances are redacted in the clean copy of files that are NOT hash-pinned.
+# One explicit exact-match rule per file: (path, old text, new text). The old text must occur exactly once. No regex.
+# Hash-pinned files that still show a balance (kept verbatim so their hashes verify): notes/PREREG_INPUT_SHIFT_LAW.md,
+# notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md.
+REDACTIONS = (
+    ("results/EXPLORATORY_heldout_mixseq/ANALYSIS.md", "(about $0.83, above the $0.70 cap)", "([amount redacted], above the $0.70 cap)"),
+    ("results/EXPLORATORY_heldout_mixseq/ANALYSIS.md", "(balance 9.927 to 9.485)", "(balance [amount redacted])"),
+    ("results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md", "(balance 9.485 to 8.842)", "(balance [amount redacted])"),
+    ("results/step4_full142/ANALYSIS.md", "balance, $12.47 -> $8.10)", "balance, [amount redacted])"),
+    ("notes/DESIGN_INPUT_SHIFT_LAW.md", "($5.68 at design time)", "([amount redacted] at design time)"),
+)
+PINNED_BALANCE_FILES = ("notes/PREREG_INPUT_SHIFT_LAW.md", "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md")
+
+# Generated files (not copied from the source).
+GENERATED = ("README.md", "MANIFEST.sha256", "THIRD_PARTY_DATA.md", "third_party_data.sha256", "DATA_PROVENANCE.md")
+OWNER_PLACEHOLDER = "[owner to add a public address of their choice]"
+
+# Datasets as recorded in the pre-registrations: (name, version or identifier as recorded, recorded in, used for).
+DATASETS = (
+    ("DepMap Public 24Q4: CRISPRGeneEffect (Chronos), Model.csv, screen map and omics tables", "24Q4", "PREREG_ATC_DEPENDENCIES.md; PREREG_ATC_GENOTYPE_DEPENDENCIES.md; PREREG_ATC_BRAFI_RESISTANCE.md; PREREG_ATC_ADHESION_REPLICATION.md", "cell-line dependency analyses"),
+    ("DepMap Public 26Q3: OmicsExpressionTPMLogp1HumanProteinCodingGenes, Model.csv, A549 expression file", "26Q3", "PREREGISTRATION.md; PREREG_INPUT_SHIFT.md; PREREG_INPUT_SHIFT_LAW.md", "model inputs for thyroid lines and A549"),
+    ("GDSC1 and GDSC2 fitted dose-response, screened compounds (InChI table)", "release 8.5 (27 Oct 2023)", "PREREGISTRATION.md; PREREG_ATC_DRUG_SENSITIVITY.md", "benchmark comparison, drug-sensitivity analysis"),
+    ("PRISM Repurposing, primary and secondary screens", "20Q2 (figshare re-release)", "PREREG_ATC_DRUG_SENSITIVITY.md", "drug-sensitivity analysis"),
+    ("CTRPv2 as an ORCESTRA/PharmacoGx PharmacoSet", "Zenodo record 3747829", "PREREG_ATC_DRUG_SENSITIVITY.md", "drug-sensitivity analysis"),
+    ("Sanger Cell Model Passports: mutation file and model list", "mutation file dated 2025-03-18", "PREREG_ATC_DRUG_SENSITIVITY.md; PREREG_ATC_ADHESION_REPLICATION.md", "line genotypes and metadata"),
+    ("CCLE 2019 annotations and CCLE_mutation_data.csv", "as named in the pre-registrations", "PREREG_ATC_ADHESION_REPLICATION.md; PREREG_INPUT_SHIFT.md", "line metadata"),
+    ("MSigDB Hallmark and c2.cgp gene sets", "v2026.1.Hs", "PREREGISTRATION.md", "frozen gene sets for the first benchmark and the patient-expression analysis"),
+    ("Tahoe-100M (Hugging Face tahoebio/Tahoe-100M), pseudobulk differential expression and control cells", "as named in the pre-registrations", "PREREG_HELDOUT_MIXSEQ.md; PREREG_HELDOUT_MIXSEQ_FOLLOWUP.md; PREREG_INPUT_SHIFT.md; PREREG_INPUT_SHIFT_LAW_ADDENDUM_B.md", "truth and baselines for the model tests"),
+    ("MIX-Seq (McFarland et al. 2020), figshare article 10298696", "figshare 10298696", "PREREG_HELDOUT_MIXSEQ.md", "held-out truth and model inputs"),
+    ("google/cellgemma-e4b (model) and its control-cell assets", "as named in the pre-registrations", "PREREGISTRATION.md; PREREG_HELDOUT_MIXSEQ.md; PREREG_INPUT_SHIFT_LAW.md", "the model under test; weights not redistributed"),
+    ("GEO series GSE178267 and GSE327924 (cell-line RNA-seq), GSE286108", "accessions as named", "PREREG_ATC_BRAFI_RESISTANCE.md", "BRAF-inhibitor resistance analysis"),
+    ("GEO series GSE33630, GSE126698, GSE193581, GSE232237, GSE65144, GSE53072, GSE76039 (patient and tissue expression)", "accessions as named", "PREREG_ATC_PATIENT_EXPRESSION.md", "patient-expression analysis"),
+    ("Human Protein Atlas RNA tissue consensus", "v25", "PREREG_ATC_PATIENT_EXPRESSION.md", "bulk-tissue expression flag"),
+    ("cBioPortal studies thyroid_mskcc_2016 and thyroid_gatci_2024", "study ids as named", "PREREG_ATC_GENOTYPE_DEPENDENCIES.md", "patient genotype frequencies"),
+    ("SynLethDB 3.0, table Human.SL.detailed.tsv", "Zenodo record 22843223", "PREREG_ATC_GENOTYPE_DEPENDENCIES.md", "prior-art partner counts"),
+    ("DGIdb", "dump dated 2024-06-10", "PREREG_ATC_DEPENDENCIES.md", "druggability annotation"),
+    ("KEGG pathway hsa04510 (REST service; local copy frozen)", "local copy dated 2026-12-08", "PREREG_ATC_ADHESION_REPLICATION.md", "secondary gene set"),
+    ("DEMETER2 (Novartis DRIVE) RNAi data and the Project Score replicate map", "files as named", "PREREG_ATC_ADHESION_REPLICATION.md", "RNAi cross-check"),
+)
+
+README_TEXT = "# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).\nEarlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.\n\n## The corrections register cites files that are not here\n`notes/CORRECTIONS.md` is included on purpose. It cites paths of the earlier studies (the Paper 2 draft, the Study 2 to 5 result folders, the collaborator pack and others) that are not in this repository, because those studies were left out. Read it as a record of what was claimed and corrected, not as an index of this repository. Some write-ups that are included also point to files that were left out.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand.\n\n## Edits made by the export\nPre-registrations, their hash files and the frozen files are verbatim. In the files below, compute-account balance figures were replaced with `[amount redacted]` (exact-match edits); none of them is hash-pinned:\n@@REDACTED@@\nTwo hash-pinned files (`notes/PREREG_INPUT_SHIFT_LAW.md` and `notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) still show a prepaid balance verbatim, so that their hashes verify. Pre-registrations that say they were written by an AI assistant are kept as written.\n\n## Self-tests and tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`). The self-tests use synthetic data. Anything that reads the real inputs needs the data fetched first.\n\n## What needs the data fetched first\n@@NEEDS_DATA@@\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\nAuthor: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].\n\nThis project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.\n"
+README_NEEDS_DATA = ('(to be filled after testing)',)
 PATTERNS = {
     "email": re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"),
     "phone": re.compile(r"(?i)\b(?:tel|phone|fax|mobile|whatsapp)\b[^\n]{0,20}[+\d(][\d\s().\-]{7,}\d|(?<![\w.])\+\d{1,3}[ .\-]\(?\d{2,4}\)?[ .\-]\d{3,4}[ .\-]\d{3,4}(?!\d)"),
@@ -620,6 +836,7 @@ WARN_PATTERNS = {
 }
 TEXT_EXT = {".md", ".txt", ".py", ".json", ".csv", ".tsv", ".sh", ".ipynb", ".html", ".gmt", ".log", ".yml", ".yaml", ".sha256", ""}
 LARGE = 50 * 1024 * 1024
+MAX_FILE = 20 * 1000 * 1000
 
 
 def sha256_file(p):
@@ -681,10 +898,153 @@ def iter_text_lines(path):
         yield "ERR", 0, "unreadable: %s" % e
 
 
-def screen(out):
+def check_tables():
+    """Consistency of the embedded tables; stops the build on any contradiction."""
+    al = set(ALLOWLIST)
+    tp = [p for p, _ in THIRD_PARTY_FILES]
+    if len(tp) != len(set(tp)):
+        fail("THIRD_PARTY_FILES has duplicate paths")
+    for p, k in THIRD_PARTY_FILES:
+        if k not in RECIPES:
+            fail("no recipe %s for %s" % (k, p))
+        if p in al:
+            fail("third-party file is also allowlisted: %s" % p)
+        if p in OWNER_DECISION:
+            fail("third-party file is also in OWNER_DECISION: %s" % p)
+        if not (REPO / p).is_file():
+            fail("third-party file missing from the source (cannot hash it): %s" % p)
+    for p, _ in PINNED_THIRD_PARTY:
+        if p not in al:
+            fail("pinned exception is not allowlisted: %s" % p)
+    for p, c in BORDERLINE_KEPT:
+        if p not in al or c not in BORDERLINE_CATEGORIES:
+            fail("borderline entry not allowlisted or unknown category: %s" % p)
+    for p, old, new in REDACTIONS:
+        if p not in al:
+            fail("redaction target not allowlisted: %s" % p)
+        if p in PINNED_BALANCE_FILES:
+            fail("refusing to redact a hash-pinned file: %s" % p)
+    for p in OWNER_DECISION:
+        if p in al:
+            fail("owner-decision path is also allowlisted: %s" % p)
+
+
+def iter_pins(out):
+    """Yield (sums_file, sha256, relative path) for the frozen sums and the pre-registration companions in the output."""
+    for sums in [out / "FROZEN_SHA256SUMS.txt"] + sorted((out / "notes").glob("*.sha256*")):
+        if not sums.is_file():
+            continue
+        for l in sums.read_text(encoding="utf-8", errors="replace").split("\n"):
+            m = re.match(r"^([0-9a-f]{64})\s+\*?(.+?)\s*$", l)
+            if not m:
+                continue
+            h, rel = m.groups()
+            if not (out / rel).is_file():
+                m2 = re.match(r"^(.+?\.(?:md|txt|py|csv|json|ipynb|zip))\b", rel)
+                if m2 and (out / m2.group(1)).is_file():
+                    rel = m2.group(1)  # companion carries a free-text annotation after the file name
+            yield sums.relative_to(out).as_posix(), h, rel
+
+
+def apply_redactions(out):
+    pinned = {rel for _, _, rel in iter_pins(out)}
+    done = []
+    for p, old, new in REDACTIONS:
+        if p in pinned:
+            fail("redaction target is hash-pinned: %s" % p)
+        f = out / p
+        t = f.read_text(encoding="utf-8")
+        n = t.count(old)
+        if n != 1:
+            fail("redaction for %s: expected exactly 1 match, found %d" % (p, n))
+        f.write_text(t.replace(old, new), encoding="utf-8")
+        done.append(p)
+    return done
+
+
+def third_party_rows():
+    rows = []
+    for p, key in THIRD_PARTY_FILES:
+        src = REPO / p
+        ds, regen = RECIPES[key]
+        # name a script that is not part of this export, for the reader
+        if "not in the export" not in regen and any(s not in ALLOWLIST for s in re.findall(r"scripts/[A-Za-z0-9_]+\.py", regen)):
+            regen = regen + " [script is in the source repository only, not in this export]"
+        rows.append((p, sha256_file(src), src.stat().st_size, ds, regen))
+    return sorted(rows)
+
+
+def esc(s):
+    return s.replace("|", "/")
+
+
+def write_third_party(out, rows):
+    L = []
+    L.append("# Third-party data left out of this export\n")
+    L.append("Decision of the owner, 2026-12-08: this export does not redistribute third-party tables or row-level extracts of third-party datasets. "
+             "Each file below exists in the source project but was not copied. The table gives the original repository-relative path, the sha256 and the size of the "
+             "source file, the dataset it comes from, and which script in the project regenerates it. `third_party_data.sha256` holds the same hashes in `sha256sum` format: "
+             "after regenerating a file at its original path, `sha256sum -c third_party_data.sha256 --ignore-missing` checks it. A regenerated file need not be byte-identical "
+             "if the provider has changed its files since; a mismatch is a reason to read the pre-registration, not proof of an error.\n")
+    L.append("Where the table says \"no fetch script in the repository; obtain from the provider\", the project did not keep code that downloads or builds that file. "
+             "Terms of use of the datasets have not been verified by the project; see `LICENSING.md`. No URL is given here unless an existing script in this export contains it.\n")
+    L.append("Scripts marked \"not in this export\" exist in the source project but belong to earlier steps that are not exported.\n")
+    L.append("## 1. Files not copied (%d)\n" % len(rows))
+    L.append("| Original path | sha256 | Bytes | Source dataset | How to regenerate |")
+    L.append("|---|---|---|---|---|")
+    for p, h, n, ds, rg in rows:
+        L.append("| `%s` | `%s` | %d | %s | %s |" % (p, h, n, esc(ds), esc(rg)))
+    L.append("\n## 2. Kept in this export, borderline: computed statistics over third-party data (%d files)\n" % len(BORDERLINE_KEPT))
+    L.append("These are results the project computed (statistics, ranks, counts, short lists), not copies of raw data. They are kept so the analyses can be read; "
+             "the owner may still decide to drop any of them.\n")
+    L.append("| Path | What it is |")
+    L.append("|---|---|")
+    for p, c in sorted(BORDERLINE_KEPT):
+        L.append("| `%s` | %s |" % (p, BORDERLINE_CATEGORIES[c]))
+    L.append("\n## 3. Hash-pinned files kept verbatim although they derive from third-party data\n")
+    L.append("| Path | Why it stays |")
+    L.append("|---|---|")
+    for p, why in PINNED_THIRD_PARTY:
+        L.append("| `%s` | %s |" % (p, why))
+    L.append("\n## 4. Model outputs\n")
+    L.append("The raw generations of the model under test (`raw/cellgemma_raw_outputs.csv` and the tier-A and rest-of-GDSC2 equivalents) are project-generated and are kept. "
+             "They hold the generated gene lists and run metadata only; the model inputs (the cell sentences) are not embedded in them.\n")
+    (out / "THIRD_PARTY_DATA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (out / "third_party_data.sha256").write_text("".join("%s  %s\n" % (h, p) for p, h, n, ds, rg in rows), encoding="utf-8")
+
+
+def write_provenance(out, nrows):
+    L = []
+    L.append("# Data provenance (short)\n")
+    L.append("This note lists the public datasets that the pre-registrations name, with the version or identifier recorded there. It is generated from the same table as "
+             "`THIRD_PARTY_DATA.md`. It makes no claim beyond what the pre-registrations record, and it does not state licence terms (they have not been verified; see `LICENSING.md`).\n")
+    L.append("| Dataset | Version or identifier as recorded | Recorded in | Used for |")
+    L.append("|---|---|---|---|")
+    for n, v, r, u in DATASETS:
+        L.append("| %s | %s | %s | %s |" % (esc(n), esc(v), esc(r), esc(u)))
+    L.append("\n## What is and is not redistributed here\n")
+    L.append("- **Not redistributed:** raw third-party datasets, derived tables that are copies or row-level extracts of them, and model weights. "
+             "The %d files left out of this export are listed in `THIRD_PARTY_DATA.md` with their sha256, source dataset and the script that regenerates them." % nrows)
+    L.append("- **Redistributed:** project-written code, pre-registrations with their hash files, write-ups, and result tables computed by the project "
+             "(statistics, ranks, counts, short lists). Section 2 of `THIRD_PARTY_DATA.md` marks the borderline ones that are computed statistics over third-party data.")
+    L.append("- **Also redistributed:** the raw generations of the model under test, which are project-generated.")
+    L.append("- **Kept verbatim because their hashes are pinned:** `data/genesets/preregistered_genesets_frozen.json` (gene sets taken from MSigDB) and `run_bundle.zip` "
+             "(model inputs derived from DepMap 26Q3 expression).")
+    L.append("\nThe original provenance note of the source project is not exported: the corrections register lists it among the files with overstated wording. "
+             "This note replaces it.\n")
+    (out / "DATA_PROVENANCE.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def make_readme(redacted):
+    items = "\n".join("- `%s`" % p for p in sorted(set(redacted)))
+    needs = "\n".join("- " + x for x in README_NEEDS_DATA)
+    return README_TEXT.replace("@@REDACTED@@", items).replace("@@NEEDS_DATA@@", needs)
+
+
+def screen(out, tp_paths):
     fails, warns, unscanned = [], {}, []
-    parsed_corr = set()
     cm = out / "notes" / "CORRECTIONS.md"
+    parsed_corr = set()
     if cm.exists():
         inloc = False
         for l in cm.read_text(encoding="utf-8", errors="replace").split("\n"):
@@ -703,12 +1063,16 @@ def screen(out):
         rel = p.relative_to(out).as_posix()
         if rel in corr_all:
             fails.append(("corrections_listed_path", rel, 0))
+        if rel in tp_paths:
+            fails.append(("third_party_file_present", rel, 0))
+        if rel.startswith("data/") and rel != "data/genesets/preregistered_genesets_frozen.json":
+            fails.append(("data_dir_file", rel, 0))
         with open(p, "rb") as f:
             head = f.read(5)
         if rel.lower().endswith(".pdf") or head == b"%PDF-":
             fails.append(("pdf_file", rel, 0))
-        if p.stat().st_size > LARGE:
-            warns.setdefault("file_over_50MB", []).append((rel, 0))
+        if p.stat().st_size > MAX_FILE:
+            fails.append(("file_over_20MB", rel, 0))
         textlike = p.suffix.lower() in TEXT_EXT or p.name.lower().endswith((".gz", ".zip"))
         if textlike:
             for member, ln, line in iter_text_lines(p):
@@ -732,11 +1096,11 @@ def screen(out):
                     hit = True
             if not hit:
                 unscanned.append(rel + " (binary, byte-level scan only)")
-    # dangling relative references in Markdown (warning only)
+    # dangling relative references in Markdown (warning only); THIRD_PARTY_DATA.md names missing files on purpose
     ref = re.compile(r"`((?:notes|results|scripts|data|tests|runpod|modal|notebooks|run_bundle)/[A-Za-z0-9_./\-]+\.[A-Za-z0-9]+)`")
     dangling = {}
     for p in files:
-        if p.suffix.lower() == ".md":
+        if p.suffix.lower() == ".md" and p.name != "THIRD_PARTY_DATA.md":
             for i, l in enumerate(p.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
                 for m in ref.finditer(l):
                     t = m.group(1)
@@ -748,8 +1112,7 @@ def screen(out):
 def verify_hashes(out):
     """Check the frozen sums and the pre-registration companions inside the output. Returns (ok, bad, unverifiable)."""
     ok, bad, unver = 0, [], []
-    def chk(h, rel, src):
-        nonlocal ok
+    for src, h, rel in iter_pins(out):
         p = out / rel
         if p.is_file() and sha256_file(p) == h:
             ok += 1
@@ -757,19 +1120,6 @@ def verify_hashes(out):
             bad.append((src, rel))
         else:
             unver.append((src, rel))
-    for sums in [out / "FROZEN_SHA256SUMS.txt"] + sorted((out / "notes").glob("*.sha256*")):
-        if not sums.is_file():
-            continue
-        for l in sums.read_text(encoding="utf-8", errors="replace").split("\n"):
-            m = re.match(r"^([0-9a-f]{64})\s+\*?(.+?)\s*$", l)
-            if not m:
-                continue
-            h, rel = m.groups()
-            if not (out / rel).is_file():
-                m2 = re.match(r"^(.+?\.(?:md|txt|py|csv|json|ipynb|zip))\b", rel)
-                if m2 and (out / m2.group(1)).is_file():
-                    rel = m2.group(1)  # companion carries a free-text annotation after the file name
-            chk(h, rel, sums.relative_to(out).as_posix())
     return ok, bad, unver
 
 
@@ -787,6 +1137,9 @@ def main():
     for p in ALLOWLIST:
         if p in CORRECTIONS_LISTED or p.lower().endswith(".pdf"):
             fail("allowlist contains a forbidden path: %s" % p)
+        if p in GENERATED:
+            fail("allowlist contains a generated file name: %s" % p)
+    check_tables()
     out.mkdir(parents=True, exist_ok=True)
     total = 0
     for p in ALLOWLIST:
@@ -796,17 +1149,27 @@ def main():
         if sha256_file(REPO / p) != sha256_file(dst):
             fail("copy verification failed for %s" % p)
         total += dst.stat().st_size
-    (out / "README.md").write_text(README_TEXT, encoding="utf-8")
+    redacted = apply_redactions(out)
+    rows = third_party_rows()
+    write_third_party(out, rows)
+    write_provenance(out, len(rows))
+    (out / "README.md").write_text(make_readme([p for p, _, _ in REDACTIONS]), encoding="utf-8")
     lines = []
-    for p in sorted(x for x in out.rglob("*") if x.is_file()):
+    for p in sorted(x for x in out.rglob("*") if x.is_file() and x.name != "MANIFEST.sha256"):
         lines.append("%s  %s" % (sha256_file(p), p.relative_to(out).as_posix()))
     (out / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    fails, warns, unscanned, dangling = screen(out)
+    tp_paths = {p for p, _ in THIRD_PARTY_FILES}
+    fails, warns, unscanned, dangling = screen(out, tp_paths)
     ok, bad, unver = verify_hashes(out)
-    print("copied files        : %d (+ README.md, MANIFEST.sha256)" % len(ALLOWLIST))
-    print("bytes copied        : %.1f MB" % (total / 1e6))
-    print("not copied (owner)  : %d paths listed in OWNER_DECISION" % len(OWNER_DECISION))
+    allf = [x for x in out.rglob("*") if x.is_file()]
+    print("copied files        : %d allowlisted + %d generated (%s)" % (len(ALLOWLIST), len(GENERATED), ", ".join(GENERATED)))
+    print("files in output     : %d, %.1f MB" % (len(allf), sum(x.stat().st_size for x in allf) / 1e6))
+    print("largest file        : %.1f MB" % (max(x.stat().st_size for x in allf) / 1e6))
+    print("left out (third party, listed in THIRD_PARTY_DATA.md): %d files, %.1f MB" % (len(rows), sum(r[2] for r in rows) / 1e6))
+    print("not copied (owner)  : %d paths listed in OWNER_DECISION (no decision yet)" % len(OWNER_DECISION))
+    print("borderline kept     : %d files (computed statistics over third-party data)" % len(BORDERLINE_KEPT))
+    print("redactions applied  : %d exact-match rules in %d files" % (len(redacted), len(set(redacted))))
     print("hash checks         : %d ok, %d mismatched, %d unverifiable" % (ok, len(bad), len(unver)))
     for s, r in bad:
         print("  MISMATCH", s, r)
@@ -815,15 +1178,20 @@ def main():
     print("unscanned/partial   : %d" % len(unscanned))
     for k, v in sorted(warns.items()):
         print("WARN %-16s: %d lines in %d files" % (k, len(v), len({x[0] for x in v})))
+    pinned_bal = [p for p in PINNED_BALANCE_FILES if (out / p).is_file()]
+    print("WARN balances left  : %d hash-pinned files keep a balance figure verbatim (%s)" % (len(pinned_bal), ", ".join(pinned_bal)))
     print("WARN dangling refs  : %d references in %d markdown files" % (sum(len(v) for v in dangling.values()), len(dangling)))
     if bad:
         fails.append(("hash_mismatch", ";".join(r for _, r in bad), 0))
+    if OWNER_PLACEHOLDER in (out / "README.md").read_text(encoding="utf-8"):
+        print("OPEN PLACEHOLDER    : README.md still contains %s (Authorship and assistance); the owner must fill it in before publishing" % OWNER_PLACEHOLDER)
     if fails:
         print("\nSCREEN FAILED (%d hits). Values are never printed:" % len(fails))
         for k, f, ln in fails[:200]:
-            print("  FAIL %-22s %s:%s" % (k, f, ln))
+            print("  FAIL %-24s %s:%s" % (k, f, ln))
         sys.exit(1)
-    print("\nSCREEN PASSED: no email-like string, secret-like pattern, phone number, PDF or corrections-listed path in the output.")
+    print("\nSCREEN PASSED: no email-like string, secret-like pattern, phone number, PDF, corrections-listed path, file over 20 MB, "
+          "listed third-party file or data/ file in the output.")
     print("Output:", out)
 
 
