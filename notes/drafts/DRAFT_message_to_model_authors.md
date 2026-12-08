@@ -8,7 +8,7 @@ Subject: Independent check of cellgemma-e4b on MIX-Seq lines absent from Tahoe-1
 
 Dear CellGemma team,
 
-I am [name / affiliation], writing about an independent, exploratory check of google/cellgemma-e4b (revision 6212145e, bf16). We pre-registered the analysis rules, hashed them before any generation, and used public data only. Code and pre-registrations: [repo URL once public].
+I am [name / affiliation], writing about an independent, exploratory check of google/cellgemma-e4b (revision 6212145e, bf16). We pre-registered the analysis rules, hashed them before any generation, and used public data only. The analysis was carried out with an AI assistant (Claude) under my direction. Code and pre-registrations: [repo URL once public].
 
 We ran trametinib on 62 MIX-Seq cell lines not in Tahoe-100M. Sign agreement of the top-100 up/down genes (chance 0.50): model 0.677, a Tahoe drug-average list 0.771 (difference -0.094, 95% interval -0.116 to -0.073), nearest-Tahoe-line copy 0.682 (model 0.680 on the same two replicates as the copy comparison). On 17 lines present in both datasets, a Tahoe-style control input scored 0.986 and a MIX-Seq-style input 0.890 against Tahoe truth (17 of 17 lines), but the two tied against MIX-Seq truth (n = 4).
 

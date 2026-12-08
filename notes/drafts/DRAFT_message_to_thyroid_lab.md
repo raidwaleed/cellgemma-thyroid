@@ -6,7 +6,7 @@ Subject: Question: YAP/TEAD–AP-1 dependence in NF2-altered anaplastic thyroid 
 
 Dear [Dr / Prof name],
 
-I am [name / affiliation], running an independent computational project on public anaplastic thyroid cancer (ATC) data. I would value your view on one question.
+I am [name / affiliation], running an independent computational project on public anaplastic thyroid cancer (ATC) data. The analysis was carried out with an AI assistant (Claude) under my direction. I would value your view on one question.
 
 Does the NF2-altered subset of ATC depend on the YAP/TEAD–AP-1 axis? TEAD inhibitors are in early trials for NF2-altered tumours, and in a limited search I found no thyroid cohort.
 
