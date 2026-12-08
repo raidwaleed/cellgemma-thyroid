@@ -115,5 +115,32 @@
   }
  },
  "sc_eligible_atc_samples_gse193581": 7,
- "runtime_s": 157.1
+ "candidates": {
+  "n_candidates": 11,
+  "n_testable": 11,
+  "not_testable": [],
+  "n_B1_vs_normal": 1,
+  "n_B2_vs_PTC": 1,
+  "n_SC_malignant": 11,
+  "n_PASS_primary": 1,
+  "n_PASS_full": 0,
+  "matched_random_gene_null": {
+   "PASS_primary": {
+    "observed": 1,
+    "expected_under_matched_random_genes": 0.6016236334663666,
+    "mc_p_ge_observed": 0.46055394460553944,
+    "null_mean": 0.5985,
+    "null_95th": 2.0
+   },
+   "PASS_full": {
+    "observed": 0,
+    "expected_under_matched_random_genes": 0.19740822141325884,
+    "mc_p_ge_observed": 1.0,
+    "null_mean": 0.1975,
+    "null_95th": 1.0
+   }
+  }
+ },
+ "candidate_file_sha256": "7dc6320d5de5b00c773e9e4ef2912150ffd4f788dcd3ec7e1b20470793fa246c",
+ "runtime_s": 177.1
 }
