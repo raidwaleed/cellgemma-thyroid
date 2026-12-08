@@ -1,0 +1,284 @@
+{
+  "config": {
+    "DELTA_MIN": -0.3,
+    "MEAN_MAX": -0.5,
+    "DEP_THRESH": -0.5,
+    "CONSIST_FRAC": 0.5,
+    "P_SCREEN": 0.01,
+    "Q_MAX": 0.05,
+    "PANESS_MEDIAN": -0.5,
+    "LOO_DELTA": -0.2,
+    "G1_DELTA": -0.3,
+    "G2_DELTA": -0.2,
+    "N_NULL": 2000,
+    "TOPN": 50,
+    "SEED": 20261301
+  },
+  "controls_gate": {
+    "G1_all_pass": true,
+    "stratum_BRAF_ok": true,
+    "stratum_RAS_ok": true
+  },
+  "contrasts": {
+    "primary_ATC": {
+      "label": "primary_ATC",
+      "n_test": 7,
+      "test_lines": [
+        "CAL-62",
+        "BHT-101",
+        "8305C",
+        "8505C",
+        "MB-1",
+        "ASH-3",
+        "HOTHC"
+      ],
+      "n_reference": 1167,
+      "n_genes": 17087,
+      "n_pass_screen": 3,
+      "n_pass_strict": 0,
+      "n_screen_robust_loo": 3,
+      "n_screen_and_TP53mut_ref": 3,
+      "null_mixed_screen": {
+        "B": 2000,
+        "observed": 3,
+        "null_median": 1.0,
+        "null_mean": 1.339,
+        "null_p95": 4.0499999999999545,
+        "null_max": 33,
+        "p_null_ge_observed": 0.16391804097951024,
+        "empirical_fdr": 0.3333333333333333
+      },
+      "null_mixed_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "null_lineage_screen": {
+        "B": 2000,
+        "observed": 3,
+        "null_median": 6.0,
+        "null_mean": 8.8535,
+        "null_p95": 32.0,
+        "null_max": 96,
+        "p_null_ge_observed": 0.7671164417791104,
+        "empirical_fdr": 1.0
+      },
+      "null_lineage_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.1025,
+        "null_p95": 0.0,
+        "null_max": 26,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "tier": "primary",
+      "declared_informative": true
+    },
+    "secondary_all_thyroid": {
+      "label": "secondary_all_thyroid",
+      "n_test": 11,
+      "test_lines": [
+        "CAL-62",
+        "BHT-101",
+        "8305C",
+        "8505C",
+        "MB-1",
+        "ASH-3",
+        "HOTHC",
+        "B-CPAP",
+        "TT2609-C02",
+        "FTC-133",
+        "IHH-4"
+      ],
+      "n_reference": 1167,
+      "n_genes": 17087,
+      "n_pass_screen": 2,
+      "n_pass_strict": 0,
+      "n_screen_robust_loo": 2,
+      "n_screen_and_TP53mut_ref": 2,
+      "null_mixed_screen": {
+        "B": 2000,
+        "observed": 2,
+        "null_median": 0.0,
+        "null_mean": 0.41,
+        "null_p95": 2.0,
+        "null_max": 12,
+        "p_null_ge_observed": 0.07246376811594203,
+        "empirical_fdr": 0.0
+      },
+      "null_mixed_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "null_lineage_screen": {
+        "B": 2000,
+        "observed": 2,
+        "null_median": 5.0,
+        "null_mean": 7.834,
+        "null_p95": 29.0,
+        "null_max": 66,
+        "p_null_ge_observed": 0.8140929535232384,
+        "empirical_fdr": 1.0
+      },
+      "null_lineage_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 2.547,
+        "null_p95": 16.0,
+        "null_max": 48,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "tier": "secondary",
+      "declared_informative": true
+    },
+    "exploratory_BRAF_thyroid": {
+      "label": "exploratory_BRAF_thyroid",
+      "n_test": 5,
+      "test_lines": [
+        "BHT-101",
+        "B-CPAP",
+        "8305C",
+        "8505C",
+        "IHH-4"
+      ],
+      "n_reference": 1167,
+      "n_genes": 17087,
+      "n_pass_screen": 7,
+      "n_pass_strict": 0,
+      "n_screen_robust_loo": 7,
+      "n_screen_and_TP53mut_ref": 7,
+      "null_mixed_screen": {
+        "B": 2000,
+        "observed": 7,
+        "null_median": 2.0,
+        "null_mean": 2.522,
+        "null_p95": 8.0,
+        "null_max": 42,
+        "p_null_ge_observed": 0.07396301849075462,
+        "empirical_fdr": 0.2857142857142857
+      },
+      "null_mixed_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "null_lineage_screen": {
+        "B": 2000,
+        "observed": 7,
+        "null_median": 6.0,
+        "null_mean": 9.2195,
+        "null_p95": 33.049999999999955,
+        "null_max": 113,
+        "p_null_ge_observed": 0.44127936031984005,
+        "empirical_fdr": 0.8571428571428571
+      },
+      "null_lineage_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "tier": "exploratory",
+      "declared_informative": true
+    },
+    "exploratory_RAS_thyroid": {
+      "label": "exploratory_RAS_thyroid",
+      "n_test": 4,
+      "test_lines": [
+        "CAL-62",
+        "TT2609-C02",
+        "ASH-3",
+        "HOTHC"
+      ],
+      "n_reference": 1167,
+      "n_genes": 17087,
+      "n_pass_screen": 2,
+      "n_pass_strict": 0,
+      "n_screen_robust_loo": 2,
+      "n_screen_and_TP53mut_ref": 2,
+      "null_mixed_screen": {
+        "B": 2000,
+        "observed": 2,
+        "null_median": 3.0,
+        "null_mean": 3.9725,
+        "null_p95": 11.0,
+        "null_max": 59,
+        "p_null_ge_observed": 0.7406296851574213,
+        "empirical_fdr": 1.0
+      },
+      "null_mixed_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "null_lineage_screen": {
+        "B": 2000,
+        "observed": 2,
+        "null_median": 7.0,
+        "null_mean": 10.398,
+        "null_p95": 32.0,
+        "null_max": 113,
+        "p_null_ge_observed": 0.9290354822588706,
+        "empirical_fdr": 1.0
+      },
+      "null_lineage_strict": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "tier": "exploratory",
+      "declared_informative": true
+    }
+  },
+  "data_info": {
+    "n_lines": 1178,
+    "n_genes_total": 17916,
+    "n_genes_complete": 17087,
+    "n_genes_dropped_for_missing": 829,
+    "n_pan_static_in_matrix": 1723,
+    "n_tp53_loss_or_hotspot_lines": 765,
+    "n_thyroid": 11,
+    "set_sizes": {
+      "BRAF_V600E_all_lines": 75,
+      "KRAS_hotspot_all_lines": 176,
+      "NRAS_hotspot_all_lines": 56,
+      "HRAS_hotspot_all_lines": 13,
+      "melanoma_lines": 66
+    }
+  },
+  "prereg_sha256": "40a5edba94b5e5cac509abaffa915ec5820c708b9e236b084a36f9b3234dbc0e"
+}

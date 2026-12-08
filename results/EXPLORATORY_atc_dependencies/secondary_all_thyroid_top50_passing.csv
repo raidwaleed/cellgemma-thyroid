@@ -1,0 +1,3 @@
+symbol,mean_test,mean_ref,median_ref,delta,auc_lower,p_mwu,q_bh,n_test,n_test_dep,need_dep,pan_essential,loo_worst_delta,passes_screen,passes_strict,robust_loo,passes_screen_TP53mut_reference,delta_TP53mut_reference,rank_delta,dgidb_druggable_genome,dgidb_clinically_actionable,dgidb_kinase,dgidb_n_drugs,dgidb_approved_drugs_first5
+GPI,-0.871063,-0.46714,-0.41377,-0.403923,0.714575,0.00709817,0.960607,11,7,6,False,-0.304122,True,False,True,True,-0.396735,4,True,False,False,8,FLUORODEOXYGLUCOSE F18
+FERMT2,-0.956745,-0.611135,-0.455708,-0.34561,0.72626,0.00485736,0.960607,11,10,6,False,-0.275115,True,False,True,True,-0.397901,8,False,False,False,0,

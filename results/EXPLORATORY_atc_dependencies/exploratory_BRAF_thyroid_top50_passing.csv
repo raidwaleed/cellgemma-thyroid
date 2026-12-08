@@ -1,0 +1,8 @@
+symbol,mean_test,mean_ref,median_ref,delta,auc_lower,p_mwu,q_bh,n_test,n_test_dep,need_dep,pan_essential,loo_worst_delta,passes_screen,passes_strict,robust_loo,passes_screen_TP53mut_reference,delta_TP53mut_reference,rank_delta,dgidb_druggable_genome,dgidb_clinically_actionable,dgidb_kinase,dgidb_n_drugs,dgidb_approved_drugs_first5
+BRAF,-1.04188,-0.104454,-0.0305195,-0.937421,0.964867,0.000164729,0.964209,5,5,3,False,-0.828568,True,False,True,True,-0.970126,1,True,True,True,188,ABEMACICLIB;AFATINIB;ALECTINIB;ALPELISIB;ATEZOLIZUMAB
+MAP2K1,-0.719226,-0.109477,-0.0884015,-0.609749,0.945159,0.000292267,0.964209,5,4,3,False,-0.480628,True,False,True,True,-0.630124,3,True,True,True,76,ALPELISIB;BINIMETINIB;CERITINIB;CETUXIMAB;COBIMETINIB
+GPI,-0.993829,-0.46714,-0.41377,-0.526688,0.813539,0.00772232,0.964209,5,4,3,False,-0.308737,True,False,True,True,-0.519501,5,True,False,False,8,FLUORODEOXYGLUCOSE F18
+MIOS,-0.816022,-0.386622,-0.351042,-0.4294,0.816281,0.00728354,0.964209,5,4,3,False,-0.289616,True,False,True,True,-0.415492,15,False,False,False,0,
+ITGB5,-0.70174,-0.313263,-0.227614,-0.388477,0.804799,0.00928001,0.964209,5,4,3,False,-0.321714,True,False,True,True,-0.396417,19,True,False,False,4,
+DDX19A,-0.709783,-0.35284,-0.277113,-0.356943,0.821765,0.00647142,0.964209,5,3,3,False,-0.218249,True,False,True,True,-0.352709,26,False,False,False,0,
+UBIAD1,-0.810022,-0.499857,-0.392361,-0.310165,0.801885,0.00985713,0.964209,5,4,3,False,-0.260834,True,False,True,True,-0.33891,45,False,False,False,0,

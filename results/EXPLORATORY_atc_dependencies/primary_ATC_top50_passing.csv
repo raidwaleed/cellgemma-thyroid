@@ -1,0 +1,4 @@
+symbol,mean_test,mean_ref,median_ref,delta,auc_lower,p_mwu,q_bh,n_test,n_test_dep,need_dep,pan_essential,loo_worst_delta,passes_screen,passes_strict,robust_loo,passes_screen_TP53mut_reference,delta_TP53mut_reference,rank_delta,dgidb_druggable_genome,dgidb_clinically_actionable,dgidb_kinase,dgidb_n_drugs,dgidb_approved_drugs_first5
+FERMT2,-1.10148,-0.611135,-0.455708,-0.490346,0.797282,0.00331591,0.972044,7,7,4,False,-0.396977,True,False,True,True,-0.542637,1,False,False,False,0,
+BRAT1,-0.785628,-0.402724,-0.368769,-0.382903,0.775493,0.00593875,0.972044,7,5,4,False,-0.279811,True,False,True,True,-0.391733,10,False,False,True,0,
+TLN1,-0.680639,-0.346428,-0.340848,-0.334211,0.77892,0.00543157,0.972044,7,4,4,False,-0.275746,True,False,True,True,-0.335699,18,True,False,False,0,
