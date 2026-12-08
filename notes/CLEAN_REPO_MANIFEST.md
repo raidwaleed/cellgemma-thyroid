@@ -140,14 +140,16 @@ Small samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines 
 Code: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.
 
 ## Authorship and assistance
-[owner to complete: author line, contact, and any disclosure of assistance used in producing code and text]
+Author: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].
+
+This project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.
 ```
 
 ## 10. Decisions the owner must make
 1. **Fresh export or not at all.** Confirm that the public repository starts from `scripts/build_clean_repo.py` output with a single new commit (section 8).
-2. **Authorship and assistance disclosure.** The README has a placeholder. Decide the author line, contact (a public address of your choice, not one from this repo), affiliation, and wording of any disclosure of assistance used. `LICENSING.md` and `LICENSE` carry your name and are unchanged.
+2. **Authorship and assistance disclosure.** DECIDED by the owner on 2026-12-08: the work is disclosed as done by the owner using Claude (wording in section 9; contact address still to be added). The README had a placeholder. Decide the author line, contact (a public address of your choice, not one from this repo), affiliation, and wording of any disclosure of assistance used. `LICENSING.md` and `LICENSE` carry your name and are unchanged.
 3. **Third-party tables and data (terms not verified).** Whether to ship: derived DepMap/GDSC/PRISM/CTRPv2 tables (about 6 MB drug-sensitivity per-entry tables plus run-input JSONs), the MIX-Seq truth parquet, the Hallmark file, raw model outputs, and the `data/processed/` and `data/panel/` derived tables (owner-decision group, needed by step 4 and one test). Alternatives: ship hashes plus fetch scripts only. Check each provider's terms yourself; the DepMap page fetched does not state a licence.
-4. **Pre-registration files naming an assistant.** Keep verbatim (hashes verify; honest disclosure) or drop those files (then the hash trail is lost). Editing them breaks the pinned hashes.
+4. **Pre-registration files naming an assistant.** Follows from decision 2 unless the owner says otherwise: keep verbatim, since assistance is now disclosed openly. Original options: keep verbatim (hashes verify; honest disclosure) or drop those files (then the hash trail is lost). Editing them breaks the pinned hashes.
 5. **Compute-account balances** in four included files: redact in the copy (breaks the hash of `PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md` only) or leave.
 6. **Patient-level calls file:** include or not, after checking the two cBioPortal studies' terms.
 7. **Held-over post-hoc follow-ups and notes** (owner-decision group): a549 S1 decomposition, mechanistic diagnostics, GPNMB audit, `LITERATURE.md`, `GDSC_SENSITIVITY_TABLE.md`. Each needs a review pass for wording before inclusion.
