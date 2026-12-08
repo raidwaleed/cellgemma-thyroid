@@ -4,9 +4,9 @@ Status: EXPLORATORY, hypothesis-generating only. Two further pre-registered, alr
 
 ## 1. Bottom line
 
-Track 4 (adhesion hint, RNAi) could not be evaluated. The frozen outcome is UNINFORMATIVE, which means the test did not run to a verdict; it does not mean the hint failed or was refuted. All quality gates passed, but none of the four hypothesis genes (FERMT2, TLN1, ITGB5, PTK2) has a complete score column in the RNAi matrix, and the pre-registered rule requires all four. A secondary, descriptive look at 24 other focal-adhesion genes shows a small negative shift (about -0.04) that is not beyond the line-set nulls. The only data used are the same three BRAF-V600E ATC lines as in the first write-up, so even a positive result would not have been independent biology.
+Track 4 (adhesion hint, RNAi) could not be evaluated under the frozen rule (a later post hoc sensitivity run is in section 7). The frozen outcome is UNINFORMATIVE, which means the test did not run to a verdict; it does not mean the hint failed or was refuted. All quality gates passed, but none of the four hypothesis genes (FERMT2, TLN1, ITGB5, PTK2) has a complete score column in the RNAi matrix, and the pre-registered rule requires all four. A secondary, descriptive look at 24 other focal-adhesion genes shows a small negative shift (about -0.04) that is not beyond the line-set nulls. The only data used are the same three BRAF-V600E ATC lines as in the first write-up, so even a positive result would not have been independent biology.
 
-Track 5 (BRAF-inhibitor resistance, GSE178267) gave the frozen status NOT_SUPPORTED with no nominees. All gates pass. Fifty genes are up in the resistant clone of both lines, more than the 22 expected by chance (p about 1e-4), so the two clones share a transcriptional shift. That shift does not enrich for genes that BRAF-mutant thyroid lines depend on (0 observed, 0.4 expected) or for drug-target genes (1 observed, 1.1 expected). With one clone per line and two replicates per arm, the shared shift cannot be separated from clonal selection or drift.
+Track 5 (BRAF-inhibitor resistance, GSE178267) gave the frozen status NOT_SUPPORTED with no nominees. All gates pass. Fifty genes are up in the resistant clone of both lines, more than the 22 expected by chance (p about 1e-4), so the two clones share more up-regulated genes than expression-matched random lists. That shift does not enrich for genes that BRAF-mutant thyroid lines depend on (0 observed, 0.4 expected) or for drug-target genes (1 observed, 1.1 expected). With one clone per line and two replicates per arm, the shared shift cannot be separated from clonal selection or drift.
 
 Neither result changes the first write-up's conclusion: the positive controls work, the ATC-specific searches are null, and nothing here is a basis for a target or treatment claim.
 
@@ -19,7 +19,7 @@ Both pre-registrations are in `notes/`, each with a `.sha256.txt` companion. I r
 - Independence audit (from the pre-registration, section 2; metadata only): all 11 discovery thyroid models have one contributing screen each, all Broad Avana, none Sanger. Cell Model Passports lists 0 of 22 thyroid-tissue models with CRISPR KO data, and the Project Score data re-processed at Broad contain 0 of the 25 DepMap thyroid-lineage models, so Project Score has no ATC lines and cannot serve as a replication set. The pre-registration records that no other public multi-line genome-wide CRISPR matrix with ATC lines was found, and that this claim rests on web search plus DepMap/Sanger metadata, not a complete index (its open decision 6).
 - Data actually used: DEMETER2 RNAi scores from the Novartis DRIVE screen (matrix of 7,975 gene rows by 397 lines; 392 non-thyroid reference lines after excluding the 3 ATC lines and the two other thyroid lines B-CPAP and SW579). Frozen local copy of KEGG hsa04510 for the secondary set.
 - Lines: ATC set n = 3 (8305C, 8505C, BHT-101; all BRAF V600E; the same cell lines as three of the seven discovery lines). Same biology, different technology and laboratory.
-- Rule: primary statistic = mean ATC-minus-reference shift over the four genes; needs all four genes with complete columns, all gates passing, shift <= -0.10, at least 2 of 3 lines individually below, and p <= 0.05 against both a matched-gene null and a lineage-coherent line null (seed 20261401). Outcomes: REPLICATED, NOT REPLICATED (only if power at a true shift of -0.20 is >= 0.50), UNINFORMATIVE (any gate fails, any hypothesis gene missing, or low power).
+- Rule: primary statistic = mean ATC-minus-reference shift over the four genes; needs all four genes with complete columns, all gates passing, shift <= -0.10, at least 2 of 3 lines whose four-gene mean is at least 0.05 below the reference mean, and p <= 0.05 against both a matched-gene null and a lineage-coherent line null (seed 20261401). Outcomes: REPLICATED, NOT REPLICATED (only if power at a true shift of -0.20 is >= 0.50), UNINFORMATIVE (any gate fails, any hypothesis gene missing, or low power).
 - Pre-registration SHA-256: `a879e76c89ff1af59fc4fd52ff07166541dbb5a662866a65d9ad99fbca309052` (`notes/PREREG_ATC_ADHESION_REPLICATION.md`; re-hashed, matches the companion).
 
 ### Track 5: transcriptional state of BRAF-inhibitor-resistant clones
@@ -45,7 +45,7 @@ Gates (all pass; a failure would have made the outcome UNINFORMATIVE):
 
 Primary outcome: `hypothesis_genes_testable` is empty, so the frozen verdict is "UNINFORMATIVE (a hypothesis gene is not testable)". No primary shift, no null p-values and no per-gene file (`primary_per_gene_descriptive.csv`) were produced; the script writes that file only when all four genes are testable. Measured power of the full rule at a true shift of -0.20 was 0.907 (critical value -0.121), so the test would have been informative had the genes been present.
 
-Why the four genes are not testable. The summary does not state a reason, so I checked the matrix file `D2_DRIVE_gene_dep_scores.csv` for missing-value counts only (a read-only check outside the committed outputs). All four genes are present as rows. Each has missing values in some DRIVE lines: FERMT2 in 3 of 397 lines, and ITGB5, PTK2 and TLN1 in 14 of 397 each. None of the missing entries are in the three ATC lines. The script analyses only genes with a complete column (no missing value in any of the 397 lines), a rule fixed in the pre-registration (section 3), so all four are excluded. The reason is therefore "incomplete column across the 397 lines under the pre-registered complete-gene rule", not absence from the DRIVE gene set and not missing values in the ATC lines (this differs from the working assumption in the brief). I have not looked at which non-ATC lines are missing.
+Why the four genes are not testable. The summary does not state a reason, so I checked the matrix file `D2_DRIVE_gene_dep_scores.csv` for missing-value counts only (a read-only check outside the committed outputs). All four genes are present as rows. Each has missing values in some DRIVE lines: FERMT2 in 3 of 397 lines, and ITGB5, PTK2 and TLN1 in 14 of 397 each. None of the missing entries are in the three ATC lines. The script analyses only genes with a complete column (no missing value in any of the 397 lines), a rule fixed in the pre-registration (section 3), so all four are excluded. The reason is therefore "incomplete column across the 397 lines under the pre-registered complete-gene rule", not absence from the DRIVE gene set and not missing values in the ATC lines. I have not looked at which non-ATC lines are missing.
 
 Secondary set (KEGG focal adhesion, 24 usable genes after removing the four hypothesis genes, Hart positive controls and genes with incomplete columns). Descriptive only, as the pre-registration says the secondary set is read as supporting or not only if the primary is REPLICATED. Post hoc, descriptive reading of the stored numbers:
 
@@ -144,3 +144,47 @@ Track 5, BRAF-inhibitor resistance
 
 Context
 - `results/EXPLORATORY_atc_public_data/ANALYSIS.md` (first write-up)
+
+## 7. Addendum (added after the independent check): post hoc adhesion sensitivity run, genotype track, prior art
+
+Everything in this section was added after sections 1 to 6 were drafted. Numbers were re-derived by an independent checker from the raw matrices with separate code and match the committed outputs.
+
+### 7.1 Adhesion hint: POST HOC DEVIATION (not the pre-registered test; the frozen verdict stays UNINFORMATIVE)
+The four genes are measured in all 3 ATC lines; they were excluded only because the frozen rule required a complete column in all 397 lines (only 493 of 7,975 DRIVE genes have complete columns, a limitation of that rule). One relaxed criterion was fixed by the reviewer before the reviewer saw any value (testable = non-missing in all 3 ATC lines and in at least 90% of the 392 reference lines); everything else is the frozen rule. Files: `scripts/EXPLORATORY_atc_adhesion_replication_posthoc.py`, `results/EXPLORATORY_atc_adhesion_replication_posthoc/`.
+
+| quantity | value |
+|---|---|
+| four-gene shift (ATC minus reference) | -0.241 (floor -0.10) |
+| per gene | FERMT2 -0.246, TLN1 -0.414, ITGB5 -0.140, PTK2 -0.164 |
+| per line | 8305C -0.321, 8505C -0.115, BHT-101 -0.287 (3 of 3 below) |
+| gene-matched null | p 0.0005 |
+| mixed line-set null (not part of the rule) | p 0.047 |
+| lineage-coherent line-set null (required) | p 0.073 |
+| BRAF-V600E-coherent line-set null | p 0.245 (null median -0.136) |
+
+The frozen decision rule is not met (the lineage-coherent null is not cleared), so under the relaxed criterion the result is NOT REPLICATED. Other BRAF-V600E lines show a similar lean, so the shift is not specific to ATC. The secondary focal-adhesion set under the relaxed criterion has 154 genes, shift +0.004, 0 of 3 lines below, lineage p 0.59; the 24-gene complete-column subset reported in section 3.1 (-0.038) was therefore not representative. The three lines are the discovery lines; this is at most a cross-modality technical observation.
+
+### 7.2 Genotype-context dependencies (pre-registration `notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md`, SHA-256 `aae99ce8d05ed656a3ff5afbd11c7dee8f328cf4ab845cccc298aa16909950fa`)
+Question: in non-thyroid DepMap 24Q4 lines, which genes are more essential in lines carrying genotype classes that occur in ATC patients, after stratifying by lineage? Five classes were admitted by a fixed rule; BRAF V600E + TP53 (27 lines) and TP53 + TERT promoter were not admitted and the floors were not relaxed. Results in `results/EXPLORATORY_atc_genotype_dependencies/`.
+
+- Method gate passes: BRAF -0.890, KRAS -1.087, NRAS -1.271 in their hotspot-mutant lines.
+- CDKN2A + MTAP co-deleted (199 vs 701 lines): UNINFORMATIVE (class gate failed: MAT2A -0.118, q 0.118); 0 hits.
+- PI3K axis (214 vs 833) and SWI/SNF loss (239 vs 425): NOT SUPPORTED, 0 hits.
+- RAS hotspot + TP53 (157 vs 972): one hit, KRAS, labelled KNOWN; NOT SUPPORTED.
+- NF2 loss (34 vs 1,019 lines; 617 reference lines in informative strata): one hit, FOSL1, labelled CANDIDATE; outcome "SUPPORTED (discovery level; hypothesis only)". Adjusted delta -0.261, q 0.016, in-class mean -0.640 vs reference -0.395; 0 hits in 2,000 within-lineage permutations (p 0.0005). FOSL1 is the only non-pan-essential gene with q <= 0.05 in the class.
+
+How fragile the FOSL1 hit is (independent recomputation; items marked post hoc are not pre-registered):
+- It clears the effect floor (-0.25) by 0.011 and the leave-one-lineage-out guard (-0.15) by 0.013.
+- Lung lines carry about half of it (7 in-class lines, lung delta -0.622). Without lung the delta is -0.163. Ten of 14 strata are negative. Leave-one-line-out range -0.285 to -0.229.
+- Post hoc: MAPK-pathway mutation status does not explain it (NF2 coefficient -0.257 after adjustment; -0.277 within MAPK-wild-type lines). FOSL1 expression could not be tested as a confounder (no expression file for non-thyroid lines in the repo).
+- Post hoc: related Hippo-pathway genes lean the same way but none is near threshold (YAP1 -0.146, TEAD1 -0.147, JUN -0.136, WWTR1 -0.105; q 0.49 to 0.73).
+- 30 of the 34 NF2-loss calls are mutation-only (truncating); whether they are biallelic, and whether frameshifts in possibly hypermutated bowel and uterine lines are passengers, was not verified.
+- Thyroid consistency check: UNINFORMATIVE (2 carriers; CAL-62 -0.495, 8505C -0.301; rule needs 3).
+- Drug join: no screened drug has FOSL1 as its annotated target.
+- Patient-expression batch 2 (`results/EXPLORATORY_atc_patient_expression_batch2/`; candidate list written by the genotype run before scoring): FOSL1 passes the FULL rule. ATC vs normal log2FC 2.338, 2.414, 1.687 in the three cohorts; ATC vs PTC 1.835 and 2.171; detected in malignant cells in 5 of 7 eligible single-cell samples. Random expressed genes pass FULL at a rate of 1.7%. High FOSL1 in ATC tumours is not evidence about NF2: it may reflect MAPK activity in ATC generally.
+
+### 7.3 Prior art (literature search by a separate worker; abstracts only for several sources, some sites blocked; not exhaustive, no preprint or supplementary-table search)
+This is NOT a novel biological finding. The search reported as already published: AP-1 factors co-occupy chromatin with YAP/TAZ-TEAD and their loss blunts YAP/TAZ-driven growth (Zanconato 2015, PMID 26258633); AP-1 inhibition suppresses growth of YAP-driven, Lats1/2-deficient cancer cells (Koo 2019, Genes Dev); FOSL1 is required for chromatin binding of YAP and TEAD and drives resistance to a TEAD inhibitor (Paul 2025, Nat Commun, doi 10.1038/s41467-025-56634-y); FOSL1 silencing suppresses ATC growth in vivo (Huo 2026, Cancer Research; abstract only); NF2 alterations in 14.4% of 90 ATCs (Head and Neck 2019, PMC6542589), higher than the pooled patient frequency used in the design; TEAD inhibitors are in early trials for NF2-altered tumours (VT3989), with no thyroid cohort found. Not found in that search: a published analysis naming FOSL1 as a selective dependency of NF2-loss lines, or functional NF2/YAP work in ATC. "Not found" is a statement about a limited search, not a claim of novelty.
+
+### 7.4 What can be said
+A modest, fragile, lineage-adjusted observation in cell lines (FOSL1 somewhat more essential in NF2-loss lines), consistent with published YAP/TEAD-AP-1 biology, in a gene already reported as an ATC driver. It suggests only a question for a laboratory: whether NF2-altered ATC depends on the YAP/TEAD-AP-1 axis. No therapeutic, clinical or mechanistic claim is made, and no wet-lab validation exists.
