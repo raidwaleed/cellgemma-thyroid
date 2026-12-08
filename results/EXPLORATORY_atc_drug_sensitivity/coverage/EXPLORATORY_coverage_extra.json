@@ -1,0 +1,21 @@
+{
+ "passports_genotype_counts": {
+  "n_profiled": 1086,
+  "n_BRAF_V600": 74,
+  "n_RAS_hot": 195,
+  "n_EGFR_act": 9
+ },
+ "drug_key_overlap": {
+  "GDSC_n": 533,
+  "PRISM_n": 5076,
+  "CTRPv2_n": 544,
+  "GDSC_PRISM": 264,
+  "GDSC_CTRP": 112,
+  "PRISM_CTRP": 238,
+  "all3": 102,
+  "in_ge2": 410
+ },
+ "depmap_model_csv_sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7",
+ "n_thyroid_in_depmap_model_csv": 26,
+ "n_atc_in_depmap_model_csv": 13
+}

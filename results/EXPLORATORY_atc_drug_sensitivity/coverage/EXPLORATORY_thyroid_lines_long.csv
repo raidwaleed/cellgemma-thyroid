@@ -1,0 +1,59 @@
+screen,depmap_id,cell_line,sanger_id,cosmic_id,depmap_subtype,is_atc,n_entries_with_value
+GDSC1,ACH-000058,ML-1,SIDM00442,1240178.0,Follicular Thyroid Cancer,False,317
+GDSC1,ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,342
+GDSC1,ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,352
+GDSC1,ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,False,345
+GDSC1,ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,False,349
+GDSC1,ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,False,327
+GDSC1,ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,353
+GDSC1,ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,340
+GDSC1,ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,False,350
+GDSC1,ACH-001350,HTC-C3,SIDM00496,924151.0,Anaplastic Thyroid Cancer,True,345
+GDSC1,ACH-001384,RO82-W-1,SIDM00218,930083.0,Follicular Thyroid Cancer,False,344
+GDSC1,ACH-001443,ASH-3,SIDM00491,1290722.0,Anaplastic Thyroid Cancer,True,351
+GDSC1,ACH-001528,IHH-4,SIDM00600,1240154.0,Papillary Thyroid Cancer,False,347
+GDSC1,ACH-002148,K5,SIDM00056,924238.0,Papillary Thyroid Cancer,False,380
+GDSC1,ACH-002397,KMH-2,SIDM00619,2054094.0,Anaplastic Thyroid Cancer,True,354
+GDSC2,ACH-000058,ML-1,SIDM00442,1240178.0,Follicular Thyroid Cancer,False,154
+GDSC2,ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,280
+GDSC2,ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,278
+GDSC2,ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,False,277
+GDSC2,ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,False,279
+GDSC2,ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,False,264
+GDSC2,ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,280
+GDSC2,ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,278
+GDSC2,ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,False,169
+GDSC2,ACH-001350,HTC-C3,SIDM00496,924151.0,Anaplastic Thyroid Cancer,True,278
+GDSC2,ACH-001384,RO82-W-1,SIDM00218,930083.0,Follicular Thyroid Cancer,False,280
+GDSC2,ACH-001443,ASH-3,SIDM00491,1290722.0,Anaplastic Thyroid Cancer,True,278
+GDSC2,ACH-001528,IHH-4,SIDM00600,1240154.0,Papillary Thyroid Cancer,False,280
+GDSC2,ACH-002148,K5,SIDM00056,924238.0,Papillary Thyroid Cancer,False,279
+GDSC2,ACH-002397,KMH-2,SIDM00619,2054094.0,Anaplastic Thyroid Cancer,True,154
+PRISM_primary,ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,5272
+PRISM_primary,ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,5252
+PRISM_primary,ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,False,5274
+PRISM_primary,ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,False,5257
+PRISM_primary,ACH-000897,FTC-238,SIDM00228,,Follicular Thyroid Cancer,False,5274
+PRISM_primary,ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,False,5271
+PRISM_primary,ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,5274
+PRISM_primary,ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,5268
+PRISM_primary,ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,False,5255
+PRISM_secondary,ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,1447
+PRISM_secondary,ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,1463
+PRISM_secondary,ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,False,1335
+PRISM_secondary,ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,False,1527
+PRISM_secondary,ACH-000897,FTC-238,SIDM00228,,Follicular Thyroid Cancer,False,1446
+PRISM_secondary,ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,False,1478
+PRISM_secondary,ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,1502
+PRISM_secondary,ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,1492
+PRISM_secondary,ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,False,1380
+CTRPv2,ACH-000058,ML-1,SIDM00442,1240178.0,Follicular Thyroid Cancer,False,404
+CTRPv2,ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,364
+CTRPv2,ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,419
+CTRPv2,ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,False,430
+CTRPv2,ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,False,460
+CTRPv2,ACH-000897,FTC-238,SIDM00228,,Follicular Thyroid Cancer,False,427
+CTRPv2,ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,False,452
+CTRPv2,ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,439
+CTRPv2,ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,447
+CTRPv2,ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,False,447

@@ -1,0 +1,6 @@
+screen,braf_v600_lines,ras_hot_lines,egfr_act_lines,profiled_lines,pc_entries_braf,pc_entries_mek,pc_entries_egfr
+GDSC1,66,176,9,964,4,7,4
+GDSC2,65,177,9,963,3,5,4
+PRISM_primary,41,108,7,425,7,9,6
+PRISM_secondary,42,127,7,523,8,12,11
+CTRPv2,50,145,6,630,4,2,3

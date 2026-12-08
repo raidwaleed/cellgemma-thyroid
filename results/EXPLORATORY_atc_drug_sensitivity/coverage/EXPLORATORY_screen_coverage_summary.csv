@@ -1,0 +1,6 @@
+screen,family,n_entries,n_distinct_drug_keys,n_lines,n_lines_mapped_to_depmap,n_thyroid_lines,n_atc_lines,n_heme_lines,n_nonthyroid_lines,n_cells_nonmissing
+GDSC1,GDSC,402,375,970,968,15,7,168,955,333161
+GDSC2,GDSC,295,285,969,967,15,7,168,954,235692
+PRISM_primary,PRISM,5274,5073,578,568,9,4,0,569,2914631
+PRISM_secondary,PRISM,1663,1485,737,735,9,4,97,728,740520
+CTRPv2,CTRPv2,544,544,887,864,10,4,157,877,363634

@@ -1,0 +1,27 @@
+ModelID,CellLineName,SangerModelID,COSMICID,OncotreeSubtype,profiled_in_passports,BRAF_V600,RAS_hot
+ACH-000058,ML-1,SIDM00442,1240178.0,Follicular Thyroid Cancer,True,False,False
+ACH-000174,CAL-62,SIDM00931,906828.0,Anaplastic Thyroid Cancer,True,False,True
+ACH-000191,BHT-101,SIDM00987,906696.0,Anaplastic Thyroid Cancer,True,True,False
+ACH-000456,B-CPAP,SIDM00992,924104.0,Poorly Differentiated Thyroid Cancer,True,True,False
+ACH-000716,TT2609-C02,SIDM00418,1240223.0,Follicular Thyroid Cancer,True,False,True
+ACH-000897,FTC-238,SIDM00228,,Follicular Thyroid Cancer,True,False,False
+ACH-000903,FTC-133,SIDM00213,906864.0,Follicular Thyroid Cancer,True,False,False
+ACH-001306,8305C,SIDM00997,906795.0,Anaplastic Thyroid Cancer,True,True,False
+ACH-001307,8505C,SIDM00996,924102.0,Anaplastic Thyroid Cancer,True,True,False
+ACH-001321,TT,SIDM00484,,Medullary Thyroid Cancer,True,False,False
+ACH-001350,HTC-C3,SIDM00496,924151.0,Anaplastic Thyroid Cancer,True,True,False
+ACH-001356,MB-1,,,Anaplastic Thyroid Cancer,False,False,False
+ACH-001384,RO82-W-1,SIDM00218,930083.0,Follicular Thyroid Cancer,True,False,False
+ACH-001443,ASH-3,SIDM00491,1290722.0,Anaplastic Thyroid Cancer,True,False,True
+ACH-001501,FTC-236,SIDM00229,,Follicular Thyroid Cancer,False,False,False
+ACH-001528,IHH-4,SIDM00600,1240154.0,Papillary Thyroid Cancer,True,True,False
+ACH-002041,HOTHC,,,Anaplastic Thyroid Cancer,False,False,False
+ACH-002148,K5,SIDM00056,924238.0,Papillary Thyroid Cancer,True,True,False
+ACH-002397,KMH-2,SIDM00619,2054094.0,Anaplastic Thyroid Cancer,True,False,True
+ACH-002440,CCLF_THYR_0008_T,,,Papillary Thyroid Cancer,False,False,False
+ACH-003468,CCLF_THYR_0003_T,,,Anaplastic Thyroid Cancer,False,False,False
+ACH-003469,CCLF_THYR_0004_T,,,Anaplastic Thyroid Cancer,False,False,False
+ACH-003470,CCLF_THYR_0005_T,,,Anaplastic Thyroid Cancer,False,False,False
+ACH-003471,CCLF_THYR_0006_T,,,Papillary Thyroid Cancer,False,False,False
+ACH-003472,CCLF_THYR_0009_T,,,Medullary Thyroid Cancer,False,False,False
+ACH-003480,CCLF_THYR_0001_T,,,Anaplastic Thyroid Cancer,False,False,False
