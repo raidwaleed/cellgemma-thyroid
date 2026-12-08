@@ -1,0 +1,12 @@
+{
+  "sheet": "approval",
+  "n": 41,
+  "pct_agreement": 1.0,
+  "kappa": 1.0,
+  "kappa_ci95": [
+    1.0,
+    1.0
+  ],
+  "kappa_min_pre_registered": 0.7,
+  "n_disagree": 0
+}

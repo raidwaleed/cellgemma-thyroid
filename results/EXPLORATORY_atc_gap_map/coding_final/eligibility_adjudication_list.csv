@@ -1,0 +1,62 @@
+nct,code_A,code_B,flag_A,flag_B,final_code,final_flag,adjudication_note
+NCT06789172,SB,SB,,CATCHALL,SB,,Phase 1a open to any COX2-pathway solid tumour; not an other-solid-tumours cohort so no CATCHALL
+NCT01851824,SB,SB,,CATCHALL,SB,,Melanoma or any other BRAFV600 malignant tumour type; open criterion not a catchall cohort
+NCT04753203,ND,SB,ND2_CONFLICT,CATCHALL,SB,,Phase Ib any solid tumour; literal order puts SB before ND2 despite CRC-only conditions
+NCT04114136,TX,SB,X2_CLOSED_LIST,CATCHALL,SB,,MSI-High solid tumours in list opens any MSI-H tumour; not literally other solid tumours; ambiguous
+NCT02959619,SB,SB,CATCHALL,,SB,,Escalation open to any advanced solid tumour; only expansion restricted to ALK NSCLC
+NCT04840589,SB,SB,CATCHALL,,SB,,Escalation any metastatic solid tumour; only sarcoma and non-epithelial excluded
+NCT02186821,ND,SB,ND4_OTHER,,SB,,Select solid tumour with ALK or ROS1; no closed list named in text; thyroid not excluded
+NCT04975256,SB,SB,,CATCHALL,SB,,Any KRAS G12C solid tumour outside phase 1b; not a catchall cohort
+NCT02834052,SB,SB,,CATCHALL,SB,,Phase 1 any histologically confirmed malignancy; phase 2 colon only
+NCT07782359,TX,TX,X1_EXPLICIT,X2_CLOSED_LIST,TX,X1_EXPLICIT,Exclusion names medullary thyroid carcinoma history; X1 first per order; trial is ALK NSCLC only anyway
+NCT05840510,SB,SB,,CATCHALL,SB,,Phase 1 any KRAS G12C solid tumour; phase 2 NSCLC
+NCT05585320,SB,SB,,CATCHALL,SB,,Phase 1 monotherapy any RAS-mutant solid tumour; not a catchall cohort
+NCT04892017,SB,SB,,CATCHALL,SB,,Escalation any solid tumour with RAS NF1 or RAF mutation; expansion NSCLC only
+NCT04092673,TX,SB,X2_CLOSED_LIST,CATCHALL,ND,ND4_OTHER,Cohorts breast and NSCLC; KRAS cohort histology unstated in key criteria; cannot settle from text
+NCT07376707,SB,SB,,CATCHALL,SB,,Phase 1a and escalation any solid tumour not limited to named four; cohort 4 also open
+NCT01835184,SB,SB,,CATCHALL,SB,,Escalation any BRAF V600 solid tumour; expansion melanoma only
+NCT03834961,SB,SB,CATCHALL,,SB,CATCHALL,Only route is cohort B any solid tumour other than IFS beside restricted cohorts; literal CATCHALL; max age 30
+NCT03126110,SB,SB,,CATCHALL,SB,,Phase 1 any advanced or metastatic solid tumour; phase 2 named cohorts
+NCT03006172,SB,SB,,CATCHALL,SB,,Arm A any PIK3CA-mutant solid tumour including breast; other arms breast only
+NCT02065063,SB,SB,,CATCHALL,SB,,Part 1 any solid tumour malignancy; part 2 melanoma
+NCT07302347,SB,SB,,CATCHALL,SB,,MSI-H and TMB-H solid tumour cohorts; no max age so not X4; title implies paediatric-only solid tumours
+NCT03621982,SB,TX,CATCHALL,X2_CLOSED_LIST,SB,,Part 2 group 2 any MSI-H solid tumour basket; not literally other solid tumours; ambiguous vs CATCHALL
+NCT05429866,ND,SB,ND2_CONFLICT,,SB,,Any solid tumour eligible for ICI; conditions list many tumours so not ND2 single-tumour conflict
+NCT03058289,SB,ND,,ND2_CONFLICT,SB,,Monotherapy inclusion open to advanced or metastatic cancers; SB precedes ND in order; conditions list multiple tumours
+NCT05427396,SB,ND,,ND2_CONFLICT,SB,,Inclusion advanced solid tumors; thyroid cancer only an allowed prior malignancy; SB precedes ND2 in literal order
+NCT04857372,SB,ND,,ND2_CONFLICT,SB,,Groups 2 and 3 any solid tumour with NF2 or YAP/TAZ; SB precedes ND2 despite mesothelioma-only conditions
+NCT02675946,SB,SB,,CATCHALL,SB,,Phase 1 escalation open to any solid tumour; not an other-solid-tumours cohort so no CATCHALL
+NCT05039801,SB,TX,CATCHALL,X2_CLOSED_LIST,SB,,Part A and C escalation include any tumour with KEAP1/NFE2L2/PIK3CA type mutations; genotype basket not closed list
+NCT06026410,SB,SB,CATCHALL,,SB,,Arm 1 HRAS-mutant any solid tumour type; genotype basket like NTRK example; not CATCHALL
+NCT03420742,SB,SB,CATCHALL,,SB,,ALK or ROS1 positive nonlung solid tumours eligible; genotype basket; thyroid not named or excluded
+NCT03845166,SB,SB,CATCHALL,,SB,,Dose escalation open to any solid tumour; expansions restricted but escalation is not an other-tumours cohort
+NCT03458728,SB,SB,CATCHALL,,SB,,Phase I any solid tumour or lymphoma; max age 21 so X4 not met
+NCT03948763,SB,SB,CATCHALL,,SB,,All parts accept KRAS-mutant solid tumour of any type; Part 2 restriction does not close route
+NCT07223424,SB,TX,CATCHALL,X2_CLOSED_LIST,SB,,On-label list includes pembrolizumab TMB-H cancers so list not closed; no other-tumours cohort so no CATCHALL
+NCT05269381,SB,SB,,CATCHALL,SB,,Phase I criteria carry no histology restriction; title advanced solid tumors; later cohorts restricted
+NCT04939701,SB,SB,,CATCHALL,SB,,Phase 1 escalation any relapsed solid tumor known to express NY-ESO-1; expression not required
+NCT03012581,SB,TX,CATCHALL,X2_CLOSED_LIST,SB,,Non-colorectal MSI cancers and any cancer with POLE mutation eligible; biomarker basket not closed list
+NCT03241173,SB,SB,CATCHALL,,SB,,Phase 1 advanced or metastatic solid tumours; Phase 2 closed list does not remove Phase 1 route
+NCT07817186,TX,TX,X2_CLOSED_LIST,X4_PAEDIATRIC_ONLY,TX,X2_CLOSED_LIST,Single non-cancer condition infant RASopathy cardiomyopathy; X2 precedes X4 in literal order though X4 also applies
+NCT03711058,SB,SB,,CATCHALL,SB,,Phase I relapsed refractory MSS solid tumours per title and conditions; expansions MSS colorectal
+NCT01767454,ND,TX,ND2_CONFLICT,X2_CLOSED_LIST,TX,X2_CLOSED_LIST,Inclusion cutaneous melanoma only; X2 precedes ND in order despite generic Solid Tumours condition
+NCT01765556,SB,SB,,CATCHALL,SB,,Melanoma or other malignant tumour with BRAF V600 mutation; genotype basket without named cohorts
+NCT04592653,SB,TX,CATCHALL,X2_CLOSED_LIST,SB,,Cohort 1 list includes MSI-H solid tumors NOS so not closed; not an other-tumours cohort
+NCT04165772,SB,SB,CATCHALL,,SB,,Cohorts 1 and 2 any locally advanced dMMR solid tumour; endometrial cohort separate
+NCT01902173,SB,SB,CATCHALL,,SB,,Phase I open to BRAF V600 cancer irrespective of histology; not an other-solid-tumours cohort so no CATCHALL
+NCT05462717,SB,SB,CATCHALL,,SB,,Inclusion any KRAS G12C solid tumour; no cohort labelled other solid tumours in text so no CATCHALL
+NCT01844674,SB,SB,,CATCHALL,SB,,Melanoma or any other malignant tumour type with BRAF V600; open inclusion not a residual cohort
+NCT03975829,ND,TX,ND3_EXTERNAL_REF,X2_CLOSED_LIST,ND,ND3_EXTERNAL_REF,Eligibility defined by participation in external parent studies; conditions list not stated as eligibility list
+NCT06128551,SB,SB,CATCHALL,,SB,,Phase 1b escalation open to any KRAS G12C solid tumour; route not only a residual cohort
+NCT01742286,SB,TX,,X4_PAEDIATRIC_ONLY,SB,,Any ALK-altered malignancy; literal order puts SB before X4 although max age 17; clinically odd
+NCT01524978,SB,TX,CATCHALL,X1_EXPLICIT,TX,X1_EXPLICIT,Papillary thyroid cancer explicitly excluded; literal X1 applies though ATC itself not named in exclusion
+NCT01625234,SB,SB,,CATCHALL,SB,,Dose escalation open to advanced solid tumours; only expansion restricted to NSCLC
+NCT04260009,SB,SB,,CATCHALL,SB,,Phase 1 open to any ALK-aberrant cancer; max age 25 so not X4; no residual cohort
+NCT05472220,SB,SB,CATCHALL,,SB,,Dose escalation open to any advanced solid tumour; expansion HPV squamous only
+NCT03517956,SB,SB,CATCHALL,,SB,,Dose escalation open to any solid tumour except primary CNS; expansion urothelial only
+NCT03190174,TX,SB,X2_CLOSED_LIST,CATCHALL,SB,,Named list plus open route for any tumour with mTOR-sensitive mutation; not literally an other-solid-tumours cohort
+NCT05483400,ND,SB,ND4_OTHER,CATCHALL,ND,ND4_OTHER,Cohorts 1 2 4 undefined; only HNSCC cohort criteria given; MSI-H condition route cannot be settled
+NCT05379985,SB,SB,,CATCHALL,SB,,Escalation open to any solid tumour with KRAS G12; other-solid-tumours cohort is not the only route
+NCT05714553,TX,SB,X2_CLOSED_LIST,,SB,,Module 1 any solid tumour suitable for pembrolizumab with e.g. list; not a closed list
+NCT06577194,ND,TX,ND2_CONFLICT,X2_CLOSED_LIST,TX,X2_CLOSED_LIST,Inclusion rectal adenocarcinoma only; X2 precedes ND2 in literal order despite solid tumour condition
+NCT03311334,TX,SB,X2_CLOSED_LIST,CATCHALL,SB,,Phase 1b list includes MSI-H dMMR solid tumours of any origin; open route not literal CATCHALL

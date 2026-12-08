@@ -1,0 +1,7 @@
+control,expected,observed,passed
+S01_BRAF_V600E approved with thyroid label,D1,D1,True
+S12_NTRK_FUSION tumour-agnostic approval,D1,D1,True
+S13_RET_FUSION tumour-agnostic approval,D1,D1,True
+S14_ALK_FUSION approved for other tumours only must NOT be D1,not D1,D2,True
+S05_EIF1AX negative control (no matched agent),D4,D4,True
+S04_TERT_PROMOTER negative control (no matched agent),D4,D4,True

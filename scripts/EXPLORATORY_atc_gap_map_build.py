@@ -350,7 +350,7 @@ def cello_carrier(key, sv_items, cc=""):
     if key == "TP53":
         return of(["TP53"], lambda v: nonsyn(v) or (dele(v) and _homdel(v["text"])))
     if key == "TERT_PROMOTER":
-        return of(["TERT"], lambda v: mut(v) and re.search(r"c\.-(124|146)C>T", v["text"]) is not None)
+        return of(["TERT"], lambda v: mut(v) and re.search(r"c\.1?-(124|146)C>T|\bC2(28|50)T\b", v["text"]) is not None)
     if key == "EIF1AX":
         return of(["EIF1AX"], nonsyn)
     if key == "MTAP_DEL":

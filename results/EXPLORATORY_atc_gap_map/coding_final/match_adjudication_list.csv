@@ -1,0 +1,92 @@
+nct,subtype,code_A,code_B,final_code,final_flag,adjudication_note
+NCT02703571,S02_RAS_HOTSPOT,PARTIAL,FULL,PARTIAL,,Phase II cohort selects KRAS-mutant CRC only; not any RAS mutation
+NCT01976169,S07_CDKN2A_DELETION,NONE,PARTIAL,NONE,,p16/RB protein IHC score is a proxy; CDKN2A deletion not selected
+NCT03061188,S11_MMR_TMB_HIGH,NONE,PARTIAL,PARTIAL,,MSI-H CRC is one of several alternative eligible tumor types
+NCT04443543,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Arm 2 is a cohort defined by MSI-H/dMMR status
+NCT04620330,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS or BRAF mutation alternatives; KRAS only and G12V cohort; not any RAS
+NCT02050321,S01_BRAF_V600E,PARTIAL,FULL,FULL,,BRAF exon 15 mutation required; gene-level selection covers V600E
+NCT02332668,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Dedicated MSI-H and TMB-H solid tumor cohorts
+NCT02706626,S14_ALK_FUSION,FULL,NONE,FULL,,ALK rearrangement required for all patients
+NCT04551521,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Arm 1 is a cohort selecting BRAF V600E/K mutation
+NCT02974725,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS in NSCLC or NRAS in melanoma or BRAF alternatives; no any-RAS cohort
+NCT04980833,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,PIK3CA-related overgrowth selects PIK3CA only; PTEN loss not covered
+NCT01551030,S08_PI3K_AXIS,PARTIAL,FULL,PARTIAL,,Expansion cohort accepts any PI3K/Akt/mTOR pathway alteration as alternatives
+NCT03804541,S14_ALK_FUSION,FULL,NONE,FULL,,Sole condition is ALK-positive NSCLC; population defined by ALK status
+NCT05103891,S01_BRAF_V600E,FULL,NONE,FULL,,Conditions declare BRAF V600 mutation melanoma population; no inclusion text
+NCT03682289,S09_SWISNF_LOSS,PARTIAL,FULL,PARTIAL,,ARID1A subgroup selects one SWI/SNF gene only
+NCT04722575,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Arms A and B are BRAF-mutated cohorts
+NCT04777162,S11_MMR_TMB_HIGH,PARTIAL,NONE,PARTIAL,,dMMR/MSI-H one of several qualifying immunotherapy-sensitive subtypes
+NCT04966481,S07_CDKN2A_DELETION,PARTIAL,FULL,FULL,,CDKN2A LOF mutation or homozygous deletion required; covers deletion
+NCT05071183,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS mutation only and trametinib cohort KRAS G12D; not any RAS
+NCT03590054,S11_MMR_TMB_HIGH,FULL,PARTIAL,PARTIAL,,MSI-high solid tumor is one of several eligible tumor groups
+NCT05200442,S02_RAS_HOTSPOT,PARTIAL,FULL,PARTIAL,,KRAS mutations only from restricted list; not any RAS
+NCT03155620,S09_SWISNF_LOSS,FULL,PARTIAL,PARTIAL,,Subprotocol selects EZH2 or SMARCB1 or SMARCA4; subset with alternative
+NCT01636622,S01_BRAF_V600E,FULL,PARTIAL,FULL,,BRAF mutation required; gene-level selection covers V600E
+NCT03194893,S14_ALK_FUSION,PARTIAL,FULL,PARTIAL,,ALK-positive or RET-positive alternatives in rollover
+NCT04691375,S11_MMR_TMB_HIGH,PARTIAL,NONE,NONE,,CRC eligibility includes MSI-low; MSI status not a selection criterion
+NCT03972046,S01_BRAF_V600E,PARTIAL,FULL,FULL,,BRAF mutation required; gene-level selection covers V600E
+NCT04463771,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Groups A and F MSI-H and Group B dMMR cohorts
+NCT05216432,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,PIK3CA mutation selected; PTEN loss not covered
+NCT04087018,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Separate TMB-H cohort receives zimberelimab
+NCT05577754,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,PIK3CA mutation only; PTEN loss not covered
+NCT07010393,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Dedicated BRAF V600E mutation arm
+NCT05625087,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,PIK3CA exon 4 9 20 mutations only; PTEN loss not covered
+NCT06764186,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,PIK3CA or AKT1 or PTEN alteration alternatives in single criterion
+NCT04625270,S02_RAS_HOTSPOT,NONE,PARTIAL,PARTIAL,,Groups by KRAS status with and without mutation; KRAS only
+NCT06955325,S14_ALK_FUSION,PARTIAL,NONE,PARTIAL,,Umbrella driver status ALK/ROS1 fusion combined with EGFR alternatives
+NCT05669482,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,Conditions list KRAS activating mutation only; not any RAS
+NCT03827044,S11_MMR_TMB_HIGH,FULL,PARTIAL,PARTIAL,,MSI-high/dMMR or POLE mutant alternatives per title and conditions
+NCT04423185,S14_ALK_FUSION,PARTIAL,FULL,FULL,,Dedicated alectinib and crizotinib ALK fusion arms
+NCT05828277,S12_NTRK_FUSION,PARTIAL,NONE,NONE,,Hepatic PK study; NTRK fusion only mentioned for testing documentation
+NCT05554367,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS/NRAS/HRAS or RAF mutations or fusions as alternatives
+NCT02693535,S11_MMR_TMB_HIGH,FULL,PARTIAL,PARTIAL,,Group accepts MSI-H or TMB-H among many DNA repair alternatives
+NCT03157128,S13_RET_FUSION,PARTIAL,FULL,FULL,,Cohorts require RET alteration incl RET fusion-positive tumors
+NCT06108596,S11_MMR_TMB_HIGH,NONE,PARTIAL,NONE,,MSS or dMMR both eligible; no selection by genotype
+NCT03607188,S14_ALK_FUSION,PARTIAL,FULL,PARTIAL,,ALK+ or ROS1+ NSCLC alternatives in single criterion
+NCT05967286,S08_PI3K_AXIS,PARTIAL,FULL,PARTIAL,,Cohorts 1 and 2 PIK3CA mutation status only; PTEN not covered
+NCT02992964,S11_MMR_TMB_HIGH,PARTIAL,FULL,FULL,,MSI-H or MMR loss or hypermutation required; all within subtype
+NCT04188548,S08_PI3K_AXIS,PARTIAL,FULL,PARTIAL,,Cohort E5 PIK3CA mutation only; PTEN loss not covered
+NCT05069935,S11_MMR_TMB_HIGH,NONE,PARTIAL,PARTIAL,,MSI-H/dMMR one of many approved-indication alternatives
+NCT06563999,S14_ALK_FUSION,PARTIAL,FULL,FULL,,Dedicated ensartinib ALK fusion treatment arm
+NCT04132505,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS mutation only; not any RAS
+NCT03519412,S11_MMR_TMB_HIGH,PARTIAL,FULL,FULL,,Cohort D requires dMMR or MSI-H
+NCT03704688,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,KRAS mutation only; not any RAS
+NCT03439046,S08_PI3K_AXIS,PARTIAL,FULL,PARTIAL,,Second-line alpelisib cohort PIK3CA mutation only; PTEN not covered
+NCT04641754,S14_ALK_FUSION,PARTIAL,FULL,FULL,,Separate crizotinib-resistant ALK-positive cohort listed
+NCT07829744,S13_RET_FUSION,PARTIAL,FULL,FULL,,Dedicated selpercatinib RET fusion cohort
+NCT07560410,S14_ALK_FUSION,PARTIAL,FULL,FULL,,ALK alteration required; gene-level selection covers fusion
+NCT06047379,S11_MMR_TMB_HIGH,NONE,PARTIAL,PARTIAL,,MSI-H/dMMR one of many listed indications
+NCT02014909,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Arm C is BRAF V600E mutated melanoma cohort
+NCT02091141,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Vemurafenib cobimetinib arm requires BRAF V600 mutation
+NCT06563999,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Dedicated BRAF V600E dabrafenib trametinib arm
+NCT06054191,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Cohort 1 requires BRAF V600 mutation
+NCT03767075,S11_MMR_TMB_HIGH,PARTIAL,FULL,FULL,,Arm 1B MMR gene mutations and Arm 1D hypermutated cohorts
+NCT06104488,S10_NF2_LOSS,FULL,PARTIAL,FULL,,NF2-SWN cohort requires pathogenic NF2 variants
+NCT05933395,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,Alpelisib arm B selects PIK3CA only; PTEN routed to everolimus arm
+NCT05269381,S11_MMR_TMB_HIGH,PARTIAL,FULL,FULL,,TMB 10 or more muts/Mb required at registration
+NCT02946359,S14_ALK_FUSION,FULL,PARTIAL,FULL,,Separate ALK translocation patient arm
+NCT03420742,S14_ALK_FUSION,FULL,PARTIAL,PARTIAL,,Single DDI arm with ALK-positive or ROS1-positive alternatives
+NCT05112549,S11_MMR_TMB_HIGH,NONE,PARTIAL,PARTIAL,,High TMB tumors one of several eligible alternatives
+NCT04092673,S02_RAS_HOTSPOT,PARTIAL,FULL,PARTIAL,,KRAS-activating cohorts only incl G12C cohort; not any RAS
+NCT01711632,S01_BRAF_V600E,NONE,FULL,FULL,,Exclusion of V600E-negative HCL variant effectively requires BRAF V600E
+NCT04800822,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,Cohort 7 RAS-mutant or NF1 or BRAF class 3 alternatives
+NCT02872259,S01_BRAF_V600E,PARTIAL,NONE,NONE,,BRAF positive only in exclusion text; no selection criterion shown
+NCT05086692,S11_MMR_TMB_HIGH,PARTIAL,NONE,PARTIAL,,MSI-H dMMR TMB-high among many listed conditions
+NCT05786924,S02_RAS_HOTSPOT,FULL,PARTIAL,PARTIAL,,RAS or RAF alternatives; NSCLC part excludes KRAS G12C
+NCT03661632,S11_MMR_TMB_HIGH,PARTIAL,NONE,PARTIAL,,MSI-High CRC one of several eligible tumor types
+NCT01297491,S08_PI3K_AXIS,FULL,PARTIAL,PARTIAL,,Activated PI3K pathway broad criterion; PIK3CA or PTEN not specified
+NCT04302025,S12_NTRK_FUSION,FULL,PARTIAL,FULL,,Dedicated NTRK cohort for NTRK1/2/3 fusion
+NCT03284502,S01_BRAF_V600E,FULL,PARTIAL,FULL,,BRAF V600-mutant CRC expansion cohorts
+NCT05182931,S01_BRAF_V600E,FULL,PARTIAL,FULL,,BRAF V600E mutant RAIR thyroid cohort
+NCT02027961,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Cohort A BRAF V600E/K mutation-positive melanoma
+NCT05370807,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Cohorts B and C require BRAF V600 mutation
+NCT04541407,S14_ALK_FUSION,FULL,PARTIAL,FULL,,Dedicated lorlatinib ALK fusion cohort
+NCT07822880,S13_RET_FUSION,FULL,PARTIAL,FULL,,RET-altered cancers required incl RET fusion-positive NSCLC and thyroid
+NCT04589845,S13_RET_FUSION,FULL,PARTIAL,FULL,,Cohort K RET fusion-positive tumors
+NCT04589845,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Cohort D TMB-high tumors
+NCT07280377,S11_MMR_TMB_HIGH,FULL,PARTIAL,FULL,,Cohort 2 limited to MSI-H/dMMR CRC
+NCT03088059,S07_CDKN2A_DELETION,PARTIAL,NONE,NONE,,p16 negative plus CCND1 amplification; CDKN2A deletion not selected
+NCT04591431,S12_NTRK_FUSION,PARTIAL,FULL,PARTIAL,,Entrectinib arm accepts NTRK or ROS1 alternatives
+NCT04116541,S01_BRAF_V600E,PARTIAL,FULL,FULL,,Dabrafenib trametinib cohort requires BRAF V600 mutation or rearrangement
+NCT03149029,S01_BRAF_V600E,FULL,PARTIAL,FULL,,Dedicated BRAFV600 mutant arm
+NCT07287917,S08_PI3K_AXIS,PARTIAL,FULL,PARTIAL,,PIK3CA or AKT1 or PTEN alteration alternatives in breast cohort
