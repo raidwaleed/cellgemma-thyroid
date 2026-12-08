@@ -1,0 +1,253 @@
+subtype,column,recomputed,gap_map,same
+S01_BRAF_V600E,patient_gate,PASS,PASS,True
+S01_BRAF_V600E,drug_class,D1,D1,True
+S01_BRAF_V600E,model_tier,SUPPORTED,SUPPORTED,True
+S01_BRAF_V600E,n_models,22,22,True
+S01_BRAF_V600E,gap_summary,COVERED (approved),COVERED (approved),True
+S01_BRAF_V600E,final_label,D1 | SUPPORTED (n=22),D1 | SUPPORTED (n=22),True
+S01_BRAF_V600E,n_open_matched,46,46,True
+S01_BRAF_V600E,n_open_eligible,16,16,True
+S01_BRAF_V600E,n_closed_matched,278,278,True
+S01_BRAF_V600E,d2_only_stale,False,False,True
+S01_BRAF_V600E,partial_only,False,False,True
+S01_BRAF_V600E,n_catchall_open,0,0,True
+S01_BRAF_V600E,n_approved_codes,A1/A3,A1/A3,True
+S01_BRAF_V600E,k_pooled,44,44,True
+S01_BRAF_V600E,n_pooled,187,187,True
+S01_BRAF_V600E,cp_lo,0.1764713088015879,0.17647130880158596,True
+S01_BRAF_V600E,n_atc_unverified,5,5,True
+S01_BRAF_V600E,n_atc_unverified_models_by_subtype,5,5,True
+S02_RAS_HOTSPOT,patient_gate,PASS,PASS,True
+S02_RAS_HOTSPOT,drug_class,D2,D2,True
+S02_RAS_HOTSPOT,model_tier,SUPPORTED,SUPPORTED,True
+S02_RAS_HOTSPOT,n_models,13,13,True
+S02_RAS_HOTSPOT,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S02_RAS_HOTSPOT,final_label,D2 | SUPPORTED (n=13),D2 | SUPPORTED (n=13),True
+S02_RAS_HOTSPOT,n_open_matched,84,84,True
+S02_RAS_HOTSPOT,n_open_eligible,19,19,True
+S02_RAS_HOTSPOT,n_closed_matched,121,121,True
+S02_RAS_HOTSPOT,d2_only_stale,False,False,True
+S02_RAS_HOTSPOT,partial_only,False,False,True
+S02_RAS_HOTSPOT,n_catchall_open,2,2,True
+S02_RAS_HOTSPOT,n_approved_codes,A0/A3,A0/A3,True
+S02_RAS_HOTSPOT,k_pooled,31,31,True
+S02_RAS_HOTSPOT,n_pooled,187,187,True
+S02_RAS_HOTSPOT,cp_lo,0.11550197929091433,0.11550197929091427,True
+S02_RAS_HOTSPOT,n_atc_unverified,0,0,True
+S02_RAS_HOTSPOT,n_atc_unverified_models_by_subtype,0,0,True
+S03_TP53_ALTERED,patient_gate,PASS,PASS,True
+S03_TP53_ALTERED,drug_class,D2,D2,True
+S03_TP53_ALTERED,model_tier,SUPPORTED,SUPPORTED,True
+S03_TP53_ALTERED,n_models,31,31,True
+S03_TP53_ALTERED,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S03_TP53_ALTERED,final_label,D2 | SUPPORTED (n=31),D2 | SUPPORTED (n=31),True
+S03_TP53_ALTERED,n_open_matched,3,3,True
+S03_TP53_ALTERED,n_open_eligible,1,1,True
+S03_TP53_ALTERED,n_closed_matched,10,10,True
+S03_TP53_ALTERED,d2_only_stale,False,False,True
+S03_TP53_ALTERED,partial_only,True,True,True
+S03_TP53_ALTERED,n_catchall_open,1,1,True
+S03_TP53_ALTERED,n_approved_codes,,,True
+S03_TP53_ALTERED,k_pooled,70,70,True
+S03_TP53_ALTERED,n_pooled,187,187,True
+S03_TP53_ALTERED,cp_lo,0.30479324437049704,0.3047932443704967,True
+S03_TP53_ALTERED,n_atc_unverified,4,4,True
+S03_TP53_ALTERED,n_atc_unverified_models_by_subtype,4,4,True
+S04_TERT_PROMOTER,patient_gate,NOT_ESTIMABLE,NOT_ESTIMABLE,True
+S04_TERT_PROMOTER,drug_class,D4,D4,True
+S04_TERT_PROMOTER,model_tier,SUPPORTED,SUPPORTED,True
+S04_TERT_PROMOTER,n_models,36,36,True
+S04_TERT_PROMOTER,gap_summary,LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),True
+S04_TERT_PROMOTER,final_label,D4 | SUPPORTED (n=36),D4 | SUPPORTED (n=36),True
+S04_TERT_PROMOTER,n_open_matched,0,0,True
+S04_TERT_PROMOTER,n_open_eligible,0,0,True
+S04_TERT_PROMOTER,n_closed_matched,0,0,True
+S04_TERT_PROMOTER,d2_only_stale,False,False,True
+S04_TERT_PROMOTER,partial_only,False,False,True
+S04_TERT_PROMOTER,n_catchall_open,0,0,True
+S04_TERT_PROMOTER,n_approved_codes,A0,A0,True
+S04_TERT_PROMOTER,k_pooled,10,10,True
+S04_TERT_PROMOTER,n_pooled,13,13,True
+S04_TERT_PROMOTER,cp_lo,0.461868460765959,0.461868460765959,True
+S04_TERT_PROMOTER,n_atc_unverified,4,4,True
+S04_TERT_PROMOTER,n_atc_unverified_models_by_subtype,4,4,True
+S05_EIF1AX,patient_gate,BELOW_FLOOR,BELOW_FLOOR,True
+S05_EIF1AX,drug_class,D4,D4,True
+S05_EIF1AX,model_tier,POOR,POOR,True
+S05_EIF1AX,n_models,1,1,True
+S05_EIF1AX,gap_summary,LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),True
+S05_EIF1AX,final_label,D4 | POOR (n=1),D4 | POOR (n=1),True
+S05_EIF1AX,n_open_matched,0,0,True
+S05_EIF1AX,n_open_eligible,0,0,True
+S05_EIF1AX,n_closed_matched,0,0,True
+S05_EIF1AX,d2_only_stale,False,False,True
+S05_EIF1AX,partial_only,False,False,True
+S05_EIF1AX,n_catchall_open,0,0,True
+S05_EIF1AX,n_approved_codes,,,True
+S05_EIF1AX,k_pooled,8,8,True
+S05_EIF1AX,n_pooled,187,187,True
+S05_EIF1AX,cp_lo,0.018647939456960007,0.018647939456960028,True
+S05_EIF1AX,n_atc_unverified,0,0,True
+S05_EIF1AX,n_atc_unverified_models_by_subtype,0,0,True
+S06_MTAP_DELETION,patient_gate,PASS,PASS,True
+S06_MTAP_DELETION,drug_class,D2,D2,True
+S06_MTAP_DELETION,model_tier,POOR,POOR,True
+S06_MTAP_DELETION,n_models,2,2,True
+S06_MTAP_DELETION,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S06_MTAP_DELETION,final_label,D2 | POOR (n=2),D2 | POOR (n=2),True
+S06_MTAP_DELETION,n_open_matched,22,22,True
+S06_MTAP_DELETION,n_open_eligible,7,7,True
+S06_MTAP_DELETION,n_closed_matched,8,8,True
+S06_MTAP_DELETION,d2_only_stale,False,False,True
+S06_MTAP_DELETION,partial_only,False,False,True
+S06_MTAP_DELETION,n_catchall_open,1,1,True
+S06_MTAP_DELETION,n_approved_codes,,,True
+S06_MTAP_DELETION,k_pooled,44,44,True
+S06_MTAP_DELETION,n_pooled,174,174,True
+S06_MTAP_DELETION,cp_lo,0.19014455691045518,0.19014455691045512,True
+S06_MTAP_DELETION,n_atc_unverified,0,0,True
+S06_MTAP_DELETION,n_atc_unverified_models_by_subtype,0,0,True
+S07_CDKN2A_DELETION,patient_gate,PASS,PASS,True
+S07_CDKN2A_DELETION,drug_class,D2,D2,True
+S07_CDKN2A_DELETION,model_tier,POOR,POOR,True
+S07_CDKN2A_DELETION,n_models,2,2,True
+S07_CDKN2A_DELETION,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S07_CDKN2A_DELETION,final_label,D2 | POOR (n=2),D2 | POOR (n=2),True
+S07_CDKN2A_DELETION,n_open_matched,12,12,True
+S07_CDKN2A_DELETION,n_open_eligible,5,5,True
+S07_CDKN2A_DELETION,n_closed_matched,13,13,True
+S07_CDKN2A_DELETION,d2_only_stale,False,False,True
+S07_CDKN2A_DELETION,partial_only,True,True,True
+S07_CDKN2A_DELETION,n_catchall_open,0,0,True
+S07_CDKN2A_DELETION,n_approved_codes,A0,A0,True
+S07_CDKN2A_DELETION,k_pooled,47,47,True
+S07_CDKN2A_DELETION,n_pooled,187,187,True
+S07_CDKN2A_DELETION,cp_lo,0.1908932458490248,0.1908932458490234,True
+S07_CDKN2A_DELETION,n_atc_unverified,1,1,True
+S07_CDKN2A_DELETION,n_atc_unverified_models_by_subtype,1,1,True
+S08_PI3K_AXIS,patient_gate,PASS,PASS,True
+S08_PI3K_AXIS,drug_class,D2,D2,True
+S08_PI3K_AXIS,model_tier,SUPPORTED,SUPPORTED,True
+S08_PI3K_AXIS,n_models,6,6,True
+S08_PI3K_AXIS,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S08_PI3K_AXIS,final_label,D2 | SUPPORTED (n=6),D2 | SUPPORTED (n=6),True
+S08_PI3K_AXIS,n_open_matched,38,38,True
+S08_PI3K_AXIS,n_open_eligible,3,3,True
+S08_PI3K_AXIS,n_closed_matched,73,73,True
+S08_PI3K_AXIS,d2_only_stale,False,False,True
+S08_PI3K_AXIS,partial_only,True,True,True
+S08_PI3K_AXIS,n_catchall_open,1,1,True
+S08_PI3K_AXIS,n_approved_codes,A0/A3,A0/A3,True
+S08_PI3K_AXIS,k_pooled,36,36,True
+S08_PI3K_AXIS,n_pooled,187,187,True
+S08_PI3K_AXIS,cp_lo,0.13862684807478295,0.13862684807478293,True
+S08_PI3K_AXIS,n_atc_unverified,1,1,True
+S08_PI3K_AXIS,n_atc_unverified_models_by_subtype,1,1,True
+S09_SWISNF_LOSS,patient_gate,PASS,PASS,True
+S09_SWISNF_LOSS,drug_class,D2,D2,True
+S09_SWISNF_LOSS,model_tier,ABSENT,ABSENT,True
+S09_SWISNF_LOSS,n_models,0,0,True
+S09_SWISNF_LOSS,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S09_SWISNF_LOSS,final_label,D2 | ABSENT (n=0),D2 | ABSENT (n=0),True
+S09_SWISNF_LOSS,n_open_matched,4,4,True
+S09_SWISNF_LOSS,n_open_eligible,3,3,True
+S09_SWISNF_LOSS,n_closed_matched,15,15,True
+S09_SWISNF_LOSS,d2_only_stale,False,False,True
+S09_SWISNF_LOSS,partial_only,False,False,True
+S09_SWISNF_LOSS,n_catchall_open,0,0,True
+S09_SWISNF_LOSS,n_approved_codes,A0,A0,True
+S09_SWISNF_LOSS,k_pooled,35,35,True
+S09_SWISNF_LOSS,n_pooled,187,187,True
+S09_SWISNF_LOSS,cp_lo,0.13396626611603651,0.13396626611603651,True
+S09_SWISNF_LOSS,n_atc_unverified,0,0,True
+S09_SWISNF_LOSS,n_atc_unverified_models_by_subtype,0,0,True
+S10_NF2_LOSS,patient_gate,PASS,PASS,True
+S10_NF2_LOSS,drug_class,D2,D2,True
+S10_NF2_LOSS,model_tier,SUPPORTED,SUPPORTED,True
+S10_NF2_LOSS,n_models,3,3,True
+S10_NF2_LOSS,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S10_NF2_LOSS,final_label,D2 | SUPPORTED (n=3),D2 | SUPPORTED (n=3),True
+S10_NF2_LOSS,n_open_matched,2,2,True
+S10_NF2_LOSS,n_open_eligible,1,1,True
+S10_NF2_LOSS,n_closed_matched,5,5,True
+S10_NF2_LOSS,d2_only_stale,False,False,True
+S10_NF2_LOSS,partial_only,True,True,True
+S10_NF2_LOSS,n_catchall_open,1,1,True
+S10_NF2_LOSS,n_approved_codes,,,True
+S10_NF2_LOSS,k_pooled,13,13,True
+S10_NF2_LOSS,n_pooled,187,187,True
+S10_NF2_LOSS,cp_lo,0.03753256807670361,0.03753256807670363,True
+S10_NF2_LOSS,n_atc_unverified,1,1,True
+S10_NF2_LOSS,n_atc_unverified_models_by_subtype,1,1,True
+S11_MMR_TMB_HIGH,patient_gate,PASS,PASS,True
+S11_MMR_TMB_HIGH,drug_class,D1,D1,True
+S11_MMR_TMB_HIGH,model_tier,POOR,POOR,True
+S11_MMR_TMB_HIGH,n_models,2,2,True
+S11_MMR_TMB_HIGH,gap_summary,COVERED (approved),COVERED (approved),True
+S11_MMR_TMB_HIGH,final_label,D1 | POOR (n=2),D1 | POOR (n=2),True
+S11_MMR_TMB_HIGH,n_open_matched,81,81,True
+S11_MMR_TMB_HIGH,n_open_eligible,19,19,True
+S11_MMR_TMB_HIGH,n_closed_matched,198,198,True
+S11_MMR_TMB_HIGH,d2_only_stale,False,False,True
+S11_MMR_TMB_HIGH,partial_only,False,False,True
+S11_MMR_TMB_HIGH,n_catchall_open,2,2,True
+S11_MMR_TMB_HIGH,n_approved_codes,A0/A2/A3,A0/A2/A3,True
+S11_MMR_TMB_HIGH,k_pooled,23,23,True
+S11_MMR_TMB_HIGH,n_pooled,187,187,True
+S11_MMR_TMB_HIGH,cp_lo,0.07958980749982364,0.07958980749982364,True
+S11_MMR_TMB_HIGH,n_atc_unverified,0,0,True
+S11_MMR_TMB_HIGH,n_atc_unverified_models_by_subtype,0,0,True
+S12_NTRK_FUSION,patient_gate,NOT_ESTIMABLE,NOT_ESTIMABLE,True
+S12_NTRK_FUSION,drug_class,D1,D1,True
+S12_NTRK_FUSION,model_tier,ABSENT,ABSENT,True
+S12_NTRK_FUSION,n_models,0,0,True
+S12_NTRK_FUSION,gap_summary,COVERED (approved),COVERED (approved),True
+S12_NTRK_FUSION,final_label,D1 | ABSENT (n=0),D1 | ABSENT (n=0),True
+S12_NTRK_FUSION,n_open_matched,9,9,True
+S12_NTRK_FUSION,n_open_eligible,3,3,True
+S12_NTRK_FUSION,n_closed_matched,19,19,True
+S12_NTRK_FUSION,d2_only_stale,False,False,True
+S12_NTRK_FUSION,partial_only,False,False,True
+S12_NTRK_FUSION,n_catchall_open,0,0,True
+S12_NTRK_FUSION,n_approved_codes,A2,A2,True
+S12_NTRK_FUSION,k_pooled,0,0,True
+S12_NTRK_FUSION,n_pooled,13,13,True
+S12_NTRK_FUSION,cp_lo,0.0,0.0,True
+S12_NTRK_FUSION,n_atc_unverified,0,0,True
+S12_NTRK_FUSION,n_atc_unverified_models_by_subtype,0,0,True
+S13_RET_FUSION,patient_gate,NOT_ESTIMABLE,NOT_ESTIMABLE,True
+S13_RET_FUSION,drug_class,D1,D1,True
+S13_RET_FUSION,model_tier,ABSENT,ABSENT,True
+S13_RET_FUSION,n_models,0,0,True
+S13_RET_FUSION,gap_summary,COVERED (approved),COVERED (approved),True
+S13_RET_FUSION,final_label,D1 | ABSENT (n=0),D1 | ABSENT (n=0),True
+S13_RET_FUSION,n_open_matched,7,7,True
+S13_RET_FUSION,n_open_eligible,3,3,True
+S13_RET_FUSION,n_closed_matched,18,18,True
+S13_RET_FUSION,d2_only_stale,False,False,True
+S13_RET_FUSION,partial_only,False,False,True
+S13_RET_FUSION,n_catchall_open,0,0,True
+S13_RET_FUSION,n_approved_codes,A0/A1,A0/A1,True
+S13_RET_FUSION,k_pooled,0,0,True
+S13_RET_FUSION,n_pooled,13,13,True
+S13_RET_FUSION,cp_lo,0.0,0.0,True
+S13_RET_FUSION,n_atc_unverified,0,0,True
+S13_RET_FUSION,n_atc_unverified_models_by_subtype,0,0,True
+S14_ALK_FUSION,patient_gate,NOT_ESTIMABLE,NOT_ESTIMABLE,True
+S14_ALK_FUSION,drug_class,D2,D2,True
+S14_ALK_FUSION,model_tier,ABSENT,ABSENT,True
+S14_ALK_FUSION,n_models,0,0,True
+S14_ALK_FUSION,gap_summary,"COVERED (trial, thyroid eligible)","COVERED (trial, thyroid eligible)",True
+S14_ALK_FUSION,final_label,D2 | ABSENT (n=0),D2 | ABSENT (n=0),True
+S14_ALK_FUSION,n_open_matched,50,50,True
+S14_ALK_FUSION,n_open_eligible,8,8,True
+S14_ALK_FUSION,n_closed_matched,153,153,True
+S14_ALK_FUSION,d2_only_stale,False,False,True
+S14_ALK_FUSION,partial_only,False,False,True
+S14_ALK_FUSION,n_catchall_open,1,1,True
+S14_ALK_FUSION,n_approved_codes,A3,A3,True
+S14_ALK_FUSION,k_pooled,0,0,True
+S14_ALK_FUSION,n_pooled,13,13,True
+S14_ALK_FUSION,cp_lo,0.0,0.0,True
+S14_ALK_FUSION,n_atc_unverified,0,0,True
+S14_ALK_FUSION,n_atc_unverified_models_by_subtype,0,0,True

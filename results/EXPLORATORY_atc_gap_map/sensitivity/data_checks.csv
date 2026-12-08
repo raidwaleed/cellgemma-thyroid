@@ -1,0 +1,4 @@
+check,value
+open eligible NCTs counted under >1 subtype,10
+candidate rows total / unique NCT,2165 / 1995
+open candidate rows with verified date exactly 24 months before snapshot (stale-boundary ambiguity),7

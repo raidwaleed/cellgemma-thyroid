@@ -1,0 +1,15 @@
+scenario,subtype,patient_gate,n_open_matched,n_open_eligible,drug_class,model_tier,n_models,gap_summary,final_label,n_closed_matched,d2_only_stale,partial_only,n_catchall_open,n_approved_codes
+PRIMARY_recomputed,S01_BRAF_V600E,PASS,46,16,D1,SUPPORTED,22,COVERED (approved),D1 | SUPPORTED (n=22),278,False,False,0,A1/A3
+PRIMARY_recomputed,S02_RAS_HOTSPOT,PASS,84,19,D2,SUPPORTED,13,"COVERED (trial, thyroid eligible)",D2 | SUPPORTED (n=13),121,False,False,2,A0/A3
+PRIMARY_recomputed,S03_TP53_ALTERED,PASS,3,1,D2,SUPPORTED,31,"COVERED (trial, thyroid eligible)",D2 | SUPPORTED (n=31),10,False,True,1,
+PRIMARY_recomputed,S04_TERT_PROMOTER,NOT_ESTIMABLE,0,0,D4,SUPPORTED,36,LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),D4 | SUPPORTED (n=36),0,False,False,0,A0
+PRIMARY_recomputed,S05_EIF1AX,BELOW_FLOOR,0,0,D4,POOR,1,LOW-FREQUENCY/NOT ESTIMABLE (not prioritised),D4 | POOR (n=1),0,False,False,0,
+PRIMARY_recomputed,S06_MTAP_DELETION,PASS,22,7,D2,POOR,2,"COVERED (trial, thyroid eligible)",D2 | POOR (n=2),8,False,False,1,
+PRIMARY_recomputed,S07_CDKN2A_DELETION,PASS,12,5,D2,POOR,2,"COVERED (trial, thyroid eligible)",D2 | POOR (n=2),13,False,True,0,A0
+PRIMARY_recomputed,S08_PI3K_AXIS,PASS,38,3,D2,SUPPORTED,6,"COVERED (trial, thyroid eligible)",D2 | SUPPORTED (n=6),73,False,True,1,A0/A3
+PRIMARY_recomputed,S09_SWISNF_LOSS,PASS,4,3,D2,ABSENT,0,"COVERED (trial, thyroid eligible)",D2 | ABSENT (n=0),15,False,False,0,A0
+PRIMARY_recomputed,S10_NF2_LOSS,PASS,2,1,D2,SUPPORTED,3,"COVERED (trial, thyroid eligible)",D2 | SUPPORTED (n=3),5,False,True,1,
+PRIMARY_recomputed,S11_MMR_TMB_HIGH,PASS,81,19,D1,POOR,2,COVERED (approved),D1 | POOR (n=2),198,False,False,2,A0/A2/A3
+PRIMARY_recomputed,S12_NTRK_FUSION,NOT_ESTIMABLE,9,3,D1,ABSENT,0,COVERED (approved),D1 | ABSENT (n=0),19,False,False,0,A2
+PRIMARY_recomputed,S13_RET_FUSION,NOT_ESTIMABLE,7,3,D1,ABSENT,0,COVERED (approved),D1 | ABSENT (n=0),18,False,False,0,A0/A1
+PRIMARY_recomputed,S14_ALK_FUSION,NOT_ESTIMABLE,50,8,D2,ABSENT,0,"COVERED (trial, thyroid eligible)",D2 | ABSENT (n=0),153,False,False,1,A3
