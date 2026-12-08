@@ -1,0 +1,335 @@
+{
+  "config": {
+    "MIN_PATIENT_FREQ": 0.05,
+    "MIN_PATIENT_ASSESSABLE": 30,
+    "MIN_IN": 25,
+    "MIN_REF": 300,
+    "MIN_W": 25.0,
+    "MIN_LINEAGES": 4,
+    "MAX_CLASSES": 6,
+    "CN_DEL": 0.2,
+    "CN_WT": 0.6,
+    "DELTA_MAX": -0.25,
+    "Q_MAX": 0.05,
+    "MEAN_IN_MAX": -0.4,
+    "LOLO_MAX": -0.15,
+    "DISEASE_MAX": -0.15,
+    "PANESS_MEDIAN": -0.5,
+    "G1_STRONG": -0.3,
+    "G1_MODERATE": -0.15,
+    "G2_OWN_DRIVER": -0.5,
+    "CAP_PER_CLASS": 10,
+    "CAP_TOTAL": 30,
+    "N_NULL": 2000,
+    "NULL_P": 0.01,
+    "SEED": 20261401,
+    "MIN_CARRIERS": 3,
+    "CONSIST_FRAC": 0.6666666666666666,
+    "CONSIST_MARGIN": 0.125
+  },
+  "G1_method_pass": true,
+  "classes": {
+    "C3_CDKN2A_MTAP_codeleted": {
+      "class_name": "C3_CDKN2A_MTAP_codeleted",
+      "components": [
+        "CDKN2A_DEL",
+        "MTAP_DEL"
+      ],
+      "n_in": 199,
+      "n_ref": 701,
+      "n_dropped_ambiguous": 267,
+      "n_informative_strata": 20,
+      "n_in_in_informative": 199,
+      "W": 135.9026456167815,
+      "n_lineages_2x2": 19,
+      "n_genes": 17087,
+      "n_hits": 0,
+      "n_robust": 0,
+      "n_known": 0,
+      "n_candidates": 0,
+      "n_nominee_eligible": 0,
+      "prior_art_recovered": {
+        "n_listed": 7,
+        "n_in_matrix": 7,
+        "n_adj_delta_le_floor_and_q": 3,
+        "genes_recovered": [
+          "WDR77",
+          "PRMT5",
+          "CDK6"
+        ]
+      },
+      "null": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "gates": {
+        "class_G1_genes": [
+          "PRMT5",
+          "MAT2A"
+        ],
+        "class_G1_pass": false,
+        "own_driver": null,
+        "class_gate_pass": false
+      },
+      "informative": false,
+      "outcome": "UNINFORMATIVE",
+      "thyroid_carriers": [
+        "CAL-62",
+        "MB-1",
+        "IHH-4"
+      ]
+    },
+    "C5_PI3K_axis_loss_or_activation": {
+      "class_name": "C5_PI3K_axis_loss_or_activation",
+      "components": [
+        "PI3K_AXIS"
+      ],
+      "n_in": 214,
+      "n_ref": 833,
+      "n_dropped_ambiguous": 120,
+      "n_informative_strata": 23,
+      "n_in_in_informative": 214,
+      "W": 138.11451200699688,
+      "n_lineages_2x2": 16,
+      "n_genes": 17087,
+      "n_hits": 0,
+      "n_robust": 0,
+      "n_known": 0,
+      "n_candidates": 0,
+      "n_nominee_eligible": 0,
+      "prior_art_recovered": {
+        "n_listed": 4,
+        "n_in_matrix": 4,
+        "n_adj_delta_le_floor_and_q": 1,
+        "genes_recovered": [
+          "PIK3CA"
+        ]
+      },
+      "null": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "gates": {
+        "class_G1_genes": [],
+        "class_G1_pass": true,
+        "own_driver": null,
+        "class_gate_pass": true
+      },
+      "informative": true,
+      "outcome": "NOT SUPPORTED",
+      "thyroid_carriers": [
+        "ASH-3",
+        "FTC-133"
+      ]
+    },
+    "C6_SWI_SNF_loss": {
+      "class_name": "C6_SWI_SNF_loss",
+      "components": [
+        "SWISNF_LOSS"
+      ],
+      "n_in": 239,
+      "n_ref": 425,
+      "n_dropped_ambiguous": 503,
+      "n_informative_strata": 23,
+      "n_in_in_informative": 237,
+      "W": 122.66017604504836,
+      "n_lineages_2x2": 20,
+      "n_genes": 17087,
+      "n_hits": 0,
+      "n_robust": 0,
+      "n_known": 0,
+      "n_candidates": 0,
+      "n_nominee_eligible": 0,
+      "prior_art_recovered": {
+        "n_listed": 9,
+        "n_in_matrix": 9,
+        "n_adj_delta_le_floor_and_q": 0,
+        "genes_recovered": []
+      },
+      "null": {
+        "B": 2000,
+        "observed": 0,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 1.0,
+        "empirical_fdr": null
+      },
+      "gates": {
+        "class_G1_genes": [],
+        "class_G1_pass": true,
+        "own_driver": null,
+        "class_gate_pass": true
+      },
+      "informative": true,
+      "outcome": "NOT SUPPORTED",
+      "thyroid_carriers": [
+        "IHH-4"
+      ]
+    },
+    "C7_NF2_loss": {
+      "class_name": "C7_NF2_loss",
+      "components": [
+        "NF2_LOSS"
+      ],
+      "n_in": 34,
+      "n_ref": 1019,
+      "n_dropped_ambiguous": 114,
+      "n_informative_strata": 14,
+      "n_in_in_informative": 34,
+      "W": 30.852489405907352,
+      "n_lineages_2x2": 8,
+      "n_genes": 17087,
+      "n_hits": 1,
+      "n_robust": 1,
+      "n_known": 0,
+      "n_candidates": 1,
+      "n_nominee_eligible": 1,
+      "prior_art_recovered": {
+        "n_listed": 5,
+        "n_in_matrix": 5,
+        "n_adj_delta_le_floor_and_q": 0,
+        "genes_recovered": []
+      },
+      "null": {
+        "B": 2000,
+        "observed": 1,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 0.0004997501249375312,
+        "empirical_fdr": 0.0
+      },
+      "gates": {
+        "class_G1_genes": [],
+        "class_G1_pass": true,
+        "own_driver": null,
+        "class_gate_pass": true
+      },
+      "informative": true,
+      "outcome": "SUPPORTED (discovery level; hypothesis only)",
+      "thyroid_check": {
+        "class_name": "C7_NF2_loss",
+        "carriers": [
+          "CAL-62",
+          "8505C"
+        ],
+        "n_carriers": 2,
+        "carriers_atc": [
+          "CAL-62",
+          "8505C"
+        ],
+        "evaluable": false,
+        "baseline_rate_nonhit_genes": 0.040431090790333114,
+        "n_nominees": 1,
+        "n_consistent": null
+      },
+      "thyroid_carriers": [
+        "CAL-62",
+        "8505C"
+      ]
+    },
+    "C2_RAS_hotspot_and_TP53mut": {
+      "class_name": "C2_RAS_hotspot_and_TP53mut",
+      "components": [
+        "RAS_HOT",
+        "TP53"
+      ],
+      "n_in": 157,
+      "n_ref": 972,
+      "n_dropped_ambiguous": 38,
+      "n_informative_strata": 17,
+      "n_in_in_informative": 157,
+      "W": 98.8013632464535,
+      "n_lineages_2x2": 14,
+      "n_genes": 17087,
+      "n_hits": 1,
+      "n_robust": 1,
+      "n_known": 1,
+      "n_candidates": 0,
+      "n_nominee_eligible": 0,
+      "prior_art_recovered": {
+        "n_listed": 9,
+        "n_in_matrix": 9,
+        "n_adj_delta_le_floor_and_q": 4,
+        "genes_recovered": [
+          "KRAS",
+          "NRAS",
+          "RAF1",
+          "SHOC2"
+        ]
+      },
+      "null": {
+        "B": 2000,
+        "observed": 1,
+        "null_median": 0.0,
+        "null_mean": 0.0,
+        "null_p95": 0.0,
+        "null_max": 0,
+        "p_null_ge_observed": 0.0004997501249375312,
+        "empirical_fdr": 0.0
+      },
+      "gates": {
+        "class_G1_genes": [
+          "MDM2"
+        ],
+        "class_G1_pass": true,
+        "own_driver": {
+          "applicable": true,
+          "n": 157,
+          "mean": -1.6038227081298828,
+          "passed": true
+        },
+        "class_gate_pass": true
+      },
+      "informative": true,
+      "outcome": "NOT SUPPORTED",
+      "thyroid_carriers": [
+        "CAL-62",
+        "ASH-3",
+        "HOTHC",
+        "TT2609-C02"
+      ]
+    }
+  },
+  "nominees": {
+    "C7_NF2_loss": [
+      "FOSL1"
+    ]
+  },
+  "nominees_uncapped_counts": {
+    "C3_CDKN2A_MTAP_codeleted": 0,
+    "C5_PI3K_axis_loss_or_activation": 0,
+    "C6_SWI_SNF_loss": 0,
+    "C7_NF2_loss": 1,
+    "C2_RAS_hotspot_and_TP53mut": 0
+  },
+  "data_info": {
+    "n_lines": 1178,
+    "n_genes_total": 17916,
+    "n_genes_complete": 17087,
+    "n_pan_static_in_matrix": 1723
+  },
+  "admitted_classes": [
+    "C3_CDKN2A_MTAP_codeleted",
+    "C5_PI3K_axis_loss_or_activation",
+    "C6_SWI_SNF_loss",
+    "C7_NF2_loss",
+    "C2_RAS_hotspot_and_TP53mut"
+  ],
+  "prereg_sha256": "aae99ce8d05ed656a3ff5afbd11c7dee8f328cf4ab845cccc298aa16909950fa"
+}

@@ -1,0 +1,8 @@
+class_name,components,patient_n_carrier,patient_n_assessable,patient_freq,n_in,n_ref,n_dropped_ambiguous,n_informative_strata,n_in_in_informative,W,n_lineages_2x2,ok_patient_freq,ok_patient_assessable,ok_n_in,ok_n_ref,ok_W,ok_lineages,passes_all,admitted
+C1_BRAF_V600E_and_TP53mut,BRAF_V600E+TP53,21,187,0.1123,27,1101,39,8,27,23.6653,3,True,True,True,True,False,False,False,False
+C2_RAS_hotspot_and_TP53mut,RAS_HOT+TP53,12,187,0.0642,157,972,38,17,157,98.8014,14,True,True,True,True,True,True,True,True
+C3_CDKN2A_MTAP_codeleted,CDKN2A_DEL+MTAP_DEL,42,174,0.2414,199,701,267,20,199,135.9026,19,True,True,True,True,True,True,True,True
+C4_TP53mut_and_TERTprom,TP53+TERT_PROM,7,13,0.5385,144,1008,15,18,144,93.5728,13,True,False,True,True,True,True,False,False
+C5_PI3K_axis_loss_or_activation,PI3K_AXIS,36,187,0.1925,214,833,120,23,214,138.1145,16,True,True,True,True,True,True,True,True
+C6_SWI_SNF_loss,SWISNF_LOSS,35,187,0.1872,239,425,503,23,237,122.6602,20,True,True,True,True,True,True,True,True
+C7_NF2_loss,NF2_LOSS,13,187,0.0695,34,1019,114,14,34,30.8525,8,True,True,True,True,True,True,True,True

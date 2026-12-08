@@ -1,0 +1,2 @@
+class_name,gene,n_carriers,carriers,carrier_mean,ref_median,n_carriers_below_ref_median,consistent,outcome
+C7_NF2_loss,FOSL1,2,CAL-62;8505C,-0.397917,-0.329034,1,False,uninformative (carriers < 3)

@@ -1,0 +1,5 @@
+# EXPLORATORY. Batch 2 candidate list for the patient-expression layer. Rule (fixed before scoring, section 11 of
+# notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md): robust CANDIDATE (not KNOWN) hits of informative, discovery-supported classes,
+# at most 10 per class and 30 overall (round-robin by adjusted delta), nothing added or removed.
+gene	contrast
+FOSL1	C7_NF2_loss

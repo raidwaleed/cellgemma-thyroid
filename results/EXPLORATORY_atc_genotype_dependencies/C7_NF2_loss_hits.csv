@@ -1,0 +1,2 @@
+symbol,adj_delta,se,z,p,q_bh,mean_in,mean_ref,median_ref,lolo_worst,adj_delta_disease_strata,pan_essential,hit,robust,label,known_source,nominee_eligible
+FOSL1,-0.260742,0.0563379,-4.62817,1.84452e-06,0.0157587,-0.639985,-0.395214,-0.329034,-0.162954,-0.264321,False,True,True,CANDIDATE,,True

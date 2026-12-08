@@ -1,0 +1,2 @@
+symbol,adj_delta,se,z,p,q_bh,mean_in,mean_ref,median_ref,lolo_worst,adj_delta_disease_strata,pan_essential,hit,robust,label,known_source,nominee_eligible
+KRAS,-0.652381,0.0565368,-11.5391,4.19224e-31,7.16328e-27,-1.3393,-0.421247,-0.346827,-0.608367,-0.651666,False,True,True,KNOWN,PRIOR_ART_TABLE,False
