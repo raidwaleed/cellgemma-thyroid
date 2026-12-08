@@ -1,0 +1,7 @@
+gate,subject,value,value2,passed
+G1_line_quality,8305C_THYROID,-1.21886,0.0805371,True
+G1_line_quality,8505C_THYROID,-1.14014,-0.00195007,True
+G1_line_quality,BHT101_THYROID,-1.38992,0.110002,True
+G2_BRAF_V600E_pancancer,BRAF n=40,-1.11597,4.04814e-20,True
+G3_KRAS_hotspot_pancancer,KRAS n=74,-0.857424,7.94561e-31,True
+G4_BRAF_in_ATC_lines,BRAF,-0.855328,,True
