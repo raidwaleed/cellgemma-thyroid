@@ -306,6 +306,20 @@ LOF_RE = re.compile(r"Ter\b|fs\b|fsTer|\*|splice|Splice|del\b|c\.\d+[+-][12][ACG
 SWISNF = ["ARID1A", "ARID1B", "ARID2", "SMARCA4", "SMARCB1", "PBRM1"]
 
 
+SV_CC_PREFIX = "Sequence variation:"
+
+
+def sv_from_cc(cc_field):
+    """Cellosaurus 'cc' TSV field ('|'-separated 'Topic: text' comments) -> the 'Sequence variation' entries, joined with '|'
+    in the same shape as the (empty in the real download) 'sv' column, so parse_sv can read it."""
+    items = []
+    for item in (cc_field or "").split("|"):
+        item = item.strip()
+        if item.startswith(SV_CC_PREFIX):
+            items.append(item[len(SV_CC_PREFIX):].strip().rstrip("."))
+    return "|".join(items)
+
+
 def parse_sv(sv_field):
     """Cellosaurus 'sv' TSV field -> list of dict(type, genes, text)."""
     out = []
@@ -428,7 +442,7 @@ def build_model_universe(cello_rows, depmap_models):
                         problematic=prob.group(1).strip() if prob else "",
                         str_markers=str_marker_count((r or {}).get("str", "")), str_sig=str_signature((r or {}).get("str", "")),
                         oi=[x.strip() for x in (r or {}).get("oi", "").split(";") if x.strip()],
-                        sv=parse_sv((r or {}).get("sv", "")), cc=cc))
+                        sv=parse_sv((r or {}).get("sv", "") or sv_from_cc(cc)), cc=cc))
     return out
 
 
@@ -863,6 +877,16 @@ def selftest(outdir):
     ok("sv parse: RET fusion, not NTRK", cello_carrier("RET_FUSION", sv_items) and not cello_carrier("NTRK_FUSION", sv_items))
     ok("sv parse: TP53 missense counts, NF2 nonsense counts as loss", cello_carrier("TP53", sv_items) and cello_carrier("NF2_LOSS", sv_items))
     ok("sv parse: RAS hotspot absent", not cello_carrier("RAS_HOTSPOT", sv_items))
+    # real download format: the 'sv' column is empty and the entries sit in 'cc' as 'Sequence variation: ...' comments
+    cc_real = ("Population: Caucasian; Italian.|Sequence variation: Mutation; HGNC; HGNC:1097; BRAF; Simple; p.Val600Glu (c.1799T>A); ClinVar=VCV000013961; Zygosity=Heterozygous (PubMed=30737244).|"
+               "Sequence variation: Mutation; HGNC; HGNC:11998; TP53; Simple; p.His179Arg (c.536A>G); Zygosity=Homozygous (PubMed=1).|"
+               "Sequence variation: Gene fusion; HGNC; HGNC:18782; CCDC6 + HGNC; HGNC:9967; RET; Name(s)=CCDC6-RET, RET/PTC1 (from parent cell line).|"
+               "Microsatellite instability: Stable (MSS) (Sanger).|Omics: Karyotypic information.")
+    cc_items = parse_sv(sv_from_cc(cc_real))
+    ok("cc parse: 3 sequence-variation entries, other comments ignored", len(cc_items) == 3 and cc_items[0]["type"] == "Mutation" and cc_items[2]["type"] == "Gene fusion")
+    ok("cc parse: BRAF V600E, TP53 and RET fusion read from cc; no RAS/NTRK", cello_carrier("BRAF_V600E", cc_items) and cello_carrier("TP53", cc_items)
+       and cello_carrier("RET_FUSION", cc_items) and not cello_carrier("RAS_HOTSPOT", cc_items) and not cello_carrier("NTRK_FUSION", cc_items))
+    ok("cc parse: empty cc gives no variants", parse_sv(sv_from_cc("Population: x.")) == [] and parse_sv(sv_from_cc("")) == [])
     str_ok = "Source(s): PubMed=1|Amelogenin: X|CSF1PO: 10|D13S317: 11|D16S539: 12|D18S51: 20|D21S11: 30|D3S1358: 15|D5S818: 11,14|D7S820: 11|TH01: 6"
     ok("STR marker count excludes amelogenin and source", str_marker_count(str_ok) == 9 and str_marker_count("Amelogenin: X") == 0)
     # model counting: ATC carrier authenticated; ATC carrier problematic; duplicate donor; conflict; DepMap-only; non-ATC thyroid
@@ -886,6 +910,10 @@ def selftest(outdir):
     cnt, detail = count_models(models, "BRAF_V600E", states)
     ok("model count: LINEA+LINEC are one donor; problematic excluded; no-STR unverified; conflict listed; non-ATC separate",
        cnt["n_atc_auth"] == 1 and cnt["n_atc_unverified"] == 2 and cnt["n_other_thyroid_auth"] == 0 and "LINEF" in cnt["conflicts"] and "LINEB" in cnt["excluded_problematic"])
+    mcc = build_model_universe([crow("CCLINE", "CVCL_G", atc, "", cc=cc_real)], [])[0]
+    ok("model universe reads Cellosaurus variants from cc when sv is empty (real format)", cello_carrier("BRAF_V600E", mcc["sv"]) and genotype_call(mcc, "BRAF_V600E", None) == ("CARRIER", "Cellosaurus"))
+    mcc2 = build_model_universe([crow("CCLINE2", "CVCL_H", atc, "Mutation; HGNC; HGNC:1097; BRAF; Simple; p.Val600Glu (c.1799T>A)", cc=cc_real)], [])[0]
+    ok("explicit sv column still honoured", len(mcc2["sv"]) == 1)
     ok("model tiers", model_tier(0) == "ABSENT" and model_tier(2) == "POOR" and model_tier(3) == "SUPPORTED")
     ok("TERT promoter DepMap wild-type is not trusted (treated as unknown)", genotype_call(models[0], "TERT_PROMOTER", 0)[0] == "UNKNOWN")
     ok("histotype conflict flagged and not counted as ATC", any(m["histotype_conflict"] for m in build_model_universe([crow("L", "CVCL_Z", atc, "", dr="DepMap; ACH-4")], dep)))
