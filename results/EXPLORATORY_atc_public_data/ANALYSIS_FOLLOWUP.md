@@ -188,3 +188,11 @@ This is NOT a novel biological finding. The search reported as already published
 
 ### 7.4 What can be said
 A modest, fragile, lineage-adjusted observation in cell lines (FOSL1 somewhat more essential in NF2-loss lines), consistent with published YAP/TEAD-AP-1 biology, in a gene already reported as an ATC driver. It suggests only a question for a laboratory: whether NF2-altered ATC depends on the YAP/TEAD-AP-1 axis. No therapeutic, clinical or mechanistic claim is made, and no wet-lab validation exists.
+
+### 7.5 Citation check (2026-12-08; details in `notes/EXPLORATORY_CITATION_CHECK.md`) - corrections to section 7.3
+* "Koo 2019" is Koo et al. 2020, Genes Dev 34:72-86 (PMID 31831627; abstract only).
+* Huo et al. 2026 (Cancer Res 86:2184-2201, PMID 41591365; abstract only) exists, but section 7.3 overstated its relevance: it reports FOSL1 in epigenetic remodelling and NK-cell immune escape in ATC (silencing FOSL1 sensitised cells to NK-cell killing and suppressed growth in vivo). It is not a report of a cell-intrinsic FOSL1 dependency and does not mention YAP, TEAD or NF2.
+* The "14.4% of 90 ATCs" figure (Khan et al. 2019, Head Neck 41:1928-34, PMID 30758123; full text) counts any NF2 genomic alteration in a targeted sequencing panel, not mutations only.
+* The statement in section 7.3 that no functional NF2/YAP work in ATC was found is wrong as written. Garcia-Rendueles et al. 2015 (Cancer Discov, PMID 26359368; abstract only) reported that NF2 loss promotes YAP-TEAD and RAS signalling in RAS-driven thyroid cancer; further thyroid YAP-dependence work was also found. What was not found in a limited search: FOSL1 or AP-1 reported as an NF2-loss dependency, TEAD-inhibitor data in NF2-altered ATC, or a thyroid trial cohort.
+* VT3989 (Yap et al. 2025, Nat Med 31:4281-90, PMID 41111090; abstract only): the 26% response rate refers to 47 mesothelioma patients at optimised doses. Trial NCT04665206 had an expansion cohort for solid tumours with inactivating NF2 alterations; the record does not mention thyroid.
+* Consequence: the link between NF2 loss and YAP-TEAD in thyroid cancer is established prior art. The only unreported element, as far as this search went, is FOSL1 specifically, which remains a fragile cell-line observation.
