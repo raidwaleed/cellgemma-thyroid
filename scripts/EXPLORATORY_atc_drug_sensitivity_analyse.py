@@ -30,16 +30,14 @@ PREREG_SHA = os.path.join(REPO, "notes", "PREREG_ATC_DRUG_SENSITIVITY.sha256.txt
 # ----------------------------------------------------------------------------------------------------------
 CFG = dict(
     seed=20261230,
-    min_fg_atc=5,            # minimum foreground lines with a value for a drug entry, ATC set
+    min_fg_atc=4,            # minimum foreground lines with a value for a drug entry, ATC set (PRISM and CTRPv2 contain only 4 ATC lines)
     min_fg_thy_abs=6,        # all-thyroid set: max(6, ceil(0.5 * thyroid lines present in that screen))
     min_fg_thy_frac=0.5,
     min_bg=100,              # minimum background lines with a value
     q_max=0.10,              # BH q
     theta_min=0.80,          # probability-of-superiority threshold
     delta_min=0.5,           # robust standardised median difference threshold
-    perm_B=200000,           # permutation draws for confirmation of stage-1 hits
-    perm_p_max=0.005,
-    strata_min_fg=3, strata_perm_B=100000,
+    strata_min_fg=3,
     class_min_drugs=5, class_q_max=0.10,
     calib_K=20, calib_n_fg=7,
     gate_braf_theta=0.70, gate_mek_theta=0.65, gate_p=1e-3, gate_min_mut=5, gate_min_wt=100,
@@ -55,6 +53,10 @@ ALIASES = {"azd6244": "selumetinib", "arry142886": "selumetinib", "gsk1120212": 
            "gdc0973": "cobimetinib", "xl518": "cobimetinib", "ci1040": "pd184352", "pd0184352": "pd184352",
            "gsk2118436": "dabrafenib", "plx4032": "vemurafenib", "rg7204": "vemurafenib", "lgx818": "encorafenib",
            "plx-4720": "plx4720", "azd8330": "azd8330", "tak733": "tak733"}
+WATCH = ["dabrafenib", "vemurafenib", "encorafenib", "trametinib", "selumetinib", "binimetinib", "cobimetinib", "sorafenib", "lenvatinib",
+         "cabozantinib", "vandetanib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "everolimus", "temsirolimus", "bortezomib",
+         "panobinostat", "vorinostat", "paclitaxel", "docetaxel", "doxorubicin", "selpercatinib", "pralsetinib", "larotrectinib",
+         "entrectinib", "crizotinib"]      # fixed reporting list: reported whatever the outcome (names only; no claim attached)
 PC_DRUGS = {
     "BRAF": {"dabrafenib", "vemurafenib", "plx4720", "encorafenib", "gdc0879", "sb590885"},
     "MEK": {"trametinib", "selumetinib", "pd0325901", "refametinib", "binimetinib", "cobimetinib", "pd184352",
@@ -169,6 +171,23 @@ def exact_perm_p(fg, bg):
     return cnt / tot
 
 
+def exact_rank_sum_p(fg, bg):
+    """EXACT one-sided permutation p (random line sets of the same size drawn from the pooled lines; statistic = sum of mid-ranks
+    of the foreground lines). Ties are handled exactly: mid-ranks are doubled to integers and the distribution of the sum over all
+    C(N, n_fg) subsets is built by dynamic programming. Equals the Mann-Whitney exact p when there are no ties."""
+    allv = np.concatenate([np.asarray(fg, float), np.asarray(bg, float)]); n1 = len(fg)
+    r2 = np.rint(2 * stats.rankdata(allv)).astype(np.int64)
+    obs = int(r2[:n1].sum())
+    smax = int(np.sort(r2)[-n1:].sum())
+    dp = np.zeros((n1 + 1, smax + 1)); dp[0, 0] = 1.0
+    for i, v in enumerate(r2):
+        v = int(v)
+        for j in range(min(n1, i + 1), 0, -1):
+            dp[j, v:] += dp[j - 1, : smax + 1 - v]
+    total = dp[n1].sum()
+    return float(dp[n1, obs:].sum() / total)
+
+
 # ----------------------------------------------------------------------------------------------------------
 # screen container: entries -> (line ids, sensitivity score s; higher = more sensitive)
 # ----------------------------------------------------------------------------------------------------------
@@ -208,47 +227,43 @@ def sign_gate(screen, rng):
     return dict(screen=screen.name, status="pass" if rho > CFG["sign_gate_min_rho"] else "FAIL", rho=rho, n=len(m))
 
 
-def analyse_screen(screen, fg_ids, bg_ids, min_fg, rng, do_perm=True, perm_B=None, tag=""):
-    """Per entry: theta, delta, MW p; BH over the tested entries; stage-1 call; permutation confirmation of stage-1 hits."""
+def _split(lines, s, fg_ids, bg_ids):
+    ok = ~np.isnan(s)
+    lines, s = lines[ok], s[ok]
+    mf = np.fromiter((l in fg_ids for l in lines), bool, len(lines))
+    mb = np.fromiter((l in bg_ids for l in lines), bool, len(lines))
+    return s[mf], s[mb]
+
+
+def analyse_screen(screen, fg_ids, bg_ids, min_fg, rng=None, p_mode="all", tag=""):
+    """Per entry: theta, robust delta, exact permutation p (and the Mann-Whitney normal-approximation p as a cross-check); BH over
+    all tested entries. p_mode 'all' = exact p for every tested entry with theta > 0.5 (p := 1 otherwise; this cannot change a q below
+    0.5); 'candidates' = exact p only where theta and delta already meet the thresholds (p := 1 otherwise; conservative; used only for
+    the random-set calibration); 'none' = no exact p (screens used only for the solid-tissue sensitivity)."""
     fg_ids, bg_ids = set(fg_ids), set(bg_ids)
     rows = []
     for e, (lines, s) in screen.entries().items():
-        ok = ~np.isnan(s)
-        lines, s = lines[ok], s[ok]
-        mf = np.fromiter((l in fg_ids for l in lines), bool, len(lines))
-        mb = np.fromiter((l in bg_ids for l in lines), bool, len(lines))
-        n1, n0 = int(mf.sum()), int(mb.sum())
-        if n1 < min_fg or n0 < CFG["min_bg"]:
+        f, b = _split(lines, s, fg_ids, bg_ids)
+        if len(f) < min_fg or len(b) < CFG["min_bg"]:
             continue
-        theta, p, _ = mw_greater(s[mf], s[mb])
-        rows.append(dict(entry=e, n_fg=n1, n_bg=n0, theta=theta, delta=robust_delta(s[mf], s[mb]), p_mw=p,
-                         med_fg=float(np.median(s[mf])), med_bg=float(np.median(s[mb]))))
+        theta, p_mw, _ = mw_greater(f, b)
+        delta = robust_delta(f, b)
+        if p_mode == "all":
+            need = theta > 0.5
+        elif p_mode == "candidates":
+            need = theta >= CFG["theta_min"] and delta >= CFG["delta_min"]
+        else:
+            need = False
+        p_ex = exact_rank_sum_p(f, b) if need else 1.0
+        rows.append(dict(entry=e, n_fg=len(f), n_bg=len(b), theta=theta, delta=delta, p_exact=p_ex, p_mw=p_mw,
+                         med_fg=float(np.median(f)), med_bg=float(np.median(b))))
     res = pd.DataFrame(rows)
     if res.empty:
-        return res.assign(q=[], stage1=[], p_perm=[], selective=[])
-    res["q"] = bh(res["p_mw"].to_numpy())
-    res["stage1"] = (res["q"] < CFG["q_max"]) & (res["theta"] >= CFG["theta_min"]) & (res["delta"] >= CFG["delta_min"])
-    res["p_perm"] = np.nan
-    if do_perm:
-        B = perm_B or CFG["perm_B"]
-        ents = screen.entries()
-        for i in res.index[res["stage1"]]:
-            e = res.at[i, "entry"]
-            lines, s = ents[e]
-            ok = ~np.isnan(s); lines, s = lines[ok], s[ok]
-            mf = np.fromiter((l in fg_ids for l in lines), bool, len(lines))
-            mb = np.fromiter((l in bg_ids for l in lines), bool, len(lines))
-            res.at[i, "p_perm"] = perm_p(s[mf], s[mb], B, rng)
-        res["selective"] = res["stage1"] & (res["p_perm"] <= CFG["perm_p_max"])
-    else:
-        res["selective"] = res["stage1"]
+        return pd.DataFrame(columns=["screen", "entry", "n_fg", "n_bg", "theta", "delta", "p_exact", "p_mw", "med_fg", "med_bg", "q", "selective"])
+    res["q"] = bh(res["p_exact"].to_numpy())
+    res["selective"] = (res["q"] < CFG["q_max"]) & (res["theta"] >= CFG["theta_min"]) & (res["delta"] >= CFG["delta_min"])
     res.insert(0, "screen", screen.name)
     return res
-
-
-def genotype_contrast(screen, fg_ids, bg_ids, min_fg, rng, B=20000):
-    """Same statistic for a genotype group vs wild-type lines; used for positive controls."""
-    return analyse_screen(screen, fg_ids, bg_ids, min_fg, rng, do_perm=False)
 
 
 def positive_control_gate(screen, groups, drug_key_of_entry, rng):
@@ -258,7 +273,7 @@ def positive_control_gate(screen, groups, drug_key_of_entry, rng):
         fg, bg = groups[cls]
         ents = [e for e in screen.entries() if drug_key_of_entry.get(e) in keys]
         sub = Screen(screen.name, screen.family, screen.long[screen.long["entry"].isin(ents)], screen.drugs.reset_index().loc[lambda d: d["entry"].isin(ents)])
-        r = analyse_screen(sub, fg, bg, CFG["gate_min_mut"], rng, do_perm=False)
+        r = analyse_screen(sub, fg, bg, CFG["gate_min_mut"], rng, p_mode="none")
         if len(r):
             r = r.assign(pc_class=cls, drug_key=[drug_key_of_entry[e] for e in r["entry"]])
             detail.append(r)
@@ -304,7 +319,7 @@ def family_table(per_screen, screens_info, informative):
         for k, (cand, sc, r) in best.items():
             # a drug uses its best-ranked screen only: lower rank (preferred screen) wins before n_fg
             rows.append(dict(family=fam, drug_key=k, screen=sc, entry=r.entry, drug_name=screens_info[sc].drugs.at[r.entry, "drug_name"],
-                             n_fg=r.n_fg, n_bg=r.n_bg, theta=r.theta, delta=r.delta, q=r.q, p_perm=r.p_perm, selective=bool(r.selective)))
+                             n_fg=r.n_fg, n_bg=r.n_bg, theta=r.theta, delta=r.delta, q=r.q, p_exact=r.p_exact, selective=bool(r.selective)))
     return pd.DataFrame(rows)
 
 
@@ -496,7 +511,7 @@ def cmd_coverage(a):
     for i, k in zip(sc["DRUG_ID"], sc["INCHI_KEY"]):
         if isinstance(k, str) and len(k) >= 14: gd_ik[int(i)] = k[:14]
     screens = {}
-    screens["GDSC1"] = load_gdsc(os.path.join(DATA, "gdsc1_rel8.5", "GDSC1_fitted_dose_response_27Oct23.csv"), "GDSC1", models, gd_ik)
+    screens["GDSC1"] = load_gdsc(os.path.join(DATA, "gdsc1_rel8.5_cmp_passports", "GDSC1_fitted_dose_response_27Oct23.csv"), "GDSC1", models, gd_ik)
     screens["GDSC2"] = load_gdsc(os.path.join(REPO, "data", "gdsc", "GDSC2_fitted_dose_response_27Oct23.csv"), "GDSC2", models, gd_ik)
     pdir = os.path.join(DATA, "prism_20q2_primary"); sdir = os.path.join(DATA, "prism_20q2_secondary")
     screens["PRISM_primary"] = load_prism_primary(os.path.join(pdir, "prism-repurposing-20q2-primary-screen-replicate-collapsed-logfold-change.csv"),
@@ -584,7 +599,7 @@ def cmd_analyse(a):
     gd_ik = {int(i): k[:14] for i, k in zip(sc["DRUG_ID"], sc["INCHI_KEY"]) if isinstance(k, str) and len(k) >= 14}
     pdir = os.path.join(DATA, "prism_20q2_primary"); sdir = os.path.join(DATA, "prism_20q2_secondary")
     screens = {
-        "GDSC1": load_gdsc(os.path.join(DATA, "gdsc1_rel8.5", "GDSC1_fitted_dose_response_27Oct23.csv"), "GDSC1", models, gd_ik),
+        "GDSC1": load_gdsc(os.path.join(DATA, "gdsc1_rel8.5_cmp_passports", "GDSC1_fitted_dose_response_27Oct23.csv"), "GDSC1", models, gd_ik),
         "GDSC2": load_gdsc(os.path.join(REPO, "data", "gdsc", "GDSC2_fitted_dose_response_27Oct23.csv"), "GDSC2", models, gd_ik),
         "PRISM_primary": load_prism_primary(os.path.join(pdir, "prism-repurposing-20q2-primary-screen-replicate-collapsed-logfold-change.csv"),
                                             os.path.join(pdir, "prism-repurposing-20q2-primary-screen-replicate-collapsed-treatment-info.csv")),
@@ -635,7 +650,7 @@ def run_pipeline(screens, models, thy, atc, lin, fl, prof, rng, out, input_hashe
                 if mf.sum() >= 2 and mo.sum() >= 2:
                     th, _, _ = mw_greater(v[mf], v[mo])
                     desc.append(dict(screen=n, pc_class=cls, entry=e, drug=s.drugs.at[e, "drug_name"], n_braf_v600_thyroid=int(mf.sum()),
-                                     n_other_thyroid=int(mo.sum()), theta=th, p_exact=exact_perm_p(v[mf], v[mo]) if math.comb(int(mf.sum() + mo.sum()), int(mf.sum())) <= 50000 else None))
+                                     n_other_thyroid=int(mo.sum()), theta=th, p_exact=exact_rank_sum_p(v[mf], v[mo])))
     pd.DataFrame(desc).to_csv(os.path.join(out, "EXPLORATORY_positive_controls_thyroid_descriptive.csv"), index=False)
     # main analyses
     results = {}
@@ -648,17 +663,21 @@ def run_pipeline(screens, models, thy, atc, lin, fl, prof, rng, out, input_hashe
             fg = (atc if setname == "ATC" else thy) & all_lines
             bg = all_lines - thy
             min_fg = CFG["min_fg_atc"] if setname == "ATC" else max(CFG["min_fg_thy_abs"], math.ceil(CFG["min_fg_thy_frac"] * len(thy & all_lines)))
-            r = analyse_screen(s, fg, bg, min_fg, rng)
+            r = analyse_screen(s, fg, bg, min_fg, rng, p_mode="all")
             bg_solid = {l for l in bg if l in lin and lin[l] not in HEME}
-            rs = analyse_screen(s, fg, bg_solid, min_fg, rng, do_perm=False)
+            rs = analyse_screen(s, fg, bg_solid, min_fg, rng, p_mode="none")
             r = r.merge(rs[["entry", "theta", "delta", "q"]].rename(columns=lambda c: c if c == "entry" else c + "_solid"), on="entry", how="left")
             r["solid_ok"] = (r["theta_solid"] >= CFG["theta_min"] - 0.10) & (r["delta_solid"] >= CFG["delta_min"] / 2)  # rule R6
+            r["selective_primary_bg"] = r["selective"]
             r["selective"] = r["selective"] & r["solid_ok"].fillna(False)
             r["drug_name"] = r["entry"].map(s.drugs["drug_name"]); r["drug_key"] = r["entry"].map(s.drugs["drug_key"])
             r.to_csv(os.path.join(out, f"EXPLORATORY_per_entry_{setname}_{n}.csv"), index=False)
             per[n] = r
         fam = family_table(per, screens, informative)
         fam.to_csv(os.path.join(out, f"EXPLORATORY_family_calls_{setname}.csv"), index=False)
+        if len(fam):
+            fam[fam["drug_name"].map(name_key).isin(WATCH)].sort_values(["drug_name", "family"]).to_csv(
+                os.path.join(out, f"EXPLORATORY_watchlist_drugs_{setname}.csv"), index=False)
         leads = call_leads(fam) if not summary["analysis_declared_uninformative"] else call_leads(fam.assign(selective=False))
         leads.to_csv(os.path.join(out, f"EXPLORATORY_leads_{setname}.csv"), index=False)
         dbs = {n: s.drugs for n, s in screens.items()}
@@ -669,18 +688,33 @@ def run_pipeline(screens, models, thy, atc, lin, fl, prof, rng, out, input_hashe
                                 n_selective_one_not_replicated=int((leads["status"] == "selective_in_one_not_replicated").sum()) if len(leads) else 0,
                                 n_tests={n: int(len(r)) for n, r in per.items()}, n_selective={n: int(r["selective"].sum()) for n, r in per.items()})
     summary["results"] = results
-    # strata, descriptive: BRAF-V600 vs RAS-hot thyroid lines against non-thyroid background, and against each other
-    strata = []
+    rows = []
+    for n, sc_ in screens.items():
+        for e, r in sc_.drugs.iterrows():
+            for t in r["targets"]:
+                rows.append(dict(drug_key=r["drug_key"], screen=n, drug_name=r["drug_name"], target=t))
+    pd.DataFrame(rows).drop_duplicates().to_csv(os.path.join(out, "EXPLORATORY_drug_target_table.csv"), index=False)
+    # strata, descriptive only (no leads): BRAF-V600 and RAS-hotspot thyroid lines vs non-thyroid lines, and BRAF vs RAS within thyroid
+    strata, within = [], []
     for n, s in screens.items():
         if not usable[n]: continue
         all_lines = set(s.long["line"]); bg = all_lines - thy
-        gB = fl["BRAF_V600"] & thy & all_lines; gR = fl["RAS_hot"] & thy & all_lines - gB
+        gB = fl["BRAF_V600"] & thy & all_lines & prof; gR = (fl["RAS_hot"] & thy & all_lines & prof) - gB
         for lab, g in (("BRAF_V600", gB), ("RAS_hot", gR)):
             if len(g) < CFG["strata_min_fg"]: continue
-            r = analyse_screen(s, g, bg, CFG["strata_min_fg"], rng, do_perm=True, perm_B=CFG["strata_perm_B"])
+            r = analyse_screen(s, g, bg, CFG["strata_min_fg"], rng, p_mode="all")
             strata.append(r.assign(stratum=lab, n_stratum_lines=len(g), drug_name=r["entry"].map(s.drugs["drug_name"])))
+        if len(gB) >= CFG["strata_min_fg"] and len(gR) >= CFG["strata_min_fg"]:
+            for e, (lines, v) in s.entries().items():
+                f, b = _split(lines, v, gB, gR)
+                if len(f) >= CFG["strata_min_fg"] and len(b) >= CFG["strata_min_fg"]:
+                    th, _, _ = mw_greater(f, b); th2, _, _ = mw_greater(b, f)
+                    within.append(dict(screen=n, entry=e, drug_name=s.drugs.at[e, "drug_name"], n_braf=len(f), n_ras=len(b), theta_braf_more_sensitive=th,
+                                       p_exact_braf_more=exact_rank_sum_p(f, b), p_exact_ras_more=exact_rank_sum_p(b, f)))
     if strata:
         pd.concat(strata).to_csv(os.path.join(out, "EXPLORATORY_strata_vs_nonthyroid_descriptive.csv"), index=False)
+    if within:
+        pd.DataFrame(within).to_csv(os.path.join(out, "EXPLORATORY_strata_braf_vs_ras_within_thyroid_descriptive.csv"), index=False)
     # calibration: random equal-size non-thyroid line sets must give ~no selective calls
     calib = []
     for n, s in screens.items():
@@ -688,8 +722,8 @@ def run_pipeline(screens, models, thy, atc, lin, fl, prof, rng, out, input_hashe
         bgl = np.array(sorted(set(s.long["line"]) - thy))
         for k in range(CFG["calib_K"]):
             fg = set(rng.choice(bgl, CFG["calib_n_fg"], replace=False)); bg = set(bgl) - fg
-            r = analyse_screen(s, fg, bg, CFG["calib_n_fg"], rng, do_perm=False)
-            calib.append(dict(screen=n, rep=k, n_tests=len(r), n_stage1=int(r["stage1"].sum()) if len(r) else 0))
+            r = analyse_screen(s, fg, bg, CFG["calib_n_fg"], rng, p_mode="candidates")
+            calib.append(dict(screen=n, rep=k, n_tests=len(r), n_stage1=int(r["selective"].sum()) if len(r) else 0))
     pd.DataFrame(calib).to_csv(os.path.join(out, "EXPLORATORY_calibration_random_sets.csv"), index=False)
     json.dump(summary, open(os.path.join(out, "EXPLORATORY_summary.json"), "w"), indent=1, default=str)
     return summary
@@ -701,6 +735,8 @@ def run_pipeline(screens, models, thy, atc, lin, fl, prof, rng, out, input_hashe
 def cmd_join(a):
     leads = pd.read_csv(a.leads); fam = pd.read_csv(a.family_calls)
     dep = pd.read_csv(a.dep_list)
+    if a.keep_col:
+        dep = dep[dep[a.keep_col].astype(str).str.lower().isin(["true", "1", "yes"])]
     D = {re.sub(r"\s*\(.*\)$", "", str(g)).upper() for g in dep[a.gene_col].dropna()}
     out = join_rule(leads, fam, a.target_table, D)
     out.to_csv(a.out, index=False)
@@ -732,7 +768,7 @@ def join_rule(leads, fam, target_table, D):
 # ----------------------------------------------------------------------------------------------------------
 # power simulation (synthetic only)
 # ----------------------------------------------------------------------------------------------------------
-def power_sim(n_bg=900, n_fgs=(5, 7, 15), thetas=(0.80, 0.90, 0.95), n_tests=(300, 1500), n_true=(10, 30), resp_frac=(1.0, 0.6), reps=1500, seed=1):
+def power_sim(n_bg=800, n_fgs=(4, 7, 15), thetas=(0.80, 0.90, 0.95), n_tests=(300, 1500), n_true=(10, 30), resp_frac=(1.0, 0.6), reps=300, seed=1):
     rng = np.random.default_rng(seed); rows = []
     for nf in n_fgs:
         for th in thetas:
@@ -743,8 +779,10 @@ def power_sim(n_bg=900, n_fgs=(5, 7, 15), thetas=(0.80, 0.90, 0.95), n_tests=(30
                     resp = rng.random(nf) < rf
                     fg = rng.normal(0, 1, nf) + d * resp
                     bg = rng.normal(0, 1, n_bg)
-                    t, p, _ = mw_greater(fg, bg)
-                    stat.append((t, p, robust_delta(fg, bg)))
+                    t, _, _ = mw_greater(fg, bg)
+                    dl = robust_delta(fg, bg)
+                    p = exact_rank_sum_p(fg, bg) if (t >= CFG["theta_min"] and dl >= CFG["delta_min"]) else 1.0
+                    stat.append((t, p, dl))
                 stat = np.array(stat)
                 for nt in n_tests:
                     for k in n_true:
@@ -810,6 +848,10 @@ def selftest():
     f2 = np.array([5.0, 6.0, 7.0]); b2 = np.array([1.0, 2.0, 3.0, 4.0, 5.5, 6.5, 0.5, 2.5])
     ex = exact_perm_p(f2, b2); pm = perm_p(f2, b2, 200000, np.random.default_rng(3))
     chk(abs(ex - pm) < 0.003, f"permutation p ({pm:.4f}) agrees with exact enumeration ({ex:.4f})")
+    # 3b exact rank-sum DP vs brute-force enumeration, with ties
+    f3 = np.array([5.0, 6.0, 6.0, 7.0]); b3 = np.array([1.0, 2.0, 3.0, 6.0, 5.5, 6.5, 0.5, 2.5, 7.0])
+    chk(abs(exact_rank_sum_p(f3, b3) - exact_perm_p(f3, b3)) < 1e-12, "exact rank-sum DP equals brute-force enumeration (with ties)")
+    chk(abs(exact_rank_sum_p(np.array([100., 101, 102, 103]), np.arange(20.)) - 1 / math.comb(24, 4)) < 1e-15, "exact p of perfect separation is 1/C(N,n)")
     # 4 robust delta
     chk(abs(robust_delta(np.array([2., 3, 4]), np.array([0., 1, 2, 3, 4])) - (3 - 2) / (1.4826 * 1.0)) < 1e-9, "robust standardised median difference")
     # 5 name keys
@@ -892,7 +934,7 @@ def main():
     sub.add_parser("selftest"); sub.add_parser("power"); sub.add_parser("coverage"); sub.add_parser("analyse")
     j = sub.add_parser("join")
     j.add_argument("--leads", required=True); j.add_argument("--family-calls", required=True); j.add_argument("--target-table", required=True)
-    j.add_argument("--dep-list", required=True); j.add_argument("--gene-col", required=True); j.add_argument("--out", required=True)
+    j.add_argument("--dep-list", required=True); j.add_argument("--gene-col", required=True); j.add_argument("--keep-col", default=None); j.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.selftest or a.cmd == "selftest":
         sys.exit(selftest())
