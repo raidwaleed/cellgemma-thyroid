@@ -740,7 +740,15 @@ def cmd_join(a):
     D = {re.sub(r"\s*\(.*\)$", "", str(g)).upper() for g in dep[a.gene_col].dropna()}
     out = join_rule(leads, fam, a.target_table, D)
     out.to_csv(a.out, index=False)
-    print(out.head())
+    # dependency-first table: every gene of D with the drugs that target it in the screens and what the screens said about them
+    tt = pd.read_csv(a.target_table)
+    dg = tt[tt["target"].str.upper().isin(D)].merge(leads[["drug_key", "n_families_tested", "n_families_selective", "status"]], on="drug_key", how="left")
+    if fam is not None and len(fam):
+        dg = dg.merge(fam.groupby("drug_key").agg(best_theta=("theta", "max"), min_q=("q", "min")).reset_index(), on="drug_key", how="left")
+    dg.sort_values(["target", "drug_key"]).to_csv(a.out.replace(".csv", "_dependency_first.csv"), index=False)
+    print("genes in D:", len(D), "| D genes with >=1 tested targeting drug:", dg["target"].nunique(), "| rows:", len(out))
+    if "fisher_p_one_sided" in out:
+        print("Fisher one-sided p (lead vs non-lead concordance):", out["fisher_p_one_sided"].iloc[0])
 
 
 def join_rule(leads, fam, target_table, D):
