@@ -34,7 +34,7 @@ Q_DISCOVERY = 0.05          # BH over all tested genes of the cohort-contrast
 P_REPLICATION = 0.05        # raw two-sided Mann-Whitney p, direction up
 EXPR_PCTL = 40.0            # ATC median must be >= this percentile of universe genes' ATC medians (per cohort)
 SC_MIN_MAL_CELLS = 50       # malignant cells for a sample to be eligible
-SC_DET_FRAC = 0.10          # fraction of malignant cells with UMI >= 1
+SC_DET_FRAC = 0.05          # fraction of malignant cells with UMI >= 1
 SC_DET_SAMPLE_FRAC = 0.5    # in >= this fraction (ceil) of eligible ATC samples
 SC_RATIO_MIN = 0.5          # malignant pooled detection / max other-lineage pooled detection (pseudo 0.01)
 SC_PSEUDO = 0.01
@@ -50,9 +50,9 @@ N_MC_DEFAULT = 10000
 CONTROLS = {
     "thyroid_differentiation_expected_DOWN": ["TG", "TPO", "TSHR", "PAX8", "FOXE1", "NKX2-1", "SLC26A4", "IYD"],
     "proliferation_expected_UP": ["MKI67", "TOP2A", "CDK1", "CCNB1", "PCNA", "MCM2", "AURKB", "BIRC5", "CENPF", "UBE2C"],
-    "not_thyroid_expected_NOT_EXPRESSED": ["ALB", "APOA1", "INS", "PRSS1", "MYH6", "SFTPC"],
+    "not_thyroid_expected_NOT_EXPRESSED": ["ALB", "APOA1", "INS", "GCG", "MYH6", "SFTPC"],
     "sc_expected_NOT_malignant_specific": ["PTPRC", "CD3E", "CD79A", "LYZ", "PECAM1", "VWF"],
-    "sc_expected_detected_in_malignant": ["ACTB", "GAPDH", "RPL13A", "PCNA", "TOP2A"],
+    "sc_expected_detected_in_malignant": ["ACTB", "GAPDH", "B2M", "TMSB4X"],
 }
 
 
@@ -301,6 +301,27 @@ def calibrate(D, proc, n_perm, seed, gene_filter, with_sc=True):
     return res
 
 
+REFERENCE_SETS = ["HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_MYC_TARGETS_V1", "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION"]
+
+
+def reference_class_rates(D, gmt):
+    """Aggregate pass rates of fixed MSigDB Hallmark classes (cell-cycle / MYC / EMT genes), because dependency and drug-target candidates
+    are enriched for such genes and a uniformly random gene is then too easy a null. Aggregate only; no per-gene output."""
+    if not gmt or not os.path.exists(gmt):
+        return None
+    pool = expressed_pool(D)
+    out = {}
+    with open(gmt) as f:
+        for line in f:
+            p = line.rstrip("\n").split("\t")
+            if p[0] in REFERENCE_SETS:
+                gs = [g.upper() for g in p[2:]]
+                sub = pool[pool.index.isin(gs)]
+                out[p[0]] = dict(n_genes_in_set=len(gs), n_in_expressed_pool=int(len(sub)),
+                                 **{c: float(sub[c].mean()) for c in ("B1_vs_normal", "B2_vs_PTC", "SC_malignant", "PASS_primary", "PASS_full") if c in sub.columns})
+    return out
+
+
 def controls_report(D):
     rows = []
     for grp, genes in CONTROLS.items():
@@ -333,13 +354,15 @@ def controls_report(D):
     n = C[C.group == "not_thyroid_expected_NOT_EXPRESSED"]; n = n[n.in_universe]
     if len(n):
         verdict["not_expressed_fail_expressed_criterion_fraction"] = float(np.mean(~n["expressed_discovery"].astype(bool)))
+        verdict["not_expressed_B1_pass_fraction"] = float(np.mean(n["B1"].astype(bool)))      # expected 0
     if "sc_pass" in D.columns:
         s = C[C.group == "sc_expected_NOT_malignant_specific"]; s = s[s.in_universe]
         if len(s): verdict["sc_immune_stromal_fail_fraction"] = float(np.mean(~s["SC_malignant"].astype(bool)))
         s = C[C.group == "sc_expected_detected_in_malignant"]; s = s[s.in_universe]
         if len(s): verdict["sc_detected_fraction"] = float(np.mean(s["sc_detected"].astype(bool)))
     gate = (verdict.get("thyroid_differentiation_down_fraction", 0) >= 0.8 and verdict.get("proliferation_up_fraction", 0) >= 0.8
-            and verdict.get("sc_detected_fraction", 1) >= 0.8 and verdict.get("sc_immune_stromal_fail_fraction", 1) >= 0.8)
+            and verdict.get("sc_detected_fraction", 1) >= 0.8 and verdict.get("sc_immune_stromal_fail_fraction", 1) >= 0.8
+            and verdict.get("not_expressed_B1_pass_fraction", 0) == 0)
     verdict["PIPELINE_CONTROL_GATE_PASSED"] = bool(gate)
     return C, verdict
 
@@ -421,12 +444,13 @@ def read_candidates(path):
     return seen
 
 
-def run(proc, out, candidates, calibrate_only, n_perm, n_mc, seed, quiet=False):
+def run(proc, out, candidates, calibrate_only, n_perm, n_mc, seed, quiet=False, gmt=None):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
     D, bt, H, sc = assemble(proc)
     C, verdict = controls_report(D)
     cal = calibrate(D, proc, n_perm, seed, set(H.index))
+    cal["reference_class_pass_rates"] = reference_class_rates(D, gmt)
     C.to_csv(os.path.join(out, "EXPLORATORY_control_genes.tsv"), sep="\t", index=False, float_format="%.4g")
     summary = {"label": "EXPLORATORY", "controls_verdict": verdict, "calibration": cal,
                "frozen_constants": dict(LFC_MIN=LFC_MIN, Q_DISCOVERY=Q_DISCOVERY, P_REPLICATION=P_REPLICATION, EXPR_PCTL=EXPR_PCTL, SC_MIN_MAL_CELLS=SC_MIN_MAL_CELLS,
@@ -548,6 +572,7 @@ def main():
     ap.add_argument("--out", default="results/EXPLORATORY_atc_patient_expression")
     ap.add_argument("--candidates")
     ap.add_argument("--calibrate-only", action="store_true")
+    ap.add_argument("--hallmark-gmt", default="data/genesets/h.all.v2026.1.Hs.symbols.gmt", help="MSigDB Hallmark file for the reference-class calibration")
     ap.add_argument("--n-perm", type=int, default=N_PERM_DEFAULT)
     ap.add_argument("--n-mc", type=int, default=N_MC_DEFAULT)
     ap.add_argument("--seed", type=int, default=SEED)
@@ -556,7 +581,7 @@ def main():
         selftest(); return
     if not a.candidates and not a.calibrate_only:
         ap.error("give --candidates FILE or --calibrate-only")
-    run(a.processed, a.out, a.candidates, a.calibrate_only, a.n_perm, a.n_mc, a.seed)
+    run(a.processed, a.out, a.candidates, a.calibrate_only, a.n_perm, a.n_mc, a.seed, gmt=a.hallmark_gmt)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,9 @@ Fixed rules (all per cohort, none tuned):
     platform table from GEO (probes with '///' multi-symbol or empty symbol dropped); transform = values as deposited
     (RMA / gcRMA, already log2) except GSE65144 (MAS5 linear scale) = log2(max(value, 1)); one probe per gene = the
     probe with the highest mean over all samples of that cohort.
-  * RNA-seq cohort GSE126698: deposited FPM (edgeR TMM) -> log2(FPM + 1); duplicate symbols -> highest-mean row.
+  * RNA-seq cohort GSE126698: deposited FPM (edgeR TMM) -> log2(FPM + 1). The deposited 'names' column holds legacy aliases and
+    de-duplication suffixes (e.g. 'PTPRC.1', 'TTF1'), so genes are mapped by their Ensembl ID (column 'geneID') to the HGNC symbol
+    of the pinned HPA v25 table; genes without an HPA Ensembl entry are dropped; duplicate symbols -> highest-mean row.
   * Single-cell: per sample and per lineage label: number of cells, number of cells with UMI >= 1 per gene, and
     summed UMI per gene. GSE193581 lineage = author label (GSE193581_celltype_annotation.txt.gz); cells without a
     label are ignored. GSE232237 has no author labels: lineage = PTPRC-positive (UMI>=1) vs PTPRC-negative.
@@ -112,6 +114,13 @@ def prep_array(cohort, raw, out, gpl):
     return m["group"].value_counts().to_dict(), expr.shape
 
 
+def load_ensg_map(raw):
+    import zipfile
+    z = zipfile.ZipFile(os.path.join(raw, "hpa_v25", "rna_tissue_consensus.tsv.zip"))
+    df = pd.read_csv(z.open("rna_tissue_consensus.tsv"), sep="\t", usecols=["Gene", "Gene name"]).drop_duplicates()
+    return dict(zip(df["Gene"], df["Gene name"]))
+
+
 def prep_rnaseq_gse126698(raw, out):
     # sample labels: series matrix header holds subtype per GSM; the FPM table holds A#/F#/N#/P# column names
     meta = {}
@@ -130,7 +139,10 @@ def prep_rnaseq_gse126698(raw, out):
     lab = dict(zip(titles, sub))
     df = pd.read_csv(os.path.join(raw, "GSE126698", "GSE126698_DE_Thyroid_totalRNA_all.csv.gz"))
     fpm_cols = [c for c in df.columns if c.endswith(".FPM")]
-    X = df.set_index("names")[fpm_cols]
+    emap = load_ensg_map(raw)
+    df["symbol"] = df["geneID"].map(emap)
+    df = df[df["symbol"].notna()]
+    X = df.set_index("symbol")[fpm_cols]
     X.columns = [c[:-4] for c in fpm_cols]
     X = np.log2(X + 1.0)
     X = collapse_max_mean(X)

@@ -1,0 +1,15 @@
+# EXPLORATORY. Batch 1 candidate list for the patient-expression layer. Rule (fixed before scoring): every gene in any
+# *_all_passing.csv (screening tier) of results/EXPLORATORY_atc_dependencies/ (commit c. 'ATC dependency analysis output'), nothing added or removed.
+# Note: these lists did not exceed their empirical nulls; BRAF, MAP2K1 and NRAS are known driver-pathway dependencies.
+gene	contrast
+BRAF	exploratory_BRAF_thyroid
+BRAT1	primary_ATC;exploratory_RAS_thyroid
+DDX19A	exploratory_BRAF_thyroid
+FERMT2	primary_ATC;secondary_all_thyroid
+GPI	secondary_all_thyroid;exploratory_BRAF_thyroid
+ITGB5	exploratory_BRAF_thyroid
+MAP2K1	exploratory_BRAF_thyroid
+MIOS	exploratory_BRAF_thyroid
+NRAS	exploratory_RAS_thyroid
+TLN1	primary_ATC
+UBIAD1	exploratory_BRAF_thyroid
