@@ -1,0 +1,16 @@
+{
+  "n_lines": 1178,
+  "n_genes_total": 17916,
+  "n_genes_complete": 17087,
+  "n_genes_dropped_for_missing": 829,
+  "n_pan_static_in_matrix": 1723,
+  "n_tp53_loss_or_hotspot_lines": 765,
+  "n_thyroid": 11,
+  "set_sizes": {
+    "BRAF_V600E_all_lines": 75,
+    "KRAS_hotspot_all_lines": 176,
+    "NRAS_hotspot_all_lines": 56,
+    "HRAS_hotspot_all_lines": 13,
+    "melanoma_lines": 66
+  }
+}

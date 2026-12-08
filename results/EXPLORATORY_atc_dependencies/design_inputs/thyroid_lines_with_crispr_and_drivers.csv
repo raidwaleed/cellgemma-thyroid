@@ -1,0 +1,12 @@
+name,model_id,depmap_subtype,oncotree,primary_or_metastasis,BRAF_V600E,RAS,TP53,RET,PTEN,PIK3CA_PIK3CB,NF1,other,TERT_upstream_calls_hg38
+CAL-62,ACH-000174,anaplastic,Anaplastic Thyroid Cancer,Primary,False,KRAS:p.G12R,p.A161D,,,,,NF2:p.E215Ter,
+BHT-101,ACH-000191,anaplastic,Anaplastic Thyroid Cancer,Metastatic,True,,p.I251T,,,,,APC:p.G857R ATM:p.D2721N,chr5:1295113
+8305C,ACH-001306,anaplastic,Anaplastic Thyroid Cancer,Primary,True,,p.R273C,,,,splice_acceptor_variant,ATM:p.Q2800Ter,chr5:1295135
+8505C,ACH-001307,anaplastic,Anaplastic Thyroid Cancer,Primary,True,,p.R248G,,,,,NF2:p.E129Ter,chr5:1295135; chr5:1295138
+MB-1,ACH-001356,anaplastic,Anaplastic Thyroid Cancer,Primary,False,,splice_donor_variant,p.E902Q,,,splice_acceptor_variant,,chr5:1295113
+ASH-3,ACH-001443,anaplastic,Anaplastic Thyroid Cancer,Primary,False,NRAS:p.Q61R,p.H179R,,p.E242GfsTer11,,,,chr5:1295135
+HOTHC,ACH-002041,anaplastic,Anaplastic Thyroid Cancer,Primary,False,NRAS:p.Q61R,p.G244D,,,,,EIF1AX:splice_acceptor_variant,chr5:1295113
+B-CPAP,ACH-000456,poorly_differentiated,Poorly Differentiated Thyroid Cancer,Primary,True,,p.D259Y,,,,,,chr5:1295113
+TT2609-C02,ACH-000716,follicular,Follicular Thyroid Cancer,Primary,False,NRAS:p.Q61R,p.R273C,,,,,,chr5:1295113
+FTC-133,ACH-000903,follicular,Follicular Thyroid Cancer,Metastatic,False,,p.R273H,,p.R130Ter,,p.C167Ter,,chr5:1295113
+IHH-4,ACH-001528,papillary,Papillary Thyroid Cancer,Metastatic,True,,,,,,,AKT1:p.E17K,chr5:1295113
