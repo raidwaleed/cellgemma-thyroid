@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
 """Assemble a CLEAN export of the pre-registered work (EXPLORATORY project, public data only).
 
-Usage:  python3 scripts/build_clean_repo.py --out /path/outside/the/repo
+Usage:  python3 scripts/build_clean_repo.py --out /path/outside/the/repo [--drop-balance-prereg] [--report-only-screens]
+
+  --drop-balance-prereg   owner option (b): leave out the two hash-pinned pre-registration files that show a prepaid balance
+                          (notes/PREREG_INPUT_SHIFT_LAW.md, notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md) and their .sha256.txt
+                          companions. Default is option (a): keep all four verbatim, balance figure visible, hashes verify.
+  --report-only-screens   print every hit of the path/identifier screen, the balance screen and the novelty screen with
+                          file:line and type, and do not fail on them (diagnostic; other screens still fail as usual).
 
 * Copies ONLY the files in ALLOWLIST (explicit paths, no globs) from the repo that holds this script.
 * Third-party tables and row-level extracts of third-party data are NOT copied (owner decision, 2026-12-08). Instead the
   output gets THIRD_PARTY_DATA.md and third_party_data.sha256 (path, sha256, size, source dataset, regeneration command
   per removed file), computed from the source files; DATA_PROVENANCE.md is generated from the same table.
-* Applies the explicit REDACTIONS (exact-match, per file, never to hash-pinned files) for compute-account balances.
+* Applies the explicit REDACTIONS (exact-match, per file, never to hash-pinned files): compute-account balances and one local
+  scratch path. Never copies __pycache__ directories or *.pyc files (skipped if present in the sources, purged from the output).
 * Writes README.md (the drafted text) and MANIFEST.sha256 (sha256 of every file in the output).
 * Re-screens the OUTPUT and exits non-zero on: any email-like string, secret-like pattern, labelled phone number,
   PDF file, any path named in the corrections register, any file over 20 MB, any listed third-party file present,
-  or any file under data/ other than the frozen gene-set JSON.
+  any file under data/ other than the frozen gene-set JSON, any "/tmp/claude" string, "/home/<user>/" or "/Users/<user>/"
+  absolute path or UUID-shaped identifier in a text file (exemptions: PATHID_EXEMPT, exact file:line:type only), any money amount
+  within 2 lines of "balance", "credit" or "spend" (exemptions: BALANCE_EXEMPT, exact file:line only), and any NEW
+  (unreviewed) novelty-wording hit in Markdown/text files (reviewed hits: NOVELTY_REVIEWED; the screen reports counts).
 * Warns (does not fail) on: AI-assistant names in prose, overstatement words, dangling relative references,
-  hash companions that cannot be verified, balance-like figures left in hash-pinned files.
+  hash companions that cannot be verified.
 * Never runs git, never touches the network, never modifies the source repo.
 """
 import argparse, gzip, hashlib, os, re, shutil, sys, zipfile
@@ -38,7 +48,6 @@ ALLOWLIST = (
     'notebooks/cellgemma_kaggle_main_tierA.ipynb',
     'notebooks/run_cellgemma.py',
     'notes/CORRECTIONS.md',
-    'notes/DESIGN_INPUT_SHIFT_LAW.md',
     'notes/EXPLORATORY_CITATION_CHECK.md',
     'notes/EXPLORATORY_NOTE_aggregation_invariance.md',
     'notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md',
@@ -773,9 +782,47 @@ REDACTIONS = (
     ("results/EXPLORATORY_heldout_mixseq/ANALYSIS.md", "(balance 9.927 to 9.485)", "(balance [amount redacted])"),
     ("results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md", "(balance 9.485 to 8.842)", "(balance [amount redacted])"),
     ("results/step4_full142/ANALYSIS.md", "balance, $12.47 -> $8.10)", "balance, [amount redacted])"),
-    ("notes/DESIGN_INPUT_SHIFT_LAW.md", "($5.68 at design time)", "([amount redacted] at design time)"),
+    # DESIGN_INPUT_SHIFT_LAW.md is no longer copied (novelty claims; see EXCLUDED_BY_DECISION), so its balance rule was removed.
+    # Local scratch path with a session identifier (the file is not hash-pinned; checked against every pin file in the output).
+    ("results/EXPLORATORY_input_shift_law/line2/PHASE0_REPORT.md",
+     "/tmp/claude-0/-home-user-cellgemma-thyroid/672319c5-e549-5dfe-8e81-4e3ca781da4f/scratchpad/line2/", "[local scratch path]"),
 )
 PINNED_BALANCE_FILES = ("notes/PREREG_INPUT_SHIFT_LAW.md", "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md")
+# Owner option (b): files removed from the copy by --drop-balance-prereg (the two pinned files and their hash companions).
+DROP_BALANCE_PREREG = (
+    "notes/PREREG_INPUT_SHIFT_LAW.md", "notes/PREREG_INPUT_SHIFT_LAW.sha256.txt",
+    "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md", "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.sha256.txt",
+)
+# Explicit exemptions of the money-amount-near-"balance/credit/spend" screen: (path, line, line-hash prefix, reason). No blanket rules.
+#   pinned_balance_owner_decision: the amount lines of the two hash-pinned files that show a prepaid balance (owner's choice, manifest section 10,
+#     item 5: keep verbatim, or --drop-balance-prereg; the files are absent under the flag and these entries are then unused).
+#   cost_or_cap_not_balance: reviewed; a budget cap or a measured run cost near the word "balance"/"spend", not an account balance.
+# A changed line (different hash) is a new hit and fails the build.
+BALANCE_EXEMPT = (
+    ('notes/PREREG_INPUT_SHIFT_LAW.md', 90, 'd8002764', 'pinned_balance_owner_decision'),
+    ('notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md', 40, '5bb9ad37', 'pinned_balance_owner_decision'),
+    ('notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md', 41, 'aeb519c1', 'pinned_balance_owner_decision'),
+    ('notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md', 42, 'fd93f1a7', 'pinned_balance_owner_decision'),
+    ('notes/PREREG_FOLLOWUP.md', 176, '6f897ee4', 'cost_or_cap_not_balance'),
+    ('notes/PREREG_HELDOUT_MIXSEQ.md', 136, '86470bfb', 'cost_or_cap_not_balance'),
+    ('notes/PREREG_HELDOUT_MIXSEQ_FOLLOWUP.md', 162, '875ec984', 'cost_or_cap_not_balance'),
+    ('notes/PREREG_INPUT_SHIFT.md', 110, '231fa0b2', 'cost_or_cap_not_balance'),
+    ('notes/PREREG_INPUT_SHIFT.md', 111, '7b080fc7', 'cost_or_cap_not_balance'),
+    ('results/EXPLORATORY_heldout_mixseq/ANALYSIS.md', 52, '2840bca3', 'cost_or_cap_not_balance'),
+    ('results/EXPLORATORY_heldout_mixseq/ANALYSIS.md', 54, 'df004bc6', 'cost_or_cap_not_balance'),
+    ('results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md', 118, 'ec7162dd', 'cost_or_cap_not_balance'),
+    ('results/step4_full142/ANALYSIS.md', 17, 'fcf489f5', 'cost_or_cap_not_balance'),
+    ('results/step4_full142/ANALYSIS.md', 19, '2400cbff', 'cost_or_cap_not_balance'),
+)
+# Files deliberately left out although they were considered for the export: (path, reason). Not hash-pinned (checked at build time).
+EXCLUDED_BY_DECISION = (
+    ("notes/DESIGN_INPUT_SHIFT_LAW.md",
+     "contains novelty claims in the design rationale (\"very novel\", \"No published work ...\", \"Novel as ...\"); it is a design note, not a pre-registration, and is not hash-pinned"),
+)
+# Explicit exemptions of the path/identifier screen: (path, line, type). Hash-pinned files only; owner decision (manifest section 10).
+# Types: tmp_claude_path, abs_home_path, uuid_session_id. Filled from the report-only run; see the manifest.
+PATHID_EXEMPT = (
+)
 
 # Generated files (not copied from the source).
 GENERATED = ("README.md", "MANIFEST.sha256", "THIRD_PARTY_DATA.md", "third_party_data.sha256", "DATA_PROVENANCE.md")
@@ -804,7 +851,7 @@ DATASETS = (
     ("DEMETER2 (Novartis DRIVE) RNAi data and the Project Score replicate map", "files as named", "PREREG_ATC_ADHESION_REPLICATION.md", "RNAi cross-check"),
 )
 
-README_TEXT = "# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).\nEarlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.\n\n## The corrections register cites files that are not here\n`notes/CORRECTIONS.md` is included on purpose. It cites paths of the earlier studies (the Paper 2 draft, the Study 2 to 5 result folders, the collaborator pack and others) that are not in this repository, because those studies were left out. Read it as a record of what was claimed and corrected, not as an index of this repository. Some write-ups that are included also point to files that were left out.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand.\n\n## Edits made by the export\nPre-registrations, their hash files and the frozen files are verbatim. In the files below, compute-account balance figures were replaced with `[amount redacted]` (exact-match edits); none of them is hash-pinned:\n@@REDACTED@@\nTwo hash-pinned files (`notes/PREREG_INPUT_SHIFT_LAW.md` and `notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) still show a prepaid balance verbatim, so that their hashes verify. Pre-registrations that say they were written by an AI assistant are kept as written.\n\n## Self-tests and tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`). The self-tests use synthetic data. Anything that reads the real inputs needs the data fetched first.\n\n## What needs the data fetched first\n@@NEEDS_DATA@@\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\nAuthor: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].\n\nThis project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.\n"
+README_TEXT = "# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).\nEarlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.\n\n`SUMMARY.md` cites `notes/PREREG_ALPHAGENOME2.md` and `STUDY2_PREREG_SHA256.txt`, which are not in this clean copy (Study 2 is excluded; see CORRECTIONS C-1). DepMap, GDSC, PRISM and CTRPv2 have no fetch script in the repository and must be obtained from the providers at the versions listed in `DATA_PROVENANCE.md`.\n\n## The corrections register cites files that are not here\n`notes/CORRECTIONS.md` is included on purpose. It cites paths of the earlier studies (the Paper 2 draft, the Study 2 to 5 result folders, the collaborator pack and others) that are not in this repository, because those studies were left out. Read it as a record of what was claimed and corrected, not as an index of this repository. Some write-ups that are included also point to files that were left out.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. @@LAW_QUIRK@@\n\n## Edits made by the export\nPre-registrations, their hash files and the frozen files are verbatim. In the files below, compute-account balance figures were replaced with `[amount redacted]` and, in one file, a local scratch path with `[local scratch path]` (exact-match edits); none of them is hash-pinned:\n@@REDACTED@@\n@@PINNED_BAL@@ Pre-registrations that say they were written by an AI assistant are kept as written.\n\n## Self-tests and tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`). The self-tests use synthetic data. Anything that reads the real inputs needs the data fetched first.\n\n## What needs the data fetched first\n@@NEEDS_DATA@@\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\nAuthor: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].\n\nThis project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.\n"
 README_NEEDS_DATA = ('`scripts/EXPLORATORY_heldout_mixseq_analyse.py --selftest <scratch dir>` and `scripts/EXPLORATORY_heldout_followup_analyse.py --selftest <scratch dir>` stop with a FileNotFoundError on this export. They read the cached model assets under data/cellgemma_assets (git-ignored; not distributed), the MIX-Seq truth table, the Tahoe-100M differential-expression tables and the run-input profile files, which are listed in `THIRD_PARTY_DATA.md` with the commands that regenerate them. The follow-up test also needs a git-ignored cache of crossover pool expression next to its run inputs. Regenerate with `scripts/EXPLORATORY_heldout_mixseq_prep.py` (modes `core` and `tahoe`) and the two `*_build_inputs.py` scripts first. This is expected, not a defect of the export.', '`pytest tests/` on this export: 6 passed, 2 skipped (the model-asset cache and the arm inputs are absent). If the model-asset cache is present, one test in `tests/test_EXPLORATORY_input_shift.py` fails instead of skipping, because it reads the DepMap 26Q3 thyroid expression subset (data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv), which is not distributed and has no fetch script in the repository.', '`notebooks/run_cellgemma.py --selftest` needs `torch` and `huggingface_hub` and downloads model assets; it was not run for this export.', 'Running any analysis on real data (not its `--selftest`) needs the provider downloads named in each pre-registration. Fetch scripts in the exported code exist for the GEO files (`EXPLORATORY_atc_brafi_resistance_fetch.py`, `EXPLORATORY_atc_patient_expression_fetch.py`), cBioPortal (`EXPLORATORY_atc_genotype_cohort_frequencies.py --fetch`), MIX-Seq (`EXPLORATORY_heldout_mixseq_prep.py`, mode `fetch`) and Tahoe-100M (`EXPLORATORY_input_shift_fetch_truth.py`, `EXPLORATORY_line2_fetch.py`). For the other datasets (DepMap, GDSC, PRISM, CTRPv2 and so on) the exported code has no fetch script; `THIRD_PARTY_DATA.md` says so file by file.')
 PATTERNS = {
     "email": re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"),
@@ -829,9 +876,59 @@ PATTERNS = {
 BYTE_PATTERNS = {k: re.compile(v.pattern.encode()) for k, v in PATTERNS.items() if k in ("google_key", "runpod_key", "hf_token", "github_token", "aws_key", "private_key", "presigned_url")}
 # stricter e-mail test for binary (compressed) files: random bytes otherwise give short false matches
 BYTE_PATTERNS["email"] = re.compile(rb"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]{3,}@[A-Za-z0-9\-]{3,}(?:\.[A-Za-z0-9\-]{2,})*\.[A-Za-z]{2,6}(?![A-Za-z])")
+# Output screen for local scratch paths and session identifiers (fails the build; exemptions only via PATHID_EXEMPT).
+PATHID_PATTERNS = {
+    "tmp_claude_path": re.compile(r"/tmp/claude"),
+    "abs_home_path": re.compile(r"/home/[A-Za-z][\w.\-]*/|/Users/[A-Za-z][\w.\-]*/"),
+    "uuid_session_id": re.compile(r"(?i)(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-f])"),
+}
+# Money amount near the words balance/credit/spend, within 2 lines either way (fails the build; exemptions only via BALANCE_EXEMPT).
+BALANCE_WORD = re.compile(r"(?i)\b(?:balance|credits?|spen[dt]|spending)\b")
+MONEY = re.compile(r"(?i)\$\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|dollars?)\b|\bbalance\b[^\n]{0,12}\d+\.\d{2,}")
+# Novelty / overclaim wording in Markdown and text files (report-only; the build fails only on a hit not listed in NOVELTY_REVIEWED).
+NOVELTY_PATTERN = re.compile(r"(?i)\bnovel|\bfirst to\b|\bno published work|\bunstudied|\bnever been\b|\bbreakthrough|\bcure")
+NOVELTY_EXT = (".md", ".txt")
+# Reviewed novelty hits: (path, line, line-hash prefix, class). class: "negation" (disclaimer, fine), "quote" (quotation inside the corrections
+# register, fine), "claim_ok" (not a novelty claim for this project, e.g. a sentence about a third party or the word used in a technical sense).
+# Filled from the report-only run; see the manifest. A hit whose file, line or line hash differs is NEW and fails the build.
+NOVELTY_REVIEWED = (
+    ('LICENSE-CC-BY-4.0.txt', 323, '17e7f2e4', 'claim_ok'),
+    ('LICENSE-CC-BY-4.0.txt', 324, '77947247', 'claim_ok'),
+    ('README.md', 47, 'f21a8ff9', 'negation'),
+    ('SUMMARY.md', 58, 'f8589794', 'negation'),
+    ('notes/CORRECTIONS.md', 15, 'fb4c0dad', 'negation'),
+    ('notes/CORRECTIONS.md', 51, '975de793', 'quote'),
+    ('notes/CORRECTIONS.md', 81, 'bb07ef3a', 'negation'),
+    ('notes/CORRECTIONS.md', 84, '28d50d4c', 'quote'),
+    ('notes/CORRECTIONS.md', 85, 'e593d271', 'quote'),
+    ('notes/CORRECTIONS.md', 86, 'ce8d4b8b', 'quote'),
+    ('notes/CORRECTIONS.md', 87, 'b9f33b52', 'quote'),
+    ('notes/CORRECTIONS.md', 88, '3fc23a7b', 'quote'),
+    ('notes/CORRECTIONS.md', 91, 'e2612188', 'quote'),
+    ('notes/CORRECTIONS.md', 92, '07a3cf5f', 'negation'),
+    ('notes/CORRECTIONS.md', 93, '9501a57e', 'negation'),
+    ('notes/CORRECTIONS.md', 101, '04231807', 'quote'),
+    ('notes/CORRECTIONS.md', 114, '848c0c43', 'quote'),
+    ('notes/CORRECTIONS.md', 147, 'c82627ab', 'negation'),
+    ('notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md', 65, '9fae271c', 'claim_ok'),
+    ('notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md', 152, '51f6dfa3', 'negation'),
+    ('notes/PREREGISTRATION.md', 5, 'd38e25db', 'claim_ok'),
+    ('notes/PREREG_ATC_ADHESION_REPLICATION.md', 3, 'e899814e', 'negation'),
+    ('notes/PREREG_ATC_ADHESION_REPLICATION.md', 91, '91a9a0b4', 'negation'),
+    ('notes/PREREG_ATC_BRAFI_RESISTANCE.md', 3, 'a46a89f7', 'negation'),
+    ('notes/PREREG_ATC_BRAFI_RESISTANCE.md', 102, '94ebab2c', 'negation'),
+    ('notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md', 3, '9b36cd92', 'negation'),
+    ('notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md', 137, '04d02a19', 'negation'),
+    ('notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md', 193, 'a31eb3b9', 'negation'),
+    ('notes/PREREG_INPUT_SHIFT.md', 9, '6c298b65', 'claim_ok'),
+    ('notes/PREREG_INPUT_SHIFT.md', 15, '6af6800b', 'claim_ok'),
+    ('notes/PREREG_INPUT_SHIFT.md', 139, 'e0ed784b', 'claim_ok'),
+    ('results/EXPLORATORY_atc_public_data/ANALYSIS.md', 3, 'c85769a3', 'negation'),
+    ('results/EXPLORATORY_atc_public_data/ANALYSIS_FOLLOWUP.md', 3, 'a115ce78', 'negation'),
+    ('results/EXPLORATORY_atc_public_data/ANALYSIS_FOLLOWUP.md', 187, '27eab4c9', 'negation'),
+)
 WARN_PATTERNS = {
     "ai_name": re.compile(r"(?i)\b(claude(?: code)?|anthropic|gemini|antigravity|chatgpt|openai|copilot|codex|co-authored-by)\b"),
-    "compute_balance": re.compile(r"(?i)\bbalance\b[^\n]{0,12}\d+\.\d{2,}"),
     "overstatement": re.compile(r"(?i)\b(proves?|proven|wet-?lab|real-patient|causally|unstudied|genuinely novel|independent hospitals?)\b"),
 }
 TEXT_EXT = {".md", ".txt", ".py", ".json", ".csv", ".tsv", ".sh", ".ipynb", ".html", ".gmt", ".log", ".yml", ".yaml", ".sha256", ""}
@@ -927,6 +1024,25 @@ def check_tables():
     for p in OWNER_DECISION:
         if p in al:
             fail("owner-decision path is also allowlisted: %s" % p)
+    for p, why in EXCLUDED_BY_DECISION:
+        if p in al or p in OWNER_DECISION:
+            fail("excluded-by-decision path is also allowlisted or owner-decision: %s" % p)
+        if not (REPO / p).is_file():
+            fail("excluded-by-decision path not found in the source (stale entry): %s" % p)
+    for p in DROP_BALANCE_PREREG + PINNED_BALANCE_FILES:
+        if p not in al:
+            fail("balance-prereg path is not allowlisted: %s" % p)
+    for p, ln, h, why in BALANCE_EXEMPT:
+        if p not in al or why not in ("pinned_balance_owner_decision", "cost_or_cap_not_balance"):
+            fail("balance exemption for an unknown file or reason: %s:%s" % (p, ln))
+        if (why == "pinned_balance_owner_decision") != (p in PINNED_BALANCE_FILES):
+            fail("balance exemption reason does not match the file: %s:%s" % (p, ln))
+    for p, ln, k in PATHID_EXEMPT:
+        if p.split("!")[0] not in al or k not in PATHID_PATTERNS:
+            fail("path/identifier exemption refers to an unknown file or type: %s:%s" % (p, ln))
+    for p, ln, h, c in NOVELTY_REVIEWED:
+        if c not in ("negation", "quote", "claim_ok"):
+            fail("unknown novelty class for %s:%s" % (p, ln))
 
 
 def iter_pins(out):
@@ -1013,7 +1129,7 @@ def write_third_party(out, rows):
     (out / "third_party_data.sha256").write_text("".join("%s  %s\n" % (h, p) for p, h, n, ds, rg in rows), encoding="utf-8")
 
 
-def write_provenance(out, nrows):
+def write_provenance(out, nrows, drop_balance=False):
     L = []
     L.append("# Data provenance (short)\n")
     L.append("This note lists the public datasets that the pre-registrations name, with the version or identifier recorded there. It is generated from the same table as "
@@ -1030,15 +1146,30 @@ def write_provenance(out, nrows):
     L.append("- **Also redistributed:** the raw generations of the model under test, which are project-generated.")
     L.append("- **Kept verbatim because their hashes are pinned:** `data/genesets/preregistered_genesets_frozen.json` (gene sets taken from MSigDB) and `run_bundle.zip` "
              "(model inputs derived from DepMap 26Q3 expression).")
+    if drop_balance:
+        L.append("- **Not included, by the owner's choice:** `notes/PREREG_INPUT_SHIFT_LAW.md` and `notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md` "
+                 "(and their hash companions), although the table above names the first as a record.")
     L.append("\nThe original provenance note of the source project is not exported: the corrections register lists it among the files with overstated wording. "
              "This note replaces it.\n")
     (out / "DATA_PROVENANCE.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def make_readme(redacted):
+def make_readme(redacted, drop_balance=False):
     items = "\n".join("- `%s`" % p for p in sorted(set(redacted)))
     needs = "\n".join("- " + x for x in README_NEEDS_DATA)
-    return README_TEXT.replace("@@REDACTED@@", items).replace("@@NEEDS_DATA@@", needs)
+    if drop_balance:
+        quirk = ("Two pre-registration files that show a prepaid balance (`notes/PREREG_INPUT_SHIFT_LAW.md` and "
+                 "`notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) and their hash companions are not included, by the owner's choice; "
+                 "other files that cite them point to files that are not here.")
+        pinned = ("The two hash-pinned pre-registration files that show a prepaid balance are not included, together with their hash companions "
+                  "(owner's choice).")
+    else:
+        quirk = ("Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` "
+                 "cannot open it as written; compare its hash by hand.")
+        pinned = ("Two hash-pinned files (`notes/PREREG_INPUT_SHIFT_LAW.md` and `notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) still show a "
+                  "prepaid balance verbatim, so that their hashes verify.")
+    return (README_TEXT.replace("@@REDACTED@@", items).replace("@@NEEDS_DATA@@", needs)
+            .replace("@@LAW_QUIRK@@", quirk).replace("@@PINNED_BAL@@", pinned))
 
 
 def screen(out, tp_paths):
@@ -1109,6 +1240,71 @@ def screen(out, tp_paths):
     return fails, warns, unscanned, dangling
 
 
+def line_hash(line):
+    return hashlib.sha256(line.strip().encode("utf-8", "replace")).hexdigest()[:8]
+
+
+def is_bytecode(rel):
+    parts = rel.replace("\\", "/").split("/")
+    return "__pycache__" in parts or rel.lower().endswith((".pyc", ".pyo"))
+
+
+def purge_bytecode(out):
+    """Remove __pycache__ directories and *.pyc/*.pyo files from the output (they can appear if a source script was imported)."""
+    n = 0
+    for p in sorted(out.rglob("*"), key=lambda x: -len(x.parts)):
+        rel = p.relative_to(out).as_posix()
+        if p.is_file() and is_bytecode(rel):
+            p.unlink()
+            n += 1
+        elif p.is_dir() and p.name == "__pycache__":
+            shutil.rmtree(p, ignore_errors=True)
+    return n
+
+
+def members_lines(path):
+    """{member: [lines]} for a text-like file (members of gz/zip archives separately); {} when unreadable or binary."""
+    d = {}
+    for member, ln, line in iter_text_lines(path):
+        if member == "ERR":
+            return {}
+        d.setdefault(member, []).append(line)
+    return d
+
+
+def new_screens(out):
+    """Path/identifier, money-near-balance and novelty-wording screens over the output. Values are never returned, only locations.
+    Returns (pathid, balance, novelty): lists of (type, rel, line, line_hash) with rel = 'file' or 'file!member'."""
+    pathid, balance, novelty = [], [], []
+    for p in sorted(x for x in out.rglob("*") if x.is_file()):
+        rel = p.relative_to(out).as_posix()
+        textlike = p.suffix.lower() in TEXT_EXT or p.name.lower().endswith((".gz", ".zip"))
+        if not textlike:
+            continue
+        for member, lines in members_lines(p).items():
+            r = rel if member == p.name else "%s!%s" % (rel, member)
+            money_lines = set()
+            kw_lines = set()
+            for i, line in enumerate(lines, 1):
+                line = line[:50000]
+                for k, rx in PATHID_PATTERNS.items():
+                    if rx.search(line):
+                        pathid.append((k, r, i, line_hash(line)))
+                if MONEY.search(line):
+                    money_lines.add(i)
+                if BALANCE_WORD.search(line):
+                    kw_lines.add(i)
+                if rel.lower().endswith(NOVELTY_EXT) and NOVELTY_PATTERN.search(line):
+                    novelty.append(("novelty_wording", r, i, line_hash(line)))
+            for i in sorted(money_lines):
+                if any((j in kw_lines) for j in range(i - 2, i + 3)):
+                    balance.append(("money_near_balance", r, i, line_hash(lines[i - 1])))
+    pathid = [h for h in pathid if (h[1], h[2], h[0]) not in set(PATHID_EXEMPT)]
+    bex = {(p, ln, h) for p, ln, h, _ in BALANCE_EXEMPT}
+    balance = [h for h in balance if (h[1], h[2], h[3]) not in bex]
+    return pathid, balance, novelty
+
+
 def verify_hashes(out):
     """Check the frozen sums and the pre-registration companions inside the output. Returns (ok, bad, unverifiable)."""
     ok, bad, unver = 0, [], []
@@ -1126,6 +1322,10 @@ def verify_hashes(out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="empty or new directory OUTSIDE the repository")
+    ap.add_argument("--drop-balance-prereg", action="store_true",
+                    help="owner option (b): omit the two hash-pinned pre-registrations that show a prepaid balance and their .sha256.txt companions")
+    ap.add_argument("--report-only-screens", action="store_true",
+                    help="print the path/identifier, balance and novelty screen hits (file:line and type) without failing on them")
     a = ap.parse_args()
     out = check_out(a.out)
     missing = [p for p in ALLOWLIST if not (REPO / p).is_file()]
@@ -1140,20 +1340,24 @@ def main():
         if p in GENERATED:
             fail("allowlist contains a generated file name: %s" % p)
     check_tables()
+    skipped_bytecode = [p for p in ALLOWLIST if is_bytecode(p)]
+    dropped = list(DROP_BALANCE_PREREG) if a.drop_balance_prereg else []
+    copy_list = [p for p in ALLOWLIST if p not in skipped_bytecode and p not in dropped]
     out.mkdir(parents=True, exist_ok=True)
     total = 0
-    for p in ALLOWLIST:
+    for p in copy_list:
         dst = out / p
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / p, dst)
         if sha256_file(REPO / p) != sha256_file(dst):
             fail("copy verification failed for %s" % p)
         total += dst.stat().st_size
+    purged = purge_bytecode(out)
     redacted = apply_redactions(out)
     rows = third_party_rows()
     write_third_party(out, rows)
-    write_provenance(out, len(rows))
-    (out / "README.md").write_text(make_readme([p for p, _, _ in REDACTIONS]), encoding="utf-8")
+    write_provenance(out, len(rows), a.drop_balance_prereg)
+    (out / "README.md").write_text(make_readme([p for p, _, _ in REDACTIONS], a.drop_balance_prereg), encoding="utf-8")
     lines = []
     for p in sorted(x for x in out.rglob("*") if x.is_file() and x.name != "MANIFEST.sha256"):
         lines.append("%s  %s" % (sha256_file(p), p.relative_to(out).as_posix()))
@@ -1161,9 +1365,20 @@ def main():
 
     tp_paths = {p for p, _ in THIRD_PARTY_FILES}
     fails, warns, unscanned, dangling = screen(out, tp_paths)
+    for p in sorted(x for x in out.rglob("*") if x.is_file()):
+        if is_bytecode(p.relative_to(out).as_posix()):
+            fails.append(("bytecode_file", p.relative_to(out).as_posix(), 0))
+    pathid, balhits, novhits = new_screens(out)
+    reviewed = {(f, l, h): c for f, l, h, c in NOVELTY_REVIEWED}
+    nov_unreviewed = [h for h in novhits if (h[1], h[2], h[3]) not in reviewed]
+    nov_stale = [k for k in reviewed if k not in {(h[1], h[2], h[3]) for h in novhits}]
     ok, bad, unver = verify_hashes(out)
     allf = [x for x in out.rglob("*") if x.is_file()]
-    print("copied files        : %d allowlisted + %d generated (%s)" % (len(ALLOWLIST), len(GENERATED), ", ".join(GENERATED)))
+    print("mode                : %s" % ("OPTION (b): --drop-balance-prereg, %d files left out" % len(dropped) if a.drop_balance_prereg
+                                       else "option (a, default): the two pinned balance pre-registrations are kept verbatim"))
+    print("copied files        : %d allowlisted + %d generated (%s)" % (len(copy_list), len(GENERATED), ", ".join(GENERATED)))
+    print("excluded by decision: %d (%s)" % (len(EXCLUDED_BY_DECISION), ", ".join(p for p, _ in EXCLUDED_BY_DECISION)))
+    print("bytecode            : %d allowlisted bytecode paths skipped, %d files/dirs purged from the output" % (len(skipped_bytecode), purged))
     print("files in output     : %d, %.1f MB" % (len(allf), sum(x.stat().st_size for x in allf) / 1e6))
     print("largest file        : %.1f MB" % (max(x.stat().st_size for x in allf) / 1e6))
     print("left out (third party, listed in THIRD_PARTY_DATA.md): %d files, %.1f MB" % (len(rows), sum(r[2] for r in rows) / 1e6))
@@ -1179,7 +1394,24 @@ def main():
     for k, v in sorted(warns.items()):
         print("WARN %-16s: %d lines in %d files" % (k, len(v), len({x[0] for x in v})))
     pinned_bal = [p for p in PINNED_BALANCE_FILES if (out / p).is_file()]
-    print("WARN balances left  : %d hash-pinned files keep a balance figure verbatim (%s)" % (len(pinned_bal), ", ".join(pinned_bal)))
+    print("EXEMPT balances     : %d hash-pinned files keep a balance figure verbatim, %d exempt lines (%s)"
+          % (len(pinned_bal), len([e for e in BALANCE_EXEMPT if e[0] in pinned_bal]), ", ".join(pinned_bal) or "none"))
+    print("EXEMPT cost/cap     : %d reviewed lines (budget caps and run costs, not balances)" % len([e for e in BALANCE_EXEMPT if e[3] == "cost_or_cap_not_balance"]))
+    print("EXEMPT path/id      : %d explicit file:line:type exemptions" % len(PATHID_EXEMPT))
+    nclass = {}
+    for h in novhits:
+        c = reviewed.get((h[1], h[2], h[3]), "UNREVIEWED")
+        nclass[c] = nclass.get(c, 0) + 1
+    print("novelty wording     : %d hits in Markdown/text; reviewed %s; unreviewed %d; stale review entries %d"
+          % (len(novhits), ", ".join("%s=%d" % kv for kv in sorted(nclass.items()) if kv[0] != "UNREVIEWED") or "none", len(nov_unreviewed), len(nov_stale)))
+    if a.report_only_screens:
+        for k, f, ln, h in pathid + balhits + novhits:
+            print("  REPORT %-20s %s:%s  [line-hash %s]" % (k, f, ln, h))
+    else:
+        for k, f, ln, h in pathid + balhits:
+            fails.append((k, f, ln))
+        for k, f, ln, h in nov_unreviewed:
+            fails.append(("novelty_unreviewed", f, ln))
     print("WARN dangling refs  : %d references in %d markdown files" % (sum(len(v) for v in dangling.values()), len(dangling)))
     if bad:
         fails.append(("hash_mismatch", ";".join(r for _, r in bad), 0))
