@@ -615,6 +615,7 @@ BYTE_PATTERNS = {k: re.compile(v.pattern.encode()) for k, v in PATTERNS.items() 
 BYTE_PATTERNS["email"] = re.compile(rb"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]{3,}@[A-Za-z0-9\-]{3,}(?:\.[A-Za-z0-9\-]{2,})*\.[A-Za-z]{2,6}(?![A-Za-z])")
 WARN_PATTERNS = {
     "ai_name": re.compile(r"(?i)\b(claude(?: code)?|anthropic|gemini|antigravity|chatgpt|openai|copilot|codex|co-authored-by)\b"),
+    "compute_balance": re.compile(r"(?i)\bbalance\b[^\n]{0,12}\d+\.\d{2,}"),
     "overstatement": re.compile(r"(?i)\b(proves?|proven|wet-?lab|real-patient|causally|unstudied|genuinely novel|independent hospitals?)\b"),
 }
 TEXT_EXT = {".md", ".txt", ".py", ".json", ".csv", ".tsv", ".sh", ".ipynb", ".html", ".gmt", ".log", ".yml", ".yaml", ".sha256", ""}
