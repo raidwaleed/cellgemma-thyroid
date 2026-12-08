@@ -328,7 +328,8 @@ def make_synthetic_new(variant: str, scratch: Path) -> Path:
 
     def informed(lfc: dict, sd: float):
         g = np.array(list(lfc))
-        v = np.array([lfc[x] for x in g]) + rng.normal(0, sd, len(g))
+        base = np.array([lfc[x] for x in g])
+        v = base + rng.normal(0, sd * base.std(), len(g))   # noise relative to the spread of the truth
         o = np.argsort(-v)
         return g[o[:100]].tolist(), g[o[::-1][:100]].tolist()
 
@@ -341,12 +342,12 @@ def make_synthetic_new(variant: str, scratch: Path) -> Path:
             up, dn = gs[:200], gs[200:]
         elif variant == "platform":     # Tahoe-style input informed by the Tahoe truth; MIX-style input generic; dose arm generic
             if r.arm == "xo_tahoe":
-                up, dn = informed(dm05.truth(r.model_id).lfc_map, 1.0)
+                up, dn = informed(dm05.truth(r.model_id).lfc_map, 0.7)
             else:
                 up, dn = generic()
         elif variant == "dose":         # low-dose arm informed by the MIX truth, others generic
             if r.arm == "dose005":
-                up, dn = informed(mixtruth[r.cell_line].lfc_map, 1.0)
+                up, dn = informed(mixtruth[r.cell_line].lfc_map, 0.7)
             else:
                 up, dn = generic()
         else:

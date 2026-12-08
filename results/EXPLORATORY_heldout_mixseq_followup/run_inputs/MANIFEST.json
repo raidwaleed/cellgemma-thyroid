@@ -1,0 +1,94 @@
+{
+  "label": "EXPLORATORY follow-up run inputs (notes/PREREG_HELDOUT_MIXSEQ_FOLLOWUP.md, PRE-REGISTRATION VI)",
+  "n_slots": 328,
+  "slots_by_arm": {
+    "dose005": 124,
+    "xo_tahoe": 102,
+    "xo_mix": 102
+  },
+  "conc_uM_by_arm": {
+    "dose005": 0.05,
+    "xo_mix": 0.5,
+    "xo_tahoe": 0.5
+  },
+  "base_seed": 20270105,
+  "n_crossover_lines": 17,
+  "crossover_lines": [
+    "A549_LUNG",
+    "H4_CENTRAL_NERVOUS_SYSTEM",
+    "HCT15_LARGE_INTESTINE",
+    "HEC1A_ENDOMETRIUM",
+    "HS766T_PANCREAS",
+    "HT29_LARGE_INTESTINE",
+    "J82_URINARY_TRACT",
+    "LOVO_LARGE_INTESTINE",
+    "LOXIMVI_SKIN",
+    "MIAPACA2_PANCREAS",
+    "NCIH1573_LUNG",
+    "NCIH2347_LUNG",
+    "NCIH23_LUNG",
+    "SKMEL2_SKIN",
+    "SW480_LARGE_INTESTINE",
+    "SW48_LARGE_INTESTINE",
+    "SW900_LUNG"
+  ],
+  "run_inputs_sha256": {
+    "followup_profiles.json": "59e33a1e6e158c4e7c968d7efb8da64f3cd2bc54c42d6e9ea5d6c54e1fba0cca",
+    "followup_drugs.csv": "f3bd7b90ec17c3e9572ee2269e9c6b3c820140c246217ae826d1698b5379d767",
+    "slot_grid.csv": "e20903564f1da5d9ce28877a4acc4e8fb9f8c49be45348e2ca69435a171ecaf1",
+    "crossover_line_table.csv": "cd3bb2daebab830d7b145d356102a9f18080d796c21a0e59625faaf853753959",
+    "profile_table.csv": "2043b98693ebc5e2b8a5e08dacae7dfe951f4c855a307ac98932e4bdf3c2fdf7",
+    "crossover_pool_expression.npz": "9648c5ad6cc5b421f464a3f180866abfb43a47dd7987e0157952bc64d8fc3549"
+  },
+  "v_files_sha256": {
+    "run_inputs/mixseq_profiles.json": "5762d82e61666b289ea73a397b4c2bec9e7516e922c7353b8069fb82676baeba",
+    "run_inputs/line_table.csv": "86fb5643ce24171a5f0c36288ea5c99528884b0f818844738761390b7ae0b995",
+    "baselines/EXPLORATORY_baselines_per_line.csv": "4edcb74fa50ae32d7a591923e5aed0b80880659c2224df781c96be4be2c8bfbd",
+    "baselines/EXPLORATORY_baseline_gene_lists.json": "64595c227c9dd6b5707c3fde3b5859e5e311e1b45f8b7397e914b435e55349df",
+    "baselines/EXPLORATORY_tahoe_trametinib_0p5_5uM_DE.parquet": "e46510d6f8655caf83a9cb49f3983f94047b48dbd07bc46b521956497260106a"
+  },
+  "source_sha256": {
+    "controls_mixseq_expt3.json": "4cb17cbb978eb446c1c92a27f471f7fcf33f840ec8aa73b54c48238dce91a5a3",
+    "controls_mixseq_expt3.provenance.json": "92dc47cc8a107f49fe277411e2218bca7b345a75d403003ac4e5bbc041ad66b2",
+    "EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet": "2eb0de0b0c0f930037f9c90a47b08910580058b3fbfdfe45336832b1dc547d00",
+    "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+    "G2_tahoe_de_index_all.csv.gz": "c6bd06758eca9f598e99b03cd8fd3156e854610150de8aaa12b41e463be8a86a"
+  },
+  "other_sha256": {
+    "runner": "65f37bac4a8374430eaef6aa7c3c7f0172e0567c6836612dedf206f1adc7c944",
+    "build_script": "9117a50fb264c239df4eb406980f69ebcfe3c8e5d2d4ecbb7b87974d107cfee4",
+    "base_runner": "ce335b506fe16010f6aa471c4533e086fc798a7b8116b10617a1e90251144d53",
+    "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02",
+    "run_bundle.zip": "1218abd85949863671c21a6aea44b97e4f0298ea15cd235e9e96d39fe0cf2e60",
+    "cellgemma_core.py": "c2ee699d59ff26b58009d76693504938bc511f7d7aaf95ce9f8d119e853d260a",
+    "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+    "controls_mixseq_expt3.json": "4cb17cbb978eb446c1c92a27f471f7fcf33f840ec8aa73b54c48238dce91a5a3",
+    "Model.csv(depmap)": "ea4e0b2a3bc806f81df62689a5ae75f1a100135727a3d7b8a4c7ccc8815183f8"
+  },
+  "cache_sha256_not_in_git": {
+    "tahoe_ctrl_raw.pkl": "d05f48a64139614377024b89a81bcb33772bc3e4bbe9dd67a5831d667886dc97",
+    "tahoe_ctrl_selection.json": "6f000d2ac1c0ff7fa6facec20cb1bf78bbbee5d9e875bbd5918ba1b46b412f03",
+    "obs_dmso.parquet": "187542fdad592084dccb70a0b07b30e70d385df922adc61db8b32147e259dcbe",
+    "gene_metadata.parquet": "d6104d1ca570d94832be0d27ffe8b7e4e54cfd366c9080239219f9c406eb751c",
+    "mixseq_zips": {
+      "DMSO_24hr_expt3.zip": "1efb688c8b1c1633f0947ae42e4ac8df6a4b5faec5e596e9e9effd1fcb134c4e",
+      "DMSO_expt10.zip": "c5c956cb88c0aadb805cc2b60835860efeb7a4e2cbefe0b2a53b72f9d9b0185b",
+      "DMSO_24hr_expt1.zip": "be84ad6bd1ce4b7291e1842d2b9294c9d272f8b61e857cd2345fb21745bcacb8",
+      "Bortezomib_24hr_expt1.zip": "0fb4956e5b4d07365b3afeff082529d68118219e96a33c44e9796e7ef2dea11e",
+      "Afatinib_expt10.zip": "dc073a8a9f93c118ba5e75261d9b35cba8e660b26ac76bd77a103351db30f0ea",
+      "Everolimus_expt10.zip": "7fb4c258b363a3434c2cd92f7b92660f665e1c5032e640ae3dc0b5389dca3983"
+    }
+  },
+  "baseline_files_sha256": {
+    "EXPLORATORY_baseline_gene_lists.json": "a4dea5638bcdb0a716298a44a30605bd4b625b41fae01bc550b4e2d2346e0b6f",
+    "EXPLORATORY_baselines_crossover_per_line.csv": "69fbbb0132afb253cec28b7967936150a46137425fcad8575e1a3c364ca03db1",
+    "EXPLORATORY_baselines_heldout_per_line.csv": "5d78bfd80a7dc62766d9a8eeff463b66495c072eb9a5f031d9d14228f819d961",
+    "EXPLORATORY_baselines_summary.json": "679fc728c2f5587e5f51a485c4ebc3e8218fb5cca80f23aae3835ab7cd4e16ff",
+    "EXPLORATORY_extra_drug_gate.csv": "b6e48f1be1a55fdf324ca0d47ba8ec0401cea6295101d0415bea7bba4e50cdd9",
+    "EXPLORATORY_extra_drug_gate_per_line.csv": "110e7ea06e4b748138e25cc802baedc438efda5446a15615874a195c5d79bcd3",
+    "EXPLORATORY_nn_similarity_spearman.csv": "2a25737b0088d95ae8be14ad1cc6885b1ab0b150af60c440c14aa36e70844dc2",
+    "EXPLORATORY_tahoe_trametinib_0p05uM_DE.parquet": "a924289204ecc7a271d6a5c7850524b367821cea8be1f16edaa0eb6721a6d8e5",
+    "EXPLORATORY_token_cap_check.json": "16324df89b9e5163ffad7c1a322c763a2a9ea1cbfa96e6596f3764ea248211e6"
+  }
+}
