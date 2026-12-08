@@ -35,6 +35,7 @@ ALLOWLIST = (
     'notebooks/run_cellgemma.py',
     'notes/CORRECTIONS.md',
     'notes/DESIGN_INPUT_SHIFT_LAW.md',
+    'notes/EXPLORATORY_CITATION_CHECK.md',
     'notes/EXPLORATORY_NOTE_aggregation_invariance.md',
     'notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md',
     'notes/EXPLORATORY_PRIOR_ART_CELLGEMMA_FOLLOWUP.md',
@@ -401,6 +402,7 @@ ALLOWLIST = (
     'scripts/EXPLORATORY_heldout_followup_posthoc.py',
     'scripts/EXPLORATORY_heldout_mixseq_analyse.py',
     'scripts/EXPLORATORY_heldout_mixseq_build_inputs.py',
+    'scripts/EXPLORATORY_heldout_mixseq_prep.py',
     'scripts/EXPLORATORY_input_shift_analyse.py',
     'scripts/EXPLORATORY_input_shift_build_inputs.py',
     'scripts/EXPLORATORY_input_shift_fetch_truth.py',
@@ -413,19 +415,10 @@ ALLOWLIST = (
     'scripts/EXPLORATORY_line2_controls.py',
     'scripts/EXPLORATORY_line2_fetch.py',
     'scripts/EXPLORATORY_tahoe_de_index.py',
-    'scripts/build_run_notebooks.py',
-    'scripts/nb_cells_common.py',
-    'scripts/nb_cells_t4.py',
     'scripts/score_cellgemma_outputs.py',
     'scripts/step4_compare_gdsc.py',
     'scripts/step4_summary_table.py',
-    'scripts/t4_load.py',
-    'tests/fixtures/cellgemma_e4b_cfg/config.json',
-    'tests/fixtures/cellgemma_e4b_config.json',
     'tests/test_EXPLORATORY_input_shift.py',
-    'tests/test_device_map_cpu.py',
-    'tests/test_notebooks_cpu.py',
-    'tests/test_patches_cpu.py',
 )
 
 # Paths named in the "Locations" blocks of notes/CORRECTIONS.md (overstated wording). Must never be in the output.
@@ -584,7 +577,15 @@ OWNER_DECISION = (
     'scripts/EXPLORATORY_a549_s1_vs_gdsc2.py',
     'scripts/EXPLORATORY_bulk_mt_and_tanimoto_diagnostic.py',
     'scripts/EXPLORATORY_gpnmb_audit.py',
-    'scripts/EXPLORATORY_heldout_mixseq_prep.py',
+    'scripts/build_run_notebooks.py',
+    'scripts/nb_cells_common.py',
+    'scripts/nb_cells_t4.py',
+    'scripts/t4_load.py',
+    'tests/fixtures/cellgemma_e4b_cfg/config.json',
+    'tests/fixtures/cellgemma_e4b_config.json',
+    'tests/test_device_map_cpu.py',
+    'tests/test_notebooks_cpu.py',
+    'tests/test_patches_cpu.py',
 )
 
 README_TEXT = '# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed; scripts fetch them from the providers. Earlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository. Paths named in the corrections register may therefore not exist here.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand.\n\n## Self-tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`; some tests need `torch` and `transformers`).\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\n[owner to complete: author line, contact, and any disclosure of assistance used in producing code and text]\n'
