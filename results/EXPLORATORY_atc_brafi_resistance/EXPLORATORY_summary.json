@@ -1,0 +1,164 @@
+{
+  "config": {
+    "PSEUDO": 1.0,
+    "EXPR_FLOOR": 1.0,
+    "LFC_MIN": 0.5849625007211562,
+    "CAP": 100,
+    "MIN_SHARED": 10,
+    "N_BINS": 20,
+    "N_NULL": 10000,
+    "ALPHA": 0.025,
+    "ALPHA_H1": 0.05,
+    "MIN_OBS": 3,
+    "DEP_THRESH": -0.5,
+    "DEP_MIN_LINES": 3,
+    "MAX_NOMINEES": 3,
+    "G2_MEDIAN": -0.3,
+    "G2_MIN_DOWN": 5,
+    "G3_MEDIAN": -0.585,
+    "G3_MIN_DOWN": 6,
+    "G4_MIN_UP": 5,
+    "SEED": 20261208
+  },
+  "gates": {
+    "G1_integrity": {
+      "pass": true,
+      "detail": {
+        "8505C_arms_n2": true,
+        "8505C_replicate_is_nearest_neighbour_for_all_samples": true,
+        "WRO_arms_n2": true,
+        "WRO_replicate_is_nearest_neighbour_for_all_samples": true
+      }
+    },
+    "G2_mapk_parental": {
+      "pass": true,
+      "per_line": {
+        "8505C": {
+          "n_genes": 8,
+          "median_lfc": -2.042930777505313,
+          "n_down": 7,
+          "passed": true
+        },
+        "WRO": {
+          "n_genes": 8,
+          "median_lfc": -2.41301986427655,
+          "n_down": 8,
+          "passed": true
+        }
+      }
+    },
+    "G3_external": {
+      "pass_": true,
+      "n_genes": 8,
+      "median_lfc": -1.7078302131644882,
+      "n_down": 7,
+      "n_vehicle": 4,
+      "n_dabrafenib": 4,
+      "per_gene": {
+        "DUSP6": -3.271,
+        "DUSP4": -1.783,
+        "SPRY2": -0.824,
+        "SPRY4": -2.401,
+        "ETV4": -2.57,
+        "ETV5": -1.633,
+        "PHLDA1": -1.085,
+        "EGR1": 1.378
+      }
+    },
+    "G4_reproduction": {
+      "pass": true,
+      "per_line": {
+        "8505C": {
+          "n_genes": 7,
+          "n_up": 7,
+          "passed": true
+        },
+        "WRO": {
+          "n_genes": 7,
+          "n_up": 6,
+          "passed": true
+        }
+      }
+    }
+  },
+  "n_universe_expressed_in_both_lines": 11051,
+  "n_pass_rule": {
+    "up_shared": 50,
+    "down_shared": 74,
+    "up_8505C": 926,
+    "up_WRO": 255
+  },
+  "n_join_universe": 9952,
+  "join_tests": {
+    "up_shared": {
+      "list": "up_shared",
+      "n_listed": 50,
+      "n_in_join_universe": 49,
+      "a_dependency": {
+        "observed": 0,
+        "null_mean": 0.3998,
+        "null_p95": 2.0,
+        "p_one_sided": 1.0
+      },
+      "b_drug_linked": {
+        "observed": 1,
+        "null_mean": 1.1039,
+        "null_p95": 3.0,
+        "p_one_sided": 0.6695330466953304
+      },
+      "null_short_bins": 0
+    },
+    "up_8505C": {
+      "list": "up_8505C",
+      "n_listed": 100,
+      "n_in_join_universe": 91,
+      "a_dependency": {
+        "observed": 1,
+        "null_mean": 0.6291,
+        "null_p95": 2.0,
+        "p_one_sided": 0.47235276472352766
+      },
+      "b_drug_linked": {
+        "observed": 4,
+        "null_mean": 1.7537,
+        "null_p95": 4.0,
+        "p_one_sided": 0.10008999100089991
+      },
+      "null_short_bins": 0
+    }
+  },
+  "H1_cross_line_overlap": {
+    "n_8505C": 926,
+    "n_WRO": 255,
+    "observed_overlap": 50,
+    "null_mean": 22.1552,
+    "p_one_sided": 9.999000099990002e-05
+  },
+  "comparator_GSE286108": {
+    "n_candidates_present": 49,
+    "n_positive_direction": 29,
+    "note": "AHR knockout vs control at day 0; a different resistance mechanism; descriptive only"
+  },
+  "h1_ok": true,
+  "supported_tests": [],
+  "status": "NOT_SUPPORTED",
+  "uninformative_reasons": [],
+  "nominees_shared": [],
+  "nominees_shared_if_status_not_supported_listed_for_transparency_only": [],
+  "nominees_8505C_secondary_descriptive": [],
+  "n_non_thyroid_models_for_dependency": 1167,
+  "gene_table_qc_GSE178267": {
+    "8505C": {
+      "n_rows": 19312,
+      "n_blank": 0,
+      "n_dup_rows_dropped": 426,
+      "n_kept": 18886
+    },
+    "WRO": {
+      "n_rows": 19312,
+      "n_blank": 0,
+      "n_dup_rows_dropped": 426,
+      "n_kept": 18886
+    }
+  }
+}
