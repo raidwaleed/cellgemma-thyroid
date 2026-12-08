@@ -15,15 +15,18 @@ An EXPLORATORY computational project on public data and public model outputs onl
 - ATC drug sensitivity (five public drug screens): null (0 replicated leads).
 - ATC adhesion/RNAi cross-check: UNINFORMATIVE as frozen; relaxed post hoc version NOT REPLICATED.
 - BRAF-inhibitor-resistance expression (GSE178267): NOT SUPPORTED, no nominees.
-- Genotype-context dependencies: four of five classes null or uninformative; NF2 loss gave one weak, fragile hit (FOSL1), discovery level only.
-- Earlier input-shift and aggregation tests on lung line A549 (two pre-registrations plus addenda): see `results/EXPLORATORY_input_shift*`; the aggregation-degradation hypothesis was NOT SUPPORTED. The original thyroid benchmark (Paper 1) gave a null (T = -0.013, p = 0.399).
+- Genotype-context dependencies: four of five classes null or uninformative; NF2 loss gave one weak, fragile hit (FOSL1); frozen outcome SUPPORTED (discovery level; hypothesis only).
+- Earlier input-shift and aggregation tests on lung line A549 (two pre-registrations plus addenda): see `results/EXPLORATORY_input_shift*`; the aggregation-degradation hypothesis was NOT SUPPORTED. The original thyroid benchmark (Paper 1) gave a null (H1 not supported; T = -0.013, p = 0.399).
+- PREREG II (components of the score, Test A): neither component supported (exploratory; the outcome data were already known).
+- A549 PREREG III: bulk input shift statistically supported but negligible (0.0195, below the 0.02 cut-off). Addenda A and B (A549, HT-29): no pooling penalty, equivalent within 0.02; Tahoe in-distribution conditions.
+- Study 2 (AlphaGenome, `notes/PREREG_ALPHAGENOME2.md`): plan, hash and results were committed together, so the order cannot be verified; treat as exploratory (CORRECTIONS C-1).
 
 ## The model finding
 Metric M1 = sign agreement: of the top 100 genes the model lists as up and the top 100 as down, the fraction whose direction matches measured data (chance = 0.50). Data: Tahoe-100M (the large drug-screen dataset the model was trained on) and MIX-Seq (an independent pooled cell-line screen).
-- 62 MIX-Seq lines not in Tahoe, trametinib (model revision 6212145e, 328 generations): model 0.677; drug-agnostic prior 0.509; Tahoe average trametinib response (DM) 0.771. Model minus DM = -0.094 (95% interval -0.116 to -0.073); 55 of 62 lines negative.
-- A nearest-Tahoe-line copy scores 0.682 against the model's 0.680 (post hoc): the model is level with it.
-- Lowering the prompt dose to 0.05 uM made it worse (0.602 vs 0.680).
-- 17 lines present in both datasets: Tahoe-style control input scored 0.986, MIX-Seq-style input 0.890 (difference +0.096, 17 of 17 lines). Against MIX-Seq truth on 4 lines the two inputs tie (0.766 vs 0.765). The two inputs give almost different gene lists for the same line (top-100 overlap 0.104).
+- 62 MIX-Seq lines not in Tahoe, trametinib (model revision 6212145e0131d3744171739ea5232afc6aaa7c76; 198 trametinib generations, 3 per line): model 0.677 (0.680 on replicates 0-1, the subset matched to the dose arm); drug-agnostic prior 0.509; Tahoe average trametinib response (DM) 0.771. Model minus DM = -0.094 (95% interval -0.116 to -0.073); 55 of 62 lines negative.
+- A nearest-Tahoe-line copy scores 0.682 against the model's 0.680 on replicates 0-1 (post hoc): the model is level with it.
+- Lowering the prompt dose from 0.5 to 0.05 uM made it worse (0.602 vs 0.680).
+- 17 lines present in both datasets: Tahoe-style control input scored 0.986, MIX-Seq-style input 0.890 against Tahoe truth (difference +0.096, 17 of 17 lines). Against MIX-Seq truth on 4 lines the two inputs tie (0.766 vs 0.765). The two inputs give almost different gene lists for the same line (top-100 overlap 0.104).
 - Dabrafenib, 7 BRAF-flagged lines: model 0.426, below chance and below the prior.
 Already reported by others (self-published, unreviewed unless stated): simple baselines hard to beat and sensitivity to input format, for other models in peer-reviewed work and for this model in community posts and preprints on other data; the model's own report claims the opposite on its internal splits (different data, baseline and metric). Not found: an independent test on MIX-Seq lines, or a same-line swap of input platform scored against two truths. "Not found" reflects a limited search.
 Claimable wording: an independent pre-registered check on outside data of limitations others have begun to report; not a first report.
@@ -34,11 +37,11 @@ Not shown: that the model fails on unseen lines (platform shift and unseen-line 
 |---|---|
 | 1 CRISPR dependencies | 3 weak genes (FERMT2, BRAT1, TLN1), not above chance; strict tier 0 |
 | 2 Patient expression | 1 of 11 candidates passed, expected 0.60 by chance |
-| 3 Drug sensitivity | 0 replicated leads; MEK/BRAF sensitivity in one screen = genotype positive control |
+| 3 Drug sensitivity | 0 replicated leads; MEK/BRAF sensitivity in one screen (GDSC1) is consistent with line genotype; not tested within ATC |
 | 4 Adhesion RNAi check | UNINFORMATIVE (genes lacked complete columns); post hoc NOT REPLICATED |
 | 5 BRAF-inhibitor resistance | NOT SUPPORTED; no nominees |
 | 6 Genotype dependencies | NF2 loss: FOSL1 hit, fragile (below) |
-This is a real negative result, but with 7 ATC lines it is weak evidence of absence: simulations put power at 5-45% if only a genetic subset responds.
+These are null results, and the adhesion RNAi check was uninformative as frozen. With 4-7 ATC lines they are weak evidence of absence: for the drug-screen track only, simulations put power at 5-45% if only a genetic subset (60%) of lines responds.
 
 ## The one question for a lab
 Does the NF2-altered subset of ATC depend on the YAP/TEAD-AP-1 axis (a growth-signalling route in which the YAP/TEAD protein pair works with AP-1 transcription factors such as FOSL1)? This is a question, not a result.
@@ -59,7 +62,7 @@ Read the original files together with that register; it supersedes the quoted wo
 - Model evaluation: `results/EXPLORATORY_heldout_mixseq/ANALYSIS.md`, `results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md`
 - Prior art and truncation audit: `notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md`, `notes/EXPLORATORY_PRIOR_ART_CELLGEMMA_FOLLOWUP.md`
 - Disease side: `results/EXPLORATORY_atc_public_data/ANALYSIS.md`, `ANALYSIS_FOLLOWUP.md` (genotype track: section 7)
-- Pre-registrations and hashes: `notes/PREREG_*.md` with `.sha256.txt`
+- Pre-registrations and hashes: `notes/PREREG_*.md` (most with a `.sha256.txt`; Study 2 uses `STUDY2_PREREG_SHA256.txt`; `PREREG_FOLLOWUP.md`, `PREREG_INPUT_SHIFT.md` and `PREREGISTRATION.md` have none)
 - Corrections: `notes/CORRECTIONS.md`; licences: `LICENSING.md`
 
 ## Licence
