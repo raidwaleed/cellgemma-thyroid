@@ -1,0 +1,563 @@
+{
+ "label": "EXPLORATORY follow-up (notes/PREREG_HELDOUT_MIXSEQ_FOLLOWUP.md, PRE-REGISTRATION VI)",
+ "integrity": {
+  "expected": 328,
+  "rows": 328,
+  "n_duplicate_keys": 0,
+  "n_missing": 0,
+  "n_extra": 0,
+  "complete": true,
+  "conc_matches_arm": true,
+  "conc_by_arm_in_raw": {
+   "xo_tahoe": [
+    0.5
+   ],
+   "xo_mix": [
+    0.5
+   ],
+   "dose005": [
+    0.05
+   ]
+  },
+  "conc_matches_grid": true,
+  "cell_line_matches_grid": true,
+  "model_id_matches_grid": true,
+  "cell_id_matches_grid": true,
+  "slot_seed_matches_grid": true,
+  "slot_seeds_unique": true,
+  "n_error_rows": 0,
+  "finite_ok_all": true,
+  "frac_truncated": 0.9542682926829268
+ },
+ "integrity_V_raw": {
+  "expected": 328,
+  "rows": 328,
+  "n_duplicate_keys": 0,
+  "n_missing": 0,
+  "n_extra": 0,
+  "complete": true,
+  "conc_uM_all_0.5": true,
+  "cell_line_matches_grid": true,
+  "model_id_matches_grid": true,
+  "slot_seed_matches_grid": true,
+  "n_error_rows": 0,
+  "finite_ok_all": true,
+  "frac_truncated": 0.9969512195121951
+ },
+ "seeds": {
+  "HX1": 20270121,
+  "HX1_boot": 20270122,
+  "HX2": 20270123,
+  "HD1": 20270124,
+  "HD1_boot": 20270125,
+  "HD2": 20270126,
+  "HD2_boot": 20270127,
+  "sens_HX1_expt3_only": 20270128,
+  "sens_HD1_all3reps": 20270129
+ },
+ "n_perm": 10000,
+ "n_boot": 20000,
+ "best_DM_label_fixed_in_prereg": "DM",
+ "generation_validity": {
+  "dose005": {
+   "n": 124.0,
+   "frac_scorable": 1.0,
+   "mean_n_up": 235.23387096774192,
+   "mean_n_down": 243.73387096774192
+  },
+  "xo_mix": {
+   "n": 102.0,
+   "frac_scorable": 1.0,
+   "mean_n_up": 219.45098039215685,
+   "mean_n_down": 236.14705882352942
+  },
+  "xo_tahoe": {
+   "n": 102.0,
+   "frac_scorable": 1.0,
+   "mean_n_up": 237.69607843137254,
+   "mean_n_down": 253.07843137254903
+  }
+ },
+ "degraded_output_by_arm": {
+  "dose005": false,
+  "xo_mix": false,
+  "xo_tahoe": false
+ },
+ "crossover": {
+  "n_qualifying_lines": 17,
+  "lines": [
+   "A549_LUNG",
+   "H4_CENTRAL_NERVOUS_SYSTEM",
+   "HCT15_LARGE_INTESTINE",
+   "HEC1A_ENDOMETRIUM",
+   "HS766T_PANCREAS",
+   "HT29_LARGE_INTESTINE",
+   "J82_URINARY_TRACT",
+   "LOVO_LARGE_INTESTINE",
+   "LOXIMVI_SKIN",
+   "MIAPACA2_PANCREAS",
+   "NCIH1573_LUNG",
+   "NCIH2347_LUNG",
+   "NCIH23_LUNG",
+   "SKMEL2_SKIN",
+   "SW480_LARGE_INTESTINE",
+   "SW48_LARGE_INTESTINE",
+   "SW900_LUNG"
+  ],
+  "n_scorable_both_inputs": 17,
+  "descriptive_only_if_fewer_than": 6,
+  "H_X1_tahoe_input_vs_mix_input_tahoe_truth": {
+   "n_drugs": 17,
+   "delta": 0.09565001081288449,
+   "sd": 0.05321835710902538,
+   "median": 0.08277316081071606,
+   "p_one_sided": 9.999000099990002e-05,
+   "n_pos": 17,
+   "n_neg": 0,
+   "n_zero": 0,
+   "seed": 20270121,
+   "n_perm": 10000,
+   "supported": true,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.9856184491785884,
+   "mean_b": 0.8899684383657039,
+   "n_lines": 17,
+   "descriptive_only": false,
+   "bootstrap_95_diff": {
+    "mean": 0.09565001081288449,
+    "lo": 0.07138443506432819,
+    "hi": 0.12046383740319108,
+    "n": 17,
+    "seed": 20270122,
+    "n_boot": 20000
+   }
+  },
+  "H_X2_tahoe_input_vs_DM_leave_line_out": {
+   "n_drugs": 17,
+   "delta": 0.04833172602546957,
+   "sd": 0.04801558378238259,
+   "median": 0.065217391304348,
+   "p_one_sided": 0.0006999300069993001,
+   "n_pos": 15,
+   "n_neg": 2,
+   "n_zero": 0,
+   "seed": 20270123,
+   "n_perm": 10000,
+   "supported": true,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.9856184491785884,
+   "mean_b": 0.9372867231531189,
+   "n_lines": 17,
+   "descriptive_only": false
+  },
+  "sensitivity_H_X1_expt3_inputs_only_not_a_hypothesis": {
+   "n_drugs": 10,
+   "delta": 0.11485267223296222,
+   "sd": 0.04610061538998049,
+   "median": 0.11717369270940697,
+   "p_one_sided": 0.0010998900109989002,
+   "n_pos": 10,
+   "n_neg": 0,
+   "n_zero": 0,
+   "seed": 20270128,
+   "n_perm": 10000,
+   "supported": true,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.9767239740619249,
+   "mean_b": 0.8618713018289629,
+   "n_lines": 10,
+   "descriptive_only": false,
+   "lines": [
+    "HS766T_PANCREAS",
+    "J82_URINARY_TRACT",
+    "LOVO_LARGE_INTESTINE",
+    "MIAPACA2_PANCREAS",
+    "NCIH1573_LUNG",
+    "NCIH2347_LUNG",
+    "NCIH23_LUNG",
+    "SW480_LARGE_INTESTINE",
+    "SW48_LARGE_INTESTINE",
+    "SW900_LUNG"
+   ]
+  },
+  "descriptive": {
+   "tahoe_input_vs_G": {
+    "n_lines": 17,
+    "mean_a": 0.9856184491785884,
+    "mean_b": 0.751283422459893,
+    "mean_diff": 0.2343350267186954,
+    "n_pos": 17,
+    "n_neg": 0
+   },
+   "mix_input_vs_G": {
+    "n_lines": 17,
+    "mean_a": 0.8899684383657039,
+    "mean_b": 0.751283422459893,
+    "mean_diff": 0.1386850159058109,
+    "n_pos": 15,
+    "n_neg": 2
+   },
+   "mix_input_vs_DM_loo": {
+    "n_lines": 17,
+    "mean_a": 0.8899684383657039,
+    "mean_b": 0.9372867231531189,
+    "mean_diff": -0.04731828478741493,
+    "n_pos": 3,
+    "n_neg": 14
+   },
+   "tahoe_input_vs_NN": {
+    "n_lines": 17,
+    "mean_a": 0.9856184491785884,
+    "mean_b": 0.8282680516281825,
+    "mean_diff": 0.15735039755040595,
+    "n_pos": 17,
+    "n_neg": 0
+   },
+   "mix_input_vs_NN": {
+    "n_lines": 17,
+    "mean_a": 0.8899684383657039,
+    "mean_b": 0.8282680516281825,
+    "mean_diff": 0.06170038673752147,
+    "n_pos": 13,
+    "n_neg": 4
+   },
+   "tahoe_input_vs_NN_tissue_matched_subset": {
+    "n_lines": 16,
+    "mean_a": 0.9850321022522501,
+    "mean_b": 0.8370079089971671,
+    "mean_diff": 0.148024193255083,
+    "n_pos": 16,
+    "n_neg": 0
+   },
+   "tahoe_input_vs_DM5_loo": {
+    "n_lines": 17,
+    "mean_a": 0.9856184491785884,
+    "mean_b": 0.9029603092042411,
+    "mean_diff": 0.08265813997434728,
+    "n_pos": 15,
+    "n_neg": 2
+   },
+   "tahoe_minus_mix_input_by_expt_used": {
+    "3": {
+     "n_lines": 10,
+     "mean_a": 0.9767239740619249,
+     "mean_b": 0.8618713018289629,
+     "mean_diff": 0.11485267223296222,
+     "n_pos": 10,
+     "n_neg": 0
+    },
+    "10": {
+     "n_lines": 7,
+     "mean_a": 0.9983248422023934,
+     "mean_b": 0.9301072048467628,
+     "mean_diff": 0.0682176373556306,
+     "n_pos": 7,
+     "n_neg": 0
+    }
+   },
+   "four_lines_with_MIX_truth_scored_on_MIX_truth": {
+    "lines": [
+     "J82_URINARY_TRACT",
+     "LOVO_LARGE_INTESTINE",
+     "MIAPACA2_PANCREAS",
+     "NCIH23_LUNG"
+    ],
+    "tahoe_input": {
+     "n_lines": 4,
+     "mean_a": 0.7657174385578626,
+     "mean_b": 0.8094560404807084,
+     "mean_diff": -0.043738601922845816,
+     "n_pos": 1,
+     "n_neg": 3
+    },
+    "mix_pool_input": {
+     "n_lines": 4,
+     "mean_a": 0.7653086950580326,
+     "mean_b": 0.8094560404807084,
+     "mean_diff": -0.04414734542267584,
+     "n_pos": 1,
+     "n_neg": 3
+    },
+    "V_allcell_input_0p5": {
+     "n_lines": 4,
+     "mean_a": 0.7865233946209984,
+     "mean_b": 0.8094560404807084,
+     "mean_diff": -0.02293264585970997,
+     "n_pos": 2,
+     "n_neg": 2
+    },
+    "note": "mean_a = model M1, mean_b = DM leave-line-out M1, both against the MIX-Seq 0.1 uM truth; n = 4, no inference"
+   }
+  },
+  "baseline_means_vs_tahoe_truth": {
+   "random_M1_tahoe": 0.5,
+   "G_M1_tahoe": 0.751283422459893,
+   "DM_loo_M1_tahoe": 0.9372867231531189,
+   "DM5_loo_M1_tahoe": 0.9029603092042411,
+   "DM005_loo_M1_tahoe": 0.9107298443702055,
+   "NN_M1_tahoe": 0.8282680516281825
+  },
+  "interpretation": {
+   "code": "PLATFORM_SHIFT_COSTS_AND_NATIVE_INPUT_BEATS_DM",
+   "text": "H-X1 and H-X2 supported: on seen lines the Tahoe-style input scores above the MIX-Seq-style input and above the leave-line-out generic list. The PREREG V gap to DM is at least partly an input-platform effect."
+  }
+ },
+ "dose_bracket": {
+  "n_heldout_lines": 62,
+  "n_with_scorable_0p05": 62,
+  "best_DM_label": "DM",
+  "rule_0p5_comparison": "PREREG V reps [0, 1] (first 2 of 3) primary; all 3 reps as sensitivity",
+  "H_D1_model_0p05_vs_0p5": {
+   "n_drugs": 62,
+   "delta": -0.07780230380056721,
+   "sd": 0.09352952201003845,
+   "median": -0.08245731384318408,
+   "p_one_sided": 1.0,
+   "n_pos": 15,
+   "n_neg": 47,
+   "n_zero": 0,
+   "seed": 20270124,
+   "n_perm": 10000,
+   "supported": false,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.6023241908244971,
+   "mean_b": 0.6801264946250644,
+   "n_lines": 62,
+   "descriptive_only": false,
+   "bootstrap_95_diff": {
+    "mean": -0.07780230380056721,
+    "lo": -0.1012434969784509,
+    "hi": -0.05494678423626616,
+    "n": 62,
+    "seed": 20270125,
+    "n_boot": 20000
+   }
+  },
+  "H_D2_model_0p05_vs_best_DM": {
+   "n_drugs": 62,
+   "delta": -0.16917094908401595,
+   "sd": 0.1291536818892664,
+   "median": -0.1724807689593954,
+   "p_one_sided": 1.0,
+   "n_pos": 4,
+   "n_neg": 58,
+   "n_zero": 0,
+   "seed": 20270126,
+   "n_perm": 10000,
+   "supported": false,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.6023241908244971,
+   "mean_b": 0.7714951399085129,
+   "n_lines": 62,
+   "descriptive_only": false,
+   "bootstrap_95_diff": {
+    "mean": -0.16917094908401595,
+    "lo": -0.199876366459206,
+    "hi": -0.136383584288132,
+    "n": 62,
+    "seed": 20270127,
+    "n_boot": 20000
+   }
+  },
+  "sensitivity_H_D1_all3_reps_not_a_hypothesis": {
+   "n_drugs": 62,
+   "delta": -0.07489206993618801,
+   "sd": 0.09043004769663197,
+   "median": -0.08670564229329236,
+   "p_one_sided": 1.0,
+   "n_pos": 15,
+   "n_neg": 47,
+   "n_zero": 0,
+   "seed": 20270129,
+   "n_perm": 10000,
+   "supported": false,
+   "negligible_size_lt_0.02": false,
+   "mean_a": 0.6023241908244971,
+   "mean_b": 0.6772162607606851,
+   "n_lines": 62,
+   "descriptive_only": false
+  },
+  "descriptive": {
+   "model_0p05_vs_G": {
+    "n_lines": 62,
+    "mean_a": 0.6023241908244971,
+    "mean_b": 0.5086623645793553,
+    "mean_diff": 0.09366182624514173,
+    "n_pos": 46,
+    "n_neg": 16,
+    "bootstrap_95_diff": {
+     "mean": 0.09366182624514173,
+     "lo": 0.053837025884726976,
+     "hi": 0.13195970483511682,
+     "n": 62,
+     "seed": 20270137,
+     "n_boot": 20000
+    }
+   },
+   "model_0p05_vs_DM005": {
+    "n_lines": 62,
+    "mean_a": 0.6023241908244971,
+    "mean_b": 0.6133382431547068,
+    "mean_diff": -0.011014052330209727,
+    "n_pos": 33,
+    "n_neg": 29,
+    "bootstrap_95_diff": {
+     "mean": -0.011014052330209727,
+     "lo": -0.04194405674742425,
+     "hi": 0.02038150764103794,
+     "n": 62,
+     "seed": 20270138,
+     "n_boot": 20000
+    }
+   },
+   "model_0p05_vs_DM_0p5": {
+    "n_lines": 62,
+    "mean_a": 0.6023241908244971,
+    "mean_b": 0.7714951399085129,
+    "mean_diff": -0.16917094908401595,
+    "n_pos": 4,
+    "n_neg": 58,
+    "bootstrap_95_diff": {
+     "mean": -0.16917094908401595,
+     "lo": -0.2001678303095479,
+     "hi": -0.13694612866461317,
+     "n": 62,
+     "seed": 20270139,
+     "n_boot": 20000
+    }
+   },
+   "model_0p05_vs_NN": {
+    "n_lines": 62,
+    "mean_a": 0.6023241908244971,
+    "mean_b": 0.682291682423949,
+    "mean_diff": -0.07996749159945182,
+    "n_pos": 17,
+    "n_neg": 45,
+    "bootstrap_95_diff": {
+     "mean": -0.07996749159945182,
+     "lo": -0.1143631021602741,
+     "hi": -0.04510791500194316,
+     "n": 62,
+     "seed": 20270140,
+     "n_boot": 20000
+    }
+   },
+   "model_0p05_vs_NN_tissue_matched_subset": {
+    "n_lines": 48,
+    "mean_a": 0.6028258651343901,
+    "mean_b": 0.6674956093496848,
+    "mean_diff": -0.0646697442152947,
+    "n_pos": 14,
+    "n_neg": 34
+   },
+   "model_0p5_reps01_vs_bestDM": {
+    "n_lines": 62,
+    "mean_a": 0.6801264946250644,
+    "mean_b": 0.7714951399085129,
+    "mean_diff": -0.0913686452834487,
+    "n_pos": 8,
+    "n_neg": 54,
+    "bootstrap_95_diff": {
+     "mean": -0.0913686452834487,
+     "lo": -0.11365340252567087,
+     "hi": -0.06824494789342626,
+     "n": 62,
+     "seed": 20270141,
+     "n_boot": 20000
+    }
+   },
+   "model_0p5_reps01_vs_NN": {
+    "n_lines": 62,
+    "mean_a": 0.6801264946250644,
+    "mean_b": 0.682291682423949,
+    "mean_diff": -0.0021651877988845916,
+    "n_pos": 27,
+    "n_neg": 35,
+    "bootstrap_95_diff": {
+     "mean": -0.0021651877988845916,
+     "lo": -0.028919942726813898,
+     "hi": 0.024426141732226098,
+     "n": 62,
+     "seed": 20270142,
+     "n_boot": 20000
+    }
+   }
+  },
+  "baseline_means_heldout": {
+   "random_M1": 0.5,
+   "G_M1": 0.5086623645793553,
+   "DM_M1": 0.7714951399085129,
+   "DM5_M1": 0.7650915716107115,
+   "DM005_M1": 0.6133382431547068,
+   "NN_M1": 0.682291682423949
+  },
+  "thyroid_lines_descriptive": {
+   "8505C_THYROID": {
+    "model_0p05": 0.6870256700565001,
+    "model_0p5_reps01": 0.6317325405759886,
+    "G_M1": 0.5116723259762309,
+    "DM_M1": 0.7430555555555556,
+    "DM005_M1": 0.6016025641025641,
+    "NN_M1": 0.7439189189189189
+   },
+   "CAL62_THYROID": {
+    "model_0p05": 0.65555295461568,
+    "model_0p5_reps01": 0.6486962975196517,
+    "G_M1": 0.4915866808863609,
+    "DM_M1": 0.7389189189189189,
+    "DM005_M1": 0.5992063492063492,
+    "NN_M1": 0.7843137254901961
+   }
+  },
+  "interpretation": {
+   "code": "NO_DOSE_EFFECT_BELOW_BEST_DM",
+   "text": "Neither H-D1 nor H-D2 supported: the prompt dose (0.05 vs 0.5 uM) does not explain the PREREG V gap to the generic list."
+  }
+ },
+ "nn_baseline_known_values_heldout": {
+  "random_M1": 0.5,
+  "G_M1": 0.5086623645793553,
+  "DM_M1": 0.7714951399085129,
+  "DM5_M1": 0.7650915716107115,
+  "DM005_M1": 0.6133382431547068,
+  "NN_M1": 0.682291682423949
+ },
+ "nn_baseline_tissue_matched_subset": {
+  "n_lines": 48,
+  "NNtissue_mean": 0.6674956093496848,
+  "NN_mean_same_lines": 0.6885763273751886,
+  "DM_mean_same_lines": 0.7884872675106126
+ },
+ "decision": {
+  "H_X1": true,
+  "H_X2": true,
+  "H_D1": false,
+  "H_D2": false,
+  "interpretation_crossover": {
+   "code": "PLATFORM_SHIFT_COSTS_AND_NATIVE_INPUT_BEATS_DM",
+   "text": "H-X1 and H-X2 supported: on seen lines the Tahoe-style input scores above the MIX-Seq-style input and above the leave-line-out generic list. The PREREG V gap to DM is at least partly an input-platform effect."
+  },
+  "interpretation_dose": {
+   "code": "NO_DOSE_EFFECT_BELOW_BEST_DM",
+   "text": "Neither H-D1 nor H-D2 supported: the prompt dose (0.05 vs 0.5 uM) does not explain the PREREG V gap to the generic list."
+  },
+  "holm_adjusted_p_descriptive_only": {
+   "H_X1": 0.00039996000399960006,
+   "H_X2": 0.0020997900209979003,
+   "H_D1": 1.0,
+   "H_D2": 1.0
+  },
+  "multiplicity": "four tests (H-X1, H-X2, H-D1, H-D2) at one-sided alpha 0.05, uncorrected; Holm-adjusted p reported descriptively; sensitivities and descriptive contrasts are not tests"
+ },
+ "input_sha256": {
+  "raw_outputs": "cefac773ce36a851ad5476c83ec75c0e7a1ee75759d0d8ef320fde4bbf84fb20",
+  "V_raw_outputs": "cef77e6cbebf408b4195a0c1163dbc4e3d2997c5e694a8170e1ab69f588366df",
+  "run_inputs_MANIFEST.json": "91d5fc4998aab926bf919ad55d6b04469b73235eb850b6873757b661d77970ed",
+  "analysis_script": "2ab40e74291d366e54470070ad036011202d17380e98d54c8f6a18cf952d4bdb",
+  "controls_mixseq_expt3.json": "4cb17cbb978eb446c1c92a27f471f7fcf33f840ec8aa73b54c48238dce91a5a3",
+  "controls_mixseq_expt3.provenance.json": "92dc47cc8a107f49fe277411e2218bca7b345a75d403003ac4e5bbc041ad66b2",
+  "EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet": "2eb0de0b0c0f930037f9c90a47b08910580058b3fbfdfe45336832b1dc547d00",
+  "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+  "G2_tahoe_de_index_all.csv.gz": "c6bd06758eca9f598e99b03cd8fd3156e854610150de8aaa12b41e463be8a86a"
+ }
+}
