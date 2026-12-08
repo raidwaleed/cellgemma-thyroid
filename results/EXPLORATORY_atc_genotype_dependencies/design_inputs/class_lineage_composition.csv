@@ -1,0 +1,204 @@
+class_name,lineage,n_in,n_ref
+C1_BRAF_V600E_and_TP53mut,Adrenal Gland,0,1
+C1_BRAF_V600E_and_TP53mut,Ampulla of Vater,0,3
+C1_BRAF_V600E_and_TP53mut,Biliary Tract,1,33
+C1_BRAF_V600E_and_TP53mut,Bladder/Urinary Tract,0,33
+C1_BRAF_V600E_and_TP53mut,Bone,1,45
+C1_BRAF_V600E_and_TP53mut,Bowel,10,49
+C1_BRAF_V600E_and_TP53mut,Breast,0,50
+C1_BRAF_V600E_and_TP53mut,CNS/Brain,1,88
+C1_BRAF_V600E_and_TP53mut,Cervix,0,17
+C1_BRAF_V600E_and_TP53mut,Esophagus/Stomach,0,68
+C1_BRAF_V600E_and_TP53mut,Eye,0,15
+C1_BRAF_V600E_and_TP53mut,Fibroblast,0,1
+C1_BRAF_V600E_and_TP53mut,Head and Neck,1,75
+C1_BRAF_V600E_and_TP53mut,Kidney,0,34
+C1_BRAF_V600E_and_TP53mut,Liver,0,23
+C1_BRAF_V600E_and_TP53mut,Lung,0,121
+C1_BRAF_V600E_and_TP53mut,Lymphoid,0,91
+C1_BRAF_V600E_and_TP53mut,Myeloid,0,42
+C1_BRAF_V600E_and_TP53mut,Other,0,1
+C1_BRAF_V600E_and_TP53mut,Ovary/Fallopian Tube,2,54
+C1_BRAF_V600E_and_TP53mut,Pancreas,0,46
+C1_BRAF_V600E_and_TP53mut,Peripheral Nervous System,0,44
+C1_BRAF_V600E_and_TP53mut,Pleura,0,21
+C1_BRAF_V600E_and_TP53mut,Prostate,0,9
+C1_BRAF_V600E_and_TP53mut,Skin,10,58
+C1_BRAF_V600E_and_TP53mut,Soft Tissue,1,44
+C1_BRAF_V600E_and_TP53mut,Testis,0,5
+C1_BRAF_V600E_and_TP53mut,Uterus,0,29
+C1_BRAF_V600E_and_TP53mut,Vulva/Vagina,0,1
+C2_RAS_hotspot_and_TP53mut,Adrenal Gland,0,1
+C2_RAS_hotspot_and_TP53mut,Ampulla of Vater,0,3
+C2_RAS_hotspot_and_TP53mut,Biliary Tract,7,26
+C2_RAS_hotspot_and_TP53mut,Bladder/Urinary Tract,4,29
+C2_RAS_hotspot_and_TP53mut,Bone,0,45
+C2_RAS_hotspot_and_TP53mut,Bowel,23,35
+C2_RAS_hotspot_and_TP53mut,Breast,4,46
+C2_RAS_hotspot_and_TP53mut,CNS/Brain,2,87
+C2_RAS_hotspot_and_TP53mut,Cervix,0,18
+C2_RAS_hotspot_and_TP53mut,Esophagus/Stomach,7,62
+C2_RAS_hotspot_and_TP53mut,Eye,0,14
+C2_RAS_hotspot_and_TP53mut,Fibroblast,0,1
+C2_RAS_hotspot_and_TP53mut,Head and Neck,1,73
+C2_RAS_hotspot_and_TP53mut,Kidney,0,34
+C2_RAS_hotspot_and_TP53mut,Liver,1,23
+C2_RAS_hotspot_and_TP53mut,Lung,33,90
+C2_RAS_hotspot_and_TP53mut,Lymphoid,8,85
+C2_RAS_hotspot_and_TP53mut,Myeloid,9,31
+C2_RAS_hotspot_and_TP53mut,Other,0,1
+C2_RAS_hotspot_and_TP53mut,Ovary/Fallopian Tube,5,52
+C2_RAS_hotspot_and_TP53mut,Pancreas,37,6
+C2_RAS_hotspot_and_TP53mut,Peripheral Nervous System,0,42
+C2_RAS_hotspot_and_TP53mut,Pleura,0,21
+C2_RAS_hotspot_and_TP53mut,Prostate,0,10
+C2_RAS_hotspot_and_TP53mut,Skin,9,63
+C2_RAS_hotspot_and_TP53mut,Soft Tissue,3,42
+C2_RAS_hotspot_and_TP53mut,Testis,0,5
+C2_RAS_hotspot_and_TP53mut,Uterus,3,26
+C2_RAS_hotspot_and_TP53mut,Vulva/Vagina,1,1
+C3_CDKN2A_MTAP_codeleted,Adrenal Gland,0,1
+C3_CDKN2A_MTAP_codeleted,Ampulla of Vater,0,3
+C3_CDKN2A_MTAP_codeleted,Biliary Tract,8,18
+C3_CDKN2A_MTAP_codeleted,Bladder/Urinary Tract,13,15
+C3_CDKN2A_MTAP_codeleted,Bone,7,24
+C3_CDKN2A_MTAP_codeleted,Bowel,2,55
+C3_CDKN2A_MTAP_codeleted,Breast,11,31
+C3_CDKN2A_MTAP_codeleted,CNS/Brain,31,39
+C3_CDKN2A_MTAP_codeleted,Cervix,0,17
+C3_CDKN2A_MTAP_codeleted,Esophagus/Stomach,11,43
+C3_CDKN2A_MTAP_codeleted,Eye,0,12
+C3_CDKN2A_MTAP_codeleted,Fibroblast,0,0
+C3_CDKN2A_MTAP_codeleted,Head and Neck,6,47
+C3_CDKN2A_MTAP_codeleted,Kidney,6,16
+C3_CDKN2A_MTAP_codeleted,Liver,4,12
+C3_CDKN2A_MTAP_codeleted,Lung,24,68
+C3_CDKN2A_MTAP_codeleted,Lymphoid,12,68
+C3_CDKN2A_MTAP_codeleted,Myeloid,15,24
+C3_CDKN2A_MTAP_codeleted,Other,0,1
+C3_CDKN2A_MTAP_codeleted,Ovary/Fallopian Tube,9,39
+C3_CDKN2A_MTAP_codeleted,Pancreas,15,19
+C3_CDKN2A_MTAP_codeleted,Peripheral Nervous System,1,34
+C3_CDKN2A_MTAP_codeleted,Pleura,10,5
+C3_CDKN2A_MTAP_codeleted,Prostate,0,7
+C3_CDKN2A_MTAP_codeleted,Skin,7,37
+C3_CDKN2A_MTAP_codeleted,Soft Tissue,5,30
+C3_CDKN2A_MTAP_codeleted,Testis,0,5
+C3_CDKN2A_MTAP_codeleted,Uterus,2,30
+C3_CDKN2A_MTAP_codeleted,Vulva/Vagina,0,1
+C4_TP53mut_and_TERTprom,Adrenal Gland,0,1
+C4_TP53mut_and_TERTprom,Ampulla of Vater,0,4
+C4_TP53mut_and_TERTprom,Biliary Tract,7,28
+C4_TP53mut_and_TERTprom,Bladder/Urinary Tract,21,13
+C4_TP53mut_and_TERTprom,Bone,1,45
+C4_TP53mut_and_TERTprom,Bowel,1,62
+C4_TP53mut_and_TERTprom,Breast,2,50
+C4_TP53mut_and_TERTprom,CNS/Brain,38,47
+C4_TP53mut_and_TERTprom,Cervix,0,18
+C4_TP53mut_and_TERTprom,Esophagus/Stomach,2,67
+C4_TP53mut_and_TERTprom,Eye,0,15
+C4_TP53mut_and_TERTprom,Fibroblast,0,1
+C4_TP53mut_and_TERTprom,Head and Neck,28,49
+C4_TP53mut_and_TERTprom,Kidney,3,31
+C4_TP53mut_and_TERTprom,Liver,10,13
+C4_TP53mut_and_TERTprom,Lung,7,118
+C4_TP53mut_and_TERTprom,Lymphoid,0,93
+C4_TP53mut_and_TERTprom,Myeloid,1,41
+C4_TP53mut_and_TERTprom,Other,0,1
+C4_TP53mut_and_TERTprom,Ovary/Fallopian Tube,3,54
+C4_TP53mut_and_TERTprom,Pancreas,1,46
+C4_TP53mut_and_TERTprom,Peripheral Nervous System,0,43
+C4_TP53mut_and_TERTprom,Pleura,0,21
+C4_TP53mut_and_TERTprom,Prostate,0,10
+C4_TP53mut_and_TERTprom,Skin,14,56
+C4_TP53mut_and_TERTprom,Soft Tissue,2,43
+C4_TP53mut_and_TERTprom,Testis,0,5
+C4_TP53mut_and_TERTprom,Uterus,2,32
+C4_TP53mut_and_TERTprom,Vulva/Vagina,1,1
+C5_PI3K_axis_loss_or_activation,Adrenal Gland,0,1
+C5_PI3K_axis_loss_or_activation,Ampulla of Vater,1,3
+C5_PI3K_axis_loss_or_activation,Biliary Tract,4,24
+C5_PI3K_axis_loss_or_activation,Bladder/Urinary Tract,14,16
+C5_PI3K_axis_loss_or_activation,Bone,2,38
+C5_PI3K_axis_loss_or_activation,Bowel,20,32
+C5_PI3K_axis_loss_or_activation,Breast,25,23
+C5_PI3K_axis_loss_or_activation,CNS/Brain,38,40
+C5_PI3K_axis_loss_or_activation,Cervix,3,12
+C5_PI3K_axis_loss_or_activation,Esophagus/Stomach,11,55
+C5_PI3K_axis_loss_or_activation,Eye,0,14
+C5_PI3K_axis_loss_or_activation,Fibroblast,0,1
+C5_PI3K_axis_loss_or_activation,Head and Neck,10,64
+C5_PI3K_axis_loss_or_activation,Kidney,6,27
+C5_PI3K_axis_loss_or_activation,Liver,1,20
+C5_PI3K_axis_loss_or_activation,Lung,12,102
+C5_PI3K_axis_loss_or_activation,Lymphoid,12,71
+C5_PI3K_axis_loss_or_activation,Myeloid,5,35
+C5_PI3K_axis_loss_or_activation,Other,0,1
+C5_PI3K_axis_loss_or_activation,Ovary/Fallopian Tube,12,40
+C5_PI3K_axis_loss_or_activation,Pancreas,1,44
+C5_PI3K_axis_loss_or_activation,Peripheral Nervous System,1,40
+C5_PI3K_axis_loss_or_activation,Pleura,0,19
+C5_PI3K_axis_loss_or_activation,Prostate,1,7
+C5_PI3K_axis_loss_or_activation,Skin,12,51
+C5_PI3K_axis_loss_or_activation,Soft Tissue,1,39
+C5_PI3K_axis_loss_or_activation,Testis,1,4
+C5_PI3K_axis_loss_or_activation,Uterus,21,8
+C5_PI3K_axis_loss_or_activation,Vulva/Vagina,0,2
+C6_SWI_SNF_loss,Adrenal Gland,1,0
+C6_SWI_SNF_loss,Ampulla of Vater,0,2
+C6_SWI_SNF_loss,Biliary Tract,13,10
+C6_SWI_SNF_loss,Bladder/Urinary Tract,13,8
+C6_SWI_SNF_loss,Bone,1,24
+C6_SWI_SNF_loss,Bowel,17,19
+C6_SWI_SNF_loss,Breast,6,23
+C6_SWI_SNF_loss,CNS/Brain,11,46
+C6_SWI_SNF_loss,Cervix,1,5
+C6_SWI_SNF_loss,Esophagus/Stomach,17,23
+C6_SWI_SNF_loss,Eye,1,6
+C6_SWI_SNF_loss,Fibroblast,0,0
+C6_SWI_SNF_loss,Head and Neck,2,27
+C6_SWI_SNF_loss,Kidney,13,6
+C6_SWI_SNF_loss,Liver,6,11
+C6_SWI_SNF_loss,Lung,35,35
+C6_SWI_SNF_loss,Lymphoid,8,42
+C6_SWI_SNF_loss,Myeloid,3,29
+C6_SWI_SNF_loss,Other,0,1
+C6_SWI_SNF_loss,Ovary/Fallopian Tube,23,14
+C6_SWI_SNF_loss,Pancreas,13,17
+C6_SWI_SNF_loss,Peripheral Nervous System,4,9
+C6_SWI_SNF_loss,Pleura,3,4
+C6_SWI_SNF_loss,Prostate,3,2
+C6_SWI_SNF_loss,Skin,13,29
+C6_SWI_SNF_loss,Soft Tissue,7,23
+C6_SWI_SNF_loss,Testis,0,5
+C6_SWI_SNF_loss,Uterus,24,5
+C6_SWI_SNF_loss,Vulva/Vagina,1,0
+C7_NF2_loss,Adrenal Gland,0,0
+C7_NF2_loss,Ampulla of Vater,0,4
+C7_NF2_loss,Biliary Tract,0,32
+C7_NF2_loss,Bladder/Urinary Tract,1,29
+C7_NF2_loss,Bone,1,44
+C7_NF2_loss,Bowel,3,46
+C7_NF2_loss,Breast,1,46
+C7_NF2_loss,CNS/Brain,4,77
+C7_NF2_loss,Cervix,2,16
+C7_NF2_loss,Esophagus/Stomach,1,63
+C7_NF2_loss,Eye,0,13
+C7_NF2_loss,Fibroblast,0,1
+C7_NF2_loss,Head and Neck,0,72
+C7_NF2_loss,Kidney,3,27
+C7_NF2_loss,Liver,0,21
+C7_NF2_loss,Lung,7,107
+C7_NF2_loss,Lymphoid,0,89
+C7_NF2_loss,Myeloid,0,40
+C7_NF2_loss,Other,0,1
+C7_NF2_loss,Ovary/Fallopian Tube,1,47
+C7_NF2_loss,Pancreas,1,39
+C7_NF2_loss,Peripheral Nervous System,0,43
+C7_NF2_loss,Pleura,4,8
+C7_NF2_loss,Prostate,0,8
+C7_NF2_loss,Skin,0,71
+C7_NF2_loss,Soft Tissue,3,40
+C7_NF2_loss,Testis,0,5
+C7_NF2_loss,Uterus,2,28
+C7_NF2_loss,Vulva/Vagina,0,2

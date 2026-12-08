@@ -1,0 +1,12 @@
+name,model_id,atc,C1_BRAF_V600E_and_TP53mut,C2_RAS_hotspot_and_TP53mut,C3_CDKN2A_MTAP_codeleted,C4_TP53mut_and_TERTprom,C5_PI3K_axis_loss_or_activation,C6_SWI_SNF_loss,C7_NF2_loss,state_BRAF_V600E,state_KRAS_HOT,state_NRAS_HOT,state_HRAS_HOT,state_RAS_HOT,state_TP53,state_CDKN2A_DEL,state_MTAP_DEL,state_TERT_PROM,state_PI3K_AXIS,state_SWISNF_LOSS,state_NF2_LOSS
+CAL-62,ACH-000174,True,0,1,1,0,0,0,1,0,1,0,0,1,1,1,1,0,0,0,1
+BHT-101,ACH-000191,True,1,0,0,1,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0
+8305C,ACH-001306,True,1,0,0,1,0,0,0,1,0,0,0,0,1,0,0,1,0,-1,0
+8505C,ACH-001307,True,1,0,0,1,0,0,1,1,0,0,0,0,1,0,0,1,0,-1,1
+MB-1,ACH-001356,True,0,0,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,-1,0
+ASH-3,ACH-001443,True,0,1,0,1,1,0,0,0,0,1,0,1,1,0,0,1,1,0,0
+HOTHC,ACH-002041,True,0,1,0,1,0,0,0,0,0,1,0,1,1,-1,-1,1,0,0,0
+B-CPAP,ACH-000456,False,1,0,0,1,0,0,0,1,0,0,0,0,1,0,0,1,0,-1,-1
+TT2609-C02,ACH-000716,False,0,1,0,1,0,0,0,0,0,1,0,1,1,-1,-1,1,0,-1,-1
+FTC-133,ACH-000903,False,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,1,1,0,0
+IHH-4,ACH-001528,False,0,0,1,0,0,1,0,1,0,0,0,0,0,1,1,1,0,1,0

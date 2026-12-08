@@ -37,8 +37,8 @@ thyroid_gatci_2024,ATC,component,NF2_LOSS,154,154,12,0.0779,0.0451,0.1313
 thyroid_gatci_2024,ATC,component,EIF1AX_MUT,154,154,5,0.0325,0.0139,0.0737
 thyroid_mskcc_2016,ATC,class,C1_BRAF_V600E_and_TP53mut,33,33,8,0.2424,0.1283,0.4102
 thyroid_mskcc_2016,ATC,class,C2_RAS_hotspot_and_TP53mut,33,33,7,0.2121,0.1068,0.3775
-thyroid_mskcc_2016,ATC,class,C3_CDKN2A_MTAP_codeleted,33,32,0,0.0000,0.0000,0.1072
-thyroid_mskcc_2016,ATC,class,C4_TP53mut_and_TERTprom,33,20,7,0.3500,0.1812,0.5671
+thyroid_mskcc_2016,ATC,class,C3_CDKN2A_MTAP_codeleted,33,20,0,0.0000,-0.0000,0.1611
+thyroid_mskcc_2016,ATC,class,C4_TP53mut_and_TERTprom,33,13,7,0.5385,0.2914,0.7679
 thyroid_mskcc_2016,ATC,class,C5_PI3K_axis_loss_or_activation,33,33,9,0.2727,0.1507,0.4422
 thyroid_mskcc_2016,ATC,class,C6_SWI_SNF_loss,33,33,6,0.1818,0.0861,0.3439
 thyroid_mskcc_2016,ATC,class,C7_NF2_loss,33,33,1,0.0303,0.0054,0.1532
@@ -48,8 +48,8 @@ thyroid_mskcc_2016,ATC,class,C10_BRAF_V600E_single,33,33,15,0.4545,0.2984,0.6201
 thyroid_mskcc_2016,ATC,class,C11_RAS_hotspot_single,33,33,8,0.2424,0.1283,0.4102
 thyroid_mskcc_2016,PDTC_context,class,C1_BRAF_V600E_and_TP53mut,84,84,1,0.0119,0.0021,0.0644
 thyroid_mskcc_2016,PDTC_context,class,C2_RAS_hotspot_and_TP53mut,84,84,0,0.0000,0.0000,0.0437
-thyroid_mskcc_2016,PDTC_context,class,C3_CDKN2A_MTAP_codeleted,84,84,0,0.0000,0.0000,0.0437
-thyroid_mskcc_2016,PDTC_context,class,C4_TP53mut_and_TERTprom,84,80,1,0.0125,0.0022,0.0675
+thyroid_mskcc_2016,PDTC_context,class,C3_CDKN2A_MTAP_codeleted,84,62,0,0.0000,-0.0000,0.0583
+thyroid_mskcc_2016,PDTC_context,class,C4_TP53mut_and_TERTprom,84,22,1,0.0455,0.0081,0.2180
 thyroid_mskcc_2016,PDTC_context,class,C5_PI3K_axis_loss_or_activation,84,84,3,0.0357,0.0122,0.0998
 thyroid_mskcc_2016,PDTC_context,class,C6_SWI_SNF_loss,84,84,2,0.0238,0.0066,0.0827
 thyroid_mskcc_2016,PDTC_context,class,C7_NF2_loss,84,84,0,0.0000,0.0000,0.0437
@@ -60,7 +60,7 @@ thyroid_mskcc_2016,PDTC_context,class,C11_RAS_hotspot_single,84,84,25,0.2976,0.2
 thyroid_gatci_2024,ATC,class,C1_BRAF_V600E_and_TP53mut,154,154,13,0.0844,0.0500,0.1391
 thyroid_gatci_2024,ATC,class,C2_RAS_hotspot_and_TP53mut,154,154,5,0.0325,0.0139,0.0737
 thyroid_gatci_2024,ATC,class,C3_CDKN2A_MTAP_codeleted,154,154,42,0.2727,0.2086,0.3480
-thyroid_gatci_2024,ATC,class,C4_TP53mut_and_TERTprom,154,107,0,0.0000,0.0000,0.0347
+thyroid_gatci_2024,ATC,class,C4_TP53mut_and_TERTprom,154,0,0,nan,nan,nan
 thyroid_gatci_2024,ATC,class,C5_PI3K_axis_loss_or_activation,154,154,27,0.1753,0.1234,0.2431
 thyroid_gatci_2024,ATC,class,C6_SWI_SNF_loss,154,154,29,0.1883,0.1344,0.2574
 thyroid_gatci_2024,ATC,class,C7_NF2_loss,154,154,12,0.0779,0.0451,0.1313
@@ -84,8 +84,8 @@ POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C10_BRAF_V600E_singl
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C11_RAS_hotspot_single,187,187,31,0.1658,0.1193,0.2257
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C1_BRAF_V600E_and_TP53mut,187,187,21,0.1123,0.0746,0.1656
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C2_RAS_hotspot_and_TP53mut,187,187,12,0.0642,0.0371,0.1088
-POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C3_CDKN2A_MTAP_codeleted,187,186,42,0.2258,0.1716,0.2911
-POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C4_TP53mut_and_TERTprom,187,127,7,0.0551,0.0270,0.1094
+POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C3_CDKN2A_MTAP_codeleted,187,174,42,0.2414,0.1838,0.3101
+POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C4_TP53mut_and_TERTprom,187,13,7,0.5385,0.2914,0.7679
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C5_PI3K_axis_loss_or_activation,187,187,36,0.1925,0.1424,0.2550
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C6_SWI_SNF_loss,187,187,35,0.1872,0.1378,0.2492
 POOLED_ATC(thyroid_mskcc_2016+thyroid_gatci_2024),ATC,class,C7_NF2_loss,187,187,13,0.0695,0.0411,0.1153

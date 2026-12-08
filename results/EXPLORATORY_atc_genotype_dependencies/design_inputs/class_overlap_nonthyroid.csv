@@ -1,0 +1,8 @@
+,C1_BRAF_V600E_and_TP53mut,C2_RAS_hotspot_and_TP53mut,C3_CDKN2A_MTAP_codeleted,C4_TP53mut_and_TERTprom,C5_PI3K_axis_loss_or_activation,C6_SWI_SNF_loss,C7_NF2_loss
+C1_BRAF_V600E_and_TP53mut,27,0,0,8,10,4,0
+C2_RAS_hotspot_and_TP53mut,0,157,29,26,17,31,3
+C3_CDKN2A_MTAP_codeleted,0,29,199,31,34,34,10
+C4_TP53mut_and_TERTprom,8,26,31,144,40,24,4
+C5_PI3K_axis_loss_or_activation,10,17,34,40,214,74,5
+C6_SWI_SNF_loss,4,31,34,24,74,239,12
+C7_NF2_loss,0,3,10,4,5,12,34

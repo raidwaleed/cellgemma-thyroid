@@ -1,0 +1,8 @@
+class_name,drivers,n_partner_genes,drivers_with_no_partner
+C1_BRAF_V600E_and_TP53mut,BRAF;TP53,77,
+C2_RAS_hotspot_and_TP53mut,KRAS;NRAS;HRAS;TP53,1991,
+C3_CDKN2A_MTAP_codeleted,CDKN2A;MTAP,26,MTAP
+C4_TP53mut_and_TERTprom,TP53;TERT,57,
+C5_PI3K_axis_loss_or_activation,PIK3CA;PTEN,46,
+C6_SWI_SNF_loss,ARID1A;ARID1B;ARID2;SMARCA4;SMARCB1;PBRM1,55,
+C7_NF2_loss,NF2,2,

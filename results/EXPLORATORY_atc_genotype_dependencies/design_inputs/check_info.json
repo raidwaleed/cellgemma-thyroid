@@ -1,0 +1,14 @@
+{
+  "n_lines": 1178,
+  "n_genes_total": 17916,
+  "n_genes_complete": 17087,
+  "n_pan_static_in_matrix": 1723,
+  "admitted_classes": [
+    "C3_CDKN2A_MTAP_codeleted",
+    "C5_PI3K_axis_loss_or_activation",
+    "C6_SWI_SNF_loss",
+    "C7_NF2_loss",
+    "C2_RAS_hotspot_and_TP53mut"
+  ],
+  "n_nonthyroid_lines": 1167
+}

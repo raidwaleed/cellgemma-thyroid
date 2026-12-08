@@ -160,12 +160,12 @@ def load_cohort(s, group):
 
 
 def and_(*vals):
-    """Three-valued AND: False if any False; None if any None (and no False); else True."""
-    if any(v is False for v in vals):
-        return False
+    """Strict AND: None (not assessable) if ANY component is not assessable; else True only if all True.
+    (A Kleene AND would count patients with one negative component as assessable and bias the frequency of
+    combination classes downwards when the other component cannot be assessed in that cohort.)"""
     if any(v is None for v in vals):
         return None
-    return True
+    return all(v is True for v in vals)
 
 
 def or_(*vals):
