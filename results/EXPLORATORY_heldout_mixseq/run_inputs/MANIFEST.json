@@ -1,0 +1,38 @@
+{
+  "label": "EXPLORATORY held-out MIX-Seq run inputs (notes/PREREG_HELDOUT_MIXSEQ.md)",
+  "n_slots": 328,
+  "slots_by_arm": {
+    "mx_tram": 198,
+    "mx_dab": 130
+  },
+  "prompt_conc_uM": 0.5,
+  "run_inputs_sha256": {
+    "mixseq_profiles.json": "5762d82e61666b289ea73a397b4c2bec9e7516e922c7353b8069fb82676baeba",
+    "drugs_mixseq2.csv": "f6586c4b275755202d9dcc9064f0010942406e29eaa9e789cfe83eeaedb202c3",
+    "line_table.csv": "86fb5643ce24171a5f0c36288ea5c99528884b0f818844738761390b7ae0b995",
+    "slot_grid.csv": "52d7bec4ae2ae78817392ab0c7e6aba637f99a7f77ad7d10c779869dea588c9d"
+  },
+  "source_sha256": {
+    "controls_mixseq_expt3.json": "4cb17cbb978eb446c1c92a27f471f7fcf33f840ec8aa73b54c48238dce91a5a3",
+    "controls_mixseq_expt3.provenance.json": "92dc47cc8a107f49fe277411e2218bca7b345a75d403003ac4e5bbc041ad66b2",
+    "EXPLORATORY_mixseq_pseudobulk_truth_0p1uM_24h.parquet": "2eb0de0b0c0f930037f9c90a47b08910580058b3fbfdfe45336832b1dc547d00",
+    "drugs_24.csv": "8829ac8b8fae9c37033440254d0af4512e0c1823adf18790a83111f5cb01b6fc",
+    "G2_tahoe_de_index_all.csv.gz": "c6bd06758eca9f598e99b03cd8fd3156e854610150de8aaa12b41e463be8a86a"
+  },
+  "other_sha256": {
+    "runner": "663e265725fd1f9b09fe07fa33b86cca4afc47d8627bcee46a531236cf1d53a5",
+    "build_script": "f23324fd87d8f348adb6ae943264f8c5e7f768b96fbc23d15702cc565e6beeae",
+    "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02",
+    "run_bundle.zip": "1218abd85949863671c21a6aea44b97e4f0298ea15cd235e9e96d39fe0cf2e60",
+    "controls_sample.json": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "mean_delta_global.json": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+    "labels_csv": "744314d4b26f515706cb84b3027ed964742ae70ec3774d626ceb36bd09b33a7f"
+  },
+  "baseline_files_sha256": {
+    "EXPLORATORY_baseline_gene_lists.json": "64595c227c9dd6b5707c3fde3b5859e5e311e1b45f8b7397e914b435e55349df",
+    "EXPLORATORY_baselines_per_line.csv": "4edcb74fa50ae32d7a591923e5aed0b80880659c2224df781c96be4be2c8bfbd",
+    "EXPLORATORY_baselines_summary.json": "c38a71ffc0bb6287a24407db2d2cb481af66635d01ba56dacada0f71bc204424",
+    "EXPLORATORY_tahoe_dabrafenib_0p5_5uM_DE.parquet": "6eede4671232f9d79967f19120cfe68d08637f5f193ba7c6f29c64f05aa1ddff",
+    "EXPLORATORY_tahoe_trametinib_0p5_5uM_DE.parquet": "e46510d6f8655caf83a9cb49f3983f94047b48dbd07bc46b521956497260106a"
+  }
+}
