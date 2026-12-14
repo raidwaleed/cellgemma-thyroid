@@ -87,3 +87,12 @@ No claim about why any individual trial stopped, about any sponsor, about drug e
 `funnel.csv`, `q1_closed_trials_stopped.csv`, `q1_sensitivity.csv`, `q2_summary.csv`, `q2_reason_distribution.csv`, `q2_by_status.csv`, `q2_sensitivity_coders_alone.csv`, `q4_accrual_rate.csv`, `q4_not_computable.csv`, `context_actual_enrolment.csv`, `context_characteristics.csv`, `controls.csv`, `informativeness.json`, `trial_level.csv`, `possible_multiple_registrations_for_review.csv`.
 
 Reproduce: `python3 -I scripts/EXPLORATORY_atc_trials_stopped_fetch.py --run --prereg-sha256 <hash>`, then the build script with the same hash at each stage (a new fetch gives a new snapshot and may differ).
+
+## 7. Prior work (searched separately; unsealed after this analysis was run)
+
+Source: `notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md`, Part 2 F (AI search, mostly abstract level, not verified by the reviewer).
+- Registry termination-reason analyses are abundant across oncology. Reported shares citing poor accrual run from about a third to about a half, which is the range seen here for all three groups.
+- The search found no analysis of stop reasons, or of termination rate, specific to ATC or thyroid cancer. That is "not found", not "does not exist".
+- One randomised ATC trial is reported to have stopped at 80 of a planned 180 patients "due to rarity of disease and very low accrual" (Sosa 2014).
+- One large commercial-database analysis reports that poor enrolment was not a common cause of failure in rare-cancer trials (Kasibhatla 2026), which cuts against reading this result as typical of rare cancers.
+The ATC-specific numbers here are therefore a small addition to a well-established general finding.

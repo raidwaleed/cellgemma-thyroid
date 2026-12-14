@@ -108,3 +108,11 @@ No claim about any individual trial's accessibility, about any sponsor, or about
 ## 7. Files
 
 `trial_level_codes.csv`, `primary_quantities.csv`, `item_distributions.csv`, `composite_by_subtype.csv`, `comparison_descriptive.csv`, `sensitivity.csv`, `controls.csv`, `consistency_hard_failures_after_adjudication.csv`, `consistency_soft_review.csv`, `informativeness.json`, `as_run_before_correction/` (verdict files of the first run). Coder sheets are not in git (registry text).
+
+## 8. Prior work (searched separately; unsealed after this analysis was run)
+
+Source: `notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md`, Part 2 E (AI search, mostly abstract level, not verified by the reviewer).
+- The general case for broadening eligibility criteria (performance status, brain metastases, washout, prior therapy) is long established in ASCO and Friends of Cancer Research statements, and registry-text audits of brain-metastasis exclusions exist for common cancers.
+- The ATA 2021 ATC guideline is reported to say that "inclusion and exclusion trial criteria should be streamlined to facilitate patient participation". That is a recommendation, not an audit.
+- The search found no audit of eligibility text for ATC or thyroid trials, and no systematic study of swallowing requirements in any cancer. That is "not found", not "does not exist".
+What this analysis adds is counts for a concern specialists have already stated.
