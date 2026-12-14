@@ -809,7 +809,8 @@ def final_stage(inp, comp, key, coding, outdir, rnd, log=print):
     ctl = [dict(control="C1_synthetic_controls", coder=w, detail=f"{ag['controls_right'][w]} of 5 fully right on primary items (need {CFG['CONTROL_MIN_RIGHT']})",
                 verdict="PASS" if ag["controls_right"][w] >= CFG["CONTROL_MIN_RIGHT"] else "FAIL") for w in "AB"]
     ctl.append(dict(control="C2_grounding_after_adjudication", coder="final", detail=f"{len(hard)} rows fail a hard grounding check without a documented override", verdict="PASS" if not hard else "FAIL"))
-    iv = [t for t in in_all + sets["COMPARISON"] if t["swallow"] == "REQUIRED" and not SWALLOW_RE.search(row_text(inp["texts"].get(t["nct"], {})))]
+    iv = [t for t in in_all + sets["COMPARISON"] if t["swallow"] == "REQUIRED" and not SWALLOW_RE.search(row_text(inp["texts"].get(t["nct"], {})))
+          and "GROUNDING_OVERRIDE" not in _flags(t)]  # POST-FREEZE CORRECTION 2026-12-14: frozen U4 allows a documented override for C3 as for C2
     ctl.append(dict(control="C3_no_swallow_REQUIRED_without_swallow_wording", coder="final", detail=f"{len(iv)} rows", verdict="PASS" if not iv else "FAIL"))
     ctl.append(dict(control="C4_soft_consistency_review", coder="final", detail=f"{len(soft)} rows listed for individual review; no verdict", verdict="REVIEW"))
     write_csv(os.path.join(outdir, "controls.csv"), ctl)

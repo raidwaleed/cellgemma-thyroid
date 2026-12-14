@@ -1,0 +1,6 @@
+control,coder,detail,verdict
+C1_synthetic_controls,A,5 of 5 fully right on primary items (need 4),PASS
+C1_synthetic_controls,B,5 of 5 fully right on primary items (need 4),PASS
+C2_grounding_after_adjudication,final,1 rows fail a hard grounding check without a documented override,FAIL
+C3_no_swallow_REQUIRED_without_swallow_wording,final,1 rows,FAIL
+C4_soft_consistency_review,final,22 rows listed for individual review; no verdict,REVIEW

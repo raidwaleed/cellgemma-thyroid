@@ -1,0 +1,23 @@
+nct,group,review
+NCT05231850,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT06248606,COMPARISON,text mentions RECIST but recist is NOT_STATED
+NCT07385846,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT03767075,IN_SCOPE_SB,text has an inability-to-swallow phrase but swallow is not REQUIRED/TUBE_ALLOWED
+NCT07822880,IN_SCOPE_TN,text mentions RECIST but recist is NOT_STATED
+NCT05112549,IN_SCOPE_SB,text mentions brain/CNS disease but cns is NOT_STATED
+NCT05503797,IN_SCOPE_TN,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07440290,IN_SCOPE_TN,text mentions brain/CNS disease but cns is NOT_STATED
+NCT04613596,COMPARISON,text mentions RECIST but recist is NOT_STATED
+NCT04802759,COMPARISON,text has an inability-to-swallow phrase but swallow is not REQUIRED/TUBE_ALLOWED
+NCT05786924,IN_SCOPE_TN,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07602946,COMPARISON,text mentions RECIST but recist is NOT_STATED
+NCT05770037,IN_SCOPE_SB,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07349537,IN_SCOPE_SB,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07170293,IN_SCOPE_SB,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07581912,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT04104776,IN_SCOPE_SB,text mentions RECIST but recist is NOT_STATED
+NCT05398094,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT05768178,IN_SCOPE_TN,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07319429,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT06603376,COMPARISON,text mentions brain/CNS disease but cns is NOT_STATED
+NCT07190833,IN_SCOPE_SB,"text mentions tracheostomy, stridor or airway but airway_vessel is NOT_STATED"

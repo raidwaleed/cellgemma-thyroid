@@ -1,0 +1,10 @@
+quantity,in_scope_share,in_scope_k,in_scope_n,comparison_share,comparison_k,comparison_n,difference_percentage_points,note
+P1_ecog_ceiling_le1,0.5,35,70,0.7428571428571429,52,70,-24.28571428571429,descriptive; no test; trials are not independent
+P2_swallow_required,0.38571428571428573,27,70,0.42857142857142855,30,70,-4.285714285714281,descriptive; no test; trials are not independent
+P3_cns_untreated_or_any_excluded,0.4857142857142857,34,70,0.42857142857142855,30,70,5.714285714285716,descriptive; no test; trials are not independent
+P3b_cns_any_excluded,0.04285714285714286,3,70,0.04285714285714286,3,70,0.0,descriptive; no test; trials are not independent
+P5_composite_restrictive,0.6142857142857143,43,70,0.7714285714285715,54,70,-15.714285714285714,descriptive; no test; trials are not independent
+S1_prior_therapy_required,0.5428571428571428,38,70,0.32857142857142857,23,70,21.428571428571423,descriptive; no test; trials are not independent
+S2_recist_measurable_required,0.4714285714285714,33,70,0.5857142857142857,41,70,-11.428571428571432,descriptive; no test; trials are not independent
+S3_airway_vessel_excluded,0.04285714285714286,3,70,0.04285714285714286,3,70,0.0,descriptive; no test; trials are not independent
+S5_life_expectancy_stated,0.35714285714285715,25,70,0.35714285714285715,25,70,0.0,descriptive; no test; trials are not independent

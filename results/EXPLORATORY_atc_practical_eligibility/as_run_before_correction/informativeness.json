@@ -1,0 +1,12 @@
+{
+  "verdict": "UNINFORMATIVE",
+  "reasons": [
+    "U4: 2 rows still fail a grounding check after adjudication without a documented GROUNDING_OVERRIDE"
+  ],
+  "unreliable_items": [],
+  "round": 1,
+  "n_scope_trials": 70,
+  "n_comparison_trials": 70,
+  "snapshot": "8 Dec 2026",
+  "disclaimer": "Constructed index by a non-clinician; no clinician reviewed any code or table; review required before any use."
+}
