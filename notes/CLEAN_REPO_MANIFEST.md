@@ -2,7 +2,7 @@
 
 **Status: PLAN ONLY. Nothing has been published, pushed, created or committed by this document or by `scripts/build_clean_repo.py`.** EXPLORATORY project, public data only, no wet-lab work, no medical advice.
 
-Prepared 2026-12-08 against the working tree of the current branch (882 tracked files, 102 commits at the time of counting). Updated the same day after the owner decided most of the open items (section 10; decisions A to H of that round are recorded there), and again after an independent verifier's findings (scratch path with session identifier, novelty wording, multi-line balance screen, README gaps, bytecode; section 6a). If more commits land, re-run the classification before use: the build script copies only the explicit allowlist and does not notice new files.
+Prepared 2026-12-08 against the working tree of the current branch (882 tracked files, 102 commits at the time of counting). Updated the same day after the owner decided most of the open items (section 10; decisions A to H of that round are recorded there), and again after an independent verifier's findings (scratch path with session identifier, novelty wording, multi-line balance screen, README gaps, bytecode; section 6a). If more commits land, re-run the classification before use: the build script copies only the explicit allowlist and does not notice new files. **Updated 2026-12-14 for the anaplastic thyroid cancer (ATC) work committed since (section 12); sections 2 to 8 and 10 keep their 2026-12-08 counts, section 9 shows the current generated README.**
 
 ## 1. Purpose
 The owner may later publish a separate repository holding only the rigorous, pre-registered work. This file (a) classifies every tracked file, (b) records what was screened and found, (c) states what the git history contains and what that means for publishing, (d) gives the README the build writes, and (e) lists the owner decisions (decided and still open) and the hand steps. The tool is `scripts/build_clean_repo.py` (allowlist embedded, no globs, no git, no network; flags `--drop-balance-prereg` and `--report-only-screens`, section 6a).
@@ -140,7 +140,7 @@ Searches over all refs (`git log --all`) for key and token patterns, private-key
 Note: other processes added commits to this branch while this work was running (notes on citations, snapshots of the build script and manifest). Re-run the classification before relying on counts.
 
 ## 9. README for the clean repository (EXPLORATORY; no novelty claim)
-The script writes exactly this text to `README.md` in the output (the redaction and "What needs the data fetched first" lists are filled in by the build). With `--drop-balance-prereg` the two sentences about the pinned balance files and the hash-companion quirk are replaced by a statement that the two files and their companions are not included, and `DATA_PROVENANCE.md` gets a matching line. The contact address is the one open placeholder; the build prints a line when it is still present.
+The script writes exactly this text to `README.md` in the output (the redaction and "What needs the data fetched first" lists are filled in by the build). Text below regenerated on 2026-12-14 from `make_readme()` (default variant); the 2026-12-14 round added the ATC bullet under "What is in here", the ATC paragraph under "What is not in here", the basket-enrolment hash note, the wider "Edits made by the export" sentence and one "needs the data" item (section 12). With `--drop-balance-prereg` the two sentences about the pinned balance files and the hash-companion quirk are replaced by a statement that the two files and their companions are not included, and `DATA_PROVENANCE.md` gets a matching line. The contact address is the one open placeholder; the build prints a line when it is still present.
 
 ```markdown
 # cellgemma-thyroid (clean export)
@@ -152,11 +152,13 @@ This repository holds the pre-registered analyses of one computational project, 
 ## What is in here
 - An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.
 - Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).
+- Newer work on anaplastic thyroid cancer, added 14 Dec 2026, all EXPLORATORY and descriptive: a gap map that puts, for 14 genotype subtypes, how often each occurs in two public patient cohorts beside open genotype-matched trials, approved drug labels and authenticated cell-line models; three audits of trial registry records (whether posted basket-trial results show thyroid patients, how often practical eligibility rules such as performance-status limits or a need to swallow tablets appear, and how often and why anaplastic thyroid cancer trials stop early); an attempt to fill in cell-line genotypes from a published panel (aggregate counts only; the per-line table is not included); and a catalogue of models from databases and the literature, with prior-art search notes. Trial records, eligibility text and drug labels were coded by AI agents; no clinician has reviewed any of the coding. The registry results describe dated snapshots of ClinicalTrials.gov and openFDA (8 Dec 2026 and 14 Dec 2026) and may already be out of date. No novelty claim is made for any of it; the prior-art notes describe limited searches, and sentences in them that judged the work to be new were removed (see "Edits made by the export"). `SUMMARY.md` predates this work and does not describe it; read each `ANALYSIS.md` and `notes/CORRECTIONS.md` (C-7 to C-10 concern the gap map).
 - Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).
 
 ## What is not in here
 Raw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).
 Earlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.
+For the anaplastic thyroid cancer work added on 14 Dec 2026, also left out: the raw registry and drug-label snapshots, the per-coder (A and B) coding sheets (agreement, adjudication and final codes are kept), the list of all candidate trials and two cell-line tables copied from Cellosaurus and DepMap (listed in `THIRD_PARTY_DATA.md`), one prior-art report (`notes/prior_art_2026-12-14/C_models.md`), and everything that holds content or per-line genotypes from the Landa et al. 2019 supplement, whose licence is not stated: the re-genotyping pre-registration with its hash companion and the per-line result table. The re-genotyping write-up and the gap-map write-ups cite these files.
 
 `SUMMARY.md` cites `notes/PREREG_ALPHAGENOME2.md` and `STUDY2_PREREG_SHA256.txt`, which are not in this clean copy (Study 2 is excluded; see CORRECTIONS C-1). DepMap, GDSC, PRISM and CTRPv2 have no fetch script in the repository and must be obtained from the providers at the versions listed in `DATA_PROVENANCE.md`.
 
@@ -169,10 +171,15 @@ sha256sum -c MANIFEST.sha256          # every file in this export
 sha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration
 sha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration
 ```
-Each `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand.
+Each `notes/PREREG_*.sha256.txt` pins one pre-registration file. Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` cannot open it as written; compare its hash by hand. `notes/PREREG_ATC_BASKET_ENROLMENT.sha256.txt` holds the hash only, without a file name, so `sha256sum -c` cannot read it; compare it with `sha256sum notes/PREREG_ATC_BASKET_ENROLMENT.md` by hand.
 
 ## Edits made by the export
-Pre-registrations, their hash files and the frozen files are verbatim. In the files below, compute-account balance figures were replaced with `[amount redacted]` and, in one file, a local scratch path with `[local scratch path]` (exact-match edits); none of them is hash-pinned:
+Pre-registrations, their hash files and the frozen files are verbatim. The files below were changed by exact-match edits; none of them is hash-pinned. Compute-account balance figures were replaced with `[amount redacted]`, a local scratch path with `[local scratch path]`, and, in the newer anaplastic thyroid cancer files, per-line genotype statements from the Landa 2019 supplement and sentences judging the work to be new were replaced with a bracketed `[Export edit: ...]` note:
+- `notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md`
+- `notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md`
+- `notes/prior_art_2026-12-14/A_eligibility_termination.md`
+- `notes/prior_art_2026-12-14/README.md`
+- `results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md`
 - `results/EXPLORATORY_heldout_mixseq/ANALYSIS.md`
 - `results/EXPLORATORY_heldout_mixseq_followup/ANALYSIS.md`
 - `results/EXPLORATORY_input_shift_law/line2/PHASE0_REPORT.md`
@@ -187,6 +194,7 @@ Analysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (nee
 - `pytest tests/` on this export: 6 passed, 2 skipped (the model-asset cache and the arm inputs are absent). If the model-asset cache is present, one test in `tests/test_EXPLORATORY_input_shift.py` fails instead of skipping, because it reads the DepMap 26Q3 thyroid expression subset (data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv), which is not distributed and has no fetch script in the repository.
 - `notebooks/run_cellgemma.py --selftest` needs `torch` and `huggingface_hub` and downloads model assets; it was not run for this export.
 - Running any analysis on real data (not its `--selftest`) needs the provider downloads named in each pre-registration. Fetch scripts in the exported code exist for the GEO files (`EXPLORATORY_atc_brafi_resistance_fetch.py`, `EXPLORATORY_atc_patient_expression_fetch.py`), cBioPortal (`EXPLORATORY_atc_genotype_cohort_frequencies.py --fetch`), MIX-Seq (`EXPLORATORY_heldout_mixseq_prep.py`, mode `fetch`) and Tahoe-100M (`EXPLORATORY_input_shift_fetch_truth.py`, `EXPLORATORY_line2_fetch.py`). For the other datasets (DepMap, GDSC, PRISM, CTRPv2 and so on) the exported code has no fetch script; `THIRD_PARTY_DATA.md` says so file by file.
+- The anaplastic thyroid cancer scripts added on 14 Dec 2026 (gap map, basket enrolment, practical eligibility, trials stopped, model re-genotyping, model catalogue) pass their `--selftest` on this export (synthetic data, no network). Their `--check` and `--run` modes need the git-ignored registry, drug-label and cell-line snapshots, or a new fetch with the `*_fetch.py` scripts (a new fetch gives a new snapshot that may differ), plus the AI coding steps each pre-registration describes. `scripts/EXPLORATORY_atc_gap_map_sensitivity.py` has no self-test and reads the candidate-trial table, which is listed in `THIRD_PARTY_DATA.md` and not shipped. `scripts/EXPLORATORY_atc_model_regenotyping_analyse.py --run` needs the Landa 2019 supplement (not distributed) and its pre-registration (not in this copy).
 
 ## Limits
 Small samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.
@@ -236,3 +244,68 @@ This project was carried out by the author using Claude, an AI assistant made by
 8. In the output directory: `git init`, set `user.name` and `user.email` to the identity you want public, `git add -A`, one commit (message without attribution lines), `git remote add origin <new repo url>`, `git push -u origin main`.
 9. On the host, check the file listing and that the licence files display. Ask a second reader to look at it while private.
 10. Only then change the new repository's visibility, when you are ready. Add the repository link to any message you send.
+
+## 12. Round of 2026-12-14: ATC work committed after 2026-12-08
+**Status: local build only. Nothing published, pushed or committed.** Scope: every tracked file added after the 2026-12-08 classification (106 files: 105 added after the manifest commit plus `notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md`, added just before it and not counted then), plus the changed `notes/CORRECTIONS.md` (entries C-7 to C-10). `SUMMARY.md` is unchanged since 2026-12-08 and does not describe the new work (it still says the register lists six claims; the register now has ten entries; not edited here). No frozen, hash-pinned or pre-registration file was edited.
+
+### 12a. Added to `ALLOWLIST` (94 files)
+| Folder | Files | What |
+|---|---|---|
+| `notes/` | 13 | Pre-registrations with companions for the gap map, basket enrolment, practical eligibility and trials stopped (8); `EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md`; `PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md`; `prior_art_2026-12-14/` README, A and B reports (3) |
+| `results/EXPLORATORY_atc_gap_map/` | 22 | Write-up, gap table, patient and model layers (with the pre-correction model tables), controls, final codes, agreement and adjudication files, sensitivity tables |
+| `results/EXPLORATORY_atc_basket_enrolment/` | 11 | Write-up, result tables, final codes, agreement and adjudication list |
+| `results/EXPLORATORY_atc_practical_eligibility/` | 14 | Write-up, result tables, as-run-before-correction verdict files |
+| `results/EXPLORATORY_atc_trials_stopped/` | 16 | Write-up and all result tables |
+| `results/EXPLORATORY_atc_model_regenotyping/` | 3 | Write-up (two redactions, 12c), `landa_controls.json`, `landa_regenotyping_by_subtype.csv` (aggregate counts only) |
+| `results/EXPLORATORY_atc_model_catalogue/` | 4 | README, `cell_line_summary.csv`, `literature_models.csv`, `literature_search_queries.md` |
+| `scripts/` | 11 | Fetch, build and analysis scripts of the six tracks (gap map x3, basket x2, practical eligibility, trials stopped x2, re-genotyping x2, catalogue); code and synthetic self-test fixtures only |
+
+New borderline entries (section 4a, listed in `THIRD_PARTY_DATA.md` section 2): `models_by_line.csv`, `models_by_line_PRECORRECTION.csv`, `cell_line_summary.csv` (category `line_meta`: per-line states the project derived from DepMap 24Q4 and Cellosaurus with its frozen rules), and a new category `trial_rows` for four per-trial tables that carry ClinicalTrials.gov fields next to the project's codes (`trial_level_results.csv`, `open_eligible_trials_by_subtype.csv` (also titles and conditions), `trial_level_codes.csv` (also short quoted eligibility phrases in a note column), `trial_level.csv`). 54 borderline files in all.
+
+### 12b. Left out, with reasons
+| Path | Reason | Mechanism |
+|---|---|---|
+| `notes/PREREG_ATC_MODEL_REGENOTYPING.md` and `.sha256.txt` | Amendment 1 quotes Landa 2019 supplement legends, a table footnote and the workbook structure, and states per-line genotypes read from them; its own reviewer decision 7 keeps line-level derived states out of any public copy until the supplement's licence is clarified. Hash-pinned, so not redactable. | `EXCLUDED_BY_DECISION` |
+| `results/EXPLORATORY_atc_model_regenotyping/landa_regenotyping_by_line.csv` | Per-line states derived from the Landa 2019 supplement | `EXCLUDED_BY_DECISION` |
+| `notes/prior_art_2026-12-14/C_models.md` | Names per-line genotypes taken from Landa 2019 (several lines, from the article text) and concludes that the project's model-gap observations are novel ("headline novelty claims ... both hold up"); left out rather than redacted. Its points are summarised in the prior-art README and in CORRECTIONS C-8 to C-10. | `EXCLUDED_BY_DECISION` |
+| 4 A/B coder sheets: `results/EXPLORATORY_atc_gap_map/coding_final/{approval,eligibility,match}_coder_codes_A_B.csv`, `results/EXPLORATORY_atc_basket_enrolment/coding_final/enrolment_coder_codes_A_B.csv` | Per-coder sheets; agreement, adjudication and final files are kept | `EXCLUDED_BY_DECISION` |
+| `results/EXPLORATORY_atc_gap_map/trial_candidates_internal.csv` | Raw registry extract: all 2,165 candidate trial rows with status, agents and titles | `THIRD_PARTY_FILES` (recipe `ctgov_gapmap`) |
+| `results/EXPLORATORY_atc_model_catalogue/cell_lines.csv`, `problematic_thyroid_lines.csv` | Row-level copies of Cellosaurus 57.0 records (synonyms, donor sex and age, variant text, problematic-line notes) and DepMap 24Q4 call counts; decision A | `THIRD_PARTY_FILES` (recipe `atc_catalogue`) |
+| `notes/drafts/DRAFT_message_to_thyroid_specialist_questions.md` | Unsent message (as all of `notes/drafts/`) | not allowlisted |
+| Git-ignored raw snapshots (`data/atc_*_raw/`, including the Landa files and the coding folders) | Not tracked; never copied | not allowlisted; `data/` screen |
+
+Landa check in the output: no per-line Landa genotype, no supplement text. What remains: the aggregate write-up and counts, the supplement file names and sha256 values in `landa_controls.json` and the analysis script (identifiers, not content), and citations of the published article in the prior-art notes (aggregate statements only, after C_models.md was left out). The analysis script holds only parser code and synthetic fixtures.
+
+### 12c. Redactions added (6 exact-match rules, 5 files; 11 rules in 9 files in all)
+1. `results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md`, status line: "Not for public release until ... (line-level states derived from it are in this folder)." becomes an `[Export edit: ...]` note saying that the line-level table, per-line statements and pre-registration are not in this copy and only aggregate counts are kept.
+2. Same file, section 3: the sentence naming the three new EIF1AX carriers and their variants (Landa-derived per-line states) becomes an `[Export edit: ...]` note.
+3. `notes/prior_art_2026-12-14/README.md`: table cell "Novelty claims hold;" (actual novelty claim) replaced by a bracketed note.
+4. `notes/prior_art_2026-12-14/A_eligibility_termination.md:16`: "The numbers themselves (...) appear to be new." (actual claim) replaced.
+5. `notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md:37`: "The registry-text audit is new only in its granularity." (actual claim, hedged) replaced.
+6. `notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md:107`: "Nobody has published this for ATC." (actual claim) replaced.
+Items 3 to 6 were found by reading the notes; only item 3 contains a word the novelty screen matches.
+
+### 12d. Novelty screen: every new hit and its class
+Actual claims (never marked reviewed): `notes/prior_art_2026-12-14/README.md:11` (redacted, 12c item 3); `notes/prior_art_2026-12-14/C_models.md:137` (file left out; its line 95 is a search-query term). Also redacted, though the regex does not match them: the three sentences of 12c items 4 to 6.
+Reviewed in `NOVELTY_REVIEWED` (11 new entries plus 2 moved):
+- negation (6): `notes/PREREG_ATC_BASKET_ENROLMENT.md:105`, `notes/PREREG_ATC_GAP_MAP.md:117`, `notes/PREREG_ATC_PRACTICAL_ELIGIBILITY.md:133`, `notes/PREREG_ATC_TRIALS_STOPPED.md:103` (all "no claim of novelty", pinned), `results/EXPLORATORY_atc_practical_eligibility/ANALYSIS.md:106`, `results/EXPLORATORY_atc_trials_stopped/ANALYSIS.md:83`.
+- negation, generated README: `README.md:10` (new ATC bullet, "No novelty claim is made").
+- claim_ok (4): `notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md:78` (quoted sentence of a third-party paper), `notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md:95` and `notes/prior_art_2026-12-14/A_eligibility_termination.md:30` (third-party title "... Roadmap to a Cure"), `results/EXPLORATORY_atc_model_catalogue/literature_search_queries.md:13` (search term).
+- moved, same text and hash: `notes/CORRECTIONS.md` 147 to 175 (negation); `README.md` 47 to 55 (Limits, negation).
+Result: 45 hits, claim_ok 11, negation 25, quote 9, unreviewed 0, stale 0. The new CORRECTIONS entries C-7 to C-10 have no novelty hit.
+
+### 12e. Other screen and builder changes
+- **UUID-shaped strings:** 41 lines hold public FDA label set ids (openFDA `set_id`), not session ids: `notes/PREREG_ATC_GAP_MAP.md:15` (pinned) and 40 rows of `coding_final/approval_final.csv` (each checked to hold exactly one UUID, in the `set_id` column). New tuple `PUBLIC_ID_EXEMPT` (file, line, line hash, reason `fda_spl_set_id`); it exempts only the UUID pattern on those lines, and a changed line fails. `PATHID_EXEMPT` stays empty. The coder sheet with the same ids is excluded anyway. Owner to confirm (low stakes).
+- **Hash-only companion:** `notes/PREREG_ATC_BASKET_ENROLMENT.sha256.txt` holds the hash with no file name. `iter_pins` now maps a hash-only `X.sha256.txt` to `notes/X.md`, so the builder verifies it; `sha256sum -c` cannot read it, which the README says.
+- No balance, scratch-path, home-path, email or secret hit in any new file. `DATASETS` gains ClinicalTrials.gov API v2 (snapshots 8 and 14 Dec 2026), openFDA labels, Cellosaurus 57.0, DepMap 24Q4 mutations, and the Landa 2019 supplement (marked as not redistributed); two existing rows name the gap-map pre-registration as well.
+- README (section 9): ATC bullet (EXPLORATORY; AI-coded with no clinician review; dated registry snapshots; no novelty claim; `SUMMARY.md` does not describe it), ATC paragraph under "What is not in here", basket hash note, wider "Edits made by the export" sentence, one needs-data item. The contact placeholder is unchanged.
+
+### 12f. Build result (2026-12-14)
+`python3 -I scripts/build_clean_repo.py --drop-balance-prereg --out <scratch>/clean_build_2026-12-14`: exit 0, SCREEN PASSED. 455 files (450 copied, 5 generated), 62.1 MB, largest 14.5 MB. Third-party files listed: 128 (170.8 MB). Excluded by decision: 9. Borderline kept: 54. Redactions: 11 rules in 9 files. Hash checks: 25 ok (10 frozen, 15 companion entries), 0 mismatched, 0 unverifiable. Warnings only: assistant names 13 lines, overstatement words 89 lines, 138 dangling references in 25 Markdown files (more than before, because the ATC write-ups cite the excluded files and git-ignored snapshots), 3 files only partly scanned (binary). `sha256sum -c MANIFEST.sha256` in the output: 454 of 454 OK. The default build (option (a)) was not re-run this round.
+Self-tests run inside the output (`python3 -I -B`, scratch directories, no network), all PASS: `EXPLORATORY_atc_gap_map_build` (56 checks), `_gap_map_fetch` (21), `_basket_enrolment_build` (57), `_basket_enrolment_fetch` (19), `_practical_eligibility_build` (63), `_trials_stopped_build` (61), `_trials_stopped_fetch` (40), `_model_regenotyping_analyse` (44, including the Landa parser on synthetic fixtures), `_model_regenotyping_fetch` (13), `_model_catalogue_build` (PASSED). `EXPLORATORY_atc_gap_map_sensitivity.py` has no self-test and needs the candidate-trial table that is not shipped.
+
+### 12g. Open points for the owner
+1. The re-genotyping write-up ships with aggregate counts only. Its own header gated the whole folder on the supplement's licence; the build keeps that caveat as an export note. Drop the folder entirely if you read the licence question as covering aggregates too.
+2. Coder sheets were read as covered by "coder sheets (`coding/` folders)". The adjudication lists, which also show each coder's code, are kept as the adjudication record. `trial_level_codes.csv` carries short quoted eligibility phrases.
+3. Treating `trial_candidates_internal.csv`, `cell_lines.csv` and `problematic_thyroid_lines.csv` as third-party follows decision A. Cellosaurus is CC BY 4.0, so these could be restored with attribution if you prefer.
+4. `SUMMARY.md` predates the ATC work and says the register has six entries; the README says so, and nothing was edited.

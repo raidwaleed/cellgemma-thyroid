@@ -13,8 +13,8 @@ Usage:  python3 scripts/build_clean_repo.py --out /path/outside/the/repo [--drop
 * Third-party tables and row-level extracts of third-party data are NOT copied (owner decision, 2026-12-08). Instead the
   output gets THIRD_PARTY_DATA.md and third_party_data.sha256 (path, sha256, size, source dataset, regeneration command
   per removed file), computed from the source files; DATA_PROVENANCE.md is generated from the same table.
-* Applies the explicit REDACTIONS (exact-match, per file, never to hash-pinned files): compute-account balances and one local
-  scratch path. Never copies __pycache__ directories or *.pyc files (skipped if present in the sources, purged from the output).
+* Applies the explicit REDACTIONS (exact-match, per file, never to hash-pinned files): compute-account balances, one local
+  scratch path, per-line genotype statements from the Landa 2019 supplement, and sentences that judge the work to be new. Never copies __pycache__ directories or *.pyc files (skipped if present in the sources, purged from the output).
 * Writes README.md (the drafted text) and MANIFEST.sha256 (sha256 of every file in the output).
 * Re-screens the OUTPUT and exits non-zero on: any email-like string, secret-like pattern, labelled phone number,
   PDF file, any path named in the corrections register, any file over 20 MB, any listed third-party file present,
@@ -52,19 +52,32 @@ ALLOWLIST = (
     'notes/EXPLORATORY_NOTE_aggregation_invariance.md',
     'notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md',
     'notes/EXPLORATORY_PRIOR_ART_CELLGEMMA_FOLLOWUP.md',
+    'notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md',                      # added 2026-12-14 (ATC round; manifest section 12)
     'notes/PREREGISTRATION.md',
     'notes/PREREG_ATC_ADHESION_REPLICATION.md',
     'notes/PREREG_ATC_ADHESION_REPLICATION.sha256.txt',
+    'notes/PREREG_ATC_BASKET_ENROLMENT.md',                             # added 2026-12-14
+    'notes/PREREG_ATC_BASKET_ENROLMENT.sha256.txt',                     # added 2026-12-14 (hash only, no file name)
     'notes/PREREG_ATC_BRAFI_RESISTANCE.md',
     'notes/PREREG_ATC_BRAFI_RESISTANCE.sha256.txt',
     'notes/PREREG_ATC_DEPENDENCIES.md',
     'notes/PREREG_ATC_DEPENDENCIES.sha256.txt',
     'notes/PREREG_ATC_DRUG_SENSITIVITY.md',
     'notes/PREREG_ATC_DRUG_SENSITIVITY.sha256.txt',
+    'notes/PREREG_ATC_GAP_MAP.md',                                      # added 2026-12-14
+    'notes/PREREG_ATC_GAP_MAP.sha256.txt',                              # added 2026-12-14
     'notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.md',
     'notes/PREREG_ATC_GENOTYPE_DEPENDENCIES.sha256.txt',
     'notes/PREREG_ATC_PATIENT_EXPRESSION.md',
     'notes/PREREG_ATC_PATIENT_EXPRESSION.sha256.txt',
+    'notes/PREREG_ATC_PRACTICAL_ELIGIBILITY.md',                        # added 2026-12-14
+    'notes/PREREG_ATC_PRACTICAL_ELIGIBILITY.sha256.txt',                # added 2026-12-14
+    'notes/PREREG_ATC_TRIALS_STOPPED.md',                               # added 2026-12-14
+    'notes/PREREG_ATC_TRIALS_STOPPED.sha256.txt',                       # added 2026-12-14
+    'notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md',                      # added 2026-12-14
+    'notes/prior_art_2026-12-14/A_eligibility_termination.md',          # added 2026-12-14
+    'notes/prior_art_2026-12-14/B_baskets_reporting.md',                # added 2026-12-14
+    'notes/prior_art_2026-12-14/README.md',                             # added 2026-12-14
     'notes/PREREG_FOLLOWUP.md',
     'notes/PREREG_HELDOUT_MIXSEQ.md',
     'notes/PREREG_HELDOUT_MIXSEQ.sha256.txt',
@@ -86,6 +99,18 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_adhesion_replication_posthoc/gates.csv',
     'results/EXPLORATORY_atc_adhesion_replication_posthoc/primary_per_gene.csv',
     'results/EXPLORATORY_atc_adhesion_replication_posthoc/summary.json',
+    # --- ATC round added 2026-12-14 (manifest section 12): basket enrolment (the A/B coder sheet is excluded)
+    'results/EXPLORATORY_atc_basket_enrolment/ANALYSIS.md',
+    'results/EXPLORATORY_atc_basket_enrolment/coding_final/enrolment_adjudication_list.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/coding_final/enrolment_agreement.json',
+    'results/EXPLORATORY_atc_basket_enrolment/coding_final/enrolment_final.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/controls.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/funnel_by_group.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/informativeness.json',
+    'results/EXPLORATORY_atc_basket_enrolment/quantities_by_group.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/sensitivity_primary_SB.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/trial_level_results.csv',
+    'results/EXPLORATORY_atc_basket_enrolment/tx_negative_control_hits_for_review.csv',
     'results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C1_res_vs_par_untreated_8505C.csv.gz',
     'results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C1_res_vs_par_untreated_WRO.csv.gz',
     'results/EXPLORATORY_atc_brafi_resistance/EXPLORATORY_C2_res_vs_par_vemurafenib_8505C.csv.gz',
@@ -158,6 +183,29 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_by_screen_n_entries.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/coverage/EXPLORATORY_thyroid_lines_long.csv',
     'results/EXPLORATORY_atc_drug_sensitivity/power/EXPLORATORY_power_simulation_synthetic.csv',
+    # --- ATC round 2026-12-14: gap map (A/B coder sheets and the candidate-trial registry extract are not copied)
+    'results/EXPLORATORY_atc_gap_map/ANALYSIS.md',
+    'results/EXPLORATORY_atc_gap_map/coding_final/approval_agreement.json',
+    'results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv',
+    'results/EXPLORATORY_atc_gap_map/coding_final/eligibility_adjudication_list.csv',
+    'results/EXPLORATORY_atc_gap_map/coding_final/eligibility_agreement.json',
+    'results/EXPLORATORY_atc_gap_map/coding_final/eligibility_final.csv',
+    'results/EXPLORATORY_atc_gap_map/coding_final/match_adjudication_list.csv',
+    'results/EXPLORATORY_atc_gap_map/coding_final/match_agreement.json',
+    'results/EXPLORATORY_atc_gap_map/coding_final/match_final.csv',
+    'results/EXPLORATORY_atc_gap_map/controls.csv',
+    'results/EXPLORATORY_atc_gap_map/gap_map.csv',
+    'results/EXPLORATORY_atc_gap_map/models_by_line.csv',
+    'results/EXPLORATORY_atc_gap_map/models_by_line_PRECORRECTION.csv',
+    'results/EXPLORATORY_atc_gap_map/models_by_subtype.csv',
+    'results/EXPLORATORY_atc_gap_map/models_by_subtype_PRECORRECTION.csv',
+    'results/EXPLORATORY_atc_gap_map/patient_layer.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/data_checks.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/open_eligible_trials_by_subtype.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/part1_cellwise_comparison.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/part1_recomputed_gap_map.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/sensitivity_all_scenarios.csv',
+    'results/EXPLORATORY_atc_gap_map/sensitivity/thin_coverage_summary.csv',
     'results/EXPLORATORY_atc_genotype_dependencies/C2_RAS_hotspot_and_TP53mut_all_genes.csv.gz',
     'results/EXPLORATORY_atc_genotype_dependencies/C2_RAS_hotspot_and_TP53mut_hits.csv',
     'results/EXPLORATORY_atc_genotype_dependencies/C2_RAS_hotspot_and_TP53mut_top50_by_adj_delta_no_filter.csv',
@@ -191,6 +239,16 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_genotype_dependencies/power/power_synthetic.csv',
     'results/EXPLORATORY_atc_genotype_dependencies/summary.json',
     'results/EXPLORATORY_atc_genotype_dependencies/thyroid_heldout_consistency.csv',
+    # --- ATC round 2026-12-14: model catalogue (the two Cellosaurus/DepMap row-level tables are listed as third-party instead)
+    'results/EXPLORATORY_atc_model_catalogue/README.md',
+    'results/EXPLORATORY_atc_model_catalogue/cell_line_summary.csv',
+    'results/EXPLORATORY_atc_model_catalogue/literature_models.csv',
+    'results/EXPLORATORY_atc_model_catalogue/literature_search_queries.md',
+    # --- ATC round 2026-12-14: model re-genotyping, aggregate files only (per-line Landa-derived table and the pre-registration excluded;
+    #     the write-up is shipped with two exact-match redactions of per-line genotype text, see REDACTIONS)
+    'results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md',
+    'results/EXPLORATORY_atc_model_regenotyping/landa_controls.json',
+    'results/EXPLORATORY_atc_model_regenotyping/landa_regenotyping_by_subtype.csv',
     'results/EXPLORATORY_atc_patient_expression/EXPLORATORY_candidate_scores.tsv',
     'results/EXPLORATORY_atc_patient_expression/EXPLORATORY_candidates_batch1_dependency_track.tsv',
     'results/EXPLORATORY_atc_patient_expression/EXPLORATORY_control_genes.tsv',
@@ -199,8 +257,40 @@ ALLOWLIST = (
     'results/EXPLORATORY_atc_patient_expression_batch2/EXPLORATORY_candidate_scores.tsv',
     'results/EXPLORATORY_atc_patient_expression_batch2/EXPLORATORY_control_genes.tsv',
     'results/EXPLORATORY_atc_patient_expression_batch2/EXPLORATORY_summary.json',
+    # --- ATC round 2026-12-14: practical eligibility audit
+    'results/EXPLORATORY_atc_practical_eligibility/ANALYSIS.md',
+    'results/EXPLORATORY_atc_practical_eligibility/as_run_before_correction/consistency_hard_failures_after_adjudication.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/as_run_before_correction/controls.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/as_run_before_correction/informativeness.json',
+    'results/EXPLORATORY_atc_practical_eligibility/comparison_descriptive.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/composite_by_subtype.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/consistency_hard_failures_after_adjudication.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/consistency_soft_review.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/controls.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/informativeness.json',
+    'results/EXPLORATORY_atc_practical_eligibility/item_distributions.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/primary_quantities.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/sensitivity.csv',
+    'results/EXPLORATORY_atc_practical_eligibility/trial_level_codes.csv',
     'results/EXPLORATORY_atc_public_data/ANALYSIS.md',
     'results/EXPLORATORY_atc_public_data/ANALYSIS_FOLLOWUP.md',
+    # --- ATC round 2026-12-14: trials-stopped audit
+    'results/EXPLORATORY_atc_trials_stopped/ANALYSIS.md',
+    'results/EXPLORATORY_atc_trials_stopped/context_actual_enrolment.csv',
+    'results/EXPLORATORY_atc_trials_stopped/context_characteristics.csv',
+    'results/EXPLORATORY_atc_trials_stopped/controls.csv',
+    'results/EXPLORATORY_atc_trials_stopped/funnel.csv',
+    'results/EXPLORATORY_atc_trials_stopped/informativeness.json',
+    'results/EXPLORATORY_atc_trials_stopped/possible_multiple_registrations_for_review.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q1_closed_trials_stopped.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q1_sensitivity.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q2_by_status.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q2_reason_distribution.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q2_sensitivity_coders_alone.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q2_summary.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q4_accrual_rate.csv',
+    'results/EXPLORATORY_atc_trials_stopped/q4_not_computable.csv',
+    'results/EXPLORATORY_atc_trials_stopped/trial_level.csv',
     'results/EXPLORATORY_component_test/ANALYSIS.md',
     'results/EXPLORATORY_component_test/EXPLORATORY_component_per_line.csv',
     'results/EXPLORATORY_component_test/EXPLORATORY_component_summary.json',
@@ -363,15 +453,26 @@ ALLOWLIST = (
     'runpod/EXPLORATORY_run_input_shift_runpod.py',
     'scripts/EXPLORATORY_atc_adhesion_replication_analyse.py',
     'scripts/EXPLORATORY_atc_adhesion_replication_posthoc.py',
+    'scripts/EXPLORATORY_atc_basket_enrolment_build.py',               # added 2026-12-14
+    'scripts/EXPLORATORY_atc_basket_enrolment_fetch.py',               # added 2026-12-14
     'scripts/EXPLORATORY_atc_brafi_resistance_analyse.py',
     'scripts/EXPLORATORY_atc_brafi_resistance_fetch.py',
     'scripts/EXPLORATORY_atc_dependencies_analyse.py',
     'scripts/EXPLORATORY_atc_drug_sensitivity_analyse.py',
+    'scripts/EXPLORATORY_atc_gap_map_build.py',                        # added 2026-12-14
+    'scripts/EXPLORATORY_atc_gap_map_fetch.py',                        # added 2026-12-14
+    'scripts/EXPLORATORY_atc_gap_map_sensitivity.py',                  # added 2026-12-14
     'scripts/EXPLORATORY_atc_genotype_cohort_frequencies.py',
     'scripts/EXPLORATORY_atc_genotype_dependencies_analyse.py',
+    'scripts/EXPLORATORY_atc_model_catalogue_build.py',                # added 2026-12-14
+    'scripts/EXPLORATORY_atc_model_regenotyping_analyse.py',           # added 2026-12-14 (code and synthetic fixtures only)
+    'scripts/EXPLORATORY_atc_model_regenotyping_fetch.py',             # added 2026-12-14
     'scripts/EXPLORATORY_atc_patient_expression_analyse.py',
     'scripts/EXPLORATORY_atc_patient_expression_fetch.py',
     'scripts/EXPLORATORY_atc_patient_expression_prepare.py',
+    'scripts/EXPLORATORY_atc_practical_eligibility_build.py',          # added 2026-12-14
+    'scripts/EXPLORATORY_atc_trials_stopped_build.py',                 # added 2026-12-14
+    'scripts/EXPLORATORY_atc_trials_stopped_fetch.py',                 # added 2026-12-14
     'scripts/EXPLORATORY_component_test.py',
     'scripts/EXPLORATORY_heldout_followup_analyse.py',
     'scripts/EXPLORATORY_heldout_followup_build_inputs.py',
@@ -635,6 +736,10 @@ THIRD_PARTY_FILES = (
     ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001384_RO82-W-1.json', 'prof_depmap_thyroid'),
     ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001443_ASH-3.json', 'prof_depmap_thyroid'),
     ('run_bundle/cellgemma_inputs_tahoe_scale/ACH-001528_IHH-4.json', 'prof_depmap_thyroid'),
+    # ATC round 2026-12-14 (manifest section 12): row-level registry and cell-line-database extracts, decision A applied
+    ('results/EXPLORATORY_atc_gap_map/trial_candidates_internal.csv', 'ctgov_gapmap'),
+    ('results/EXPLORATORY_atc_model_catalogue/cell_lines.csv', 'atc_catalogue'),
+    ('results/EXPLORATORY_atc_model_catalogue/problematic_thyroid_lines.csv', 'atc_catalogue'),
 )
 NO_SCRIPT = "no fetch script in the repository; obtain from the provider"
 RECIPES = {
@@ -702,6 +807,10 @@ RECIPES = {
     "raw_passports": ("Sanger Cell Model Passports (model list and model dataset availability tables)", NO_SCRIPT),
     "raw_seen_sets": ("Public training-source metadata: LINCS L1000 perturbation info (GSE92742, GSE70138), sci-Plex 3 (GSE139944), Tahoe-100M cell-line, drug and sample metadata; combined list built by scripts/step2c_build_seen_sets.py",
                       NO_SCRIPT),
+    "ctgov_gapmap": ("ClinicalTrials.gov API v2 records, gap-map snapshot of 8 Dec 2026: every candidate trial per subtype with status, verified date, phases, agents and title (row-level registry extract)",
+                     "python3 -I scripts/EXPLORATORY_atc_gap_map_fetch.py --run --prereg-sha256 <sha256 of notes/PREREG_ATC_GAP_MAP.md>, then python3 -I scripts/EXPLORATORY_atc_gap_map_build.py --run --prereg-sha256 <same> (a new fetch gives a new snapshot; the AI coding steps of the pre-registration are needed for the later tables)"),
+    "atc_catalogue": ("Cellosaurus release 57.0 records of thyroid lines (synonyms, donor sex and age, disease, sequence-variant text, problematic-line notes) and DepMap 24Q4 mutation-call counts (row-level extract)",
+                      "python3 -I scripts/EXPLORATORY_atc_model_catalogue_build.py (needs the git-ignored gap-map raw snapshot with the Cellosaurus export and the DepMap 24Q4 OmicsSomaticMutations file)"),
 }
 
 # Files that stay in the export although they derive from third-party data, because they are hash-pinned (kept verbatim).
@@ -722,6 +831,7 @@ BORDERLINE_CATEGORIES = {
     "stat_gdsc": "comparison statistics and ranks computed by the project from GDSC 8.5 measurements and the model scores",
     "tahoe_index": "index of provider file row-group positions read from Tahoe-100M parquet footers (no expression values)",
     "stat_lists": "top-gene lists and per-gene counts derived by the project from Tahoe-100M DE and SynLethDB data",
+    "trial_rows": "one row per trial: ClinicalTrials.gov registry fields (NCT id, status, dates, enrolment, phase, sponsor class; agents, conditions and titles in one table) next to the project's AI-made codes",
 }
 BORDERLINE_KEPT = (
     ('results/EXPLORATORY_atc_adhesion_replication_posthoc/primary_per_gene.csv', 'line_meta'),
@@ -771,6 +881,14 @@ BORDERLINE_KEPT = (
     ('results/step4_full142/secondary1_per_drug_rho.csv', 'stat_gdsc'),
     ('results/step4_full142/step4_results_per_line.csv', 'stat_gdsc'),
     ('results/step4_full142/step5_F3_line_specific.csv', 'stat_gdsc'),
+    # ATC round 2026-12-14
+    ('results/EXPLORATORY_atc_basket_enrolment/trial_level_results.csv', 'trial_rows'),
+    ('results/EXPLORATORY_atc_gap_map/models_by_line.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_gap_map/models_by_line_PRECORRECTION.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_gap_map/sensitivity/open_eligible_trials_by_subtype.csv', 'trial_rows'),
+    ('results/EXPLORATORY_atc_model_catalogue/cell_line_summary.csv', 'line_meta'),
+    ('results/EXPLORATORY_atc_practical_eligibility/trial_level_codes.csv', 'trial_rows'),
+    ('results/EXPLORATORY_atc_trials_stopped/trial_level.csv', 'trial_rows'),
 )
 
 # Decision C (2026-12-08): compute-account balances are redacted in the clean copy of files that are NOT hash-pinned.
@@ -786,6 +904,28 @@ REDACTIONS = (
     # Local scratch path with a session identifier (the file is not hash-pinned; checked against every pin file in the output).
     ("results/EXPLORATORY_input_shift_law/line2/PHASE0_REPORT.md",
      "/tmp/claude-0/-home-user-cellgemma-thyroid/672319c5-e549-5dfe-8e81-4e3ca781da4f/scratchpad/line2/", "[local scratch path]"),
+    # ATC round 2026-12-14 (manifest section 12). Per-line genotype states derived from the Landa 2019 supplement (licence not stated)
+    # are removed from the aggregate write-up; the per-line table itself is in EXCLUDED_BY_DECISION.
+    ("results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md",
+     "Not for public release until the licence of the source supplement is clarified (line-level states derived from it are in this folder).",
+     "[Export edit: the line-level table derived from the source supplement, the per-line genotype statements and the pre-registration "
+     "are not included in this copy, because the licence of the supplement has not been clarified. Only aggregate counts are kept.]"),
+    ("results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md",
+     "The three new EIF1AX carriers are C-643 and HTh83 (splice-site variants) and ACT-1 (p.P2L). ",
+     "[Export edit: the names and variants of the three new EIF1AX carriers are removed (line-level states from the source supplement).] "),
+    # Sentences that judge the project's own work to be new (actual novelty claims in non-pinned notes): replaced, not reviewed.
+    ("notes/prior_art_2026-12-14/README.md",
+     "| Novelty claims hold; two premises need softening (below) |",
+     "| [Export edit: a verdict that the observation is new was removed here.] Two premises need softening (below) |"),
+    ("notes/prior_art_2026-12-14/A_eligibility_termination.md",
+     "The numbers themselves (the 61% composite, the genotype-level zero, the 43% vs 19%, the reason tallies, the 0.5/month) appear to be new.",
+     "[Export edit: a judgement that the numbers are new was removed here.]"),
+    ("notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md",
+     "The registry-text audit is new only in its granularity.",
+     "[Export edit: a judgement that the audit is new was removed here.]"),
+    ("notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md",
+     "Nobody has published this for ATC.",
+     "[Export edit: a statement that this is unpublished was removed here; the search was limited, see section 6.]"),
 )
 PINNED_BALANCE_FILES = ("notes/PREREG_INPUT_SHIFT_LAW.md", "notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md")
 # Owner option (b): files removed from the copy by --drop-balance-prereg (the two pinned files and their hash companions).
@@ -818,10 +958,72 @@ BALANCE_EXEMPT = (
 EXCLUDED_BY_DECISION = (
     ("notes/DESIGN_INPUT_SHIFT_LAW.md",
      "contains novelty claims in the design rationale (\"very novel\", \"No published work ...\", \"Novel as ...\"); it is a design note, not a pre-registration, and is not hash-pinned"),
+    # ATC round 2026-12-14 (manifest section 12)
+    ("notes/PREREG_ATC_MODEL_REGENOTYPING.md",
+     "holds Landa 2019 supplement content (Amendment 1 quotes supplementary figure legends, a table footnote and the workbook's sheet and column structure) "
+     "and per-line genotype statements read from it; its own reviewer decision 7 keeps line-level derived states out of any public copy until the licence "
+     "of the supplement is clarified. Hash-pinned, so it cannot be redacted; left out with its companion"),
+    ("notes/PREREG_ATC_MODEL_REGENOTYPING.sha256.txt", "hash companion of the excluded re-genotyping pre-registration"),
+    ("results/EXPLORATORY_atc_model_regenotyping/landa_regenotyping_by_line.csv",
+     "per-line genotype states derived from the Landa 2019 supplement (licence not stated); aggregate counts are kept in landa_regenotyping_by_subtype.csv"),
+    ("notes/prior_art_2026-12-14/C_models.md",
+     "AI search report that names per-line genotype states taken from Landa 2019 (several lines) and states that the project's model-gap observations "
+     "are novel (\"headline novelty claims ... both hold up\"); both run through the report, so it is left out rather than redacted. Its findings are "
+     "summarised in notes/prior_art_2026-12-14/README.md and in notes/CORRECTIONS.md C-8 to C-10"),
+    ("results/EXPLORATORY_atc_gap_map/coding_final/approval_coder_codes_A_B.csv", "A/B coder sheet (per-coder codes and notes); the agreement, adjudication and final files are kept"),
+    ("results/EXPLORATORY_atc_gap_map/coding_final/eligibility_coder_codes_A_B.csv", "A/B coder sheet (per-coder codes and notes); the agreement, adjudication and final files are kept"),
+    ("results/EXPLORATORY_atc_gap_map/coding_final/match_coder_codes_A_B.csv", "A/B coder sheet (per-coder codes and notes); the agreement, adjudication and final files are kept"),
+    ("results/EXPLORATORY_atc_basket_enrolment/coding_final/enrolment_coder_codes_A_B.csv", "A/B coder sheet (per-coder codes and notes); the agreement, adjudication and final files are kept"),
 )
 # Explicit exemptions of the path/identifier screen: (path, line, type). Hash-pinned files only; owner decision (manifest section 10).
 # Types: tmp_claude_path, abs_home_path, uuid_session_id. Filled from the report-only run; see the manifest.
 PATHID_EXEMPT = (
+)
+# UUID-shaped strings that are public FDA Structured Product Labeling set ids (openFDA `set_id`), not session identifiers:
+# (path, line, line-hash prefix, reason). One entry per line; a changed line (other hash) is a new hit and fails the build.
+# Only the uuid_session_id type is exempted on these lines; the other path/identifier patterns still apply. (ATC round 2026-12-14.)
+PUBLIC_ID_EXEMPT = (
+    ('notes/PREREG_ATC_GAP_MAP.md', 15, '4f6b6444', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 2, 'c475234d', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 3, '7c8754c5', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 4, 'f9650591', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 5, 'dbba65dd', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 6, '3c37151e', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 7, '4854c661', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 8, '90e7d407', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 9, '795985a4', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 10, '45d8a86f', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 11, '915fecdd', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 12, '8d65eea1', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 13, '38ab012c', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 14, 'bc5d7b52', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 15, '029d9e3c', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 16, '2f468cf2', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 17, '0ddb14cf', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 18, 'a4f40d1d', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 19, 'f1ac3b82', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 20, '48139c7b', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 21, '3b65135c', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 22, '88de0e85', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 24, '80f79fec', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 25, 'e276bf84', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 26, 'caa5df16', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 27, '2a574952', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 28, '7ce46b25', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 29, 'f072e428', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 30, '5b15891e', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 31, '3a6a30e0', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 32, '079328eb', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 33, '7af89e1f', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 34, 'fbe8e982', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 35, 'b8c081eb', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 36, 'bc8dec69', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 37, 'e1f90fd1', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 38, '5c3e856a', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 39, '0da69088', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 40, '921552e6', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 41, 'e7ef7b80', 'fda_spl_set_id'),
+    ('results/EXPLORATORY_atc_gap_map/coding_final/approval_final.csv', 42, 'b65417ae', 'fda_spl_set_id'),
 )
 
 # Generated files (not copied from the source).
@@ -844,15 +1046,20 @@ DATASETS = (
     ("GEO series GSE178267 and GSE327924 (cell-line RNA-seq), GSE286108", "accessions as named", "PREREG_ATC_BRAFI_RESISTANCE.md", "BRAF-inhibitor resistance analysis"),
     ("GEO series GSE33630, GSE126698, GSE193581, GSE232237, GSE65144, GSE53072, GSE76039 (patient and tissue expression)", "accessions as named", "PREREG_ATC_PATIENT_EXPRESSION.md", "patient-expression analysis"),
     ("Human Protein Atlas RNA tissue consensus", "v25", "PREREG_ATC_PATIENT_EXPRESSION.md", "bulk-tissue expression flag"),
-    ("cBioPortal studies thyroid_mskcc_2016 and thyroid_gatci_2024", "study ids as named", "PREREG_ATC_GENOTYPE_DEPENDENCIES.md", "patient genotype frequencies"),
+    ("cBioPortal studies thyroid_mskcc_2016 and thyroid_gatci_2024", "study ids as named", "PREREG_ATC_GENOTYPE_DEPENDENCIES.md; PREREG_ATC_GAP_MAP.md", "patient genotype frequencies"),
+    ("ClinicalTrials.gov API v2 (trial records: conditions, interventions, eligibility text, status, posted results, why-stopped text)", "snapshots of 8 Dec 2026 (gap map, practical eligibility) and 14 Dec 2026 (basket enrolment, trials stopped)", "PREREG_ATC_GAP_MAP.md; PREREG_ATC_PRACTICAL_ELIGIBILITY.md; PREREG_ATC_BASKET_ENROLMENT.md; PREREG_ATC_TRIALS_STOPPED.md", "ATC registry audits (AI-coded, no clinician review); raw snapshots not redistributed"),
+    ("openFDA drug labels (indications text, set ids)", "snapshot of 8 Dec 2026", "PREREG_ATC_GAP_MAP.md", "approved-drug layer of the gap map"),
+    ("Cellosaurus (thyroid cell-line records, problematic-line annotations)", "release 57.0 (as recorded in the model-catalogue script)", "PREREG_ATC_GAP_MAP.md", "model layer of the gap map; model catalogue"),
+    ("DepMap Public 24Q4 OmicsSomaticMutations and Model.csv (thyroid lines)", "24Q4", "PREREG_ATC_GAP_MAP.md", "model layer of the gap map; model catalogue"),
+    ("Landa et al. 2019 (Clin Cancer Res, doi:10.1158/1078-0432.CCR-18-2953) supplementary tables", "files pinned by sha256 in the re-genotyping pre-registration (that file is not in this copy; the hashes are in results/EXPLORATORY_atc_model_regenotyping/landa_controls.json)", "PREREG_ATC_MODEL_REGENOTYPING.md (not in this copy)", "aggregate re-genotyping counts only; line-level states not redistributed (licence of the supplement not stated)"),
     ("SynLethDB 3.0, table Human.SL.detailed.tsv", "Zenodo record 22843223", "PREREG_ATC_GENOTYPE_DEPENDENCIES.md", "prior-art partner counts"),
     ("DGIdb", "dump dated 2024-06-10", "PREREG_ATC_DEPENDENCIES.md", "druggability annotation"),
     ("KEGG pathway hsa04510 (REST service; local copy frozen)", "local copy dated 2026-12-08", "PREREG_ATC_ADHESION_REPLICATION.md", "secondary gene set"),
     ("DEMETER2 (Novartis DRIVE) RNAi data and the Project Score replicate map", "files as named", "PREREG_ATC_ADHESION_REPLICATION.md", "RNAi cross-check"),
 )
 
-README_TEXT = "# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).\nEarlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.\n\n`SUMMARY.md` cites `notes/PREREG_ALPHAGENOME2.md` and `STUDY2_PREREG_SHA256.txt`, which are not in this clean copy (Study 2 is excluded; see CORRECTIONS C-1). DepMap, GDSC, PRISM and CTRPv2 have no fetch script in the repository and must be obtained from the providers at the versions listed in `DATA_PROVENANCE.md`.\n\n## The corrections register cites files that are not here\n`notes/CORRECTIONS.md` is included on purpose. It cites paths of the earlier studies (the Paper 2 draft, the Study 2 to 5 result folders, the collaborator pack and others) that are not in this repository, because those studies were left out. Read it as a record of what was claimed and corrected, not as an index of this repository. Some write-ups that are included also point to files that were left out.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. @@LAW_QUIRK@@\n\n## Edits made by the export\nPre-registrations, their hash files and the frozen files are verbatim. In the files below, compute-account balance figures were replaced with `[amount redacted]` and, in one file, a local scratch path with `[local scratch path]` (exact-match edits); none of them is hash-pinned:\n@@REDACTED@@\n@@PINNED_BAL@@ Pre-registrations that say they were written by an AI assistant are kept as written.\n\n## Self-tests and tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`). The self-tests use synthetic data. Anything that reads the real inputs needs the data fetched first.\n\n## What needs the data fetched first\n@@NEEDS_DATA@@\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\nAuthor: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].\n\nThis project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.\n"
-README_NEEDS_DATA = ('`scripts/EXPLORATORY_heldout_mixseq_analyse.py --selftest <scratch dir>` and `scripts/EXPLORATORY_heldout_followup_analyse.py --selftest <scratch dir>` stop with a FileNotFoundError on this export. They read the cached model assets under data/cellgemma_assets (git-ignored; not distributed), the MIX-Seq truth table, the Tahoe-100M differential-expression tables and the run-input profile files, which are listed in `THIRD_PARTY_DATA.md` with the commands that regenerate them. The follow-up test also needs a git-ignored cache of crossover pool expression next to its run inputs. Regenerate with `scripts/EXPLORATORY_heldout_mixseq_prep.py` (modes `core` and `tahoe`) and the two `*_build_inputs.py` scripts first. This is expected, not a defect of the export.', '`pytest tests/` on this export: 6 passed, 2 skipped (the model-asset cache and the arm inputs are absent). If the model-asset cache is present, one test in `tests/test_EXPLORATORY_input_shift.py` fails instead of skipping, because it reads the DepMap 26Q3 thyroid expression subset (data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv), which is not distributed and has no fetch script in the repository.', '`notebooks/run_cellgemma.py --selftest` needs `torch` and `huggingface_hub` and downloads model assets; it was not run for this export.', 'Running any analysis on real data (not its `--selftest`) needs the provider downloads named in each pre-registration. Fetch scripts in the exported code exist for the GEO files (`EXPLORATORY_atc_brafi_resistance_fetch.py`, `EXPLORATORY_atc_patient_expression_fetch.py`), cBioPortal (`EXPLORATORY_atc_genotype_cohort_frequencies.py --fetch`), MIX-Seq (`EXPLORATORY_heldout_mixseq_prep.py`, mode `fetch`) and Tahoe-100M (`EXPLORATORY_input_shift_fetch_truth.py`, `EXPLORATORY_line2_fetch.py`). For the other datasets (DepMap, GDSC, PRISM, CTRPv2 and so on) the exported code has no fetch script; `THIRD_PARTY_DATA.md` says so file by file.')
+README_TEXT = "# cellgemma-thyroid (clean export)\n\n**Status: EXPLORATORY. Public data and public model outputs only. No wet-lab work was done and no wet-lab validation exists. Nothing here is medical advice.**\n\nThis repository holds the pre-registered analyses of one computational project, with the analysis rules, their SHA-256 hashes, the code that ran them, and the result tables.\n\n## What is in here\n- An outside test of a published model (`google/cellgemma-e4b`): the original thyroid drug-sensitivity benchmark (frozen files), a held-out check on MIX-Seq cell lines, a follow-up on input platform and prompt dose, and two earlier input-shift tests on a lung line.\n- Six analyses of public data on anaplastic thyroid cancer (cell-line dependencies, patient expression, drug sensitivity, an RNAi cross-check, BRAF-inhibitor resistance, genotype-context dependencies).\n- Newer work on anaplastic thyroid cancer, added 14 Dec 2026, all EXPLORATORY and descriptive: a gap map that puts, for 14 genotype subtypes, how often each occurs in two public patient cohorts beside open genotype-matched trials, approved drug labels and authenticated cell-line models; three audits of trial registry records (whether posted basket-trial results show thyroid patients, how often practical eligibility rules such as performance-status limits or a need to swallow tablets appear, and how often and why anaplastic thyroid cancer trials stop early); an attempt to fill in cell-line genotypes from a published panel (aggregate counts only; the per-line table is not included); and a catalogue of models from databases and the literature, with prior-art search notes. Trial records, eligibility text and drug labels were coded by AI agents; no clinician has reviewed any of the coding. The registry results describe dated snapshots of ClinicalTrials.gov and openFDA (8 Dec 2026 and 14 Dec 2026) and may already be out of date. No novelty claim is made for any of it; the prior-art notes describe limited searches, and sentences in them that judged the work to be new were removed (see \"Edits made by the export\"). `SUMMARY.md` predates this work and does not describe it; read each `ANALYSIS.md` and `notes/CORRECTIONS.md` (C-7 to C-10 concern the gap map).\n- Start with `SUMMARY.md` (five-minute summary, outcomes including nulls) and `notes/CORRECTIONS.md` (corrections register; read it with the original files).\n\n## What is not in here\nRaw third-party datasets (DepMap, GDSC, PRISM, GEO, cBioPortal and others) and model weights are not redistributed. Neither are derived tables that are copies or row-level extracts of them: per-line expression, per-drug response values, mutation calls, gene-set files, the model-input gene lists built from them, the pseudobulk truth tables, and patient-level calls. `THIRD_PARTY_DATA.md` lists every such file the project has, with its sha256, size, source dataset and the script that regenerates it (or says that no fetch script exists); `third_party_data.sha256` holds the same hashes for `sha256sum -c`. `DATA_PROVENANCE.md` lists the datasets and versions the pre-registrations record. Results the project computed over third-party data (statistics, ranks, counts) are kept and marked in section 2 of `THIRD_PARTY_DATA.md`. Two hash-pinned files that derive from third-party data are kept verbatim (section 3 there).\nEarlier studies whose wording is overstated (listed in `notes/CORRECTIONS.md`) are left out of this repository.\nFor the anaplastic thyroid cancer work added on 14 Dec 2026, also left out: the raw registry and drug-label snapshots, the per-coder (A and B) coding sheets (agreement, adjudication and final codes are kept), the list of all candidate trials and two cell-line tables copied from Cellosaurus and DepMap (listed in `THIRD_PARTY_DATA.md`), one prior-art report (`notes/prior_art_2026-12-14/C_models.md`), and everything that holds content or per-line genotypes from the Landa et al. 2019 supplement, whose licence is not stated: the re-genotyping pre-registration with its hash companion and the per-line result table. The re-genotyping write-up and the gap-map write-ups cite these files.\n\n`SUMMARY.md` cites `notes/PREREG_ALPHAGENOME2.md` and `STUDY2_PREREG_SHA256.txt`, which are not in this clean copy (Study 2 is excluded; see CORRECTIONS C-1). DepMap, GDSC, PRISM and CTRPv2 have no fetch script in the repository and must be obtained from the providers at the versions listed in `DATA_PROVENANCE.md`.\n\n## The corrections register cites files that are not here\n`notes/CORRECTIONS.md` is included on purpose. It cites paths of the earlier studies (the Paper 2 draft, the Study 2 to 5 result folders, the collaborator pack and others) that are not in this repository, because those studies were left out. Read it as a record of what was claimed and corrected, not as an index of this repository. Some write-ups that are included also point to files that were left out.\n\n## Check the record\n```bash\nsha256sum -c MANIFEST.sha256          # every file in this export\nsha256sum -c FROZEN_SHA256SUMS.txt    # files frozen by the first pre-registration\nsha256sum -c notes/PREREG_ATC_DEPENDENCIES.sha256.txt   # one per pre-registration\n```\nEach `notes/PREREG_*.sha256.txt` pins one pre-registration file. @@LAW_QUIRK@@\n\n## Edits made by the export\nPre-registrations, their hash files and the frozen files are verbatim. The files below were changed by exact-match edits; none of them is hash-pinned. Compute-account balance figures were replaced with `[amount redacted]`, a local scratch path with `[local scratch path]`, and, in the newer anaplastic thyroid cancer files, per-line genotype statements from the Landa 2019 supplement and sentences judging the work to be new were replaced with a bracketed `[Export edit: ...]` note:\n@@REDACTED@@\n@@PINNED_BAL@@ Pre-registrations that say they were written by an AI assistant are kept as written.\n\n## Self-tests and tests (CPU, no network)\nAnalysis scripts offer `--selftest`; see `scripts/`. Tests: `pytest tests/` (needs the packages in `requirements.txt`). The self-tests use synthetic data. Anything that reads the real inputs needs the data fetched first.\n\n## What needs the data fetched first\n@@NEEDS_DATA@@\n\n## Limits\nSmall samples (7 anaplastic thyroid cancer lines in CRISPR screens), cell lines are not patients, tests across tracks are not independent or corrected jointly, and a Study-1-style score is not an effect size. No claim of novelty is made; searches for prior work were limited and are described in the prior-art notes.\n\n## Licence\nCode: MIT (`LICENSE`). Text, tables and figures made by the project: CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). Third-party data and model weights keep their own terms; see `LICENSING.md`.\n\n## Authorship and assistance\nAuthor: Raidh Shaaz Waleed. Contact: [owner to add a public address of their choice].\n\nThis project was carried out by the author using Claude, an AI assistant made by Anthropic. Under the author's direction, Claude wrote the code, drafted the pre-registrations, ran the analyses and drafted the text, and separate Claude sessions were used to check numbers and wording independently. The author decided what to test, approved spending and publication, and takes responsibility for the content. No wet-lab work was done and no wet-lab validation exists.\n"
+README_NEEDS_DATA = ('`scripts/EXPLORATORY_heldout_mixseq_analyse.py --selftest <scratch dir>` and `scripts/EXPLORATORY_heldout_followup_analyse.py --selftest <scratch dir>` stop with a FileNotFoundError on this export. They read the cached model assets under data/cellgemma_assets (git-ignored; not distributed), the MIX-Seq truth table, the Tahoe-100M differential-expression tables and the run-input profile files, which are listed in `THIRD_PARTY_DATA.md` with the commands that regenerate them. The follow-up test also needs a git-ignored cache of crossover pool expression next to its run inputs. Regenerate with `scripts/EXPLORATORY_heldout_mixseq_prep.py` (modes `core` and `tahoe`) and the two `*_build_inputs.py` scripts first. This is expected, not a defect of the export.', '`pytest tests/` on this export: 6 passed, 2 skipped (the model-asset cache and the arm inputs are absent). If the model-asset cache is present, one test in `tests/test_EXPLORATORY_input_shift.py` fails instead of skipping, because it reads the DepMap 26Q3 thyroid expression subset (data/processed/depmap_26q3_thyroid_expression_log2tpm1.csv), which is not distributed and has no fetch script in the repository.', '`notebooks/run_cellgemma.py --selftest` needs `torch` and `huggingface_hub` and downloads model assets; it was not run for this export.', 'Running any analysis on real data (not its `--selftest`) needs the provider downloads named in each pre-registration. Fetch scripts in the exported code exist for the GEO files (`EXPLORATORY_atc_brafi_resistance_fetch.py`, `EXPLORATORY_atc_patient_expression_fetch.py`), cBioPortal (`EXPLORATORY_atc_genotype_cohort_frequencies.py --fetch`), MIX-Seq (`EXPLORATORY_heldout_mixseq_prep.py`, mode `fetch`) and Tahoe-100M (`EXPLORATORY_input_shift_fetch_truth.py`, `EXPLORATORY_line2_fetch.py`). For the other datasets (DepMap, GDSC, PRISM, CTRPv2 and so on) the exported code has no fetch script; `THIRD_PARTY_DATA.md` says so file by file.', 'The anaplastic thyroid cancer scripts added on 14 Dec 2026 (gap map, basket enrolment, practical eligibility, trials stopped, model re-genotyping, model catalogue) pass their `--selftest` on this export (synthetic data, no network). Their `--check` and `--run` modes need the git-ignored registry, drug-label and cell-line snapshots, or a new fetch with the `*_fetch.py` scripts (a new fetch gives a new snapshot that may differ), plus the AI coding steps each pre-registration describes. `scripts/EXPLORATORY_atc_gap_map_sensitivity.py` has no self-test and reads the candidate-trial table, which is listed in `THIRD_PARTY_DATA.md` and not shipped. `scripts/EXPLORATORY_atc_model_regenotyping_analyse.py --run` needs the Landa 2019 supplement (not distributed) and its pre-registration (not in this copy).')
 PATTERNS = {
     "email": re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"),
     "phone": re.compile(r"(?i)\b(?:tel|phone|fax|mobile|whatsapp)\b[^\n]{0,20}[+\d(][\d\s().\-]{7,}\d|(?<![\w.])\+\d{1,3}[ .\-]\(?\d{2,4}\)?[ .\-]\d{3,4}[ .\-]\d{3,4}(?!\d)"),
@@ -894,7 +1101,8 @@ NOVELTY_EXT = (".md", ".txt")
 NOVELTY_REVIEWED = (
     ('LICENSE-CC-BY-4.0.txt', 323, '17e7f2e4', 'claim_ok'),
     ('LICENSE-CC-BY-4.0.txt', 324, '77947247', 'claim_ok'),
-    ('README.md', 47, 'f21a8ff9', 'negation'),
+    ('README.md', 10, '698a05b4', 'negation'),   # generated "What is in here" bullet for the 2026-12-14 ATC work: "No novelty claim is made"
+    ('README.md', 55, 'f21a8ff9', 'negation'),   # Limits; was line 47 before the ATC bullet, paragraph and needs-data item were added
     ('SUMMARY.md', 58, 'f8589794', 'negation'),
     ('notes/CORRECTIONS.md', 15, 'fb4c0dad', 'negation'),
     ('notes/CORRECTIONS.md', 51, '975de793', 'quote'),
@@ -909,7 +1117,7 @@ NOVELTY_REVIEWED = (
     ('notes/CORRECTIONS.md', 93, '9501a57e', 'negation'),
     ('notes/CORRECTIONS.md', 101, '04231807', 'quote'),
     ('notes/CORRECTIONS.md', 114, '848c0c43', 'quote'),
-    ('notes/CORRECTIONS.md', 147, 'c82627ab', 'negation'),
+    ('notes/CORRECTIONS.md', 175, 'c82627ab', 'negation'),   # was line 147 before entries C-7 to C-10 were added (same text)
     ('notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md', 65, '9fae271c', 'claim_ok'),
     ('notes/EXPLORATORY_PRIOR_ART_CELLGEMMA.md', 152, '51f6dfa3', 'negation'),
     ('notes/PREREGISTRATION.md', 5, 'd38e25db', 'claim_ok'),
@@ -926,6 +1134,18 @@ NOVELTY_REVIEWED = (
     ('results/EXPLORATORY_atc_public_data/ANALYSIS.md', 3, 'c85769a3', 'negation'),
     ('results/EXPLORATORY_atc_public_data/ANALYSIS_FOLLOWUP.md', 3, 'a115ce78', 'negation'),
     ('results/EXPLORATORY_atc_public_data/ANALYSIS_FOLLOWUP.md', 187, '27eab4c9', 'negation'),
+    # ATC round 2026-12-14 (manifest section 12). Actual claims found in this round were redacted (REDACTIONS) or the file excluded
+    # (C_models.md); none is listed here.
+    ('notes/PREREG_ATC_BASKET_ENROLMENT.md', 105, '5576c09b', 'negation'),           # "no claim of novelty"
+    ('notes/PREREG_ATC_GAP_MAP.md', 117, '6eeffd29', 'negation'),                    # "no claim of novelty of any gap"
+    ('notes/PREREG_ATC_PRACTICAL_ELIGIBILITY.md', 133, '8073e615', 'negation'),      # "no claim of novelty"
+    ('notes/PREREG_ATC_TRIALS_STOPPED.md', 103, 'dedd6451', 'negation'),             # "no claim of novelty"
+    ('results/EXPLORATORY_atc_practical_eligibility/ANALYSIS.md', 106, 'ea5ce632', 'negation'),  # "No claim of novelty."
+    ('results/EXPLORATORY_atc_trials_stopped/ANALYSIS.md', 83, '78eccbdb', 'negation'),          # "No claim of novelty."
+    ('notes/EXPLORATORY_PRIOR_ART_ATC_GAP_MAP.md', 78, 'ebc38cde', 'claim_ok'),      # quoted sentence of a third-party paper ("novel therapeutic agents")
+    ('notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md', 95, '8389bd9e', 'claim_ok'),     # third-party article title ("... Roadmap to a Cure")
+    ('notes/prior_art_2026-12-14/A_eligibility_termination.md', 30, '98e825a2', 'claim_ok'),  # same third-party article title
+    ('results/EXPLORATORY_atc_model_catalogue/literature_search_queries.md', 13, '514469fe', 'claim_ok'),  # search query term
 )
 WARN_PATTERNS = {
     "ai_name": re.compile(r"(?i)\b(claude(?: code)?|anthropic|gemini|antigravity|chatgpt|openai|copilot|codex|co-authored-by)\b"),
@@ -1040,6 +1260,9 @@ def check_tables():
     for p, ln, k in PATHID_EXEMPT:
         if p.split("!")[0] not in al or k not in PATHID_PATTERNS:
             fail("path/identifier exemption refers to an unknown file or type: %s:%s" % (p, ln))
+    for p, ln, h, why in PUBLIC_ID_EXEMPT:
+        if p not in al or why != "fda_spl_set_id":
+            fail("public-identifier exemption for an unknown file or reason: %s:%s" % (p, ln))
     for p, ln, h, c in NOVELTY_REVIEWED:
         if c not in ("negation", "quote", "claim_ok"):
             fail("unknown novelty class for %s:%s" % (p, ln))
@@ -1052,6 +1275,11 @@ def iter_pins(out):
             continue
         for l in sums.read_text(encoding="utf-8", errors="replace").split("\n"):
             m = re.match(r"^([0-9a-f]{64})\s+\*?(.+?)\s*$", l)
+            m0 = re.match(r"^([0-9a-f]{64})\s*$", l)
+            if m0 and sums.name.endswith(".sha256.txt"):
+                # hash-only companion (no file name), e.g. notes/PREREG_ATC_BASKET_ENROLMENT.sha256.txt: pins the .md of the same stem
+                yield sums.relative_to(out).as_posix(), m0.group(1), "notes/" + sums.name[:-len(".sha256.txt")] + ".md"
+                continue
             if not m:
                 continue
             h, rel = m.groups()
@@ -1157,15 +1385,17 @@ def write_provenance(out, nrows, drop_balance=False):
 def make_readme(redacted, drop_balance=False):
     items = "\n".join("- `%s`" % p for p in sorted(set(redacted)))
     needs = "\n".join("- " + x for x in README_NEEDS_DATA)
+    basket = (" `notes/PREREG_ATC_BASKET_ENROLMENT.sha256.txt` holds the hash only, without a file name, so `sha256sum -c` cannot read it; "
+              "compare it with `sha256sum notes/PREREG_ATC_BASKET_ENROLMENT.md` by hand.")
     if drop_balance:
         quirk = ("Two pre-registration files that show a prepaid balance (`notes/PREREG_INPUT_SHIFT_LAW.md` and "
                  "`notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) and their hash companions are not included, by the owner's choice; "
-                 "other files that cite them point to files that are not here.")
+                 "other files that cite them point to files that are not here." + basket)
         pinned = ("The two hash-pinned pre-registration files that show a prepaid balance are not included, together with their hash companions "
                   "(owner's choice).")
     else:
         quirk = ("Note: the companion for `PREREG_INPUT_SHIFT_LAW` carries a free-text annotation after the file name, so `sha256sum -c` "
-                 "cannot open it as written; compare its hash by hand.")
+                 "cannot open it as written; compare its hash by hand." + basket)
         pinned = ("Two hash-pinned files (`notes/PREREG_INPUT_SHIFT_LAW.md` and `notes/PREREG_INPUT_SHIFT_LAW_ADDENDUM_A.md`) still show a "
                   "prepaid balance verbatim, so that their hashes verify.")
     return (README_TEXT.replace("@@REDACTED@@", items).replace("@@NEEDS_DATA@@", needs)
@@ -1300,6 +1530,8 @@ def new_screens(out):
                 if any((j in kw_lines) for j in range(i - 2, i + 3)):
                     balance.append(("money_near_balance", r, i, line_hash(lines[i - 1])))
     pathid = [h for h in pathid if (h[1], h[2], h[0]) not in set(PATHID_EXEMPT)]
+    pub = {(p, ln, hh) for p, ln, hh, _ in PUBLIC_ID_EXEMPT}
+    pathid = [h for h in pathid if not (h[0] == "uuid_session_id" and (h[1], h[2], h[3]) in pub)]
     bex = {(p, ln, h) for p, ln, h, _ in BALANCE_EXEMPT}
     balance = [h for h in balance if (h[1], h[2], h[3]) not in bex]
     return pathid, balance, novelty
@@ -1398,6 +1630,7 @@ def main():
           % (len(pinned_bal), len([e for e in BALANCE_EXEMPT if e[0] in pinned_bal]), ", ".join(pinned_bal) or "none"))
     print("EXEMPT cost/cap     : %d reviewed lines (budget caps and run costs, not balances)" % len([e for e in BALANCE_EXEMPT if e[3] == "cost_or_cap_not_balance"]))
     print("EXEMPT path/id      : %d explicit file:line:type exemptions" % len(PATHID_EXEMPT))
+    print("EXEMPT public ids   : %d lines whose UUID-shaped string is a public FDA label set id (PUBLIC_ID_EXEMPT, line-hash checked)" % len(PUBLIC_ID_EXEMPT))
     nclass = {}
     for h in novhits:
         c = reviewed.get((h[1], h[2], h[3]), "UNREVIEWED")
