@@ -1,0 +1,16 @@
+genotype,lines_carrier,donors_carrier,lines_noncarrier,lines_unknown,lines_total,carrier_lines
+BRAF_V600E,28,27,6,43,77,8305C; 8505C; BHT-101; CCLFTHYR0001T; CCLFTHYR0003T; CCLFTHYR0004T; CUTC60; HTC-C3; HTh104; KHM-5M; KTC-2; MDA-T187; MDA-T248; OCUT-1; OCUT-1C; OCUT-1F; OCUT-2; OCUT-2C; OCUT-3; OCUT-4; OCUT-5; SW1736; SW1736 eGFP-H2B; T235; T238; TCO-1 [Human thyroid carcinoma]; THJ-21T; THJ560
+RAS_hotspot,13,13,9,55,77,ACT-1 [Human thyroid carcinoma]; ASH-3; C-643; CAL-62; HOTHC; HTh7; HTh83; JEM493; KMH-2; MDA-T269; MDA-T273; OCUT-6; THJ-11T
+TP53_altered,36,35,1,40,77,8305C; 8505C; ACT-1 [Human thyroid carcinoma]; ASH-3; BHT-101; C-643; C3948; CAL-62; CCLFTHYR0001T; CCLFTHYR0003T; CCLFTHYR0005T; CUTC60; FF-1; HOTHC; HTC-C3; HTh7; HTh83; KAT-18; KHM-5M; KMH-2; MB-1 [Human thyroid carcinoma]; MDA-T187; MDA-T273; OGK-M; OGK-P; SNU-80; SW1736; SW1736 eGFP-H2B; T235; T238; TCO-1 [Human thyroid carcinoma]; THJ-16T; THJ-21T; THJ-29T; THJ560; TTA-1
+TERT_promoter,41,40,0,36,77,8305C; 8505C; ACT-1 [Human thyroid carcinoma]; ASH-3; BHT-101; C-643; CCLFTHYR0003T; CCLFTHYR0004T; CCLFTHYR0005T; CUTC60; HOTHC; HTC-C3; HTh104; HTh7; HTh74; HTh74 clone 7; HTh83; JEM493; KAT-18; KHM-5M; KMH-2; KTC-2; MB-1 [Human thyroid carcinoma]; MDA-T269; MDA-T273; OCUT-1; OCUT-1C; OCUT-1F; OCUT-2; OCUT-2C; SW1736; SW1736 eGFP-H2B; T235; T238; T241; TCO-1 [Human thyroid carcinoma]; THJ-11T; THJ-16T; THJ-21T; THJ-29T; THJ560
+EIF1AX,1,1,12,64,77,HOTHC
+PI3K_axis,7,7,11,59,77,ASH-3; CCLFTHYR0005T; OCUT-2; OCUT-2C; T238; T241; THJ-16T
+NF2_loss,4,4,10,63,77,8505C; CAL-62; CCLFTHYR0003T; TCO-1 [Human thyroid carcinoma]
+CDKN2A_homdel,3,3,8,66,77,CAL-62; CCLFTHYR0003T; MB-1 [Human thyroid carcinoma]
+MTAP_homdel,2,2,9,66,77,CAL-62; MB-1 [Human thyroid carcinoma]
+SWISNF_core6_loss,0,0,8,69,77,
+MMR_or_high_mutation_count,2,2,11,64,77,HOTHC; KMH-2
+NTRK_fusion,0,0,0,77,77,
+RET_fusion,0,0,0,77,77,
+ALK_fusion,0,0,0,77,77,
+MMR_deficiency_evidence (MMR-gene LoF call or MSI annotation),0,0,13,64,77,
