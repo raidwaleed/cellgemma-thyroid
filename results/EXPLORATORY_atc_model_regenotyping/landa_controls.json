@@ -1,0 +1,36 @@
+{
+  "source": "Landa 2019 supplement, Amendment 1",
+  "controls": {
+    "S01_BRAF_V600E": {
+      "n": 33,
+      "agree": 33,
+      "concordance": 1.0
+    },
+    "S03_TP53_ALTERED": {
+      "n": 41,
+      "agree": 39,
+      "concordance": 0.9512195121951219
+    }
+  },
+  "controls_passed": true,
+  "verdict": "UNINFORMATIVE",
+  "resolved_fraction": 0.012096774193548387,
+  "tier_changes": [
+    "S05_EIF1AX"
+  ],
+  "matching": {
+    "MATCHED": 30,
+    "AMBIGUOUS": 0,
+    "UNMATCHED": 30
+  },
+  "pinned_sha256": {
+    "NIHMS1521521-supplement-3.xlsx": "db774e0d28dfcecdcd660ea09f05f02f53a6b9a9131614a9c3526d3173363ff4",
+    "NIHMS1521521-supplement-1_1.docx": "03e94c561c5f81f724d8f4fdd32b97f458b5a42567ace052f4d83720c382afc5",
+    "NIHMS1521521-supplement-2.pdf": "e3ddd2679963b228789cbb38ab1542e610206af747c8acca0accc6bc5b43baaa",
+    "Landa2019_main_author_manuscript.pdf": "279e014fd4f218188217320052486fd3de87376bc3191f066210bcf275c098c9",
+    "panels/IMPACT341.json": "39c73b0bb30f55d36738635e1833bba537573f4d22af33692dccd8face7d4d47",
+    "panels/IMPACT410.json": "33993250208653234e0eacc1623784def3c33e8eeb78aea49cbf963933e3fe7e"
+  },
+  "prereg_sha256": "0852c930e5865de32db16baa6b9cb548a7f9cd1fc9b0e267bb84fd70bc889784",
+  "script_sha256": "61f4ba8bb56fe63208d1421cca0fc62dd99c931e099867e058c789537143839c"
+}

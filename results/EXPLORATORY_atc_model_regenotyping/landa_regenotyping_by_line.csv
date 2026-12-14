@@ -1,0 +1,301 @@
+subtype,model,donor,gap_state,passports_state,final_state,note
+S05_EIF1AX,ASH-3,5,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,C-643,12,UNKNOWN,CARRIER,CARRIER,Landa S2 coding variant
+S05_EIF1AX,C3948,13,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,CAL-62,19,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,CUTC60,22,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,FF-1,33,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,8305C,35,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,8505C,36,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,HOTHC,38,CARRIER,UNKNOWN,CARRIER,Landa: unmatched
+S05_EIF1AX,HOTHC-SF,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,HTh104,42,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,HTh112,43,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,HTh7,44,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,HTh74,45,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,HTh74 clone 7,46,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,HTh83,47,UNKNOWN,CARRIER,CARRIER,Landa S2 coding variant
+S05_EIF1AX,JEM493,53,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,KMH-2,57,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,LUTC-1,61,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,LUTC-10,62,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,LUTC-12,63,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,LUTC-14,65,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,LUTC-2,67,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,LUTC-8,70,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,MB-1 [Human thyroid carcinoma],71,NONCARRIER,UNKNOWN,NONCARRIER,Landa: unmatched
+S05_EIF1AX,MDA-T187,72,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,MDA-T248,74,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,MDA-T269,75,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,MDA-T273,76,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-1,82,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,OCUT-1C,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-1F,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-4,85,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-6,86,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OGK-P,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,SNU-80,93,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,SW1736,94,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,T235,97,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,T238,98,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,T241,99,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,TCO-1 [Human thyroid carcinoma],104,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,THJ-11T,105,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,THJ-16T,106,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,THJ-21T,107,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,THJ-29T,108,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,THJ560,110,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,TTA-1,116,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,ACT-1 [Human thyroid carcinoma],119,UNKNOWN,CARRIER,CARRIER,Landa S2 coding variant
+S05_EIF1AX,ZJB-ATC1,121,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,BHT-101,132,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,FRO,140,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,HTC-C3,148,NONCARRIER,UNKNOWN,NONCARRIER,Landa: absence not trusted
+S05_EIF1AX,KAT-18,150,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,KHM-5M,151,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,KTC-2,157,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,KTC-3,158,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-2,166,UNKNOWN,UNKNOWN,UNKNOWN,Landa: absence not trusted
+S05_EIF1AX,OCUT-2C,167,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OCUT-3,168,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S05_EIF1AX,OGK-M,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,ASH-3,5,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,C-643,12,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,C3948,13,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,CAL-62,19,CARRIER,UNKNOWN,CARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,CUTC60,22,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,FF-1,33,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,8305C,35,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,8505C,36,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,HOTHC,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,HOTHC-SF,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,HTh104,42,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,HTh112,43,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,HTh7,44,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,HTh74,45,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,HTh74 clone 7,46,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,HTh83,47,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,JEM493,53,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,KMH-2,57,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,LUTC-1,61,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,LUTC-10,62,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,LUTC-12,63,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,LUTC-14,65,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,LUTC-2,67,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,LUTC-8,70,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,MB-1 [Human thyroid carcinoma],71,CARRIER,UNKNOWN,CARRIER,Landa: unmatched
+S06_MTAP_DELETION,MDA-T187,72,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,MDA-T248,74,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,MDA-T269,75,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,MDA-T273,76,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-1,82,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,OCUT-1C,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-1F,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-4,85,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-6,86,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OGK-P,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,SNU-80,93,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,SW1736,94,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,T235,97,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,T238,98,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,T241,99,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,TCO-1 [Human thyroid carcinoma],104,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,THJ-11T,105,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,THJ-16T,106,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,THJ-21T,107,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,THJ-29T,108,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,THJ560,110,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,TTA-1,116,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,ACT-1 [Human thyroid carcinoma],119,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,ZJB-ATC1,121,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,BHT-101,132,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,FRO,140,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,HTC-C3,148,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,KAT-18,150,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,KHM-5M,151,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,KTC-2,157,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,KTC-3,158,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-2,166,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S06_MTAP_DELETION,OCUT-2C,167,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OCUT-3,168,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S06_MTAP_DELETION,OGK-M,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,ASH-3,5,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,C-643,12,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,C3948,13,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,CAL-62,19,CARRIER,UNKNOWN,CARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,CUTC60,22,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,FF-1,33,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,8305C,35,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,8505C,36,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,HOTHC,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,HOTHC-SF,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,HTh104,42,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,HTh112,43,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,HTh7,44,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,HTh74,45,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,HTh74 clone 7,46,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,HTh83,47,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,JEM493,53,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,KMH-2,57,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,LUTC-1,61,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,LUTC-10,62,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,LUTC-12,63,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,LUTC-14,65,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,LUTC-2,67,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,LUTC-8,70,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,MB-1 [Human thyroid carcinoma],71,CARRIER,UNKNOWN,CARRIER,Landa: unmatched
+S07_CDKN2A_DELETION,MDA-T187,72,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,MDA-T248,74,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,MDA-T269,75,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,MDA-T273,76,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-1,82,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,OCUT-1C,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-1F,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-4,85,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-6,86,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OGK-P,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,SNU-80,93,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,SW1736,94,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,T235,97,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,T238,98,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,T241,99,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,TCO-1 [Human thyroid carcinoma],104,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,THJ-11T,105,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,THJ-16T,106,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,THJ-21T,107,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,THJ-29T,108,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,THJ560,110,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,TTA-1,116,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,ACT-1 [Human thyroid carcinoma],119,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,ZJB-ATC1,121,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,BHT-101,132,NONCARRIER,UNKNOWN,NONCARRIER,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,FRO,140,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,HTC-C3,148,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,KAT-18,150,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,KHM-5M,151,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,KTC-2,157,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,KTC-3,158,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-2,166,UNKNOWN,UNKNOWN,UNKNOWN,Landa: no gene-level deep-deletion call in the tables (no re-calling)
+S07_CDKN2A_DELETION,OCUT-2C,167,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OCUT-3,168,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S07_CDKN2A_DELETION,OGK-M,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,ASH-3,5,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,C-643,12,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,C3948,13,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,CAL-62,19,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,CUTC60,22,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,FF-1,33,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,8305C,35,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,8505C,36,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,HOTHC,38,NONCARRIER,UNKNOWN,NONCARRIER,Landa: unmatched
+S09_SWISNF_LOSS,HOTHC-SF,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,HTh104,42,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,HTh112,43,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,HTh7,44,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,HTh74,45,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,HTh74 clone 7,46,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,HTh83,47,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,JEM493,53,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,KMH-2,57,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,LUTC-1,61,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,LUTC-10,62,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,LUTC-12,63,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,LUTC-14,65,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,LUTC-2,67,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,LUTC-8,70,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,MB-1 [Human thyroid carcinoma],71,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,MDA-T187,72,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,MDA-T248,74,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,MDA-T269,75,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,MDA-T273,76,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-1,82,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,OCUT-1C,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-1F,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-4,85,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-6,86,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OGK-P,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,SNU-80,93,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,SW1736,94,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,T235,97,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,T238,98,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,T241,99,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,TCO-1 [Human thyroid carcinoma],104,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,THJ-11T,105,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,THJ-16T,106,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,THJ-21T,107,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,THJ-29T,108,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,THJ560,110,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,TTA-1,116,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,ACT-1 [Human thyroid carcinoma],119,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,ZJB-ATC1,121,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,BHT-101,132,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,FRO,140,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,HTC-C3,148,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,KAT-18,150,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,KHM-5M,151,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,KTC-2,157,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,KTC-3,158,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-2,166,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S09_SWISNF_LOSS,OCUT-2C,167,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OCUT-3,168,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S09_SWISNF_LOSS,OGK-M,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,ASH-3,5,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,C-643,12,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,C3948,13,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,CAL-62,19,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,CUTC60,22,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,FF-1,33,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,8305C,35,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,8505C,36,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,HOTHC,38,CARRIER,UNKNOWN,CARRIER,Landa: unmatched
+S11_MMR_TMB_HIGH,HOTHC-SF,38,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,HTh104,42,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,HTh112,43,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,HTh7,44,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,HTh74,45,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,HTh74 clone 7,46,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,HTh83,47,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,JEM493,53,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,KMH-2,57,CARRIER,UNKNOWN,CARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,LUTC-1,61,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,LUTC-10,62,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,LUTC-12,63,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,LUTC-14,65,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,LUTC-2,67,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,LUTC-8,70,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,MB-1 [Human thyroid carcinoma],71,NONCARRIER,UNKNOWN,NONCARRIER,Landa: unmatched
+S11_MMR_TMB_HIGH,MDA-T187,72,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,MDA-T248,74,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,MDA-T269,75,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,MDA-T273,76,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-1,82,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,OCUT-1C,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-1F,83,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-4,85,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-6,86,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OGK-P,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,SNU-80,93,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,SW1736,94,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,T235,97,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,T238,98,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,T241,99,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,TCO-1 [Human thyroid carcinoma],104,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,THJ-11T,105,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,THJ-16T,106,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,THJ-21T,107,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,THJ-29T,108,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,THJ560,110,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,TTA-1,116,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,ACT-1 [Human thyroid carcinoma],119,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,ZJB-ATC1,121,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,BHT-101,132,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,FRO,140,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,HTC-C3,148,NONCARRIER,UNKNOWN,NONCARRIER,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,KAT-18,150,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,KHM-5M,151,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,KTC-2,157,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,KTC-3,158,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-2,166,UNKNOWN,UNKNOWN,UNKNOWN,Landa: carriers only (deletions and MSI not tabulated)
+S11_MMR_TMB_HIGH,OCUT-2C,167,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OCUT-3,168,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched
+S11_MMR_TMB_HIGH,OGK-M,87,UNKNOWN,UNKNOWN,UNKNOWN,Landa: unmatched

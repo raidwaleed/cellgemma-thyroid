@@ -1,0 +1,6 @@
+subtype,donors,before_carrier,before_noncarrier,before_unknown,after_carrier,after_noncarrier,after_unknown,after_conflict,tier_before,tier_after,unknown_share_before,unknown_share_after,resolved
+S05_EIF1AX,57,1,8,48,4,8,45,0,POOR,SUPPORTED,0.842,0.789,3
+S06_MTAP_DELETION,57,2,5,50,2,5,50,0,POOR,POOR,0.877,0.877,0
+S07_CDKN2A_DELETION,57,2,5,50,2,5,50,0,POOR,POOR,0.877,0.877,0
+S09_SWISNF_LOSS,57,0,5,52,0,5,52,0,ABSENT,ABSENT,0.912,0.912,0
+S11_MMR_TMB_HIGH,57,2,7,48,2,7,48,0,POOR,POOR,0.842,0.842,0
