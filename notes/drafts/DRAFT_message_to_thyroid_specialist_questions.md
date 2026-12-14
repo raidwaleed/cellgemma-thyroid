@@ -16,13 +16,13 @@ So far the work has produced mostly negative results, each pre-registered. Five 
 2. **ATC trials stop early about twice as often as other thyroid cancer trials.** 18 of 42 closed ATC treatment trials were terminated, withdrawn or suspended (43%), against 42 of 217 (19%) for other thyroid cancers. Of 17 stated reasons, 7 cite slow accrual and 5 cite sponsor or funding decisions; none cites safety.
 3. **Trial coverage is thin for TP53-altered and NF2-loss ATC** even before the screen in point 1: each had one open matched trial, and only as a partial match.
 4. **Registry results rarely show who enrolled.** Of 51 solid-tumour basket trials with posted results, 32 gave no breakdown by tumour type.
-5. **No authenticated ATC cell line with SWI/SNF loss** was found in DepMap, Cellosaurus or the Landa 2019 panel, although about 19% of 187 sequenced patients carry such an alteration. Deletions were not assessable, so this is "not found", not "absent".
+5. **No authenticated ATC cell line with loss of a core SWI/SNF subunit** (ARID1A, ARID1B, ARID2, SMARCA4, SMARCB1, PBRM1) was found in DepMap, Cellosaurus or the Landa 2019 panel, although about 19% of 187 sequenced patients carry such an alteration. One ATC line (THJ-21T) is reported to carry a SMARCA2 deletion. Deletions were mostly not assessable, so this is "not found", not "absent".
 
-All coding was done by AI and no clinician has reviewed it. A literature search (also by AI, mostly at abstract level) found related published work for points 3 to 5, and general work on eligibility criteria and trial termination, but no audit specific to ATC for points 1 and 2.
+All coding was done by AI and no clinician has reviewed it. I know that points 1 and 2 are not new to you: ATC trialists have written that swallowing and performance-status criteria exclude these patients and that most ATC trials have not completed enrolment (for example Cabanillas et al., JAMA Oncol 2024). A literature search (by AI; paywalled papers at abstract level only) did not find anyone who had counted them, which is what I am offering. Points 3 and 4 are partly published (for example the OrienTHYring study, ESMO Open 2025). One caution on point 3: my TP53 frequency (37% of 187) pools two cohorts that disagree and is probably too low.
 
 My questions:
 
-1. Are any of the five observations wrong, or already common knowledge? In particular, is ECOG 1 a sensible line for point 1?
+1. Are any of the five observations wrong? Are the counts in points 1 and 2 of any use to you, for example in arguing for broader criteria? Is ECOG 1 a sensible line for point 1?
 2. Which of the questions below, if any, would be worth answering with public data? Or is there a better one?
    - Where do non-BRAF ATC patients (RAS-mutant, TP53-altered) appear in published basket-trial results, and with what outcomes?
    - Would a maintained list of ATC models (cell lines, xenografts, organoids, mouse models) with genotype and authentication status be useful to laboratories?
@@ -36,6 +36,6 @@ With thanks,
 
 ## Checklist for the owner before sending
 1. Re-check each number against the `ANALYSIS.md` files under `results/EXPLORATORY_atc_practical_eligibility/`, `EXPLORATORY_atc_trials_stopped/`, `EXPLORATORY_atc_gap_map/`, `EXPLORATORY_atc_basket_enrolment/` and `EXPLORATORY_atc_model_regenotyping/`. Point 1 rests on an analysis that returned UNINFORMATIVE on its first run and INFORMATIVE after a disclosed correction; say so if asked.
-2. The list under question 2 comes from an AI literature search (`notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md`), not from any specialist's input.
+2. The list under question 2 comes from an AI literature search (`notes/PRIOR_ART_ATC_FOLLOWUPS_2026-12-14.md` and `notes/prior_art_2026-12-14/`), not from any specialist's input. Check the two citations named in the email against those notes before sending; the reviewer did not re-verify them.
 3. Choose the recipient yourself; the draft names no person or lab. Add only your own name and affiliation.
 4. Send only when you are ready to share the repository or a clean copy of it.
