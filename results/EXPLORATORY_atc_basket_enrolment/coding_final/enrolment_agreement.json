@@ -1,0 +1,13 @@
+{
+  "n": 295,
+  "pct_agreement_code": 0.9627118644067797,
+  "kappa": 0.8984032561051973,
+  "kappa_ci95": [
+    0.8377672372310441,
+    0.9537805909817317
+  ],
+  "kappa_min_pre_registered": 0.7,
+  "n_both_enrolled": 10,
+  "pct_exact_agreement_thyroid_n_given_both_enrolled": 0.9,
+  "n_rows_to_adjudicate": 17
+}

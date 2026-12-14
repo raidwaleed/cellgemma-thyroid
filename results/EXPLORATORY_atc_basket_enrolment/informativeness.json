@@ -1,0 +1,9 @@
+{
+  "level": "UNINFORMATIVE",
+  "reasons": [
+    "fewer than 25 assessable SB (no CATCHALL) trials (5): the prevalence of thyroid participants is not estimated",
+    "a control FAILED: the detector is not validated and the result must not be interpreted"
+  ],
+  "snapshot_utc": "2026-12-14T05:29:32Z",
+  "kappa": 0.8984032561051973
+}

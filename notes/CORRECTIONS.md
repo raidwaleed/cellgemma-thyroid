@@ -141,6 +141,13 @@
 - **Corrected statement (c):** "These results are model predictions or public-data comparisons. 'Real-patient' means inputs built from public patient-derived profiles; 'proves', 'confirms' and 'causally' should be read as 'is consistent with'; 'tumor-selective pharmacology' should be read as 'a model-predicted difference between conditions'. None of these results shows causation or a treatment effect."
 - **Status (d):** original file left unchanged (frozen or historical record); this register supersedes the quoted wording.
 
+## C-7 — Gap map: a trial coded "thyroid excluded" enrolled ATC patients
+
+- **Location (a):** `results/EXPLORATORY_atc_gap_map/coding_final/eligibility_final.csv`, row NCT01524978, final code TX with flag X1_EXPLICIT.
+- **What is wrong (b):** the code rests on exclusion text naming papillary thyroid cancer. The trial's posted results report 12 anaplastic thyroid cancer participants (`results/EXPLORATORY_atc_basket_enrolment/trial_level_results.csv`). The gap-map coding rule treated exclusion of one thyroid histology as exclusion of thyroid cancer. Other rows coded X1_EXPLICIT on a single-histology exclusion (the gap-map adjudicators named NCT07782359 and one more row as examples of this ambiguity) may be wrong in the same way.
+- **Corrected statement (c):** "NCT01524978 did not exclude ATC. The X1_EXPLICIT code in the gap map means 'a thyroid carcinoma is named in the exclusion text', not 'ATC patients were ineligible'." The trial is closed, so no open-trial count, drug class or gap summary in the gap map changes.
+- **Status (d):** original coding file left unchanged; this register supersedes the code for that row.
+
 ## Not corrected here
 
 - **No `audit/` directory exists in the repository.** The house rules and the frozen-file list were taken from `CONTEXT.md` (section 3) and `FROZEN_SHA256SUMS.txt`.

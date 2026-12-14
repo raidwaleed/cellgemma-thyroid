@@ -1,0 +1,4 @@
+control,rule,observed,status
+C1 positive: thyroid-named trials show thyroid participants,proportion >= 0.5 (n_assessable >= 4),5/6,PASS
+C2 negative: explicit-exclusion and closed-list trials show no thyroid participants,n_assessable >= 10 and proportion <= 0.05,n_assessable=9,NOT_EVALUABLE
+C3 dedicated-thyroid trials never coded as a breakdown without thyroid,"codes in {ENROLLED, MENTIONED, NO_TUMOUR_BREAKDOWN}",12 trials; contradictions: NCT03131206,FAIL
