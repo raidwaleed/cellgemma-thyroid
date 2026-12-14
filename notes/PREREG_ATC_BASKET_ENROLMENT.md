@@ -107,7 +107,7 @@ No claim that any thyroid or ATC patient was or was not treated in any basket tr
 ## 13. Open decisions for the reviewer at freeze
 1. Thresholds: 25 (U1, U2), 4 and 0.50 (C1), 10 and 0.05 (C2). A larger U1 may be infeasible (at most 139 SB trials are in the pool before the results filter); a smaller one weakens the null statement.
 2. Population status rule: all non-open, non-withdrawn trials with results (the preparer's choice) versus COMPLETED only (COMPLETED is a sensitivity); whether TERMINATED and ACTIVE_NOT_RECRUITING trials with results should stay in.
-3. `INCLUDE_UNMATCHED`: matched (FULL or PARTIAL) only (the preparer's choice, following "matched trials" in the question) versus all closed candidates. Setting True adds roughly 40% more rows to code.
+3. `INCLUDE_UNMATCHED`: matched (FULL or PARTIAL) only (the preparer's choice, following "matched trials" in the question) versus all closed candidates. Setting True adds up to 550 more closed trials (1,339 closed non-withdrawn trials versus 789 matched) before the results filter.
 4. Whether the preparer's addition of adverse-event group titles and protocol arm groups to the searched fields is accepted.
 5. Whether BREAKDOWN_OTHER_AMBIGUOUS and THYROID_MENTIONED_NO_N should be inside or outside the primary denominator (the preparer keeps them outside and reports bounds, S3).
 6. Whether to run a calibration round (for example 20 rows, discarded and recoded) given that the population may be only a few hundred trials, and whether the adjudicator should be a different model family.
@@ -118,3 +118,16 @@ No claim that any thyroid or ATC patient was or was not treated in any basket tr
 
 ## 14. Files
 `scripts/EXPLORATORY_atc_basket_enrolment_fetch.py`, `scripts/EXPLORATORY_atc_basket_enrolment_build.py`, this file; inputs `results/EXPLORATORY_atc_gap_map/trial_candidates_internal.csv`, `coding_final/eligibility_final.csv`, `coding_final/match_final.csv`; raw snapshot `data/atc_basket_enrolment_raw/<UTC stamp>/` (git-excluded, not redistributed); outputs `results/EXPLORATORY_atc_basket_enrolment/` (section 7).
+
+## Reviewer decisions at freeze (2026-12-14; made before any candidate-trial results record was fetched or viewed)
+Numbering follows section 13. Nothing above this heading was changed at freeze.
+1. Thresholds accepted as drafted: 25 (U1, U2); 4 and 0.50 (C1); 10 and 0.05 (C2).
+2. Population status rule accepted as drafted (all non-open, non-withdrawn trials with results; COMPLETED only is a sensitivity).
+3. `INCLUDE_UNMATCHED` stays False (matched FULL or PARTIAL only).
+4. Adverse-event group titles and protocol arm groups stay in the searched fields.
+5. BREAKDOWN_OTHER_AMBIGUOUS and THYROID_MENTIONED_NO_N stay outside the primary denominator; bounds are reported.
+6. No calibration round. Coders A and B are AI agents on the same model; the adjudicator is an AI agent on a different model of the same family, blind to which coder gave which code. Coder and adjudicator instructions must not state the hypothesis or any gap-map result.
+7. SB with CATCHALL is kept apart from SB.
+8. No second positive control is added. If C1 is NOT_EVALUABLE the result is labelled DETECTOR UNVALIDATED, as drafted.
+9. No clinician is available to this project. The output will say that no clinician reviewed it and that review is required before any use.
+10. The results section's free-text limitations are not added to the coder sheet.
