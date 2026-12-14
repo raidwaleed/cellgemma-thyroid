@@ -1,0 +1,11 @@
+group,reason_not_computable,n
+A_ATC,enrolment is an estimate,5
+A_ATC,no enrolment count,1
+A_ATC,withdrawn (no participant by definition),5
+B_THYROID_NOT_ATC,enrolment is an estimate,7
+B_THYROID_NOT_ATC,less than one month between start and end,1
+B_THYROID_NOT_ATC,no end date,1
+B_THYROID_NOT_ATC,no enrolment count,3
+B_THYROID_NOT_ATC,withdrawn (no participant by definition),7
+C_COMPARATOR_SAMPLE,enrolment is an estimate,7
+C_COMPARATOR_SAMPLE,withdrawn (no participant by definition),16

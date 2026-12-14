@@ -1,0 +1,5 @@
+group,n_records,n_treatment,n_not_treatment_dropped,n_purpose_missing_dropped,n_dedicated,n_closed,n_open_or_other_status,n_status_unknown,n_stopped,n_stopped_with_text,n_stopped_without_text,n_completed_with_text_not_coded,note
+A_ATC,78,78,0,0,54,42,36,6,18,17,1,0,
+B_THYROID_NOT_ATC,623,424,193,6,253,217,207,84,42,38,4,0,
+C_COMPARATOR_SAMPLE,200,200,0,0,0,200,0,0,64,58,6,0,
+C_COMPARATOR_FRAME,1252,505,,,,505,,,,,,,closed treatment frame 505; fixed-seed sample 200; sample not returned by the registry 0

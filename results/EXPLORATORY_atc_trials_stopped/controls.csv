@@ -1,0 +1,3 @@
+coder,n_controls,n_primary_correct,n_secondary_correct,passed,wrong
+A,12,12,12,True,
+B,12,12,12,True,

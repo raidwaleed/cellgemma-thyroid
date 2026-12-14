@@ -1,0 +1,10 @@
+{
+  "quantity_2": "INFORMATIVE",
+  "quantities_1_and_4_for_ATC": "ESTIMATED",
+  "reasons": [],
+  "snapshot_utc": "2026-12-14T06:34:28Z",
+  "kappa": 0.934187536400699,
+  "n_closed_atc": 42,
+  "n_stated_atc": 17,
+  "quantity_3": "DROPPED: the v2 API exposes current enrolment only; no original target"
+}

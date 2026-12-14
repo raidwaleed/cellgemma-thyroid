@@ -1,0 +1,4 @@
+group,n_with_text,n_stated,n_not_stated,prop_not_stated_of_text
+A_ATC,17,17,0,0.0
+B_THYROID_NOT_ATC,38,35,3,0.07894736842105263
+C_COMPARATOR_SAMPLE,58,51,7,0.1206896551724138
