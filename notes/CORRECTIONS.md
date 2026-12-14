@@ -148,6 +148,27 @@
 - **Corrected statement (c):** "NCT01524978 did not exclude ATC. The X1_EXPLICIT code in the gap map means 'a thyroid carcinoma is named in the exclusion text', not 'ATC patients were ineligible'." The trial is closed, so no open-trial count, drug class or gap summary in the gap map changes.
 - **Status (d):** original coding file left unchanged; this register supersedes the code for that row.
 
+## C-8 — Gap map: "no ATC cell line with SWI/SNF loss" is worded too broadly
+
+- **Location (a):** `results/EXPLORATORY_atc_gap_map/ANALYSIS.md` (observations and the S09 row), `results/EXPLORATORY_atc_model_regenotyping/ANALYSIS.md`, and `models_by_subtype.csv` row S09 (0 ATC donors, ABSENT).
+- **What is wrong (b):** the count uses a fixed six-gene definition (truncating mutation or homozygous deletion of ARID1A, ARID1B, ARID2, SMARCA4, SMARCB1 or PBRM1). The write-ups shorten this to "SWI/SNF loss". A literature search (`notes/prior_art_2026-12-14/C_models.md`, AI-compiled, not re-verified) reports that the ATC line THJ-21T carries a homozygous deletion including SMARCA2, a SWI/SNF subunit outside the six, and that Landa 2019 describes SWI/SNF alterations, some loss-of-function, in 18 of 58 thyroid lines of mixed histology.
+- **Corrected statement (c):** "No authenticated ATC cell line with a truncating mutation or homozygous deletion of ARID1A, ARID1B, ARID2, SMARCA4, SMARCB1 or PBRM1 was found in DepMap, Cellosaurus or the Landa 2019 mutation table. Other SWI/SNF subunits were not assessed, and deletions were mostly not assessable outside DepMap. A SMARCA2-deleted ATC line is reported in the literature."
+- **Status (d):** original files left unchanged; the S09 model count under the frozen definition does not change. This register supersedes the shortened wording.
+
+## C-9 — Gap map: pooled TP53 frequency of 37% is probably too low
+
+- **Location (a):** `results/EXPLORATORY_atc_gap_map/patient_layer.csv` and `ANALYSIS.md` (TP53 altered, 70 of 187, 37.4%), and every later text that quotes "about 37%".
+- **What is wrong (b):** the figure pools two cohorts that disagree (23 of 33, 70%, in the MSK cohort; 47 of 154, 31%, in the GATCI cohort; the patient layer already flags several subtypes as discordant between cohorts). Simple pooling is dominated by the larger cohort. Other published ATC cohorts found by the search report TP53 alteration in roughly 70% of cases. The lower cohort may under-call TP53 for reasons this repository has not examined (assay, calling pipeline or sample purity).
+- **Corrected statement (c):** "TP53 alteration frequency in ATC is uncertain in this repository's data: 37% pooled, about 31% and about 70% in the two cohorts. Published cohorts mostly report about 70%. TP53-altered ATC should be read as probably the largest single genotype group, not as about one patient in three."
+- **Status (d):** original files left unchanged (the pooled figure is what the frozen rule computes). No gap class changes: TP53 passes the frequency gate either way. The correction strengthens the reading that the largest group has the thinnest matched-trial coverage.
+
+## C-10 — Gap map: the two "MMR-deficient / TMB-high" ATC cell lines rest on a mutation-count proxy only
+
+- **Location (a):** `results/EXPLORATORY_atc_gap_map/models_by_line.csv` rows S11 for HOTHC and KMH-2 (CARRIER, source DepMap), and `models_by_subtype.csv` row S11 (2 ATC donors, POOR).
+- **What is wrong (b):** the frozen cell-line rule counts a line when it has a loss-of-function call or deletion in MLH1, MSH2, MSH6 or PMS2, OR at least 300 HIGH or MODERATE coding calls in DepMap. Checked on 14 Dec 2026 against the local DepMap 24Q4 mutation file: HOTHC has 359 such calls and no MMR-gene call; KMH-2 has 674 and one MSH2 missense call (p.S124F, not flagged loss-of-function). Both therefore qualify on the count alone. The search reports that catalogued ATC lines with a microsatellite annotation are microsatellite-stable. Mutation counts in cell lines sequenced without a matched normal include residual germline variants, so the 300-call threshold is not comparable to 10 mutations per megabase in patients. For comparison, the non-ATC line FTC-133 has 426 calls and an MSH6 frameshift.
+- **Corrected statement (c):** "No ATC cell line with evidence of mismatch-repair deficiency (a loss-of-function MMR-gene call, a deletion, or a microsatellite-instability annotation) was found. Two ATC lines exceed a mutation-count threshold whose meaning is doubtful. On MMR evidence alone the ATC model count for this subtype is 0, not 2."
+- **Status (d):** original files left unchanged (they are what the frozen rule computes). No gap class changes, because the model tier does not enter the gap class. The model-gap list should read: SWI/SNF (six core genes) and mismatch-repair deficiency have no known ATC cell line; MTAP and CDKN2A deletion have two each. The patient-side figure (12% MMR-deficient or TMB of at least 10) is also at the high end of published figures (about 4% to 12%).
+
 ## Not corrected here
 
 - **No `audit/` directory exists in the repository.** The house rules and the frozen-file list were taken from `CONTEXT.md` (section 3) and `FROZEN_SHA256SUMS.txt`.

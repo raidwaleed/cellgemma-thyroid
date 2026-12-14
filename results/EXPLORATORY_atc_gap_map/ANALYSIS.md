@@ -1,5 +1,7 @@
 # EXPLORATORY: anaplastic thyroid cancer (ATC) gap map
 
+> **Corrections after release:** see `notes/CORRECTIONS.md` entries C-7 (one eligibility code), C-8 (SWI/SNF wording), C-9 (TP53 frequency probably too low) and C-10 (the two MMR / TMB-high ATC lines rest on a mutation-count proxy). The tables below are unchanged.
+
 **Status: EXPLORATORY. Not medical advice. No clinician has reviewed any part of this. No wet-lab validation exists.**
 Snapshot of public registries taken 8 Dec 2026 (`data/atc_gap_map_raw/20261208T185500Z`, not in git). Registry records change; anything here may already be out of date.
 
