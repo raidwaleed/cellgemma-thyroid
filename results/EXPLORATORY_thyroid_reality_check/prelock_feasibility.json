@@ -1,0 +1,324 @@
+{
+  "what": "PRE-LOCK feasibility, CellGemma side only; no measured expression data used",
+  "generated": "2026-12-21 23:44:22 UTC",
+  "inputs": {
+    "raw_rows_all": 5733,
+    "rows_used_without_DMSO": 5694,
+    "lines": 13,
+    "drugs": 146,
+    "generations_per_pair": 3,
+    "conc_uM": 5.0,
+    "vocabulary_genes_called_at_least_once": 18300,
+    "total_gene_calls": 2669673,
+    "sha256": {
+      "results/tierA_runpod/cellgemma_raw_outputs.csv": "ad5dfd1182092dfeca56a9a40ddde2a001918a4418bfa0b654f3a7fc869fc803",
+      "results/rest_gdsc2_runpod/cellgemma_raw_outputs.csv": "59b23376835dd3730812578e061e408394dd610630871afc1738e5205130fbd3",
+      "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02"
+    },
+    "hgnc_file_sha256": "fc4222387a3a348f28f535ceb61155ac4924812ce980af51b7a36c9db09a2165",
+    "hgnc_approved_symbols": 45633
+  },
+  "gene_symbol_mapping": {
+    "approved": {
+      "distinct_symbols": 18013,
+      "share_of_distinct": 0.9843,
+      "share_of_all_calls": 0.9953,
+      "examples": [
+        "A1BG",
+        "A1CF",
+        "A2M",
+        "A2ML1",
+        "A3GALT2",
+        "A4GALT"
+      ]
+    },
+    "previous_symbol_unique": {
+      "distinct_symbols": 143,
+      "share_of_distinct": 0.0078,
+      "share_of_all_calls": 0.0045,
+      "examples": [
+        "AATK",
+        "ADAL",
+        "ARMT1",
+        "B3GNTL1",
+        "BMT2",
+        "BVES"
+      ]
+    },
+    "alias_unique": {
+      "distinct_symbols": 7,
+      "share_of_distinct": 0.0004,
+      "share_of_all_calls": 0.0,
+      "examples": [
+        "AC",
+        "ALC",
+        "GR",
+        "IN",
+        "MR",
+        "TC"
+      ]
+    },
+    "ambiguous": {
+      "distinct_symbols": 1,
+      "share_of_distinct": 0.0001,
+      "share_of_all_calls": 0.0,
+      "examples": [
+        "C18ORF21"
+      ]
+    },
+    "unmatched": {
+      "distinct_symbols": 136,
+      "share_of_distinct": 0.0074,
+      "share_of_all_calls": 0.0001,
+      "examples": [
+        "+CEMIP",
+        "+CYP4F3",
+        "+MAD1L1",
+        "+NUCB1",
+        "+PLXNB1",
+        "+PRUNE2"
+      ]
+    }
+  },
+  "self_retrieval": {
+    "rule": "hold out one generation per drug as pseudo-response; candidates = mean of the other two generations of every drug in the same line; Spearman; success = rank <= 14 of 146",
+    "chance_top14": 0.0959,
+    "null_check_top14_rate": 0.0966,
+    "null_check_trials": 5694,
+    "across_lines": {
+      "mean_top14_rate": 0.785,
+      "min": 0.605,
+      "max": 0.9886
+    },
+    "per_line": {
+      "8305C": {
+        "n_drugs": 146,
+        "top14_rate": 0.7877,
+        "median_rank": 1.0
+      },
+      "8505C": {
+        "n_drugs": 146,
+        "top14_rate": 0.8721,
+        "median_rank": 1.0
+      },
+      "ASH-3": {
+        "n_drugs": 146,
+        "top14_rate": 0.8516,
+        "median_rank": 1.0
+      },
+      "B-CPAP": {
+        "n_drugs": 146,
+        "top14_rate": 0.605,
+        "median_rank": 6.0
+      },
+      "BHT-101": {
+        "n_drugs": 146,
+        "top14_rate": 0.8493,
+        "median_rank": 1.0
+      },
+      "CAL-62": {
+        "n_drugs": 146,
+        "top14_rate": 0.7374,
+        "median_rank": 2.0
+      },
+      "FTC-133": {
+        "n_drugs": 146,
+        "top14_rate": 0.7968,
+        "median_rank": 1.0
+      },
+      "HTC-C3": {
+        "n_drugs": 146,
+        "top14_rate": 0.9384,
+        "median_rank": 1.0
+      },
+      "IHH-4": {
+        "n_drugs": 146,
+        "top14_rate": 0.6073,
+        "median_rank": 7.0
+      },
+      "ML-1": {
+        "n_drugs": 146,
+        "top14_rate": 0.6347,
+        "median_rank": 4.5
+      },
+      "RO82-W-1": {
+        "n_drugs": 146,
+        "top14_rate": 0.79,
+        "median_rank": 1.0
+      },
+      "TT": {
+        "n_drugs": 146,
+        "top14_rate": 0.9886,
+        "median_rank": 1.0
+      },
+      "TT2609-C02": {
+        "n_drugs": 146,
+        "top14_rate": 0.7466,
+        "median_rank": 2.0
+      }
+    },
+    "pairs": {
+      "8505C x PLX-4720": {
+        "tier": "secondary (stand-in drug)",
+        "rank_when_each_repeat_is_held_out": [
+          1,
+          1,
+          1
+        ],
+        "genes_called_at_least_once_in_3_repeats": 632,
+        "line_top14_rate": 0.8721
+      },
+      "B-CPAP x Dabrafenib": {
+        "tier": "primary",
+        "rank_when_each_repeat_is_held_out": [
+          1,
+          1,
+          1
+        ],
+        "genes_called_at_least_once_in_3_repeats": 783,
+        "line_top14_rate": 0.605,
+        "mpas_genes_presence_not_direction": {
+          "PHLDA1": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "SPRY2": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "SPRY4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 1
+          },
+          "DUSP4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "DUSP6": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "CCND1": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 1
+          },
+          "EPHA2": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "EPHA4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "ETV4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "ETV5": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          }
+        }
+      },
+      "B-CPAP x PLX-4720": {
+        "tier": "secondary (stand-in drug)",
+        "rank_when_each_repeat_is_held_out": [
+          1,
+          1,
+          1
+        ],
+        "genes_called_at_least_once_in_3_repeats": 900,
+        "line_top14_rate": 0.605,
+        "mpas_genes_presence_not_direction": {
+          "PHLDA1": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 2
+          },
+          "SPRY2": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "SPRY4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "DUSP4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "DUSP6": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "CCND1": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "EPHA2": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "EPHA4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "ETV4": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          },
+          "ETV5": {
+            "in_model_vocabulary": true,
+            "hgnc_class": "approved",
+            "repeats_calling_it_at_all": 0
+          }
+        }
+      },
+      "CAL-62 x Niraparib": {
+        "tier": "primary",
+        "rank_when_each_repeat_is_held_out": [
+          39,
+          25,
+          33
+        ],
+        "genes_called_at_least_once_in_3_repeats": 1199,
+        "line_top14_rate": 0.7374
+      },
+      "TT x Dinaciclib": {
+        "tier": "primary",
+        "rank_when_each_repeat_is_held_out": [
+          1,
+          1,
+          1
+        ],
+        "genes_called_at_least_once_in_3_repeats": 958,
+        "line_top14_rate": 0.9886
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "seconds": 8.3
+  }
+}
