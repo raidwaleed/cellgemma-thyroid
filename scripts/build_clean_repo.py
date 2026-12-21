@@ -1104,7 +1104,8 @@ NOVELTY_REVIEWED = (
     ('LICENSE-CC-BY-4.0.txt', 324, '77947247', 'claim_ok'),
     ('README.md', 10, '698a05b4', 'negation'),   # generated "What is in here" bullet for the 2026-12-14 ATC work: "No novelty claim is made"
     ('README.md', 56, 'f21a8ff9', 'negation'),   # Limits; was line 55 before the citation-check redaction was listed; was line 47 before the ATC bullet, paragraph and needs-data item were added
-    ('SUMMARY.md', 58, 'f8589794', 'negation'),
+    ('SUMMARY.md', 72, '0014705a', 'negation'),   # "No novelty is claimed"; added with the December follow-ups section
+    ('SUMMARY.md', 75, '55fd42f1', 'quote'),      # corrections line; quotes a corrected novelty claim. Was line 58 before the December section was added.
     ('notes/CORRECTIONS.md', 15, 'fb4c0dad', 'negation'),
     ('notes/CORRECTIONS.md', 51, '975de793', 'quote'),
     ('notes/CORRECTIONS.md', 81, 'bb07ef3a', 'negation'),

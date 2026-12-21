@@ -54,8 +54,25 @@ FOSL1 in 34 NF2-loss lines versus 1,019 others, adjusted for tissue of origin: d
 - Model: one drug mainly (trametinib), 1,024-token output cap hit by 99.7% and 95.4% of generations (audited as largely immaterial to the metric, with two untested caveats), truth is one replicate at 0.1 uM, M1 is not effect size.
 - No wet-lab validation; no clinical, mechanistic or therapeutic claim is made.
 
+## The December 2026 follow-ups (ATC trials and laboratory models)
+
+Six further EXPLORATORY analyses, each pre-registered and hashed before the data were read. All coding was done by AI agents; **no clinician or bench scientist reviewed any of it**. Registry snapshots are dated 8 and 14 December 2026. "Eligible" throughout means the registry text does not exclude the patient, not that any site is open or any patient was enrolled.
+
+| Analysis | Verdict as frozen | What it found |
+|---|---|---|
+| Trial/model gap map | No priority gap | Every ATC subtype common enough to assess has an approved drug or at least one open trial. TP53-altered and NF2-loss each rest on a single trial and a partial genotype match. |
+| Practical eligibility of open trials | INFORMATIVE | 43 of 70 open matched trials (61%, CI 49-73) carry a restrictive barrier for a typical ATC patient: performance status ceiling 50%, must swallow pills 39%, CNS restriction 49%, prior therapy required 54%. Per genotype, the enterable count falls sharply (SWI/SNF 3 open to 0; TP53 1 to 0). |
+| Why ATC trials stop | INFORMATIVE | 43% of closed ATC treatment trials stopped early (18/42, CI 28-59) against 19% for other thyroid trials and 32% for a comparison cancer. Slow accrual is the commonest stated reason (41%). Median accrual 0.54 patients/month against 1.00 in both comparators. |
+| Did baskets enrol thyroid patients? | UNINFORMATIVE | Only 5 basket trials reported enrolment by tumour type cleanly, against a pre-set minimum of 25. Descriptively, 32 of 51 basket trials with posted results give no breakdown by tumour type at all. |
+| Cell-line re-genotyping | UNINFORMATIVE | Filled in only 1.2% of unknown entries against a 25% minimum. Both controls passed (BRAF V600E 33/33, TP53 39/41). |
+| ATC model catalogue | Resource, no verdict | 77 database cell lines (74 donors) plus 29 models read from papers, with genotypes and sources. |
+
+**What a lab could act on.** No authenticated human ATC model carries loss of one of the six core SWI/SNF tumour-suppressor subunits (ARID1A, ARID1B, ARID2, SMARCA4, SMARCB1, PBRM1); the only such models are mouse. THJ-21T's SMARCA2 deletion is a different, non-core subunit. Mismatch-repair deficiency has no ATC model on real MMR evidence, and MTAP and CDKN2A deletion have two each.
+
+**No novelty is claimed.** A systematic prior-art search found that ATC trialists already state the eligibility and accrual problems in print, without counting them. That search was AI-run and limited to indexed literature reachable without a subscription, so it cannot show whether the counts above have been published before, and nothing here should be read as a priority claim. Two findings were corrected after the fact and are in the register (C-8 SWI/SNF wording, C-10 the mismatch-repair cell-line count). Frequencies in the gap map pool two cohorts that disagree, so TP53 at 37% is probably too low (C-9).
+
 ## Corrections to earlier work
-`notes/CORRECTIONS.md` lists six overstated claims in earlier studies (for example "pre-registered" for Study 2, "wet-lab" for public Tahoe-100M data, counts of "independent hospitals", novelty from zero PubMed hits).
+`notes/CORRECTIONS.md` lists ten corrections to earlier work (for example "pre-registered" for Study 2, "wet-lab" for public Tahoe-100M data, counts of "independent hospitals", novelty from zero PubMed hits).
 Read the original files together with that register; it supersedes the quoted wording.
 
 ## Where to find things
