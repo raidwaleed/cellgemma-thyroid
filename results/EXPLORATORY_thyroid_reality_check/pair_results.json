@@ -1,0 +1,330 @@
+{
+  "pairs": {
+    "P1": {
+      "pair": "P1",
+      "tier": "primary",
+      "line": "B-CPAP",
+      "drug": "Dabrafenib",
+      "series": "GSE171483",
+      "note": "dabrafenib 2 uM, 48 h, Clariom S array",
+      "n_genes_in_model_vocabulary": 16954,
+      "n_U": 10172,
+      "d0": 8.63033388677645,
+      "s02": 0.01573861952298598,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10172
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9052178936426842,
+          "r_SB": 0.9662749432717455
+        },
+        "G2": {
+          "ok": true,
+          "n_present": 7,
+          "frac_down": 1.0
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "rank": 130,
+      "percentile": 0.8904109589041096,
+      "success": false,
+      "rho_true": -0.05032829119333283,
+      "inverted_bottom14": false,
+      "secondary": {
+        "S2_pearson_winsorised_rank": 123,
+        "S2_vote_weighted_mean_z_rank": 128,
+        "S3_class_members": [
+          "Dabrafenib",
+          "SB590885",
+          "PLX-4720"
+        ],
+        "S3_best_class_rank": 71,
+        "S3_success": false,
+        "S3_chance": 0.2625964415052747,
+        "S5_DMSO_position": 90,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 6,
+        "S5_mean_template_flag_generic": true,
+        "S11_null_top14_rate": 0.0904,
+        "S11_null_mean_rank": 73.6222,
+        "S11_perm_p_of_observed_rank": 0.8965103489651035,
+        "S11_n_perm": 10000,
+        "S11_seed": 20261239,
+        "S9_line_rank": 13,
+        "S9_success_top2_of_13": false,
+        "S10_mpas": {
+          "PHLDA1": {
+            "mean_vote": 0.0,
+            "z": -6.2326049668170125
+          },
+          "SPRY2": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "SPRY4": {
+            "mean_vote": 0.3333333432674408,
+            "z": null
+          },
+          "DUSP4": {
+            "mean_vote": 0.0,
+            "z": -1.5352526060911957
+          },
+          "DUSP6": {
+            "mean_vote": 0.0,
+            "z": -20.624809492444196
+          },
+          "CCND1": {
+            "mean_vote": 0.3333333432674408,
+            "z": -11.519305710824813
+          },
+          "EPHA2": {
+            "mean_vote": 0.0,
+            "z": -7.3204778015390675
+          },
+          "EPHA4": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "ETV4": {
+            "mean_vote": 0.0,
+            "z": -13.693156460344582
+          },
+          "ETV5": {
+            "mean_vote": 0.0,
+            "z": -9.389055185683118
+          }
+        }
+      }
+    },
+    "P2": {
+      "pair": "P2",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "Niraparib",
+      "series": "GSE217620",
+      "note": "niraparib; dose assumed 5 uM, time unknown",
+      "n_genes_in_model_vocabulary": 13224,
+      "n_U": 7934,
+      "d0": 2.7473181833905453,
+      "s02": 0.006160598463386272,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 7934
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.8130285122238358,
+          "r_SB": 0.896873388082117
+        },
+        "G2": null
+      },
+      "informative": true,
+      "status": "informative",
+      "rank": 3,
+      "percentile": 0.02054794520547945,
+      "success": true,
+      "rho_true": 0.2012730825437462,
+      "inverted_bottom14": false,
+      "secondary": {
+        "S2_pearson_winsorised_rank": 2,
+        "S2_vote_weighted_mean_z_rank": 3,
+        "S3_class_members": [
+          "Niraparib",
+          "Olaparib",
+          "Veliparib",
+          "Rucaparib"
+        ],
+        "S3_best_class_rank": 3,
+        "S3_success": true,
+        "S3_chance": 0.33478979688238075,
+        "S5_DMSO_position": 125,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 1,
+        "S5_mean_template_flag_generic": true,
+        "S11_null_top14_rate": 0.0848,
+        "S11_null_mean_rank": 73.9116,
+        "S11_perm_p_of_observed_rank": 0.0163983601639836,
+        "S11_n_perm": 10000,
+        "S11_seed": 20261256,
+        "S9_line_rank": 4,
+        "S9_success_top2_of_13": false
+      }
+    },
+    "P3": {
+      "pair": "P3",
+      "tier": "primary",
+      "line": "TT",
+      "drug": "Dinaciclib",
+      "series": "GSE114069",
+      "note": "dinaciclib 10 nM, 24 h",
+      "informative": false,
+      "status": "uninformative: data not usable (cannot assign control columns unambiguously (replicates found: {}))"
+    },
+    "S-a": {
+      "pair": "S-a",
+      "tier": "secondary",
+      "line": "8505C",
+      "drug": "PLX-4720",
+      "series": "GSE178267",
+      "note": "vemurafenib 2 uM, 24 h, RPKM only; PLX-4720 stands in",
+      "informative": false,
+      "status": "uninformative: data not usable (file for GSE178267 unavailable)"
+    },
+    "S-b": {
+      "pair": "S-b",
+      "tier": "secondary",
+      "line": "B-CPAP",
+      "drug": "PLX-4720",
+      "series": "GSE171483",
+      "note": "vemurafenib 20 uM, 48 h; PLX-4720 stands in",
+      "n_genes_in_model_vocabulary": 16954,
+      "n_U": 10172,
+      "d0": 4.275923078594402,
+      "s02": 0.017977934274300174,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10172
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9148683665047272,
+          "r_SB": 0.9699153520176648
+        },
+        "G2": {
+          "ok": true,
+          "n_present": 8,
+          "frac_down": 1.0
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "rank": 143,
+      "percentile": 0.9794520547945206,
+      "success": false,
+      "rho_true": -0.07591732505305364,
+      "inverted_bottom14": true,
+      "secondary": {
+        "S2_pearson_winsorised_rank": 140,
+        "S2_vote_weighted_mean_z_rank": 140,
+        "S3_class_members": [
+          "Dabrafenib",
+          "SB590885",
+          "PLX-4720"
+        ],
+        "S3_best_class_rank": 63,
+        "S3_success": false,
+        "S3_chance": 0.2625964415052747,
+        "S5_DMSO_position": 90,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 6,
+        "S5_mean_template_flag_generic": true,
+        "S6_rank_Dabrafenib": 140,
+        "S11_null_top14_rate": 0.0896,
+        "S11_null_mean_rank": 73.6812,
+        "S11_perm_p_of_observed_rank": 0.9839016098390161,
+        "S11_n_perm": 10000,
+        "S11_seed": 20261307,
+        "S9_line_rank": 13,
+        "S9_success_top2_of_13": false,
+        "S10_mpas": {
+          "PHLDA1": {
+            "mean_vote": -0.6666666865348816,
+            "z": -4.0190349270923535
+          },
+          "SPRY2": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "SPRY4": {
+            "mean_vote": 0.0,
+            "z": -3.9556652739374214
+          },
+          "DUSP4": {
+            "mean_vote": 0.0,
+            "z": -4.299035481966477
+          },
+          "DUSP6": {
+            "mean_vote": 0.0,
+            "z": -11.206493127508109
+          },
+          "CCND1": {
+            "mean_vote": 0.0,
+            "z": -10.288556119984749
+          },
+          "EPHA2": {
+            "mean_vote": 0.0,
+            "z": -8.458950411590912
+          },
+          "EPHA4": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "ETV4": {
+            "mean_vote": 0.0,
+            "z": -10.924010908288395
+          },
+          "ETV5": {
+            "mean_vote": 0.0,
+            "z": -6.553726159538776
+          }
+        }
+      }
+    },
+    "S-c": {
+      "pair": "S-c",
+      "tier": "secondary",
+      "line": "TT",
+      "drug": "Dinaciclib",
+      "series": "GSE114069",
+      "note": "dinaciclib 10 nM, 12 h",
+      "informative": false,
+      "status": "uninformative: data not usable (cannot assign control columns unambiguously (replicates found: {}))"
+    }
+  },
+  "primary_summary": {
+    "k": 2,
+    "successes": 1,
+    "informative_primary": [
+      "P1",
+      "P2"
+    ],
+    "successful_primary": [
+      "P2"
+    ],
+    "verdict": "NOT SUPPORTED",
+    "per_pair_chance": 0.0958904109589041,
+    "chance_of_this_or_better": 0.1825858510039407,
+    "S1_mean_rank_exact_p": 0.4118033402139237,
+    "S11_null_top14_rate_by_pair": {
+      "P1": 0.0904,
+      "P2": 0.0848
+    },
+    "S11_exact_chance_shuffled_null": 0.16753407999999997,
+    "S8_confusion_percentile": {
+      "P1": {
+        "Dabrafenib": 0.8904109589041096,
+        "Niraparib": 0.0273972602739726,
+        "Dinaciclib": 0.8013698630136986,
+        "PLX-4720": 0.9383561643835616
+      },
+      "P2": {
+        "Dabrafenib": 0.7123287671232876,
+        "Niraparib": 0.02054794520547945,
+        "Dinaciclib": 0.952054794520548,
+        "PLX-4720": 0.7602739726027398
+      },
+      "S-b": {
+        "Dabrafenib": 0.958904109589041,
+        "Niraparib": 0.0273972602739726,
+        "Dinaciclib": 0.7465753424657534,
+        "PLX-4720": 0.9794520547945206
+      }
+    }
+  }
+}

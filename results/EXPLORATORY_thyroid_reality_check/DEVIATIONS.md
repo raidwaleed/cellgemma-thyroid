@@ -26,3 +26,9 @@ One entry per change after the lock commit (time in WITA, what, why, and whether
 - **Reporting rule (fixed now).** The report shows the locked verdict first. Next to it, as descriptive only, it shows what the locked decision table would give if P3x counted as P3, and it says plainly if the two differ. Nothing in this entry may be reinterpreted after the locked scores are seen.
 
 Files for S12 (not part of the lock list): the script above and `tests/test_EXPLORATORY_thyroid_reality_check_p3_assumed_order.py`.
+
+## Entry 2: the one-shot runs (2026-12-22 08:38 WITA)
+- 08:35 WITA: locked `score` ran once with the locked script (lock verified, no override). Verdict NOT SUPPORTED (k = 2, 1 success).
+- 08:36 WITA: pre-declared S12 ran once after it. K0, A1 (16 of 16) and A2 (14 of 16) passed, so P3x and S-cx were scored. Its descriptive three-pair verdict (SUGGESTIVE) differs from the locked verdict; per the reporting rule fixed in Entry 1, the locked verdict is the headline.
+- No locked file, rule, threshold or output was changed after the lock. The only additions after the lock are Entry 1, the S12 script and its tests (committed before scoring), and the result files and `ANALYSIS.md`.
+
