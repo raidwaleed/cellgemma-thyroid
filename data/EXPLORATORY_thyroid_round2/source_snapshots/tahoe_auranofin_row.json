@@ -1,0 +1,5 @@
+{
+ "drug": "Auranofin",
+ "canonical_smiles": "CCP(CC)CC.CC(=O)OCC1C(C(C(C(O1)[S-])OC(=O)C)OC(=O)C)OC(=O)C.[Au+]",
+ "pubchem_cid": "24199313.0"
+}

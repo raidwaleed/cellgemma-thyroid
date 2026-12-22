@@ -1,0 +1,27 @@
+{
+ "what": "EXPLORATORY Round 2 draft: structure strings for drugs outside the 146-drug panel; no expression data",
+ "rdkit": "2026.09.3",
+ "n_drugs": 7,
+ "nu7441_equals_ku57788": {
+  "pubchem_cid": "11327430",
+  "pubchem_inchikey": "JAMULYFATHSZJM-UHFFFAOYSA-N",
+  "panel_inchikey": "JAMULYFATHSZJM-UHFFFAOYSA-N",
+  "names_on_pubchem_record": [
+   "NU7441",
+   "NU 7441",
+   "KU-57788",
+   "NU-7441",
+   "KU57788",
+   "KU 57788"
+  ],
+  "chembl": "JAMULYFATHSZJM-UHFFFAOYSA-N",
+  "ok": true
+ },
+ "problems": [],
+ "snapshot_sha256": {
+  "RAW_INPUT_SHA256.json": "e2a5548758d0d2d2a034ca57a122d200ae74c86800e4917caef679b1b9193aab",
+  "chembl_selected.json": "3b8d773a8a74009b1b1fd7250c5294b0ac6d0a18a6f906b95fedf91ad75ddf7c",
+  "pubchem_esummary_selected.json": "d5e229ba8e10e1456bea4b8a41c41992a22d5cd68c5a6edae5a4f24fea46790f",
+  "tahoe_auranofin_row.json": "978f48285ebab55ad4bc0e99735d37f88fd5c23bc434f7d67f0a5e2464eec542"
+ }
+}

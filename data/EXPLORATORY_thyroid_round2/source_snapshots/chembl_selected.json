@@ -1,0 +1,85 @@
+{
+ "CHEMBL100473": {
+  "full_molformula": "C18H16N6S2",
+  "molecule_chembl_id": "CHEMBL100473",
+  "pref_name": "U-0126",
+  "standard_inchi_key": "DVEXZJFMOKTQEZ-MJZABRMRSA-N",
+  "synonyms": []
+ },
+ "CHEMBL10557": {
+  "full_molformula": "C18H22O5",
+  "molecule_chembl_id": "CHEMBL10557",
+  "pref_name": null,
+  "standard_inchi_key": "UXDFUVFNIAJEGM-UHFFFAOYSA-N",
+  "synonyms": []
+ },
+ "CHEMBL1366": {
+  "full_molformula": "C20H34AuO9PS",
+  "molecule_chembl_id": "CHEMBL1366",
+  "pref_name": "AURANOFIN",
+  "standard_inchi_key": null,
+  "synonyms": [
+   "Auranofin",
+   "Auranofina",
+   "Auranofine",
+   "NSC-321521",
+   "Ridaura",
+   "SK&F 39162",
+   "SK&F-39162",
+   "SK-39162"
+  ]
+ },
+ "CHEMBL188678": {
+  "full_molformula": "C25H19NO3S",
+  "molecule_chembl_id": "CHEMBL188678",
+  "pref_name": null,
+  "standard_inchi_key": "JAMULYFATHSZJM-UHFFFAOYSA-N",
+  "synonyms": [
+   "NU-7432"
+  ]
+ },
+ "CHEMBL34704": {
+  "full_molformula": "C18H16N6S2",
+  "molecule_chembl_id": "CHEMBL34704",
+  "pref_name": null,
+  "standard_inchi_key": "DVEXZJFMOKTQEZ-JYFOCSDGSA-N",
+  "synonyms": []
+ },
+ "CHEMBL3603847": {
+  "full_molformula": "C31H28ClN7O2",
+  "molecule_chembl_id": "CHEMBL3603847",
+  "pref_name": null,
+  "standard_inchi_key": "OBJNFLYHUXWUPF-IZZDOVSWSA-N",
+  "synonyms": [
+   "CDK7 INHIBITOR",
+   "CDK7 INHIBITOR VIII",
+   "THZ-1",
+   "THZ1",
+   "THZ1 2HCL"
+  ]
+ },
+ "CHEMBL374926": {
+  "full_molformula": "C6H10N4",
+  "molecule_chembl_id": "CHEMBL374926",
+  "pref_name": null,
+  "standard_inchi_key": "ANUAIBBBDSEVKN-UHFFFAOYSA-N",
+  "synonyms": []
+ },
+ "CHEMBL4163879": {
+  "full_molformula": "C30H32ClN7O2",
+  "molecule_chembl_id": "CHEMBL4163879",
+  "pref_name": null,
+  "standard_inchi_key": "RUBYHLPRZRMTJO-MOVYNIQHSA-N",
+  "synonyms": [
+   "THZ-531",
+   "THZ531"
+  ]
+ },
+ "CHEMBL5180742": {
+  "full_molformula": "C26H28N4O3",
+  "molecule_chembl_id": "CHEMBL5180742",
+  "pref_name": null,
+  "standard_inchi_key": "INQUULPXCZAKMS-XKZIYDEJSA-N",
+  "synonyms": []
+ }
+}
