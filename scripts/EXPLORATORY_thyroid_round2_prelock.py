@@ -17,7 +17,7 @@ Uses NO measured (real) expression data of any kind. It reads only the frozen Ce
       (how often the true drug reaches the top 14 when the measured response is replaced by a random gene order);
   (4) presence and mean vote of the 10 MPAS genes for 8505C x Dabrafenib (a property of the model output only).
 
-Belongs to notes/EXPLORATORY_PROTOCOL_thyroid_round2.md (DRAFT). Run from anywhere:
+Belongs to notes/EXPLORATORY_PROTOCOL_thyroid_round2.md (written before the lock). Run from anywhere:
     python3 -I scripts/EXPLORATORY_thyroid_round2_prelock.py
 """
 import argparse, ast, hashlib, json, platform, time

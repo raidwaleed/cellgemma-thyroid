@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2 DRAFT: build the pair manifest (which GEO sample is control or treated)
+"""EXPLORATORY thyroid reality check, ROUND 2: build the pair manifest (which GEO sample is control or treated)
 from the public GEO SAMPLE LABELS only. No expression value of any kind is read.
 
 Input: one GEO "brief" sample-record text file per series (public catalogue text: titles, characteristics, file names),
@@ -7,7 +7,7 @@ saved as <soft-dir>/<GSE>.gsm.txt. Only the fields title, accession, characteris
 used; submitter contact fields in those files are never read or written.
 Each pair lists its control and treated GSM accessions explicitly; the script asserts that every title matches the
 expected pattern, so a wrong assignment stops the script.
-Output: results/EXPLORATORY_thyroid_round2/pair_manifest_DRAFT.tsv (+ .sources.json with the sha256 of each label file).
+Output: results/EXPLORATORY_thyroid_round2/pair_manifest.tsv (+ pair_manifest.sources.json with the sha256 of each label file).
 Run:  python3 -I scripts/EXPLORATORY_thyroid_round2_manifest.py --soft-dir <dir with GSE*.gsm.txt>
 """
 import argparse, csv, hashlib, json, re
@@ -98,7 +98,7 @@ def read_labels(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--soft-dir", required=True)
-    ap.add_argument("--out", default="results/EXPLORATORY_thyroid_round2/pair_manifest_DRAFT.tsv")
+    ap.add_argument("--out", default="results/EXPLORATORY_thyroid_round2/pair_manifest.tsv")
     a = ap.parse_args()
     soft = Path(a.soft_dir)
     labels, srcs = {}, {}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2 DRAFT: development check on ROUND 1 data (already scored and reported).
+"""EXPLORATORY thyroid reality check, ROUND 2: development check on ROUND 1 data (already scored and reported).
 
 Purpose: Round 1 (locked verdict NOT SUPPORTED) showed that a "generic" prediction can match a measured response:
 for CAL-62 x niraparib the all-drug mean prediction ranked 1st and niraparib's own prediction (rank 3) matched all three

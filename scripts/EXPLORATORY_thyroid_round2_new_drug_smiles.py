@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2 DRAFT: structure strings (SMILES) for the drugs that are NOT in the 146-drug panel.
+"""EXPLORATORY thyroid reality check, ROUND 2: structure strings (SMILES) for the drugs that are NOT in the 146-drug panel.
 
 Two sub-commands (run with python3 -I):
   snapshot  Trim the raw public records that were downloaded (PubChem via NCBI E-utilities esummary, ChEMBL REST by name and by

@@ -1,0 +1,19 @@
+EXPLORATORY thyroid reality check, ROUND 2: software environment at the lock (Wednesday 23 December 2026, about 04:10 WITA)
+python 3.13.18
+numpy 2.5.3
+scipy 1.18.1
+pandas 3.0.5
+openpyxl 3.1.5
+requests 2.34.2
+pytest 9.1.1
+
+Used by the analysis script (scripts/EXPLORATORY_thyroid_round2.py): python, numpy, scipy, pandas, openpyxl, requests (downloads only).
+pytest is used for the tests only.
+Used only by the pre-lock tools (structure strings, not by any analysis stage): rdkit 2026.09.3, pyarrow 27.0.0 (both pip-installed in the temporary cloud container).
+pydeseq2 0.7.0 was pip-installed during exploration but is NOT imported by any Round 2 script.
+Not available and not used: R, limma, DESeq2, statsmodels, xlrd (a binary .xls file would be 'data not usable').
+The run record (results/EXPLORATORY_thyroid_round2/run_record.json) logs the versions seen at run time.
+
+GPU generation run (paid, NOT yet approved or run): pinned by runpod/EXPLORATORY_run_round2_runpod.py and the frozen run bundle:
+model google/cellgemma-e4b at revision 6212145e0131d3744171739ea5232afc6aaa7c76, native bf16, transformers==5.25.0, base seed 20261202,
+5 uM, temperature 0.7, top_k 64, top_p 0.95, 1024 new tokens, 3 repeats. The pod's own torch and CUDA versions are written to the run's shard log.

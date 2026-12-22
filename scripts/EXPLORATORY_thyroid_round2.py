@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2: analysis script  (DRAFT 2: NOT LOCKED; the measured-file readers are written and tested on made-up files).
+"""EXPLORATORY thyroid reality check, ROUND 2: analysis script  (LOCKED: hashes in notes/EXPLORATORY_thyroid_round2_LOCK_SHA256.txt; the measured-file readers were tested on made-up files only).
 
 Protocol (read it first): notes/EXPLORATORY_PROTOCOL_thyroid_round2.md  (every number below comes from it).
 Question: for the drug that was really applied in a public thyroid-cell-line experiment, does CellGemma's predicted response

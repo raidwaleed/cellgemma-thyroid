@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2 DRAFT: power simulation for the within-line pairing test (Appendix C).
+"""EXPLORATORY thyroid reality check, ROUND 2: power simulation for the within-line pairing test (Appendix C).
 
 Synthetic numbers only; no CellGemma output and no measured data are used.
 Setup: two lines with 4 responses each; matrix entries are panel percentiles (lower = better match). The true drug's

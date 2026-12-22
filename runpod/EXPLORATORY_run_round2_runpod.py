@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """EXPLORATORY thyroid reality check, ROUND 2 (notes/EXPLORATORY_PROTOCOL_thyroid_round2.md, section 7): GPU runner for the
-13 new CellGemma conditions (13 x 3 repeats = 39 generations, all at 5 uM). DRAFT: NOT LOCKED, NOT RUN. Running it costs money and
+13 new CellGemma conditions (13 x 3 repeats = 39 generations, all at 5 uM). LOCKED (hashes in notes/EXPLORATORY_thyroid_round2_LOCK_SHA256.txt), NOT RUN. Running it costs money and
 needs Raidh's approval of a quote (protocol D5).
 
 Built on modal/cellgemma_core.py and the hash-checked frozen run_cellgemma.py inside run_bundle.zip, exactly as

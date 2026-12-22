@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2 DRAFT: build the two lookup tables that the fetch stage uses to read the measured files.
+"""EXPLORATORY thyroid reality check, ROUND 2: build the two lookup tables that the fetch stage uses to read the measured files.
 No data value is read here: the input is the sanitised structure-look report (file names, sizes, hashes, shapes, column names) plus
 the pair manifest (GEO sample labels).
 
