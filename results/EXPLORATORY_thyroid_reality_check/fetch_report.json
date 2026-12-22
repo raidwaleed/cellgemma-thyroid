@@ -1,0 +1,138 @@
+{
+  "fetched_at": "2026-12-22 08:22:51 WITA",
+  "lock": {
+    "file": "notes/EXPLORATORY_thyroid_reality_check_LOCK_SHA256.txt",
+    "committed": true,
+    "porcelain": "",
+    "commit": "9d5d420d7abb20b29db180e923109d15fae768c2",
+    "commit_time": "2026-12-22T00:21:40+00:00",
+    "head": "9d5d420d7abb20b29db180e923109d15fae768c2"
+  },
+  "files": {
+    "GSE171483": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171483/matrix/GSE171483_series_matrix.txt.gz",
+      "file": "GSE171483_series_matrix.txt.gz",
+      "bytes": 1058648,
+      "sha256": "93ca55d5a205d0e03c48d8fc9937c7267e8f90382078ae9d8fb8aba0a74cc459"
+    },
+    "GSE217620": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE217nnn/GSE217620/suppl/GSE217620_Cal62_Niraparib_counts.xlsx",
+      "file": "GSE217620_Cal62_Niraparib_counts.xlsx",
+      "bytes": 1103012,
+      "sha256": "b42ea7619bb2a072dcf37f435bd290f209986d2abbdfdc32e47781f53cdb6406"
+    },
+    "GSE114069": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE114nnn/GSE114069/suppl/GSE114069_FeatureCounts.txt.gz",
+      "file": "GSE114069_FeatureCounts.txt.gz",
+      "bytes": 673635,
+      "sha256": "40552190ee00ac626d7f025e2a6a1ca50b209eac9154eb6c52786b4e23f7ad8e"
+    },
+    "GSE178267": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178267/suppl/GSE178267_expression.8505C.xls.gz",
+      "error": "DataNotUsable('binary .xls (OLE2) file; the xlrd package is not part of the locked environment')"
+    }
+  },
+  "pairs": {
+    "P1": {
+      "status": "parsed",
+      "pair": "P1",
+      "series": "GSE171483",
+      "id_column": "(row names)",
+      "id_type": "array probe -> symbol (GPL23159 map)",
+      "scale_branch": "array_log2",
+      "n_rows_in_file": 19365,
+      "mapped_fraction": 0.9526,
+      "n_genes_after_collapse": 18438,
+      "control_columns": [
+        "GSM5226216",
+        "GSM5226217",
+        "GSM5226218"
+      ],
+      "treated_columns": [
+        "GSM5226219",
+        "GSM5226220",
+        "GSM5226221"
+      ],
+      "control_labels": [
+        "BCPAP DMSO (1)",
+        "BCPAP DMSO (2)",
+        "BCPAP DMSO (3)"
+      ],
+      "treated_labels": [
+        "BCPAP Dabrafenib 2uM (1)",
+        "BCPAP Dabrafenib 2uM (2)",
+        "BCPAP Dabrafenib 2uM (3)"
+      ]
+    },
+    "P2": {
+      "status": "parsed",
+      "pair": "P2",
+      "series": "GSE217620",
+      "id_column": "gene_name",
+      "id_type": "gene symbol",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 16717,
+      "mapped_fraction": 0.8831,
+      "n_genes_after_collapse": 14742,
+      "control_columns": [
+        "DMSO_1",
+        "DMSO_2"
+      ],
+      "treated_columns": [
+        "Niraparib_1",
+        "Niraparib_2"
+      ],
+      "control_labels": [
+        "DMSO_1",
+        "DMSO_2"
+      ],
+      "treated_labels": [
+        "Niraparib_1",
+        "Niraparib_2"
+      ]
+    },
+    "P3": {
+      "status": "data not usable",
+      "reason": "cannot assign control columns unambiguously (replicates found: {})"
+    },
+    "S-a": {
+      "status": "data not usable",
+      "reason": "file for GSE178267 unavailable"
+    },
+    "S-b": {
+      "status": "parsed",
+      "pair": "S-b",
+      "series": "GSE171483",
+      "id_column": "(row names)",
+      "id_type": "array probe -> symbol (GPL23159 map)",
+      "scale_branch": "array_log2",
+      "n_rows_in_file": 19365,
+      "mapped_fraction": 0.9526,
+      "n_genes_after_collapse": 18438,
+      "control_columns": [
+        "GSM5226216",
+        "GSM5226217",
+        "GSM5226218"
+      ],
+      "treated_columns": [
+        "GSM5226222",
+        "GSM5226223",
+        "GSM5226224"
+      ],
+      "control_labels": [
+        "BCPAP DMSO (1)",
+        "BCPAP DMSO (2)",
+        "BCPAP DMSO (3)"
+      ],
+      "treated_labels": [
+        "BCPAP Vemurafenib 20uM (1)",
+        "BCPAP Vemurafenib 20uM (2)",
+        "BCPAP Vemurafenib 20uM (3)"
+      ]
+    },
+    "S-c": {
+      "status": "data not usable",
+      "reason": "cannot assign control columns unambiguously (replicates found: {})"
+    }
+  }
+}
