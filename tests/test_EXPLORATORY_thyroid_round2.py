@@ -211,9 +211,11 @@ def test_fetch_stage_cannot_see_model_outputs():
     assert not (_called_names(fn) & forbidden)
 
 
-def test_fetch_stage_is_a_stub_until_the_header_look(hg):
-    with pytest.raises(SystemExit):
-        r2.stage_fetch(hg)
+def test_no_fetch_or_scoring_report_exists_before_the_lock_and_the_go():
+    """The readers are written (tests in test_EXPLORATORY_thyroid_round2_readers.py use temporary folders only); nothing may have
+    produced a fetch report, a scoring marker or a run record in the real results folder before the lock commit and Raidh's go."""
+    for name in ("fetch_report.json", "SCORING_DONE.json", "run_record.json", "pair_results.json"):
+        assert not (ROOT / "results" / "EXPLORATORY_thyroid_round2" / name).exists(), name
 
 
 def test_stage_score_needs_fetch_and_ggen_reports(tmp_path, hg):

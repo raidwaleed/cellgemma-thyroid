@@ -1,81 +1,81 @@
-pair	tier	cls	variant	series	line	drug	arm	replicate	gsm	title	dose_time
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	1	GSM9668717	8505c_shCtrl_Vehicle_1	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	2	GSM9668718	8505c_shCtrl_Vehicle_2	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	3	GSM9668719	8505c_shCtrl_Vehicle_3	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	4	GSM9668720	8505c_shCtrl_Vehicle_4	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	1	GSM9668721	8505c_shCtrl+dabrafenib_1	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	2	GSM9668722	8505c_shCtrl+dabrafenib_2	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	3	GSM9668723	8505c_shCtrl+dabrafenib_3	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	4	GSM9668724	8505c_shCtrl+dabrafenib_4	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	1	GSM9518966	CON_24H1	20 uM, 24 h
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	2	GSM9518967	CON_24H2	20 uM, 24 h
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	3	GSM9518968	CON_24H3	20 uM, 24 h
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	1	GSM9518960	KU_24H1	20 uM, 24 h
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	2	GSM9518961	KU_24H2	20 uM, 24 h
-A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	3	GSM9518962	KU_24H3	20 uM, 24 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	1	GSM9518969	CON_48H1	20 uM, 48 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	2	GSM9518970	CON_48H2	20 uM, 48 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	3	GSM9518971	CON_48H3	20 uM, 48 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	1	GSM9518963	KU_48H1	20 uM, 48 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	2	GSM9518964	KU_48H2	20 uM, 48 h
-A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	3	GSM9518965	KU_48H3	20 uM, 48 h
-B1	primary	B	primary	GSE137697	CAL-62	THZ531	control	1	GSM4085080	CAL-62_DMSO rep1	400 nM, 6 h (closest to 5 uM)
-B1	primary	B	primary	GSE137697	CAL-62	THZ531	control	2	GSM4085081	CAL-62_DMSO rep2	400 nM, 6 h (closest to 5 uM)
-B1	primary	B	primary	GSE137697	CAL-62	THZ531	treated	1	GSM4085084	CAL-62_400 nM THZ531 rep1	400 nM, 6 h (closest to 5 uM)
-B1	primary	B	primary	GSE137697	CAL-62	THZ531	treated	2	GSM4085085	CAL-62_400 nM THZ531 rep2	400 nM, 6 h (closest to 5 uM)
-B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	control	1	GSM4085080	CAL-62_DMSO rep1	100 nM, 6 h
-B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	control	2	GSM4085081	CAL-62_DMSO rep2	100 nM, 6 h
-B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	treated	1	GSM4085082	CAL-62_100 nM THZ531 rep1	100 nM, 6 h
-B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	treated	2	GSM4085083	CAL-62_100 nM THZ531 rep2	100 nM, 6 h
-B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	control	1	GSM3395257	BCPAP_DMSO_rep1	100 nM, 6 h (stated in the GEO sample treatment-protocol text)
-B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	control	2	GSM3395258	BCPAP_DMSO_rep2	100 nM, 6 h (stated in the GEO sample treatment-protocol text)
-B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	treated	1	GSM3395259	BCPAP_THZ1_rep1	100 nM, 6 h (stated in the GEO sample treatment-protocol text)
-B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	treated	2	GSM3395260	BCPAP_THZ1_rep2	100 nM, 6 h (stated in the GEO sample treatment-protocol text)
-B3	primary	B	primary	GSE120176	CAL-62	THZ1	control	1	GSM3395261	CAL_62_DMSO_rep1	100 nM, 6 h (as B2)
-B3	primary	B	primary	GSE120176	CAL-62	THZ1	control	2	GSM3395262	CAL_62_DMSO_rep2	100 nM, 6 h (as B2)
-B3	primary	B	primary	GSE120176	CAL-62	THZ1	treated	1	GSM3395263	CAL_62_THZ1_rep1	100 nM, 6 h (as B2)
-B3	primary	B	primary	GSE120176	CAL-62	THZ1	treated	2	GSM3395264	CAL_62_THZ1_rep2	100 nM, 6 h (as B2)
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	1	GSM9039776	CAL62 cells,DMSO,48h,rep1	50 nM, 48 h
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	2	GSM9039777	CAL62 cells,DMSO,48h,rep2	50 nM, 48 h
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	3	GSM9039778	CAL62 cells,DMSO,48h,rep3	50 nM, 48 h
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	1	GSM9039779	CAL62 cells,Erianin 50nM,48h,rep1	50 nM, 48 h
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	2	GSM9039780	CAL62 cells,Erianin 50nM,48h,rep2	50 nM, 48 h
-B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	3	GSM9039781	CAL62 cells,Erianin 50nM,48h,rep3	50 nM, 48 h
-B5	primary	B	primary	GSE266999	8505C	Auranofin	control	1	GSM8257966	8505c-cont-1	3 uM (GEO text); time NOT in GEO or in the paper's Methods
-B5	primary	B	primary	GSE266999	8505C	Auranofin	control	2	GSM8257967	8505c-cont-2	3 uM (GEO text); time NOT in GEO or in the paper's Methods
-B5	primary	B	primary	GSE266999	8505C	Auranofin	treated	1	GSM8257964	8505c- 3μM-1	3 uM (GEO text); time NOT in GEO or in the paper's Methods
-B5	primary	B	primary	GSE266999	8505C	Auranofin	treated	2	GSM8257965	8505c- 3μM-2	3 uM (GEO text); time NOT in GEO or in the paper's Methods
-B6	primary	B	primary	GSE190711	8505C	U0126	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)
-B6	primary	B	primary	GSE190711	8505C	U0126	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)
-B6	primary	B	primary	GSE190711	8505C	U0126	treated	1	GSM5729446	8505c cells_U0126-treated_Rep1	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)
-B6	primary	B	primary	GSE190711	8505C	U0126	treated	2	GSM5729454	8505c cells_U0126-treated_Rep2	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)
-B7	primary	B	primary	GSE190711	CAL-62	U0126	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	10 uM (as B6), 24 h (GEO text)
-B7	primary	B	primary	GSE190711	CAL-62	U0126	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	10 uM (as B6), 24 h (GEO text)
-B7	primary	B	primary	GSE190711	CAL-62	U0126	treated	1	GSM5729450	CAL62 cells_U0126-treated_Rep1	10 uM (as B6), 24 h (GEO text)
-B7	primary	B	primary	GSE190711	CAL-62	U0126	treated	2	GSM5729458	CAL62 cells_U0126-treated_Rep2	10 uM (as B6), 24 h (GEO text)
-B8	secondary	B	primary	GSE190711	8505C	DEL-22379	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	10 uM (labels write mM), 24 h (closest to 5 uM)
-B8	secondary	B	primary	GSE190711	8505C	DEL-22379	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	10 uM (labels write mM), 24 h (closest to 5 uM)
-B8	secondary	B	primary	GSE190711	8505C	DEL-22379	treated	1	GSM5729445	8505c cells_10mM-DEL-22379-treated_Rep1	10 uM (labels write mM), 24 h (closest to 5 uM)
-B8	secondary	B	primary	GSE190711	8505C	DEL-22379	treated	2	GSM5729453	8505c cells_10mM-DEL-22379-treated_Rep2	10 uM (labels write mM), 24 h (closest to 5 uM)
-B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	1 uM (labels write mM), 24 h
-B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	1 uM (labels write mM), 24 h
-B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	treated	1	GSM5729444	8505c cells_1mM-DEL-22379-treated_Rep1	1 uM (labels write mM), 24 h
-B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	treated	2	GSM5729452	8505c cells_1mM-DEL-22379-treated_Rep2	1 uM (labels write mM), 24 h
-B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	10 uM (labels write mM), 24 h
-B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	10 uM (labels write mM), 24 h
-B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	treated	1	GSM5729449	CAL62 cells_10mM-DEL-22379-treated_Rep1	10 uM (labels write mM), 24 h
-B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	treated	2	GSM5729457	CAL62 cells_10mM-DEL-22379-treated_Rep2	10 uM (labels write mM), 24 h
-B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	1 uM (labels write mM), 24 h
-B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	1 uM (labels write mM), 24 h
-B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	treated	1	GSM5729448	CAL62 cells_1mM-DEL-22379-treated_Rep1	1 uM (labels write mM), 24 h
-B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	treated	2	GSM5729456	CAL62 cells_1mM-DEL-22379-treated_Rep2	1 uM (labels write mM), 24 h
-B10	secondary	B	primary	GSE55603	B-CPAP	Y15	control	1	GSM1340079	BCPAP untreated #1	10 uM, 24 h
-B10	secondary	B	primary	GSE55603	B-CPAP	Y15	control	2	GSM1340080	BCPAP untreated #2	10 uM, 24 h
-B10	secondary	B	primary	GSE55603	B-CPAP	Y15	treated	1	GSM1340081	BCPAP 10 um Y15 #1	10 uM, 24 h
-B10	secondary	B	primary	GSE55603	B-CPAP	Y15	treated	2	GSM1340082	BCPAP 10 um Y15 #2	10 uM, 24 h
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	1	GSM8717840	C_NTC_01	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	2	GSM8717841	C_NTC_02	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	3	GSM8717842	C_NTC_03	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	1	GSM8717843	DT_NTC_01	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	2	GSM8717844	DT_NTC_02	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
-A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	3	GSM8717845	DT_NTC_03	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)
+pair	tier	cls	variant	series	line	drug	arm	replicate	gsm	title	dose_time	description
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	1	GSM9668717	8505c_shCtrl_Vehicle_1	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_01_S1_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	2	GSM9668718	8505c_shCtrl_Vehicle_2	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_02_S2_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	3	GSM9668719	8505c_shCtrl_Vehicle_3	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_03_S3_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	control	4	GSM9668720	8505c_shCtrl_Vehicle_4	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_04_S4_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	1	GSM9668721	8505c_shCtrl+dabrafenib_1	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_05_S5_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	2	GSM9668722	8505c_shCtrl+dabrafenib_2	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_06_S6_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	3	GSM9668723	8505c_shCtrl+dabrafenib_3	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_07_S7_001
+A1	primary	A	primary	GSE327924	8505C	Dabrafenib	treated	4	GSM9668724	8505c_shCtrl+dabrafenib_4	dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA	Library name: MB_08_S8_001
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	1	GSM9518966	CON_24H1	20 uM, 24 h	Library name: Sample 7
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	2	GSM9518967	CON_24H2	20 uM, 24 h	Library name: Sample 8
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	3	GSM9518968	CON_24H3	20 uM, 24 h	Library name: Sample 9
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	1	GSM9518960	KU_24H1	20 uM, 24 h	Library name: Sample 1
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	2	GSM9518961	KU_24H2	20 uM, 24 h	Library name: Sample 2
+A3	primary	A	primary	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	3	GSM9518962	KU_24H3	20 uM, 24 h	Library name: Sample 3
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	1	GSM9518969	CON_48H1	20 uM, 48 h	Library name: Sample 10
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	2	GSM9518970	CON_48H2	20 uM, 48 h	Library name: Sample 11
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	control	3	GSM9518971	CON_48H3	20 uM, 48 h	Library name: Sample 12
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	1	GSM9518963	KU_48H1	20 uM, 48 h	Library name: Sample 4
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	2	GSM9518964	KU_48H2	20 uM, 48 h	Library name: Sample 5
+A3	primary	A	sensitivity	GSE319513	8505C	NU7441 (named KU-57788 in the series)	treated	3	GSM9518965	KU_48H3	20 uM, 48 h	Library name: Sample 6
+B1	primary	B	primary	GSE137697	CAL-62	THZ531	control	1	GSM4085080	CAL-62_DMSO rep1	400 nM, 6 h (closest to 5 uM)	
+B1	primary	B	primary	GSE137697	CAL-62	THZ531	control	2	GSM4085081	CAL-62_DMSO rep2	400 nM, 6 h (closest to 5 uM)	
+B1	primary	B	primary	GSE137697	CAL-62	THZ531	treated	1	GSM4085084	CAL-62_400 nM THZ531 rep1	400 nM, 6 h (closest to 5 uM)	
+B1	primary	B	primary	GSE137697	CAL-62	THZ531	treated	2	GSM4085085	CAL-62_400 nM THZ531 rep2	400 nM, 6 h (closest to 5 uM)	
+B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	control	1	GSM4085080	CAL-62_DMSO rep1	100 nM, 6 h	
+B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	control	2	GSM4085081	CAL-62_DMSO rep2	100 nM, 6 h	
+B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	treated	1	GSM4085082	CAL-62_100 nM THZ531 rep1	100 nM, 6 h	
+B1	primary	B	sensitivity	GSE137697	CAL-62	THZ531	treated	2	GSM4085083	CAL-62_100 nM THZ531 rep2	100 nM, 6 h	
+B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	control	1	GSM3395257	BCPAP_DMSO_rep1	100 nM, 6 h (stated in the GEO sample treatment-protocol text)	
+B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	control	2	GSM3395258	BCPAP_DMSO_rep2	100 nM, 6 h (stated in the GEO sample treatment-protocol text)	
+B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	treated	1	GSM3395259	BCPAP_THZ1_rep1	100 nM, 6 h (stated in the GEO sample treatment-protocol text)	
+B2	secondary	B	primary	GSE120176	B-CPAP	THZ1	treated	2	GSM3395260	BCPAP_THZ1_rep2	100 nM, 6 h (stated in the GEO sample treatment-protocol text)	
+B3	primary	B	primary	GSE120176	CAL-62	THZ1	control	1	GSM3395261	CAL_62_DMSO_rep1	100 nM, 6 h (as B2)	
+B3	primary	B	primary	GSE120176	CAL-62	THZ1	control	2	GSM3395262	CAL_62_DMSO_rep2	100 nM, 6 h (as B2)	
+B3	primary	B	primary	GSE120176	CAL-62	THZ1	treated	1	GSM3395263	CAL_62_THZ1_rep1	100 nM, 6 h (as B2)	
+B3	primary	B	primary	GSE120176	CAL-62	THZ1	treated	2	GSM3395264	CAL_62_THZ1_rep2	100 nM, 6 h (as B2)	
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	1	GSM9039776	CAL62 cells,DMSO,48h,rep1	50 nM, 48 h	Library name: Sample1 | CAL62-0E-1
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	2	GSM9039777	CAL62 cells,DMSO,48h,rep2	50 nM, 48 h	Library name: Sample2 | CAL62-0E-2
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	control	3	GSM9039778	CAL62 cells,DMSO,48h,rep3	50 nM, 48 h	Library name: Sample3 | CAL62-0E-3
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	1	GSM9039779	CAL62 cells,Erianin 50nM,48h,rep1	50 nM, 48 h	Library name: Sample4 | CAL62-50E-1
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	2	GSM9039780	CAL62 cells,Erianin 50nM,48h,rep2	50 nM, 48 h	Library name: Sample5 | CAL62-50E-2
+B4	primary	B	primary	GSE299493	CAL-62	Erianin	treated	3	GSM9039781	CAL62 cells,Erianin 50nM,48h,rep3	50 nM, 48 h	Library name: Sample6 | CAL62-50E-3
+B5	primary	B	primary	GSE266999	8505C	Auranofin	control	1	GSM8257966	8505c-cont-1	3 uM (GEO text); time NOT in GEO or in the paper's Methods	
+B5	primary	B	primary	GSE266999	8505C	Auranofin	control	2	GSM8257967	8505c-cont-2	3 uM (GEO text); time NOT in GEO or in the paper's Methods	
+B5	primary	B	primary	GSE266999	8505C	Auranofin	treated	1	GSM8257964	8505c- 3μM-1	3 uM (GEO text); time NOT in GEO or in the paper's Methods	
+B5	primary	B	primary	GSE266999	8505C	Auranofin	treated	2	GSM8257965	8505c- 3μM-2	3 uM (GEO text); time NOT in GEO or in the paper's Methods	
+B6	primary	B	primary	GSE190711	8505C	U0126	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)	
+B6	primary	B	primary	GSE190711	8505C	U0126	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)	
+B6	primary	B	primary	GSE190711	8505C	U0126	treated	1	GSM5729446	8505c cells_U0126-treated_Rep1	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)	
+B6	primary	B	primary	GSE190711	8505C	U0126	treated	2	GSM5729454	8505c cells_U0126-treated_Rep2	10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)	
+B7	primary	B	primary	GSE190711	CAL-62	U0126	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	10 uM (as B6), 24 h (GEO text)	
+B7	primary	B	primary	GSE190711	CAL-62	U0126	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	10 uM (as B6), 24 h (GEO text)	
+B7	primary	B	primary	GSE190711	CAL-62	U0126	treated	1	GSM5729450	CAL62 cells_U0126-treated_Rep1	10 uM (as B6), 24 h (GEO text)	
+B7	primary	B	primary	GSE190711	CAL-62	U0126	treated	2	GSM5729458	CAL62 cells_U0126-treated_Rep2	10 uM (as B6), 24 h (GEO text)	
+B8	secondary	B	primary	GSE190711	8505C	DEL-22379	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	10 uM (labels write mM), 24 h (closest to 5 uM)	
+B8	secondary	B	primary	GSE190711	8505C	DEL-22379	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	10 uM (labels write mM), 24 h (closest to 5 uM)	
+B8	secondary	B	primary	GSE190711	8505C	DEL-22379	treated	1	GSM5729445	8505c cells_10mM-DEL-22379-treated_Rep1	10 uM (labels write mM), 24 h (closest to 5 uM)	
+B8	secondary	B	primary	GSE190711	8505C	DEL-22379	treated	2	GSM5729453	8505c cells_10mM-DEL-22379-treated_Rep2	10 uM (labels write mM), 24 h (closest to 5 uM)	
+B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	control	1	GSM5729443	8505c cells_DMSO-treated_Rep1	1 uM (labels write mM), 24 h	
+B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	control	2	GSM5729451	8505c cells_DMSO-treated_Rep2	1 uM (labels write mM), 24 h	
+B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	treated	1	GSM5729444	8505c cells_1mM-DEL-22379-treated_Rep1	1 uM (labels write mM), 24 h	
+B8	secondary	B	sensitivity	GSE190711	8505C	DEL-22379	treated	2	GSM5729452	8505c cells_1mM-DEL-22379-treated_Rep2	1 uM (labels write mM), 24 h	
+B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	10 uM (labels write mM), 24 h	
+B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	10 uM (labels write mM), 24 h	
+B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	treated	1	GSM5729449	CAL62 cells_10mM-DEL-22379-treated_Rep1	10 uM (labels write mM), 24 h	
+B9	secondary	B	primary	GSE190711	CAL-62	DEL-22379	treated	2	GSM5729457	CAL62 cells_10mM-DEL-22379-treated_Rep2	10 uM (labels write mM), 24 h	
+B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	control	1	GSM5729447	CAL62 cells_DMSO-treated_Rep1	1 uM (labels write mM), 24 h	
+B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	control	2	GSM5729455	CAL62 cells_DMSO-treated_Rep2	1 uM (labels write mM), 24 h	
+B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	treated	1	GSM5729448	CAL62 cells_1mM-DEL-22379-treated_Rep1	1 uM (labels write mM), 24 h	
+B9	secondary	B	sensitivity	GSE190711	CAL-62	DEL-22379	treated	2	GSM5729456	CAL62 cells_1mM-DEL-22379-treated_Rep2	1 uM (labels write mM), 24 h	
+B10	secondary	B	primary	GSE55603	B-CPAP	Y15	control	1	GSM1340079	BCPAP untreated #1	10 uM, 24 h	
+B10	secondary	B	primary	GSE55603	B-CPAP	Y15	control	2	GSM1340080	BCPAP untreated #2	10 uM, 24 h	
+B10	secondary	B	primary	GSE55603	B-CPAP	Y15	treated	1	GSM1340081	BCPAP 10 um Y15 #1	10 uM, 24 h	
+B10	secondary	B	primary	GSE55603	B-CPAP	Y15	treated	2	GSM1340082	BCPAP 10 um Y15 #2	10 uM, 24 h	
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	1	GSM8717840	C_NTC_01	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 1
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	2	GSM8717841	C_NTC_02	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 2
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	control	3	GSM8717842	C_NTC_03	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 3
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	1	GSM8717843	DT_NTC_01	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 4
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	2	GSM8717844	DT_NTC_02	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 5
+A2	secondary	A	primary	GSE286108	8505C	Dabrafenib + Trametinib (combination)	treated	3	GSM8717845	DT_NTC_03	10 uM + 10 nM, 4 days (the GEO text reads '10M'; uM is my reading); the control is DMSO at day 0 (not time-matched)	Library name: Sample 6

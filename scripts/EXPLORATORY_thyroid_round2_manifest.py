@@ -115,7 +115,8 @@ def main():
                 title = rec["title"][0]
                 assert re.fullmatch(rx, title), f"{p['id']} {arm}: title {title!r} does not match {rx!r}"
                 out_rows.append(dict(pair=p["id"], tier=p["tier"], cls=p["cls"], variant=p["variant"], series=p["gse"], line=p["line"],
-                                     drug=p["drug"], arm=arm, replicate=i, gsm=gsm, title=title, dose_time=p["dose_time"]))
+                                     drug=p["drug"], arm=arm, replicate=i, gsm=gsm, title=title, dose_time=p["dose_time"],
+                                     description=" | ".join(x for x in rec.get("description", []) if x)))
     n_ctrl = {(p["id"], p["variant"]): len(p["ctrl"]) for p in PAIRS}
     n_trt = {(p["id"], p["variant"]): len(p["trt"]) for p in PAIRS}
     # a sample may not be both control and treated in one pair

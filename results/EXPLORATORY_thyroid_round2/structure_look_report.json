@@ -1,0 +1,3258 @@
+{
+ "created": "2026-12-22 15:08:09 UTC",
+ "files": [
+  {
+   "series": "GSE327924",
+   "file": "GSE327924_RSEM.tsv.gz",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327924/suppl/GSE327924_RSEM.tsv.gz",
+   "size": 1489355,
+   "sha256": "31f5bc4242156ea6320aa5de831a841ab052639300e3a1f454de88cbb976ca15",
+   "reused": true,
+   "analysis": {
+    "n_rows": 61906,
+    "n_cols": 18,
+    "n_labels": 18,
+    "labels": [
+     "gene_id",
+     "GeneName",
+     "MB_01_S1_001",
+     "MB_02_S2_001",
+     "MB_03_S3_001",
+     "MB_04_S4_001",
+     "MB_05_S5_001",
+     "MB_06_S6_001",
+     "MB_07_S7_001",
+     "MB_08_S8_001",
+     "MB_09_S9_001",
+     "MB_10_S10_001",
+     "MB_11_S11_001",
+     "MB_12_S12_001",
+     "MB_13_S13_001",
+     "MB_14_S14_001",
+     "MB_15_S15_001",
+     "MB_16_S16_001"
+    ],
+    "labels_truncated": false,
+    "kind": "text",
+    "usable": true,
+    "delimiter": "tab",
+    "has_header_row": true,
+    "header_one_field_short": false,
+    "n_comment_lines": 0,
+    "id_column_index": 0,
+    "id_column_label": "gene_id",
+    "first_column_ids": {
+     "n": 61906,
+     "n_unique": 61906,
+     "n_empty": 0,
+     "ensembl_gene": 0.0,
+     "ensembl_gene_versioned": 1.0,
+     "ensembl_composite": 0.0,
+     "symbol_then_ensembl": 0.0,
+     "ensembl_transcript": 0.0,
+     "numeric_id": 0.0,
+     "symbol_like": 1.0,
+     "hgnc_approved_symbol": 0.0,
+     "hgnc_approved_or_previous": 0.0,
+     "some_token_is_hgnc_symbol": 0.0,
+     "shapes_top": [
+      [
+       "ad.d",
+       1.0
+      ],
+      [
+       "ad.d_a_a",
+       0.0
+      ]
+     ]
+    },
+    "other_text_columns": [
+     {
+      "index": 1,
+      "label": "GeneName",
+      "n": 61906,
+      "n_unique": 60645,
+      "n_empty": 0,
+      "ensembl_gene": 0.33,
+      "ensembl_gene_versioned": 0.0,
+      "symbol_like": 0.98,
+      "hgnc_approved_symbol": 0.64,
+      "hgnc_approved_or_previous": 0.65,
+      "some_token_is_hgnc_symbol": 0.64,
+      "shapes_top": [
+       [
+        "ad",
+        0.61
+       ],
+       [
+        "adad",
+        0.15
+       ],
+       [
+        "ada",
+        0.06
+       ],
+       [
+        "a",
+        0.05
+       ],
+       [
+        "adada",
+        0.03
+       ]
+      ]
+     }
+    ],
+    "numeric_profile": {
+     "columns_checked": 17,
+     "n_numeric": 16,
+     "n_all_whole_numbers": 0,
+     "n_with_non_whole_numbers": 16,
+     "non_numeric_columns": [
+      "GeneName"
+     ],
+     "n_non_numeric": 1,
+     "columns_with_non_whole_numbers": [
+      "MB_01_S1_001",
+      "MB_02_S2_001",
+      "MB_03_S3_001",
+      "MB_04_S4_001",
+      "MB_05_S5_001",
+      "MB_06_S6_001",
+      "MB_07_S7_001",
+      "MB_08_S8_001",
+      "MB_09_S9_001",
+      "MB_10_S10_001",
+      "MB_11_S11_001",
+      "MB_12_S12_001",
+      "MB_13_S13_001",
+      "MB_14_S14_001",
+      "MB_15_S15_001",
+      "MB_16_S16_001"
+     ]
+    },
+    "container": "gzip > text"
+   },
+   "matching": [
+    {
+     "label_set": "table columns",
+     "n_labels": 18,
+     "n_labels_matched_to_a_sample": 8,
+     "samples": [
+      {
+       "gsm": "GSM9668717",
+       "title": "8505c_shCtrl_Vehicle_1",
+       "label": "MB_01_S1_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668718",
+       "title": "8505c_shCtrl_Vehicle_2",
+       "label": "MB_02_S2_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668719",
+       "title": "8505c_shCtrl_Vehicle_3",
+       "label": "MB_03_S3_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668720",
+       "title": "8505c_shCtrl_Vehicle_4",
+       "label": "MB_04_S4_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668721",
+       "title": "8505c_shCtrl+dabrafenib_1",
+       "label": "MB_05_S5_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668722",
+       "title": "8505c_shCtrl+dabrafenib_2",
+       "label": "MB_06_S6_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668723",
+       "title": "8505c_shCtrl+dabrafenib_3",
+       "label": "MB_07_S7_001",
+       "rule": "description"
+      },
+      {
+       "gsm": "GSM9668724",
+       "title": "8505c_shCtrl+dabrafenib_4",
+       "label": "MB_08_S8_001",
+       "rule": "description"
+      }
+     ],
+     "per_response": {
+      "A1": {
+       "control_matched": "4/4",
+       "treated_matched": "4/4",
+       "all_matched": true,
+       "rules": [
+        "description"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE319513",
+   "file": "GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319513/suppl/GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx",
+   "size": 13104454,
+   "sha256": "778227744912399397ad01b12e1381217edc3b2f131b7b6e70e607fa73773b6b",
+   "reused": true,
+   "analysis": {
+    "kind": "xlsx",
+    "usable": true,
+    "n_sheets": 1,
+    "sheets": [
+     {
+      "n_rows": 38211,
+      "n_cols": 25,
+      "n_labels": 25,
+      "labels": [
+       "gene_id",
+       "gene_name",
+       "EntrezID",
+       "transcript_id",
+       "GO",
+       "KEGG",
+       "KO_ENTRY",
+       "EC",
+       "TF_Family",
+       "Description",
+       "trans_type",
+       "DO",
+       "Reactome",
+       "FPKM.KU_24H1",
+       "FPKM.KU_24H2",
+       "FPKM.KU_24H3",
+       "FPKM.CON_24H1",
+       "FPKM.CON_24H2",
+       "FPKM.CON_24H3",
+       "fc",
+       "log2(fc)",
+       "pval",
+       "qval",
+       "regulation",
+       "significant"
+      ],
+      "labels_truncated": false,
+      "kind": "xlsx-sheet",
+      "usable": true,
+      "sheet": "Sheet1",
+      "header_row_1based": 1,
+      "truncated_at_cells": false,
+      "id_column_index": 0,
+      "id_column_label": "gene_id",
+      "first_column_ids": {
+       "n": 38211,
+       "n_unique": 38211,
+       "n_empty": 0,
+       "ensembl_gene": 1.0,
+       "ensembl_gene_versioned": 0.0,
+       "ensembl_composite": 0.0,
+       "symbol_then_ensembl": 0.0,
+       "ensembl_transcript": 0.0,
+       "numeric_id": 0.0,
+       "symbol_like": 1.0,
+       "hgnc_approved_symbol": 0.0,
+       "hgnc_approved_or_previous": 0.0,
+       "some_token_is_hgnc_symbol": 0.0,
+       "shapes_top": [
+        [
+         "ad",
+         1.0
+        ]
+       ]
+      },
+      "other_text_columns": [
+       {
+        "index": 1,
+        "label": "gene_name",
+        "n": 38211,
+        "n_unique": 37784,
+        "n_empty": 0,
+        "ensembl_gene": 0.27,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.99,
+        "hgnc_approved_symbol": 0.71,
+        "hgnc_approved_or_previous": 0.72,
+        "some_token_is_hgnc_symbol": 0.71,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "adad",
+          0.13
+         ],
+         [
+          "ada",
+          0.07
+         ],
+         [
+          "a",
+          0.07
+         ],
+         [
+          "ad-ad",
+          0.02
+         ]
+        ]
+       },
+       {
+        "index": 3,
+        "label": "transcript_id",
+        "n": 38211,
+        "n_unique": 38211,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.54,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.0,
+        "some_token_is_hgnc_symbol": 0.0,
+        "shapes_top": [
+         [
+          "ad",
+          0.54
+         ],
+         [
+          "ad;ad;ad;ad;ad;ad;ad;ad;",
+          0.14
+         ],
+         [
+          "ad;ad",
+          0.09
+         ],
+         [
+          "ad;ad;ad",
+          0.06
+         ],
+         [
+          "ad;ad;ad;ad",
+          0.05
+         ]
+        ]
+       },
+       {
+        "index": 4,
+        "label": "GO",
+        "n": 38211,
+        "n_unique": 16006,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.51,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.51,
+        "some_token_is_hgnc_symbol": 0.01,
+        "shapes_top": [
+         [
+          "a",
+          0.51
+         ],
+         [
+          "a:d(a a);a:d(a a);a:d(a ",
+          0.05
+         ],
+         [
+          "a:d(a a a);a:d(a a);a:d(",
+          0.04
+         ],
+         [
+          "a:d(a a);a:d(a a a);a:d(",
+          0.03
+         ],
+         [
+          "a:d(a a);a:d(a);a:d(a);a",
+          0.02
+         ]
+        ]
+       },
+       {
+        "index": 5,
+        "label": "KEGG",
+        "n": 38211,
+        "n_unique": 2748,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.81,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.81,
+        "some_token_is_hgnc_symbol": 0.0,
+        "shapes_top": [
+         [
+          "a",
+          0.81
+         ],
+         [
+          "d(a a);d(a a)",
+          0.01
+         ],
+         [
+          "d(a a a);d(a a a)",
+          0.01
+         ],
+         [
+          "d(a);d(a)",
+          0.01
+         ],
+         [
+          "d(a a a d a);d(a a a d a",
+          0.01
+         ]
+        ]
+       }
+      ],
+      "numeric_profile": {
+       "columns_checked": 24,
+       "n_numeric": 11,
+       "n_all_whole_numbers": 1,
+       "n_with_non_whole_numbers": 10,
+       "non_numeric_columns": [
+        "gene_name",
+        "transcript_id",
+        "GO",
+        "KEGG",
+        "KO_ENTRY",
+        "EC",
+        "TF_Family",
+        "Description",
+        "trans_type",
+        "DO",
+        "Reactome",
+        "regulation",
+        "significant"
+       ],
+       "n_non_numeric": 13,
+       "columns_with_non_whole_numbers": [
+        "FPKM.KU_24H1",
+        "FPKM.KU_24H2",
+        "FPKM.KU_24H3",
+        "FPKM.CON_24H1",
+        "FPKM.CON_24H2",
+        "FPKM.CON_24H3",
+        "fc",
+        "log2(fc)",
+        "pval",
+        "qval"
+       ]
+      }
+     }
+    ],
+    "container": "xlsx"
+   },
+   "matching": [
+    {
+     "label_set": "sheet Sheet1",
+     "n_labels": 25,
+     "n_labels_matched_to_a_sample": 6,
+     "samples": [
+      {
+       "gsm": "GSM9518966",
+       "title": "CON_24H1",
+       "label": "FPKM.CON_24H1",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518967",
+       "title": "CON_24H2",
+       "label": "FPKM.CON_24H2",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518968",
+       "title": "CON_24H3",
+       "label": "FPKM.CON_24H3",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518960",
+       "title": "KU_24H1",
+       "label": "FPKM.KU_24H1",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518961",
+       "title": "KU_24H2",
+       "label": "FPKM.KU_24H2",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518962",
+       "title": "KU_24H3",
+       "label": "FPKM.KU_24H3",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518969",
+       "title": "CON_48H1",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518970",
+       "title": "CON_48H2",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518971",
+       "title": "CON_48H3",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518963",
+       "title": "KU_48H1",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518964",
+       "title": "KU_48H2",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518965",
+       "title": "KU_48H3",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      }
+     ],
+     "per_response": {
+      "A3": {
+       "control_matched": "3/3",
+       "treated_matched": "3/3",
+       "all_matched": true,
+       "rules": [
+        "contains"
+       ]
+      },
+      "A3:sensitivity": {
+       "control_matched": "0/3",
+       "treated_matched": "0/3",
+       "all_matched": false,
+       "rules": [
+        "none"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE319513",
+   "file": "GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319513/suppl/GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx",
+   "size": 13068145,
+   "sha256": "7151cf9c3d137d267250056aab5663609866453cbc7f8ba882d59e091820e781",
+   "reused": true,
+   "analysis": {
+    "kind": "xlsx",
+    "usable": true,
+    "n_sheets": 1,
+    "sheets": [
+     {
+      "n_rows": 38211,
+      "n_cols": 25,
+      "n_labels": 25,
+      "labels": [
+       "gene_id",
+       "gene_name",
+       "EntrezID",
+       "transcript_id",
+       "GO",
+       "KEGG",
+       "KO_ENTRY",
+       "EC",
+       "TF_Family",
+       "Description",
+       "trans_type",
+       "DO",
+       "Reactome",
+       "FPKM.KU_48H1",
+       "FPKM.KU_48H2",
+       "FPKM.KU_48H3",
+       "FPKM.CON_48H1",
+       "FPKM.CON_48H2",
+       "FPKM.CON_48H3",
+       "fc",
+       "log2(fc)",
+       "pval",
+       "qval",
+       "regulation",
+       "significant"
+      ],
+      "labels_truncated": false,
+      "kind": "xlsx-sheet",
+      "usable": true,
+      "sheet": "Sheet1",
+      "header_row_1based": 1,
+      "truncated_at_cells": false,
+      "id_column_index": 0,
+      "id_column_label": "gene_id",
+      "first_column_ids": {
+       "n": 38211,
+       "n_unique": 38211,
+       "n_empty": 0,
+       "ensembl_gene": 1.0,
+       "ensembl_gene_versioned": 0.0,
+       "ensembl_composite": 0.0,
+       "symbol_then_ensembl": 0.0,
+       "ensembl_transcript": 0.0,
+       "numeric_id": 0.0,
+       "symbol_like": 1.0,
+       "hgnc_approved_symbol": 0.0,
+       "hgnc_approved_or_previous": 0.0,
+       "some_token_is_hgnc_symbol": 0.0,
+       "shapes_top": [
+        [
+         "ad",
+         1.0
+        ]
+       ]
+      },
+      "other_text_columns": [
+       {
+        "index": 1,
+        "label": "gene_name",
+        "n": 38211,
+        "n_unique": 37784,
+        "n_empty": 0,
+        "ensembl_gene": 0.27,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.99,
+        "hgnc_approved_symbol": 0.71,
+        "hgnc_approved_or_previous": 0.72,
+        "some_token_is_hgnc_symbol": 0.71,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "adad",
+          0.13
+         ],
+         [
+          "ada",
+          0.07
+         ],
+         [
+          "a",
+          0.07
+         ],
+         [
+          "ad-ad",
+          0.02
+         ]
+        ]
+       },
+       {
+        "index": 3,
+        "label": "transcript_id",
+        "n": 38211,
+        "n_unique": 38211,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.54,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.0,
+        "some_token_is_hgnc_symbol": 0.0,
+        "shapes_top": [
+         [
+          "ad",
+          0.54
+         ],
+         [
+          "ad;ad;ad;ad;ad;ad;ad;ad;",
+          0.14
+         ],
+         [
+          "ad;ad",
+          0.09
+         ],
+         [
+          "ad;ad;ad",
+          0.06
+         ],
+         [
+          "ad;ad;ad;ad",
+          0.05
+         ]
+        ]
+       },
+       {
+        "index": 4,
+        "label": "GO",
+        "n": 38211,
+        "n_unique": 16006,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.51,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.51,
+        "some_token_is_hgnc_symbol": 0.01,
+        "shapes_top": [
+         [
+          "a",
+          0.51
+         ],
+         [
+          "a:d(a a);a:d(a a);a:d(a ",
+          0.05
+         ],
+         [
+          "a:d(a a a);a:d(a a);a:d(",
+          0.04
+         ],
+         [
+          "a:d(a a);a:d(a a a);a:d(",
+          0.03
+         ],
+         [
+          "a:d(a a);a:d(a);a:d(a);a",
+          0.02
+         ]
+        ]
+       },
+       {
+        "index": 5,
+        "label": "KEGG",
+        "n": 38211,
+        "n_unique": 2748,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "symbol_like": 0.81,
+        "hgnc_approved_symbol": 0.0,
+        "hgnc_approved_or_previous": 0.81,
+        "some_token_is_hgnc_symbol": 0.0,
+        "shapes_top": [
+         [
+          "a",
+          0.81
+         ],
+         [
+          "d(a a);d(a a)",
+          0.01
+         ],
+         [
+          "d(a a a);d(a a a)",
+          0.01
+         ],
+         [
+          "d(a);d(a)",
+          0.01
+         ],
+         [
+          "d(a a a d a);d(a a a d a",
+          0.01
+         ]
+        ]
+       }
+      ],
+      "numeric_profile": {
+       "columns_checked": 24,
+       "n_numeric": 11,
+       "n_all_whole_numbers": 1,
+       "n_with_non_whole_numbers": 10,
+       "non_numeric_columns": [
+        "gene_name",
+        "transcript_id",
+        "GO",
+        "KEGG",
+        "KO_ENTRY",
+        "EC",
+        "TF_Family",
+        "Description",
+        "trans_type",
+        "DO",
+        "Reactome",
+        "regulation",
+        "significant"
+       ],
+       "n_non_numeric": 13,
+       "columns_with_non_whole_numbers": [
+        "FPKM.KU_48H1",
+        "FPKM.KU_48H2",
+        "FPKM.KU_48H3",
+        "FPKM.CON_48H1",
+        "FPKM.CON_48H2",
+        "FPKM.CON_48H3",
+        "fc",
+        "log2(fc)",
+        "pval",
+        "qval"
+       ]
+      }
+     }
+    ],
+    "container": "xlsx"
+   },
+   "matching": [
+    {
+     "label_set": "sheet Sheet1",
+     "n_labels": 25,
+     "n_labels_matched_to_a_sample": 6,
+     "samples": [
+      {
+       "gsm": "GSM9518966",
+       "title": "CON_24H1",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518967",
+       "title": "CON_24H2",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518968",
+       "title": "CON_24H3",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518960",
+       "title": "KU_24H1",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518961",
+       "title": "KU_24H2",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518962",
+       "title": "KU_24H3",
+       "label": null,
+       "rule": "none",
+       "n_candidates": 0
+      },
+      {
+       "gsm": "GSM9518969",
+       "title": "CON_48H1",
+       "label": "FPKM.CON_48H1",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518970",
+       "title": "CON_48H2",
+       "label": "FPKM.CON_48H2",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518971",
+       "title": "CON_48H3",
+       "label": "FPKM.CON_48H3",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518963",
+       "title": "KU_48H1",
+       "label": "FPKM.KU_48H1",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518964",
+       "title": "KU_48H2",
+       "label": "FPKM.KU_48H2",
+       "rule": "contains"
+      },
+      {
+       "gsm": "GSM9518965",
+       "title": "KU_48H3",
+       "label": "FPKM.KU_48H3",
+       "rule": "contains"
+      }
+     ],
+     "per_response": {
+      "A3": {
+       "control_matched": "0/3",
+       "treated_matched": "0/3",
+       "all_matched": false,
+       "rules": [
+        "none"
+       ]
+      },
+      "A3:sensitivity": {
+       "control_matched": "3/3",
+       "treated_matched": "3/3",
+       "all_matched": true,
+       "rules": [
+        "contains"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE266999",
+   "file": "GSE266999_RAW.tar",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE266nnn/GSE266999/suppl/GSE266999_RAW.tar",
+   "size": 993280,
+   "sha256": "51cd5971e355b6cf2a4c2c800233ff62319066291837e308735cbbe9eaa508b9",
+   "reused": true,
+   "analysis": {
+    "kind": "tar",
+    "container": "tar",
+    "usable": true,
+    "n_members": 8,
+    "members": [
+     {
+      "name": "GSM8257964_85-3_1.txt.gz",
+      "size": 123650,
+      "gsm": "GSM8257964",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "85-3_1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257965_85-3_2.txt.gz",
+      "size": 123414,
+      "gsm": "GSM8257965",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "85-3_2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257966_85-C_1.txt.gz",
+      "size": 123140,
+      "gsm": "GSM8257966",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "85-C_1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257967_85-C_2.txt.gz",
+      "size": 123355,
+      "gsm": "GSM8257967",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "85-C_2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257968_FR-3_1.txt.gz",
+      "size": 123225,
+      "gsm": "GSM8257968",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "FR-3_1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257969_FR-3_2.txt.gz",
+      "size": 123065,
+      "gsm": "GSM8257969",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "FR-3_2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257970_FR-C_1.txt.gz",
+      "size": 122559,
+      "gsm": "GSM8257970",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "FR-C_1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM8257971_FR-C_2.txt.gz",
+      "size": 122847,
+      "gsm": "GSM8257971",
+      "analysis": {
+       "n_rows": 25737,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "Gene symbol",
+        "FR-C_2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "Gene symbol",
+       "first_column_ids": {
+        "n": 25737,
+        "n_unique": 24462,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.86,
+        "hgnc_approved_or_previous": 0.93,
+        "some_token_is_hgnc_symbol": 0.86,
+        "shapes_top": [
+         [
+          "ad",
+          0.58
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "a",
+          0.11
+         ],
+         [
+          "ada",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.03
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 1,
+        "n_with_non_whole_numbers": 0,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": []
+       },
+       "container": "gzip > text"
+      }
+     }
+    ]
+   },
+   "matching": [
+    {
+     "label_set": "tar members",
+     "n_labels": 8,
+     "n_labels_matched_to_a_sample": 4,
+     "samples": [
+      {
+       "gsm": "GSM8257966",
+       "title": "8505c-cont-1",
+       "label": "GSM8257966_85-C_1.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM8257967",
+       "title": "8505c-cont-2",
+       "label": "GSM8257967_85-C_2.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM8257964",
+       "title": "8505c- 3\u03bcM-1",
+       "label": "GSM8257964_85-3_1.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM8257965",
+       "title": "8505c- 3\u03bcM-2",
+       "label": "GSM8257965_85-3_2.txt.gz",
+       "rule": "gsm"
+      }
+     ],
+     "per_response": {
+      "B5": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "gsm"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE190711",
+   "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190711/suppl/GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+   "size": 5797194,
+   "sha256": "2ed7364e5b50cecdbbff37118b58e5361af7a77330ebc4d1889885476724797e",
+   "reused": true,
+   "analysis": {
+    "kind": "xlsx",
+    "usable": true,
+    "n_sheets": 1,
+    "sheets": [
+     {
+      "n_rows": 60715,
+      "n_cols": 17,
+      "n_labels": 17,
+      "labels": [
+       "<empty>",
+       "8505c cells_1mM-DEL-22379-treated_Rep1",
+       "8505c cells_1mM-DEL-22379-treated_Rep2",
+       "8505c cells_10mM-DEL-22379-treated_Rep1",
+       "8505c cells_10mM-DEL-22379-treated_Rep2",
+       "8505c cells_DMSO-treated_Rep1",
+       "8505c cells_DMSO-treated_Rep2",
+       "8505c cells_U0126-treated_Rep1",
+       "8505c cells_U0126-treated_Rep2",
+       "CAL62 cells_1mM-DEL-22379-treated_Rep1",
+       "CAL62 cells_1mM-DEL-22379-treated_Rep2",
+       "CAL62 cells_10mM-DEL-22379-treated_Rep1",
+       "CAL62 cells_10mM-DEL-22379-treated_Rep2",
+       "CAL62 cells_DMSO-treated_Rep1",
+       "CAL62 cells_DMSO-treated_Rep2",
+       "CAL62 cells_U0126-treated_Rep1",
+       "CAL62 cells_U0126-treated_Rep2"
+      ],
+      "labels_truncated": false,
+      "kind": "xlsx-sheet",
+      "usable": true,
+      "sheet": "SANTISTEBANPIL_03_norm_counts",
+      "header_row_1based": 1,
+      "truncated_at_cells": false,
+      "id_column_index": 0,
+      "id_column_label": "<empty>",
+      "first_column_ids": {
+       "n": 60715,
+       "n_unique": 60715,
+       "n_empty": 0,
+       "ensembl_gene": 0.0,
+       "ensembl_gene_versioned": 0.0,
+       "ensembl_composite": 0.0,
+       "symbol_then_ensembl": 0.0,
+       "ensembl_transcript": 0.0,
+       "numeric_id": 0.0,
+       "symbol_like": 0.0,
+       "hgnc_approved_symbol": 0.0,
+       "hgnc_approved_or_previous": 0.0,
+       "some_token_is_hgnc_symbol": 0.64,
+       "shapes_top": [
+        [
+         "ad.d,ad.d,a",
+         0.23
+        ],
+        [
+         "ad.d,ad,a_a",
+         0.21
+        ],
+        [
+         "ad.d,adad,a_a",
+         0.13
+        ],
+        [
+         "ad.d,ad.d,a_a",
+         0.11
+        ],
+        [
+         "ad.d,ad,a",
+         0.07
+        ]
+       ]
+      },
+      "other_text_columns": [],
+      "numeric_profile": {
+       "columns_checked": 16,
+       "n_numeric": 16,
+       "n_all_whole_numbers": 0,
+       "n_with_non_whole_numbers": 16,
+       "non_numeric_columns": [],
+       "n_non_numeric": 0,
+       "columns_with_non_whole_numbers": [
+        "8505c cells_1mM-DEL-22379-treated_Rep1",
+        "8505c cells_1mM-DEL-22379-treated_Rep2",
+        "8505c cells_10mM-DEL-22379-treated_Rep1",
+        "8505c cells_10mM-DEL-22379-treated_Rep2",
+        "8505c cells_DMSO-treated_Rep1",
+        "8505c cells_DMSO-treated_Rep2",
+        "8505c cells_U0126-treated_Rep1",
+        "8505c cells_U0126-treated_Rep2",
+        "CAL62 cells_1mM-DEL-22379-treated_Rep1",
+        "CAL62 cells_1mM-DEL-22379-treated_Rep2",
+        "CAL62 cells_10mM-DEL-22379-treated_Rep1",
+        "CAL62 cells_10mM-DEL-22379-treated_Rep2",
+        "CAL62 cells_DMSO-treated_Rep1",
+        "CAL62 cells_DMSO-treated_Rep2",
+        "CAL62 cells_U0126-treated_Rep1",
+        "CAL62 cells_U0126-treated_Rep2"
+       ]
+      }
+     }
+    ],
+    "container": "xlsx"
+   },
+   "matching": [
+    {
+     "label_set": "sheet SANTISTEBANPIL_03_norm_counts",
+     "n_labels": 17,
+     "n_labels_matched_to_a_sample": 16,
+     "samples": [
+      {
+       "gsm": "GSM5729443",
+       "title": "8505c cells_DMSO-treated_Rep1",
+       "label": "8505c cells_DMSO-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729451",
+       "title": "8505c cells_DMSO-treated_Rep2",
+       "label": "8505c cells_DMSO-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729446",
+       "title": "8505c cells_U0126-treated_Rep1",
+       "label": "8505c cells_U0126-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729454",
+       "title": "8505c cells_U0126-treated_Rep2",
+       "label": "8505c cells_U0126-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729447",
+       "title": "CAL62 cells_DMSO-treated_Rep1",
+       "label": "CAL62 cells_DMSO-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729455",
+       "title": "CAL62 cells_DMSO-treated_Rep2",
+       "label": "CAL62 cells_DMSO-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729450",
+       "title": "CAL62 cells_U0126-treated_Rep1",
+       "label": "CAL62 cells_U0126-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729458",
+       "title": "CAL62 cells_U0126-treated_Rep2",
+       "label": "CAL62 cells_U0126-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729445",
+       "title": "8505c cells_10mM-DEL-22379-treated_Rep1",
+       "label": "8505c cells_10mM-DEL-22379-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729453",
+       "title": "8505c cells_10mM-DEL-22379-treated_Rep2",
+       "label": "8505c cells_10mM-DEL-22379-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729444",
+       "title": "8505c cells_1mM-DEL-22379-treated_Rep1",
+       "label": "8505c cells_1mM-DEL-22379-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729452",
+       "title": "8505c cells_1mM-DEL-22379-treated_Rep2",
+       "label": "8505c cells_1mM-DEL-22379-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729449",
+       "title": "CAL62 cells_10mM-DEL-22379-treated_Rep1",
+       "label": "CAL62 cells_10mM-DEL-22379-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729457",
+       "title": "CAL62 cells_10mM-DEL-22379-treated_Rep2",
+       "label": "CAL62 cells_10mM-DEL-22379-treated_Rep2",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729448",
+       "title": "CAL62 cells_1mM-DEL-22379-treated_Rep1",
+       "label": "CAL62 cells_1mM-DEL-22379-treated_Rep1",
+       "rule": "title"
+      },
+      {
+       "gsm": "GSM5729456",
+       "title": "CAL62 cells_1mM-DEL-22379-treated_Rep2",
+       "label": "CAL62 cells_1mM-DEL-22379-treated_Rep2",
+       "rule": "title"
+      }
+     ],
+     "per_response": {
+      "B6": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      },
+      "B7": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      },
+      "B8": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      },
+      "B8:sensitivity": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      },
+      "B9": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      },
+      "B9:sensitivity": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "title"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE137697",
+   "file": "GSE137697_RAW.tar",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137697/suppl/GSE137697_RAW.tar",
+   "size": 624640,
+   "sha256": "e02cd1da37a2d07d1c0cb79972ed58225ee4b53e80d862ff332b0e8f0c7f70dc",
+   "reused": true,
+   "analysis": {
+    "kind": "tar",
+    "container": "tar",
+    "usable": true,
+    "n_members": 6,
+    "members": [
+     {
+      "name": "GSM4085080_DMSO_rep1.txt.gz",
+      "size": 103486,
+      "gsm": "GSM4085080",
+      "analysis": {
+       "n_rows": 15267,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "DMSO rep1",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 15267,
+        "n_unique": 15250,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.97,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.02
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "DMSO rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM4085081_DMSO_rep2.txt.gz",
+      "size": 105783,
+      "gsm": "GSM4085081",
+      "analysis": {
+       "n_rows": 16018,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "DMSO rep2",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 16018,
+        "n_unique": 16002,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.97,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.02
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "DMSO rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM4085082_100_rep1.txt.gz",
+      "size": 101949,
+      "gsm": "GSM4085082",
+      "analysis": {
+       "n_rows": 15620,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "100 rep1",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 15620,
+        "n_unique": 15605,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.98,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "100 rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM4085083_100_rep2.txt.gz",
+      "size": 99115,
+      "gsm": "GSM4085083",
+      "analysis": {
+       "n_rows": 15443,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "100 rep2",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 15443,
+        "n_unique": 15428,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.98,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "100 rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM4085084_400_rep1.txt.gz",
+      "size": 100543,
+      "gsm": "GSM4085084",
+      "analysis": {
+       "n_rows": 15614,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "400 rep1",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 15614,
+        "n_unique": 15599,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.98,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.02
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "400 rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM4085085_400_rep2.txt.gz",
+      "size": 99509,
+      "gsm": "GSM4085085",
+      "analysis": {
+       "n_rows": 15589,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "400 rep2",
+        "Symbol"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 1,
+       "id_column_label": "Symbol",
+       "first_column_ids": {
+        "n": 15589,
+        "n_unique": 15573,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.93,
+        "hgnc_approved_or_previous": 0.98,
+        "some_token_is_hgnc_symbol": 0.93,
+        "shapes_top": [
+         [
+          "ad",
+          0.62
+         ],
+         [
+          "a",
+          0.13
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adad",
+          0.1
+         ],
+         [
+          "ad-ad",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "400 rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     }
+    ]
+   },
+   "matching": [
+    {
+     "label_set": "tar members",
+     "n_labels": 6,
+     "n_labels_matched_to_a_sample": 6,
+     "samples": [
+      {
+       "gsm": "GSM4085080",
+       "title": "CAL-62_DMSO rep1",
+       "label": "GSM4085080_DMSO_rep1.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM4085081",
+       "title": "CAL-62_DMSO rep2",
+       "label": "GSM4085081_DMSO_rep2.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM4085084",
+       "title": "CAL-62_400 nM THZ531 rep1",
+       "label": "GSM4085084_400_rep1.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM4085085",
+       "title": "CAL-62_400 nM THZ531 rep2",
+       "label": "GSM4085085_400_rep2.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM4085082",
+       "title": "CAL-62_100 nM THZ531 rep1",
+       "label": "GSM4085082_100_rep1.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM4085083",
+       "title": "CAL-62_100 nM THZ531 rep2",
+       "label": "GSM4085083_100_rep2.txt.gz",
+       "rule": "gsm"
+      }
+     ],
+     "per_response": {
+      "B1": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "gsm"
+       ]
+      },
+      "B1:sensitivity": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "gsm"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE120176",
+   "file": "GSE120176_RAW.tar",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120176/suppl/GSE120176_RAW.tar",
+   "size": 849920,
+   "sha256": "f882a8dc70bd3b013f04c0803cdfcfd2d4d4a572fdab3658d78607e32e80a7bc",
+   "reused": true,
+   "analysis": {
+    "kind": "tar",
+    "container": "tar",
+    "usable": true,
+    "n_members": 8,
+    "members": [
+     {
+      "name": "GSM3395257.txt.gz",
+      "size": 106532,
+      "gsm": "GSM3395257",
+      "analysis": {
+       "n_rows": 11900,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "BCPAP_DMSO_rep1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11900,
+        "n_unique": 11900,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.94,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.64
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "BCPAP_DMSO_rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395258.txt.gz",
+      "size": 106490,
+      "gsm": "GSM3395258",
+      "analysis": {
+       "n_rows": 11900,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "BCPAP_DMSO_rep2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11900,
+        "n_unique": 11900,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.94,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.64
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "BCPAP_DMSO_rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395259.txt.gz",
+      "size": 106559,
+      "gsm": "GSM3395259",
+      "analysis": {
+       "n_rows": 11900,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "BCPAP_THZ1_rep1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11900,
+        "n_unique": 11900,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.94,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.64
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "BCPAP_THZ1_rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395260.txt.gz",
+      "size": 106388,
+      "gsm": "GSM3395260",
+      "analysis": {
+       "n_rows": 11900,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "BCPAP_THZ1_rep2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11900,
+        "n_unique": 11900,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.94,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.64
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "BCPAP_THZ1_rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395261.txt.gz",
+      "size": 103279,
+      "gsm": "GSM3395261",
+      "analysis": {
+       "n_rows": 11513,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "CAL_62_DMSO_rep1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11513,
+        "n_unique": 11513,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.95,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.63
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "CAL_62_DMSO_rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395262.txt.gz",
+      "size": 103029,
+      "gsm": "GSM3395262",
+      "analysis": {
+       "n_rows": 11513,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "CAL_62_DMSO_rep2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11513,
+        "n_unique": 11513,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.95,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.63
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "CAL_62_DMSO_rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395263.txt.gz",
+      "size": 103216,
+      "gsm": "GSM3395263",
+      "analysis": {
+       "n_rows": 11513,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "CAL_62_THZ1_rep1"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11513,
+        "n_unique": 11513,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.95,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.63
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "CAL_62_THZ1_rep1"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     },
+     {
+      "name": "GSM3395264.txt.gz",
+      "size": 103085,
+      "gsm": "GSM3395264",
+      "analysis": {
+       "n_rows": 11513,
+       "n_cols": 2,
+       "n_labels": 2,
+       "labels": [
+        "gene",
+        "CAL_62_THZ1_rep2"
+       ],
+       "labels_truncated": false,
+       "kind": "text",
+       "usable": true,
+       "delimiter": "tab",
+       "has_header_row": true,
+       "header_one_field_short": false,
+       "n_comment_lines": 0,
+       "id_column_index": 0,
+       "id_column_label": "gene",
+       "first_column_ids": {
+        "n": 11513,
+        "n_unique": 11513,
+        "n_empty": 0,
+        "ensembl_gene": 0.0,
+        "ensembl_gene_versioned": 0.0,
+        "ensembl_composite": 0.0,
+        "symbol_then_ensembl": 0.0,
+        "ensembl_transcript": 0.0,
+        "numeric_id": 0.0,
+        "symbol_like": 1.0,
+        "hgnc_approved_symbol": 0.84,
+        "hgnc_approved_or_previous": 0.95,
+        "some_token_is_hgnc_symbol": 0.84,
+        "shapes_top": [
+         [
+          "ad",
+          0.63
+         ],
+         [
+          "a",
+          0.12
+         ],
+         [
+          "adad",
+          0.12
+         ],
+         [
+          "ada",
+          0.11
+         ],
+         [
+          "adada",
+          0.01
+         ]
+        ]
+       },
+       "other_text_columns": [],
+       "numeric_profile": {
+        "columns_checked": 1,
+        "n_numeric": 1,
+        "n_all_whole_numbers": 0,
+        "n_with_non_whole_numbers": 1,
+        "non_numeric_columns": [],
+        "n_non_numeric": 0,
+        "columns_with_non_whole_numbers": [
+         "CAL_62_THZ1_rep2"
+        ]
+       },
+       "container": "gzip > text"
+      }
+     }
+    ]
+   },
+   "matching": [
+    {
+     "label_set": "tar members",
+     "n_labels": 8,
+     "n_labels_matched_to_a_sample": 8,
+     "samples": [
+      {
+       "gsm": "GSM3395257",
+       "title": "BCPAP_DMSO_rep1",
+       "label": "GSM3395257.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395258",
+       "title": "BCPAP_DMSO_rep2",
+       "label": "GSM3395258.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395259",
+       "title": "BCPAP_THZ1_rep1",
+       "label": "GSM3395259.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395260",
+       "title": "BCPAP_THZ1_rep2",
+       "label": "GSM3395260.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395261",
+       "title": "CAL_62_DMSO_rep1",
+       "label": "GSM3395261.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395262",
+       "title": "CAL_62_DMSO_rep2",
+       "label": "GSM3395262.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395263",
+       "title": "CAL_62_THZ1_rep1",
+       "label": "GSM3395263.txt.gz",
+       "rule": "gsm"
+      },
+      {
+       "gsm": "GSM3395264",
+       "title": "CAL_62_THZ1_rep2",
+       "label": "GSM3395264.txt.gz",
+       "rule": "gsm"
+      }
+     ],
+     "per_response": {
+      "B2": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "gsm"
+       ]
+      },
+      "B3": {
+       "control_matched": "2/2",
+       "treated_matched": "2/2",
+       "all_matched": true,
+       "rules": [
+        "gsm"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE299493",
+   "file": "GSE299493_TPM.txt.gz",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299493/suppl/GSE299493_TPM.txt.gz",
+   "size": 554473,
+   "sha256": "2875f53b72e7e657f8f092a8a79d2bd8d24a35eb0138e6640c978fa514392146",
+   "reused": true,
+   "analysis": {
+    "n_rows": 65807,
+    "n_cols": 7,
+    "n_labels": 7,
+    "labels": [
+     "Ensemble",
+     "Cal62_0E_1 TPM",
+     "Cal62_0E_2 TPM",
+     "Cal62_0E_3 TPM",
+     "Cal62_50E_1 TPM",
+     "Cal62_50E_2 TPM",
+     "Cal62_50E_3 TPM"
+    ],
+    "labels_truncated": false,
+    "kind": "text",
+    "usable": true,
+    "delimiter": "tab",
+    "has_header_row": true,
+    "header_one_field_short": false,
+    "n_comment_lines": 0,
+    "id_column_index": 0,
+    "id_column_label": "Ensemble",
+    "first_column_ids": {
+     "n": 65807,
+     "n_unique": 39169,
+     "n_empty": 0,
+     "ensembl_gene": 0.6,
+     "ensembl_gene_versioned": 0.0,
+     "ensembl_composite": 0.0,
+     "symbol_then_ensembl": 0.0,
+     "ensembl_transcript": 0.0,
+     "numeric_id": 0.0,
+     "symbol_like": 0.6,
+     "hgnc_approved_symbol": 0.0,
+     "hgnc_approved_or_previous": 0.0,
+     "some_token_is_hgnc_symbol": 0.0,
+     "shapes_top": [
+      [
+       "ad",
+       0.6
+      ],
+      [
+       "-",
+       0.4
+      ]
+     ]
+    },
+    "other_text_columns": [],
+    "numeric_profile": {
+     "columns_checked": 6,
+     "n_numeric": 6,
+     "n_all_whole_numbers": 0,
+     "n_with_non_whole_numbers": 6,
+     "non_numeric_columns": [],
+     "n_non_numeric": 0,
+     "columns_with_non_whole_numbers": [
+      "Cal62_0E_1 TPM",
+      "Cal62_0E_2 TPM",
+      "Cal62_0E_3 TPM",
+      "Cal62_50E_1 TPM",
+      "Cal62_50E_2 TPM",
+      "Cal62_50E_3 TPM"
+     ]
+    },
+    "container": "gzip > text"
+   },
+   "matching": [
+    {
+     "label_set": "table columns",
+     "n_labels": 7,
+     "n_labels_matched_to_a_sample": 6,
+     "samples": [
+      {
+       "gsm": "GSM9039776",
+       "title": "CAL62 cells,DMSO,48h,rep1",
+       "label": "Cal62_0E_1 TPM",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039777",
+       "title": "CAL62 cells,DMSO,48h,rep2",
+       "label": "Cal62_0E_2 TPM",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039778",
+       "title": "CAL62 cells,DMSO,48h,rep3",
+       "label": "Cal62_0E_3 TPM",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039779",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep1",
+       "label": "Cal62_50E_1 TPM",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039780",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep2",
+       "label": "Cal62_50E_2 TPM",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039781",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep3",
+       "label": "Cal62_50E_3 TPM",
+       "rule": "description-contains"
+      }
+     ],
+     "per_response": {
+      "B4": {
+       "control_matched": "3/3",
+       "treated_matched": "3/3",
+       "all_matched": true,
+       "rules": [
+        "description-contains"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "series": "GSE299493",
+   "file": "GSE299493_raw_counts.txt.gz",
+   "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299493/suppl/GSE299493_raw_counts.txt.gz",
+   "size": 344970,
+   "sha256": "c93842686c803f91e9a983d70c7183023c2ab65622d245b92ae1edcd9d0d8319",
+   "reused": true,
+   "analysis": {
+    "n_rows": 65807,
+    "n_cols": 7,
+    "n_labels": 7,
+    "labels": [
+     "Ensemble",
+     "Cal62_0E_1 Read Count",
+     "Cal62_0E_2 Read Count",
+     "Cal62_0E_3 Read Count",
+     "Cal62_50E_1 Read Count",
+     "Cal62_50E_2 Read Count",
+     "Cal62_50E_3 Read Count"
+    ],
+    "labels_truncated": false,
+    "kind": "text",
+    "usable": true,
+    "delimiter": "tab",
+    "has_header_row": true,
+    "header_one_field_short": false,
+    "n_comment_lines": 0,
+    "id_column_index": 0,
+    "id_column_label": "Ensemble",
+    "first_column_ids": {
+     "n": 65807,
+     "n_unique": 39169,
+     "n_empty": 0,
+     "ensembl_gene": 0.6,
+     "ensembl_gene_versioned": 0.0,
+     "ensembl_composite": 0.0,
+     "symbol_then_ensembl": 0.0,
+     "ensembl_transcript": 0.0,
+     "numeric_id": 0.0,
+     "symbol_like": 0.6,
+     "hgnc_approved_symbol": 0.0,
+     "hgnc_approved_or_previous": 0.0,
+     "some_token_is_hgnc_symbol": 0.0,
+     "shapes_top": [
+      [
+       "ad",
+       0.6
+      ],
+      [
+       "-",
+       0.4
+      ]
+     ]
+    },
+    "other_text_columns": [],
+    "numeric_profile": {
+     "columns_checked": 6,
+     "n_numeric": 6,
+     "n_all_whole_numbers": 6,
+     "n_with_non_whole_numbers": 0,
+     "non_numeric_columns": [],
+     "n_non_numeric": 0,
+     "columns_with_non_whole_numbers": []
+    },
+    "container": "gzip > text"
+   },
+   "matching": [
+    {
+     "label_set": "table columns",
+     "n_labels": 7,
+     "n_labels_matched_to_a_sample": 6,
+     "samples": [
+      {
+       "gsm": "GSM9039776",
+       "title": "CAL62 cells,DMSO,48h,rep1",
+       "label": "Cal62_0E_1 Read Count",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039777",
+       "title": "CAL62 cells,DMSO,48h,rep2",
+       "label": "Cal62_0E_2 Read Count",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039778",
+       "title": "CAL62 cells,DMSO,48h,rep3",
+       "label": "Cal62_0E_3 Read Count",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039779",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep1",
+       "label": "Cal62_50E_1 Read Count",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039780",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep2",
+       "label": "Cal62_50E_2 Read Count",
+       "rule": "description-contains"
+      },
+      {
+       "gsm": "GSM9039781",
+       "title": "CAL62 cells,Erianin 50nM,48h,rep3",
+       "label": "Cal62_50E_3 Read Count",
+       "rule": "description-contains"
+      }
+     ],
+     "per_response": {
+      "B4": {
+       "control_matched": "3/3",
+       "treated_matched": "3/3",
+       "all_matched": true,
+       "rules": [
+        "description-contains"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXPLORATORY thyroid reality check, ROUND 2: analysis script  (DRAFT 2: NOT LOCKED; measured-file readers not written yet).
+"""EXPLORATORY thyroid reality check, ROUND 2: analysis script  (DRAFT 2: NOT LOCKED; the measured-file readers are written and tested on made-up files).
 
 Protocol (read it first): notes/EXPLORATORY_PROTOCOL_thyroid_round2.md  (every number below comes from it).
 Question: for the drug that was really applied in a public thyroid-cell-line experiment, does CellGemma's predicted response
@@ -10,9 +10,10 @@ Stages:
   verify-lock  Check the sha256 of every locked file (notes/EXPLORATORY_thyroid_round2_LOCK_SHA256.txt).
   ggen         MODEL-ONLY drift gate (G-gen): are the 13 newly generated conditions comparable to the existing outputs?
                Uses no measured data. Its report must be committed before `fetch` may run.
-  fetch        Download the public GEO files and parse each response into a canonical log2 matrix in the cache. Prints
-               structure only, never expression values, never reads any CellGemma output. [reader functions: written after
-               the header-only structure look (decision D4); until then this stage refuses to run]
+  fetch        Download the public GEO files (hash-checked against the structure look), read each response's samples through
+               the locked tables data/EXPLORATORY_thyroid_round2/measured_files.tsv and sample_column_map.tsv, and write a
+               canonical log2 matrix per response to the cache. Prints structure only, never expression values, never reads
+               any CellGemma output.
   score        Gates, primary test, secondary endpoints, verdict. Runs ONCE; a second run needs --allow-rerun "reason".
 Every stage that touches data refuses to run unless the locked files still match the lock (--no-lock-check "reason"
 overrides and is logged).
@@ -21,7 +22,7 @@ Run:  python3 -I scripts/EXPLORATORY_thyroid_round2.py ggen | fetch | score | ve
 """
 from __future__ import annotations
 
-import argparse, ast, csv, hashlib, importlib.util, itertools, json, math, os, subprocess, sys
+import argparse, ast, csv, gzip, hashlib, importlib.util, io, itertools, json, math, os, re, subprocess, sys, tarfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -552,8 +553,276 @@ def log_deviation(text: str, res_dir: Path | None = None) -> None:
         fh.write("- %s: %s\n" % (now_wita(), text))
 
 
-def stage_fetch(*args, **kwargs):
-    raise SystemExit("fetch stage not written yet: the per-file readers need the header-only structure look (protocol decision D4).")
+# ----------------------------------------------------------------------------------------------------------------------
+# measured files: locked lookup tables, readers, and the fetch stage (only structure is ever printed; no model output is touched)
+# ----------------------------------------------------------------------------------------------------------------------
+MEASURED_FILES = DATA / "measured_files.tsv"
+SAMPLE_MAP = DATA / "sample_column_map.tsv"
+ENSG_RE = r"^ENSG\d{11}(?:\.\d+)?$"
+PLACEHOLDER_IDS = {"", "-", "na", "n/a", "nan", "none", "null"}
+MIN_ID_SHARE = 0.7                       # share of real (non-placeholder) IDs that must look like the declared ID type
+MIN_MAPPED = 0.30                        # share of real IDs that must map to an HGNC symbol (Round 1 rule)
+MAX_MEMBER_BYTES = 300 << 20             # decompressed size cap per tar member
+ROW_TOLERANCE = 0.005                    # a table may differ from the structure look's row count by at most 0.5% (spreadsheet padding)
+NOT_ATTEMPTED = "not attempted: this series was not part of the approved structure look, so it has no reader in this round"
+
+
+def load_measured_files(path: Path | None = None) -> dict:
+    """{(series, file): rule} from the locked table (hash, size, shape, ID column and parse, scale branch, responses served)."""
+    t = pd.read_csv(path or MEASURED_FILES, sep="\t", dtype=str).fillna("")
+    out = {}
+    for r in t.itertuples(index=False):
+        k = (r.series, r.file)
+        assert k not in out, k
+        out[k] = r._asdict()
+    return out
+
+
+def load_sample_map(path: Path | None = None) -> dict:
+    """{(file, gsm): row} from the locked table: the exact column label or tar member that holds each GEO sample."""
+    t = pd.read_csv(path or SAMPLE_MAP, sep="\t", dtype=str).fillna("")
+    out = {}
+    for r in t.itertuples(index=False):
+        k = (r.file, r.gsm)
+        assert k not in out, k
+        out[k] = r._asdict()
+    return out
+
+
+def rule_for_key(measured: dict, key: str):
+    hits = [r for r in measured.values() if key in r["serves"].split(",")]
+    assert len(hits) <= 1, "response %s is served by two files" % key
+    return hits[0] if hits else None
+
+
+def _download_capped(url: str, dest: Path, max_bytes: int) -> None:
+    """Streaming download that stops if the file is larger than announced (the expected size comes from the locked table)."""
+    import requests
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    last = None
+    for i in range(4):
+        try:
+            n = 0
+            with requests.get(url, stream=True, timeout=180) as r:
+                r.raise_for_status()
+                with open(dest, "wb") as f:
+                    for chunk in r.iter_content(1 << 20):
+                        n += len(chunk)
+                        if n > max_bytes:
+                            raise DataNotUsable("download is larger than the %d bytes recorded in the structure look" % max_bytes)
+                        f.write(chunk)
+            return
+        except DataNotUsable:
+            raise
+        except Exception as e:
+            last = e
+            import time
+            time.sleep(2 ** (i + 1))
+    raise DataNotUsable("download failed: %s" % type(last).__name__)
+
+
+def _gunzip_capped(raw: bytes, cap: int = MAX_MEMBER_BYTES) -> bytes:
+    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as g:
+        out = g.read(cap + 1)
+    if len(out) > cap:
+        raise DataNotUsable("decompressed size above the cap")
+    return out
+
+
+def read_source(path: Path, rule: dict, smap: dict):
+    """A measured file as a DataFrame (text or xlsx) or, for a tar archive, {member name: two-column DataFrame}. The shape is compared
+    with the structure look; nothing is extracted to disk."""
+    kind, fname = rule["kind"], rule["file"]
+    if kind == "tar":
+        wanted = {r["label"]: r for (f, _), r in smap.items() if f == fname}
+        out = {}
+        with tarfile.open(path) as tf:
+            files = {m.name: m for m in tf.getmembers() if m.isfile()}
+            for name, r in sorted(wanted.items()):
+                if name not in files:
+                    raise DataNotUsable("G3: archive member %s is missing" % name)
+                raw = tf.extractfile(files[name]).read(MAX_MEMBER_BYTES + 1)
+                if len(raw) > MAX_MEMBER_BYTES:
+                    raise DataNotUsable("archive member above the size cap")
+                if raw[:2] == b"\x1f\x8b":
+                    raw = _gunzip_capped(raw)
+                df = pd.read_csv(io.BytesIO(raw), sep="\t", low_memory=False)
+                if r["n_rows"] and len(df) != int(r["n_rows"]):
+                    raise DataNotUsable("member %s has %d data rows, the structure look saw %s" % (name, len(df), r["n_rows"]))
+                if df.shape[1] != 2:
+                    raise DataNotUsable("member %s has %d columns, expected 2" % (name, df.shape[1]))
+                out[name] = df
+        return out
+    if kind == "xlsx":
+        df = pd.read_excel(path, sheet_name=rule["sheet"], engine="openpyxl")
+    elif kind == "text":
+        df = R1.read_text_table(path)
+    else:
+        raise DataNotUsable("unknown file kind %r" % kind)
+    n_rows, n_cols = int(rule["n_rows"]), int(rule["n_cols"])
+    if df.shape[1] != n_cols or abs(len(df) - n_rows) > max(1, ROW_TOLERANCE * n_rows):
+        raise DataNotUsable("table is %d rows x %d columns, the structure look saw %d x %d" % (len(df), df.shape[1], n_rows, n_cols))
+    return df
+
+
+def parse_ids(ids: pd.Series, id_parse: str, hg):
+    """IDs -> approved HGNC symbols (Round 1 rules). Returns (symbols aligned to ids, description of the ID type, mapped share of real IDs).
+    'composite_ensembl': a cell such as 'ENSG...,GENE,type'; the comma token position that holds Ensembl IDs is found from the data.
+    Placeholder IDs ('-', empty, NA) are not counted, neither for the ID-type check nor for the mapped share."""
+    ids = ids.astype(str).str.strip()
+    idtype = None
+    if id_parse == "composite_ensembl":
+        parts = ids.str.split(",", expand=True)
+        real0 = ~ids.str.lower().isin(PLACEHOLDER_IDS)
+        shares = [parts[j].fillna("").astype(str).str.strip().str.match(ENSG_RE)[real0].mean() if real0.any() else 0.0 for j in range(parts.shape[1])]
+        j = int(np.argmax(shares))
+        if shares[j] < MIN_ID_SHARE:
+            raise DataNotUsable("no comma-separated token position holds Ensembl gene IDs (best share %.2f)" % shares[j])
+        ids = parts[j].fillna("").astype(str).str.strip()
+        idtype, id_parse = "composite cell, Ensembl gene ID in token %d" % j, "ensembl"
+    real = ~ids.str.lower().isin(PLACEHOLDER_IDS)
+    if not real.any():
+        raise DataNotUsable("no usable IDs")
+    if id_parse == "ensembl":
+        share = float(ids[real].str.match(ENSG_RE).mean())
+        if share < MIN_ID_SHARE:
+            raise DataNotUsable("only %.0f%% of the IDs look like Ensembl gene IDs" % (100 * share))
+        sym = ids.str.replace(r"\.\d+$", "", regex=True).map(hg.ensembl)
+        idtype = idtype or "Ensembl gene ID"
+    elif id_parse == "symbol":
+        sym = ids.map(hg.map_symbol)
+        idtype = "gene symbol"
+    else:
+        raise DataNotUsable("unknown id_parse %r" % id_parse)
+    cov = float(sym[real].notna().mean())
+    if cov < MIN_MAPPED:
+        raise DataNotUsable("only %.1f%% of the real IDs could be mapped to HGNC symbols (%s)" % (100 * cov, idtype))
+    return sym, idtype, cov
+
+
+def _unique_keys(ids: pd.Series) -> pd.Series:
+    """Row keys that stay unique when an ID repeats inside one per-sample file: ID, then '#', then the occurrence number."""
+    s = ids.astype(str)
+    return s + "#" + s.groupby(s).cumcount().astype(str)
+
+
+def build_canon(key: str, spec: dict, rule: dict, source, smap: dict, hg):
+    """One response's canonical matrix: genes (HGNC symbols) x [C1..Cm, T1..Tm], log2 scale (Round 1 branches). Every manifest sample
+    must be mapped to a column or member of the file (G3); a failure raises DataNotUsable and nothing is guessed."""
+    m, fname = spec["m"], rule["file"]
+    gsms = spec["control"] + spec["treated"]
+    rows = []
+    for g in gsms:
+        r = smap.get((fname, g))
+        if r is None:
+            raise DataNotUsable("G3: sample %s has no entry in the sample map for %s" % (g, fname))
+        rows.append(r)
+    labels = [r["label"] for r in rows]
+    if len(set(labels)) != len(labels):
+        raise DataNotUsable("G3: two samples of this response map to the same column")
+    if rule["kind"] == "tar":
+        cols, idvals, n_bad, n_tot = [], {}, 0, 0
+        for g, lab in zip(gsms, labels):
+            df = source.get(lab)
+            if df is None:
+                raise DataNotUsable("G3: archive member %s was not read" % lab)
+            idc = rule["id_column"]
+            if idc not in df.columns:
+                raise DataNotUsable("member %s has no column %r" % (lab, idc))
+            valcol = [c for c in df.columns if c != idc]
+            if len(valcol) != 1:
+                raise DataNotUsable("member %s: cannot tell which column holds the values" % lab)
+            keys = _unique_keys(df[idc])
+            vals = pd.to_numeric(df[valcol[0]], errors="coerce")
+            n_bad, n_tot = n_bad + int(vals.isna().sum()), n_tot + int(len(vals))
+            cols.append(pd.Series(vals.to_numpy(), index=keys.to_numpy(), name=g))
+            idvals.update(dict(zip(keys, df[idc].astype(str))))
+        X = pd.concat(cols, axis=1, join="outer")             # a gene missing from one sample's file counts as 0 in that sample
+        ids = pd.Series([idvals[k] for k in X.index], index=X.index)
+        n_rows_in_file = int(max(len(c) for c in cols))
+        bad_share = n_bad / max(1, n_tot)
+    else:
+        df = source
+        cols_present = list(df.columns)
+        for lab in labels:
+            if cols_present.count(lab) != 1:
+                raise DataNotUsable("G3: column %r is not present exactly once" % lab)
+        if rule["id_column"] == "@0":
+            ids = df.iloc[:, 0]
+        elif rule["id_column"] in cols_present:
+            ids = df[rule["id_column"]]
+        else:
+            raise DataNotUsable("ID column %r not found" % rule["id_column"])
+        X = df[labels].apply(pd.to_numeric, errors="coerce")
+        n_rows_in_file = int(len(df))
+        X.columns = gsms
+        bad_share = float(X.isna().to_numpy().mean())
+    if bad_share > 0.05:
+        raise DataNotUsable("more than 5% non-numeric or missing values in the assigned columns")
+    X = X.fillna(0.0)
+    if rule["scale"] == "counts":
+        v = X.to_numpy(float)
+        if not np.all(np.abs(v - np.round(v)) < 1e-9):
+            raise DataNotUsable("a counts file holds values that are not whole numbers")
+    Ylog, branch = R1.to_log2(X, rule["scale"])
+    sym, idtype, cov = parse_ids(ids, rule["id_parse"], hg)
+    Yg = R1.collapse_by_symbol(sym, Ylog)
+    Yg.columns = ["C%d" % i for i in range(1, m + 1)] + ["T%d" % i for i in range(1, m + 1)]
+    meta = dict(key=key, series=spec["series"], file=fname, id_type=idtype, scale_branch=branch, n_rows_in_file=n_rows_in_file,
+                mapped_fraction=round(cov, 3), n_genes_after_collapse=int(len(Yg)), control_labels=labels[:m], treated_labels=labels[m:])
+    return Yg, meta
+
+
+def stage_fetch(hg, cache: Path | None = None, res_dir: Path | None = None, downloader=None, lock: dict | None = None,
+                measured_path: Path | None = None, map_path: Path | None = None, manifest: Path | None = None) -> dict:
+    cache, res_dir = Path(cache or CACHE), Path(res_dir or RES)
+    downloader = downloader or _download_capped
+    cache.mkdir(parents=True, exist_ok=True)
+    res_dir.mkdir(parents=True, exist_ok=True)
+    measured, smap, specs = load_measured_files(measured_path), load_sample_map(map_path), load_manifest(manifest)
+    report = dict(fetched_at=now_wita(), lock=lock, files={}, pairs={})
+    sources = {}
+    for (series, fname), rule in sorted(measured.items()):
+        tag = "%s/%s" % (series, fname)
+        fpath = cache / "files" / series / fname
+        try:
+            if not fpath.exists():
+                fpath.parent.mkdir(parents=True, exist_ok=True)
+                part = fpath.with_name(fname + ".part")
+                downloader(rule["url"], part, int(rule["bytes"]))
+                part.replace(fpath)
+            digest, size = sha256_file(fpath), fpath.stat().st_size
+            if digest != rule["sha256"] or size != int(rule["bytes"]):
+                raise DataNotUsable("the file differs from the one inspected in the structure look (sha256 or size)")
+            src = read_source(fpath, rule, smap)
+            sources[(series, fname)] = src
+            shape = ("%d members" % len(src)) if isinstance(src, dict) else "%d rows x %d columns" % src.shape
+            report["files"][tag] = dict(url=rule["url"], bytes=size, sha256=digest, status="ok", shape=shape)
+            print("%s: %d bytes, sha256 matches the structure look, %s" % (tag, size, shape))
+        except Exception as e:
+            report["files"][tag] = dict(url=rule["url"], status="unusable", reason="%s: %s" % (type(e).__name__, str(e)[:200]))
+            print("%s: UNUSABLE (%s: %s)" % (tag, type(e).__name__, str(e)[:160]))
+    for key, spec in sorted(specs.items()):
+        rule = rule_for_key(measured, key)
+        try:
+            if rule is None:
+                report["pairs"][key] = dict(status="data not usable", reason=NOT_ATTEMPTED)
+                print("%s: %s" % (key, NOT_ATTEMPTED))
+                continue
+            src = sources.get((rule["series"], rule["file"]))
+            if src is None:
+                raise DataNotUsable("its data file is unusable (%s)" % report["files"][rule["series"] + "/" + rule["file"]].get("reason", "?"))
+            Yg, meta = build_canon(key, spec, rule, src, smap, hg)
+            Yg.to_csv(cache / ("canon_%s.tsv.gz" % key.replace(":", "_")), sep="\t")
+            report["pairs"][key] = dict(status="parsed", **meta)
+            print("%s: parsed. control=%s treated=%s | %s | branch=%s | %d genes (mapped %.1f%% of real IDs)" % (
+                key, meta["control_labels"], meta["treated_labels"], meta["id_type"], meta["scale_branch"], meta["n_genes_after_collapse"],
+                100 * meta["mapped_fraction"]))
+        except (DataNotUsable, R1.DataNotUsable, ValueError, KeyError) as e:
+            report["pairs"][key] = dict(status="data not usable", reason="%s: %s" % (type(e).__name__, str(e)[:300]))
+            print("%s: DATA NOT USABLE (%s)" % (key, str(e)[:200]))
+    (res_dir / "fetch_report.json").write_text(json.dumps(report, indent=2))
+    return report
 
 
 def stage_score(hg, cache: Path | None = None, res_dir: Path | None = None, new_csv: Path | None = None, manifest: Path | None = None,
