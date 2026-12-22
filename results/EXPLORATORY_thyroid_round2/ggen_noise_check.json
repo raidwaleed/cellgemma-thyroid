@@ -1,0 +1,65 @@
+{
+  "n_draws": 20000,
+  "seed": 20261222,
+  "tolerance": 0.25,
+  "n_generations_per_draw": 39,
+  "conditions_per_line": {
+    "8505C": 5,
+    "B-CPAP": 2,
+    "CAL-62": 6
+  },
+  "reference": {
+    "n_generations": 1314,
+    "mean_called_genes": 453.2869101978691,
+    "token_cap_share": 0.9025875190258752,
+    "per_line": {
+      "8505C": {
+        "mean_called_genes": 473.9931506849315,
+        "token_cap_share": 0.952054794520548,
+        "n": 438
+      },
+      "B-CPAP": {
+        "mean_called_genes": 396.324200913242,
+        "token_cap_share": 0.771689497716895,
+        "n": 438
+      },
+      "CAL-62": {
+        "mean_called_genes": 489.5433789954338,
+        "token_cap_share": 0.9840182648401826,
+        "n": 438
+      }
+    }
+  },
+  "false_alarm_rate": {
+    "called_genes": 0.0,
+    "token_cap_share": 0.0,
+    "either": 0.0
+  },
+  "n_false_alarms": {
+    "called_genes": 0,
+    "token_cap_share": 0,
+    "either": 0
+  },
+  "relative_deviation_95pct_range": {
+    "called_genes": [
+      -0.034348228804500266,
+      0.09106195532585558
+    ],
+    "token_cap_share": [
+      -0.06252432222078091,
+      0.10792580101180438
+    ]
+  },
+  "largest_absolute_relative_deviation": {
+    "called_genes": 0.115124317339156,
+    "token_cap_share": 0.2329744454533662
+  },
+  "expected_deviation_from_line_mix": {
+    "called_genes": 0.03515256978292913,
+    "token_cap_share": 0.04040731612401083
+  },
+  "raw_output_sha256": {
+    "results/tierA_runpod/cellgemma_raw_outputs.csv": "ad5dfd1182092dfeca56a9a40ddde2a001918a4418bfa0b654f3a7fc869fc803",
+    "results/rest_gdsc2_runpod/cellgemma_raw_outputs.csv": "59b23376835dd3730812578e061e408394dd610630871afc1738e5205130fbd3"
+  }
+}

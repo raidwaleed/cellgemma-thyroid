@@ -1,0 +1,11 @@
+EXPLORATORY G-gen noise check (model outputs only)
+reference: 1314 existing generations in ['8505C', 'B-CPAP', 'CAL-62'] | mean called genes 453.3 | token-cap share 0.903
+   8505C   called 474.0 | cap share 0.952 | n=438
+   B-CPAP  called 396.3 | cap share 0.772 | n=438
+   CAL-62  called 489.5 | cap share 0.984 | n=438
+20000 draws of 39 generations (bridging fixed, other conditions random panel drugs of the same line)
+relative deviation, central 95%: called genes [-0.034, 0.091] | token-cap share [-0.063, 0.108]  (gate tolerance +-0.25)
+largest absolute deviation in any draw: called genes 0.115 | token-cap share 0.233
+shift expected from the plan's line mix alone: called genes +0.035 | token-cap share +0.040
+false alarms: called genes 0 | token cap 0 | either 0  of 20000
+written: results/EXPLORATORY_thyroid_round2/ggen_noise_check.json
