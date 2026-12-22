@@ -1,0 +1,14 @@
+EXPLORATORY thyroid reality check: software environment at the lock (2026-12-22 08:20 WITA)
+python 3.13.18
+numpy 2.5.3
+scipy 1.18.1
+pandas 3.0.5
+openpyxl 3.1.5
+requests 2.34.2
+pytest 9.1.1
+
+Used by the analysis script: python, numpy, scipy, pandas, openpyxl, requests (downloads only).
+pytest is used for the tests only.
+pydeseq2 was pip-installed during pre-lock exploration but is NOT imported by any script of this study.
+Not available and not used: R, limma, DESeq2, statsmodels, xlrd (a binary .xls file would be 'data not usable').
+The run record (results/EXPLORATORY_thyroid_reality_check/run_record.json) logs the versions seen at run time.

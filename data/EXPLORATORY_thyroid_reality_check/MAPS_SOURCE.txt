@@ -1,0 +1,6 @@
+Sources and counts for the two mapping tables (annotation only; no expression data). Built 2026-12-21 23:56 UTC by scripts/EXPLORATORY_thyroid_reality_check_build_maps.py
+HGNC complete set: sha256 fc4222387a3a348f28f535ceb61155ac4924812ce980af51b7a36c9db09a2165 ; approved symbols kept: 45633 ; upper-case collisions among approved symbols: 0
+GPL23159 platform table (GEO, platform section only): sha256 482137365037203788519a8e0cba193dcaf10b4bad00589558e7f318419e31e8 ; columns ['ID', 'probeset_id', 'seqname', 'strand', 'start', 'stop', 'total_probes', 'category', 'SPOT_ID', 'SPOT_ID']
+GPL23159 clusters: 27189 ; no RefSeq entry: 7665 ; RefSeq symbol(s) not in HGNC: 217 ; several different approved symbols: 774 ; kept with exactly one symbol: 18533
+Distinct approved symbols reachable from the array: 18462
+Output sha256: hgnc_symbol_map.tsv 6c5caf3962d894ac0c936246a264124b16eec6261ee698d11013ab35ce896a7b ; gpl23159_probe_to_symbol.tsv 81735a2f471776921e780e0c6d8d862ac769e44c79abfd3db4f4bf64a0ae767e
