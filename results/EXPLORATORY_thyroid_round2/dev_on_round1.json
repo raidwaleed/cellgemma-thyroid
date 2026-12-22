@@ -1,0 +1,189 @@
+{
+  "P1": {
+    "line": "B-CPAP",
+    "drug": "Dabrafenib",
+    "n_U": 10172,
+    "raw": {
+      "rank_true_drug": 130,
+      "rho_true": -0.05,
+      "median_rho_all_drugs": 0.02,
+      "top8_rho": [
+        0.166,
+        0.153,
+        0.15,
+        0.137,
+        0.136,
+        0.117,
+        0.114,
+        0.11
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 130,
+        "Niraparib": 4,
+        "PLX-4720": 137
+      },
+      "top5_drugs": [
+        "Foretinib",
+        "Palbociclib",
+        "Lestaurtinib",
+        "Niraparib",
+        "XAV939"
+      ],
+      "all_drug_template_position_among_drugs": 6
+    },
+    "template_adjusted": {
+      "rank_true_drug": 135,
+      "rho_true": -0.143,
+      "median_rho_all_drugs": -0.1,
+      "top8_rho": [
+        0.003,
+        -0.009,
+        -0.016,
+        -0.028,
+        -0.028,
+        -0.031,
+        -0.033,
+        -0.035
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 135,
+        "Niraparib": 5,
+        "PLX-4720": 142
+      },
+      "top5_drugs": [
+        "Foretinib",
+        "Lestaurtinib",
+        "XAV939",
+        "Lapatinib",
+        "Niraparib"
+      ]
+    }
+  },
+  "P2": {
+    "line": "CAL-62",
+    "drug": "Niraparib",
+    "n_U": 7934,
+    "raw": {
+      "rank_true_drug": 3,
+      "rho_true": 0.201,
+      "median_rho_all_drugs": 0.121,
+      "top8_rho": [
+        0.212,
+        0.208,
+        0.201,
+        0.201,
+        0.199,
+        0.196,
+        0.194,
+        0.193
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 104,
+        "Niraparib": 3,
+        "PLX-4720": 111
+      },
+      "top5_drugs": [
+        "A-366",
+        "VX-11e",
+        "Niraparib",
+        "Lapatinib",
+        "RO-3306"
+      ],
+      "all_drug_template_position_among_drugs": 1
+    },
+    "template_adjusted": {
+      "rank_true_drug": 9,
+      "rho_true": -0.072,
+      "median_rho_all_drugs": -0.13,
+      "top8_rho": [
+        -0.05,
+        -0.051,
+        -0.054,
+        -0.055,
+        -0.057,
+        -0.065,
+        -0.066,
+        -0.068
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 115,
+        "Niraparib": 9,
+        "PLX-4720": 113
+      },
+      "top5_drugs": [
+        "A-366",
+        "Lapatinib",
+        "OSI-027",
+        "VX-11e",
+        "RO-3306"
+      ]
+    }
+  },
+  "S-b": {
+    "line": "B-CPAP",
+    "drug": "PLX-4720",
+    "n_U": 10172,
+    "raw": {
+      "rank_true_drug": 143,
+      "rho_true": -0.076,
+      "median_rho_all_drugs": 0.025,
+      "top8_rho": [
+        0.166,
+        0.159,
+        0.15,
+        0.147,
+        0.14,
+        0.12,
+        0.12,
+        0.119
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 140,
+        "Niraparib": 4,
+        "PLX-4720": 143
+      },
+      "top5_drugs": [
+        "Foretinib",
+        "Lestaurtinib",
+        "XAV939",
+        "Niraparib",
+        "Palbociclib"
+      ],
+      "all_drug_template_position_among_drugs": 6
+    },
+    "template_adjusted": {
+      "rank_true_drug": 143,
+      "rho_true": -0.164,
+      "median_rho_all_drugs": -0.099,
+      "top8_rho": [
+        0.001,
+        -0.003,
+        -0.008,
+        -0.024,
+        -0.03,
+        -0.03,
+        -0.03,
+        -0.031
+      ],
+      "study_drug_ranks": {
+        "Dabrafenib": 140,
+        "Niraparib": 4,
+        "PLX-4720": 143
+      },
+      "top5_drugs": [
+        "Foretinib",
+        "Lestaurtinib",
+        "XAV939",
+        "Niraparib",
+        "AZD6738"
+      ]
+    }
+  },
+  "_check_raw_matches_round1_locked_ranks": {
+    "P1": 130,
+    "P2": 3,
+    "S-b": 143
+  },
+  "_n_candidates": 146,
+  "_seconds": 6.7
+}

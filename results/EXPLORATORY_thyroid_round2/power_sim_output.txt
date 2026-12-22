@@ -1,0 +1,6 @@
+count test, k=9 nominal chance 0.0959: P(X>=3)=0.0476 P(X>=4)=0.0072 P(X>=5)=0.0007
+{'g': 1, 'hub_sd': 0.0, 'pairing_p_le_0_05': 0.045, 'pairing_p_le_0_01': 0.008, 'count_ge3_of9': 0.046, 'count_ge4_of9': 0.008, 'both_count3_and_pairing05': np.float64(0.011), 'both_count4_and_pairing05': np.float64(0.003)}
+{'g': 2, 'hub_sd': 0.0, 'pairing_p_le_0_05': 0.391, 'pairing_p_le_0_01': 0.146, 'count_ge3_of9': 0.569, 'count_ge4_of9': 0.298, 'both_count3_and_pairing05': np.float64(0.301), 'both_count4_and_pairing05': np.float64(0.192)}
+{'g': 3, 'hub_sd': 0.0, 'pairing_p_le_0_05': 0.636, 'pairing_p_le_0_01': 0.327, 'count_ge3_of9': 0.857, 'count_ge4_of9': 0.646, 'both_count3_and_pairing05': np.float64(0.595), 'both_count4_and_pairing05': np.float64(0.498)}
+with drug-side hubness (logit-percentile shift SD 1.0), NO skill (g=1):
+{'g': 1, 'hub_sd': 1.0, 'pairing_p_le_0_05': 0.066, 'pairing_p_le_0_01': 0.011, 'count_ge3_of9': 0.047, 'count_ge4_of9': 0.006, 'both_count3_and_pairing05': np.float64(0.011), 'both_count4_and_pairing05': np.float64(0.002)}

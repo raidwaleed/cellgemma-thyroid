@@ -1,0 +1,16 @@
+{
+  "what": "sha256 of the GEO sample-label text files used (public catalogue text; no expression data)",
+  "files": {
+    "GSE120176": "53641a8ee5a182caec961fa83f2114b013712fb329ed6cdd147f898d90161e12",
+    "GSE137697": "cc253d39177229114ca57136a1eaa2c19ec9bae649390e91f7bf95e263a0002e",
+    "GSE190711": "a42ba2ddf8bdc595dc953bc51de95dc921e147fd03e17e685897721325074c7a",
+    "GSE266999": "a2905b21a788bf6e767826ad4c8c42b27fea25575c8ca43e855b3510f265bb33",
+    "GSE286108": "43a2ee7dd030898c40d8e678e265bda32da5e17073c7643e5633ed27a32246f7",
+    "GSE299493": "bf0e4ad9bf73e54b604a6581b6f4b255918c2edf979fa0843744dd899dde1a83",
+    "GSE319513": "f4aea45d28a9c490866a503868237b6bfe3622e9d7cdaf2e636dcd87457938a3",
+    "GSE327924": "b0e2dd79bfc7acc7ea6bbf823247fbcf99af1241fe25b27d7546471c2b15e472",
+    "GSE55603": "25513c36e9a4042605cccec5fde0a567b45bdb0e6249cc329d2ceca39bec5189"
+  },
+  "n_rows": 80,
+  "n_pair_variants": 17
+}

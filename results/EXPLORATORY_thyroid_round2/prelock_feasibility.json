@@ -1,0 +1,382 @@
+{
+  "what": "ROUND 2 PRE-LOCK feasibility, CellGemma side only; no measured expression data used",
+  "generated": "2026-12-22 13:43:13 UTC",
+  "inputs": {
+    "rows_used_without_DMSO": 5694,
+    "vocabulary_genes_called_at_least_once": 18300,
+    "generations_per_pair": 3,
+    "conc_uM": 5.0,
+    "sha256": {
+      "results/tierA_runpod/cellgemma_raw_outputs.csv": "ad5dfd1182092dfeca56a9a40ddde2a001918a4418bfa0b654f3a7fc869fc803",
+      "results/rest_gdsc2_runpod/cellgemma_raw_outputs.csv": "59b23376835dd3730812578e061e408394dd610630871afc1738e5205130fbd3",
+      "drug_panel.csv": "3cc42e84665d50243a962b5915103e57334cd6cd1da69c4e7c3532baa1fe0e02"
+    }
+  },
+  "rule": {
+    "retrieval": "hold out one generation per drug as pseudo-response; candidates = mean of the other two generations of every drug in the same line; Spearman over the whole called-gene vocabulary; rank = number of candidates scoring at least as high (ties against the true drug); success = rank <= 14 of 146; chance 0.0959",
+    "adjusted": "candidate vote vector minus the line's mean over all 146 candidate vote vectors (per gene) before ranking",
+    "adjusted_standardised": "adjusted score, then (score - mean)/SD where mean and SD are that candidate's Spearman similarity to the OTHER 145 candidates' adjusted vote vectors in the same line",
+    "hubness": "for each candidate: in how many of the other drugs' held-out generations (146 drugs x 3 repeats, minus itself) it lands in the top 14; with no hubness every candidate would sit near the mean",
+    "shuffle": "6000 random gene orders of a stand-in response over a random 60% of the vocabulary; seed 20261222; rank of the true drug's 3-repeat mean vector"
+  },
+  "per_line": {
+    "8505C": {
+      "n_drugs": 146,
+      "raw": {
+        "top14_rate": 0.8721,
+        "median_rank": 1.0,
+        "hub": {
+          "mean_top14_appearances": 39.4,
+          "max": 168,
+          "p99": 141.5,
+          "skewness": 1.46,
+          "top3": [
+            [
+              "OF-1",
+              168
+            ],
+            [
+              "Mirin",
+              150
+            ],
+            [
+              "Crizotinib",
+              131
+            ]
+          ]
+        }
+      },
+      "adjusted": {
+        "top14_rate": 0.8858,
+        "median_rank": 1.0,
+        "hub": {
+          "mean_top14_appearances": 39.3,
+          "max": 151,
+          "p99": 105.8,
+          "skewness": 0.8,
+          "top3": [
+            [
+              "HKMTI-1-005",
+              151
+            ],
+            [
+              "AZD8186",
+              113
+            ],
+            [
+              "XAV939",
+              97
+            ]
+          ]
+        }
+      },
+      "adjusted_standardised": {
+        "top14_rate": 0.4863,
+        "median_rank": 16.0,
+        "hub": {
+          "mean_top14_appearances": 40.5,
+          "max": 435,
+          "p99": 435.0,
+          "skewness": 2.88,
+          "top3": [
+            [
+              "AT13148",
+              435
+            ],
+            [
+              "AZD7762",
+              435
+            ],
+            [
+              "AZD8186",
+              435
+            ]
+          ]
+        }
+      }
+    },
+    "CAL-62": {
+      "n_drugs": 146,
+      "raw": {
+        "top14_rate": 0.7374,
+        "median_rank": 2.0,
+        "hub": {
+          "mean_top14_appearances": 39.8,
+          "max": 103,
+          "p99": 89.6,
+          "skewness": 0.33,
+          "top3": [
+            [
+              "EHT-1864",
+              103
+            ],
+            [
+              "KRAS (G12C) Inhibitor-12",
+              90
+            ],
+            [
+              "AZD8186",
+              89
+            ]
+          ]
+        }
+      },
+      "adjusted": {
+        "top14_rate": 0.7283,
+        "median_rank": 2.0,
+        "hub": {
+          "mean_top14_appearances": 39.8,
+          "max": 108,
+          "p99": 94.1,
+          "skewness": 0.39,
+          "top3": [
+            [
+              "GSK2578215A",
+              108
+            ],
+            [
+              "EHT-1864",
+              95
+            ],
+            [
+              "AZD8186",
+              93
+            ]
+          ]
+        }
+      },
+      "adjusted_standardised": {
+        "top14_rate": 0.2831,
+        "median_rank": 39.5,
+        "hub": {
+          "mean_top14_appearances": 41.2,
+          "max": 382,
+          "p99": 357.5,
+          "skewness": 2.47,
+          "top3": [
+            [
+              "AGI-5198",
+              382
+            ],
+            [
+              "Veliparib",
+              371
+            ],
+            [
+              "KRAS (G12C) Inhibitor-12",
+              341
+            ]
+          ]
+        }
+      }
+    },
+    "B-CPAP": {
+      "n_drugs": 146,
+      "raw": {
+        "top14_rate": 0.605,
+        "median_rank": 6.0,
+        "hub": {
+          "mean_top14_appearances": 40.2,
+          "max": 117,
+          "p99": 109.9,
+          "skewness": 0.99,
+          "top3": [
+            [
+              "Crizotinib",
+              117
+            ],
+            [
+              "CPI-637",
+              113
+            ],
+            [
+              "KU-55933",
+              106
+            ]
+          ]
+        }
+      },
+      "adjusted": {
+        "top14_rate": 0.605,
+        "median_rank": 6.0,
+        "hub": {
+          "mean_top14_appearances": 40.2,
+          "max": 140,
+          "p99": 122.4,
+          "skewness": 0.93,
+          "top3": [
+            [
+              "AZD8186",
+              140
+            ],
+            [
+              "KU-55933",
+              126
+            ],
+            [
+              "Pazopanib",
+              118
+            ]
+          ]
+        }
+      },
+      "adjusted_standardised": {
+        "top14_rate": 0.3676,
+        "median_rank": 32.5,
+        "hub": {
+          "mean_top14_appearances": 40.9,
+          "max": 428,
+          "p99": 423.8,
+          "skewness": 2.89,
+          "top3": [
+            [
+              "AZD3759",
+              428
+            ],
+            [
+              "Mirin",
+              426
+            ],
+            [
+              "AMG-319",
+              421
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "pairs": {
+    "8505C x Dabrafenib": {
+      "role": "A1 (class A, primary pair)",
+      "genes_called_at_least_once_in_3_repeats": 665,
+      "genes_with_nonzero_3_repeat_mean": 665,
+      "rank_when_each_repeat_is_held_out_raw": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_raw": 0.0902,
+      "rank_when_each_repeat_is_held_out_adjusted": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted": 0.083,
+      "rank_when_each_repeat_is_held_out_adjusted_standardised": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted_standardised": 0.0,
+      "shuffled_z_gene_set_size": 10980,
+      "mpas_genes": {
+        "PHLDA1": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "SPRY2": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "SPRY4": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "DUSP4": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "DUSP6": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "CCND1": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "EPHA2": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "EPHA4": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "ETV4": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        },
+        "ETV5": {
+          "in_vocabulary": true,
+          "repeats_calling_it": 0,
+          "mean_vote_over_3_repeats": 0.0
+        }
+      }
+    },
+    "8505C x NU7441": {
+      "role": "A3 (class A, primary pair; KU-57788 is a literature name for NU7441)",
+      "genes_called_at_least_once_in_3_repeats": 755,
+      "genes_with_nonzero_3_repeat_mean": 755,
+      "rank_when_each_repeat_is_held_out_raw": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_raw": 0.0838,
+      "rank_when_each_repeat_is_held_out_adjusted": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted": 0.0847,
+      "rank_when_each_repeat_is_held_out_adjusted_standardised": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted_standardised": 1.0,
+      "shuffled_z_gene_set_size": 10980
+    },
+    "CAL-62 x Dabrafenib": {
+      "role": "bridging control only (panel drug regenerated to check run-to-run drift)",
+      "genes_called_at_least_once_in_3_repeats": 654,
+      "genes_with_nonzero_3_repeat_mean": 654,
+      "rank_when_each_repeat_is_held_out_raw": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_raw": 0.0973,
+      "rank_when_each_repeat_is_held_out_adjusted": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted": 0.0725,
+      "rank_when_each_repeat_is_held_out_adjusted_standardised": [
+        1,
+        1,
+        1
+      ],
+      "shuffled_z_luck_rate_top14_adjusted_standardised": 0.0,
+      "shuffled_z_gene_set_size": 10980
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "seconds": 26.5
+  }
+}
