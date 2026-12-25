@@ -1,0 +1,46 @@
+{
+ "calls": [
+  {
+   "conds": 13,
+   "finite_ok": true,
+   "padded_len": 4158,
+   "peak_gb": 43.39,
+   "rows": 39,
+   "seconds": 80.17,
+   "seed": 238343357,
+   "utc": "2026-12-25T07:09:42+00:00"
+  }
+ ],
+ "complete": true,
+ "missing": [],
+ "n_conditions": 13,
+ "n_shards": 1,
+ "prompt_sha256": {
+  "8505C|Auranofin": "7173651c88e7c7d6f7c70fbd99f955298b5ca2401b9a299e2b4459ed44cc9c28",
+  "8505C|DEL-22379": "68ed010e3576e3b2f2d05988baebb6eb4649675ffa848b622ca0733649034fe1",
+  "8505C|Dabrafenib": "8f1dec36f900844a5726dc02ef378dcc17849d0836265510a6399116a7166213",
+  "8505C|NU7441": "9fa24cf417049931459bc832450baafd69a06d09a8a33c4447f476b168a827ed",
+  "8505C|U0126": "c8eea16a7dd980db56d8d64dd5060e80995da977147ac94e3535a811855fd6d9",
+  "B-CPAP|THZ1": "034ae5d3ca701417e9c628c2ab2dd2ba86347243901815a05a44894c932f3f5a",
+  "B-CPAP|Y15": "8387385739b4d4f29108e2d7a8b62a39f5365f35558551a0f0f5165523529d3f",
+  "CAL-62|DEL-22379": "03760577497274a15ca55b3e0933f0a02112c6cbf0ee51a0ad60d64ae1a6e4cd",
+  "CAL-62|Dabrafenib": "88b7741ff758aff1dabe093c5f0c654cd56f979dfdbae12171f05d7d7d72cc9b",
+  "CAL-62|Erianin": "8adcc3016f8e3c4e07f7d1c076de66f502db4d9bb5eea4c465586dd918d5a02b",
+  "CAL-62|THZ1": "c24c11194ccb1cad7287d755511decdd866013c79a8490185839947613215779",
+  "CAL-62|THZ531": "f616637a16fe06986195b8f65bffc00422838c27fc2a8ec01b249dc2c3d7ecbc",
+  "CAL-62|U0126": "fbf11ebf3f00c3fa41771e5e1a95fb971f6f9a6021f5e4a712ee5b437f014cc0"
+ },
+ "rows_done": 39,
+ "run_id": "EXPLORATORY_round2",
+ "sessions": [
+  {
+   "end_utc": "2026-12-25T07:09:42+00:00",
+   "load_s": 18.4,
+   "rows_done_at_start": 0,
+   "start_utc": "2026-12-25T07:08:00+00:00",
+   "wall_s": 102.5
+  }
+ ],
+ "shard": 0,
+ "updated_utc": "2026-12-25T07:09:42+00:00"
+}

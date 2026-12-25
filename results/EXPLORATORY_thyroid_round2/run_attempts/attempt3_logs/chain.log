@@ -1,0 +1,9 @@
+CHAIN_BEGIN 2026-12-25T07:06:42Z
+cellgemma_core.py: OK
+run_bundle.zip: OK
+EXPLORATORY_run_round2_runpod.py: OK
+new_run_conditions.tsv: OK
+new_drug_smiles.tsv: OK
+SETUP_OK 2026-12-25T07:07:56Z
+PLAN_OK 2026-12-25T07:07:59Z
+RUN_EXIT=0 2026-12-25T07:09:43Z

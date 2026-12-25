@@ -1,0 +1,5 @@
+[2026-12-25T07:08:00+00:00] bundle verified; 13 conditions; rows already done 0
+[2026-12-25T07:08:21+00:00] model NVIDIA A100-SXM4-80GB | transformers 5.25.0; torch 2.8.0+cu128 | load 18.4 s
+[2026-12-25T07:08:21+00:00] todo: 13 conditions in 1 calls of <= 16
+[2026-12-25T07:09:42+00:00] call 1: 13 conds/39 rows in 80.2 s (6.17 s/cond), peak 43.4 GB, finite True; rows 39/39
+[2026-12-25T07:09:42+00:00] DONE rows 39/39 missing_conditions 0 wall 102.5 s

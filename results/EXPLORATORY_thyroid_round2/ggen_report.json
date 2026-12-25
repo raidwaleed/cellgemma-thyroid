@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-25 15:11:00 WITA",
+  "complete_13_conditions": true,
+  "n_new_generations": 39,
+  "bridging": [
+    {
+      "line": "8505C",
+      "drug": "Dabrafenib",
+      "rank": 1,
+      "ok": true,
+      "missing": false,
+      "n_genes_called_in_vocabulary": 640
+    },
+    {
+      "line": "8505C",
+      "drug": "NU7441",
+      "rank": 1,
+      "ok": true,
+      "missing": false,
+      "n_genes_called_in_vocabulary": 833
+    },
+    {
+      "line": "CAL-62",
+      "drug": "Dabrafenib",
+      "rank": 1,
+      "ok": true,
+      "missing": false,
+      "n_genes_called_in_vocabulary": 732
+    }
+  ],
+  "n_bridging_rank_ok": 3,
+  "rank_criterion_ok": true,
+  "called_genes": {
+    "new_mean": 459.3076923076923,
+    "existing_mean": 453.2869101978691,
+    "within_25pct": true,
+    "n_existing": 1314
+  },
+  "token_cap_share": {
+    "new": 0.9230769230769231,
+    "existing": 0.9025875190258752,
+    "within_25pct": true
+  },
+  "new_calls_outside_model_vocabulary": 2,
+  "new_csv": "cellgemma_raw_outputs_round2.csv",
+  "new_csv_sha256": "f65420d42234dc53c88b5ac575f7912e7f53e1321e31756c0627ff8a855bef99"
+}
