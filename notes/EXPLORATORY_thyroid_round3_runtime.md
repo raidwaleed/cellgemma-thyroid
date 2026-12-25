@@ -4,6 +4,8 @@
 
 The [analysis lock](EXPLORATORY_PROTOCOL_thyroid_round3.md) and [qualification review](EXPLORATORY_thyroid_round3_qualification/README.md) remain unchanged. This implementation supports the full 12-candidate design at 5 µM. The two preflight commands still stop because there is no qualified execution record. No Round 3 treated expression was inspected.
 
+The [follow-up review](EXPLORATORY_thyroid_round3_followup/README.md) adds the CAL3 sample reconciliation, stereochemical controls, KHM-5M project checks and cumulative spending tests.
+
 ## Independent baselines
 
 The [input checker](../scripts/EXPLORATORY_thyroid_round3_inputs.py) rebuilt all 26 ordered Source and Mean Global lists for the 13 archived lines exactly. The pinned decoder contained 19,720 unique uppercase genes, of which 18,937 were in the archived DepMap file. This replay uses the exact earlier feature names. The separate controls_sample.json comparison, TPC-1 matrix and parental KHM-5M profile remain outstanding.
@@ -36,7 +38,7 @@ Real readers still need verified, original column headers before any automatic n
 
 ## Reproduce without a GPU
 
-Use an intact checkout with the analysis tag. The checks ran with Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, RDKit 2026.09.3 and pytest 9.2.0. The two test modules passed 72 checks, including 38 locked tests. All 10 additional audit checks passed. All 88 entries across the four integrity manifests matched.
+Use an intact checkout with the analysis tag. The checks ran with Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, RDKit 2026.09.3 and pytest 9.2.0. The two test modules passed 80 checks, including 38 locked tests. All 10 additional audit checks passed. All 88 entries across the four integrity manifests matched.
 
 ```sh
 python3 -I -B scripts/EXPLORATORY_thyroid_round3.py verify-lock
@@ -51,5 +53,5 @@ Set ASSETS to the directory containing the pinned decoder. The optional inputs `
 
 1. Complete the [study evidence](EXPLORATORY_thyroid_round3_qualification/README.md#dataset-and-chemical-checks), including actual BLU-667 and RPI-1 stereochemistry, CAL3 compound, units and line, unresolved exposure conditions and independence of controls. The current structure checks implement only the specified cis, 3Z and baicalin candidates. They cannot determine what was in a reagent vial.
 2. Verify the two independent baselines and freeze transformations, exact SMILES, sample assignments and readers. Use the inference script's offline `plan` stage only with reviewed inputs and an isolated directory containing the pinned tokenizer, configuration and model index files. Use a separate directory for decoders. The actual bridge token counts must also match the archive. Include the input builder, rank builder, environment, plan and all listed dependencies in the later execution record.
-3. Verify all three weight shards and the exact GPU environment. Run both `preflight` commands. The worker checks batch starts against a 60-minute window with a four-minute reserve and rejects hourly rates over $2.25. It cannot enforce provider termination or reconcile previous charges. Before renting, verify the balance, current all-in price, available time across attempts, transfer and a separate provider shutdown mechanism within the **$2.25 total**. There is no provisioner, retry or scheduled job here. Raw sequencing analysis has separate costs.
+3. Verify all three weight shards and the exact GPU environment. Run both `preflight` commands. The [budget guard](../scripts/EXPLORATORY_thyroid_round3_budget.py) must be recorded under `budget_guard`. The worker uses the original billing start, all-in hourly rate, prior charges, prior seconds and fixed costs. It checks time for all remaining batches and reserves four additional minutes for transfer and deletion. It cannot independently verify prior charges or terminate the provider resource. Before renting, verify the balance, current all-in price, available time across attempts, transfer and a separate provider shutdown mechanism within the **$2.25 total**. There is no provisioner, retry or scheduled job here. Raw sequencing analysis has separate costs.
 4. Preserve all worker records. Check the complete output and bridge ranks, then commit the model-only overlap report separately. Require the locked `before-measurement` check before any acquisition of treated expression. Preserve all failures and use the one-shot scorer only at the specified stage.

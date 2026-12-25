@@ -16,6 +16,7 @@ import EXPLORATORY_thyroid_round3 as lock
 import EXPLORATORY_thyroid_round3_inputs as inp
 import EXPLORATORY_thyroid_round3_inference as worker
 import EXPLORATORY_thyroid_round3_measure as measure
+import EXPLORATORY_thyroid_round3_budget as spending
 
 
 def test_tpc_explicit_replicates():
@@ -178,10 +179,120 @@ def test_bridge_replay():
 
 
 def test_budget_stops():
-    worker.budget(100, "2.20", 3459)
-    for rate, now in [("NaN",100), ("2.26",100), ("0",100), ("2.10",99), ("2.10",3460)]:
+    assert spending.window("2.20","0",0,"0") == 3600
+    for rate, prior, elapsed, fixed in [("NaN","0",0,"0"), ("2.26","0",0,"0"),
+            ("0","0",0,"0"), ("2.10","-1",0,"0"), ("2.10",None,0,"0"),
+            ("2.10","0",-1,"0"), ("2.10","2.25",0,"0"), ("2.10","0",3600,"0"),
+            ("2.10","0",0,"2.12"), ("2.10","0",None,"0")]:
         with pytest.raises(ValueError):
-            worker.budget(100, rate, now)
+            spending.window(rate, prior, elapsed, fixed)
+
+
+def test_quote_includes_fees_and_previous_attempts():
+    q = spending.quote("2.198334","0",0,"0","2.25")
+    assert q == dict(max_seconds=3600, estimate_42min_usd="1.54", estimate_47min_usd="1.73",
+                     worst_usd="2.20", delete_by_second=3480, last_batch_by_second=3270)
+    assert spending.window("2.25","0.125",10,"0.125") == 3200
+    assert spending.window("2.25","0.125",10,"0.125001") == 3199
+    assert spending.window("2.10","0.10",360,"0.02") == 3240
+    with pytest.raises(ValueError, match="credit"):
+        spending.quote("2.20","0",0,"0","2.19")
+    with pytest.raises(ValueError, match="full planned"):
+        spending.quote("2.20","0.5",0,"0","3")
+
+
+class Clock:
+    def __init__(self):
+        self.t = 0
+        self.skew = 0
+        self.deadline = spending.Deadline(1000,3600,lambda:1000+self.t+self.skew,lambda:self.t)
+
+    def sleep(self, seconds):
+        self.t += seconds
+
+
+def test_batch_budget_reserves_all_remaining_calls_and_rollback():
+    c = Clock()
+    c.deadline.batch(20)
+    c.sleep(1560)
+    c.deadline.batch(20)
+    c.sleep(1)
+    c.skew = -500
+    with pytest.raises(ValueError, match="Insufficient"):
+        c.deadline.batch(20)
+    c.sleep(1709)
+    c.deadline.batch(1)
+    c.sleep(0.1)
+    with pytest.raises(ValueError, match="Insufficient"):
+        c.deadline.batch(1)
+    with pytest.raises(ValueError, match="future"):
+        spending.Deadline(10,1200,lambda:9)
+    with pytest.raises(ValueError):
+        worker.worker_deadline(1,dict(all_in_hourly="2.19", prior_usd=None, prior_seconds=0, fixed_usd="0"))
+
+
+class RentalDrill:
+    """Provider and worker doubles. No credentials or requests."""
+    def __init__(self):
+        self.clock = Clock()
+        self.record = {"id":"test-pod", "name":"thyroid-r3-test"}
+        self.deletions = []
+        self.refusals = 0
+        self.outage = False
+
+    def inspect(self, pod, timeout):
+        assert pod == "test-pod" and 0 < timeout <= 8
+        if self.outage:
+            raise OSError("provider unavailable")
+        return self.record
+
+    def remove(self, pod, timeout):
+        assert pod == "test-pod" and 0 < timeout <= 8
+        self.deletions.append(self.clock.t)
+        if self.refusals:
+            self.refusals -= 1
+            return  # Acknowledged by the provider but not yet gone.
+        self.record = None
+
+    def run(self, poll):
+        return spending.supervise(self.clock.deadline, "test-pod", "thyroid-r3-test",
+                                  self.inspect, poll, self.remove, self.clock.sleep)
+
+
+def test_stalled_worker_starts_teardown_two_minutes_early():
+    sim = RentalDrill()
+    sim.refusals = 2
+    assert sim.run(lambda:"running") == "deadline"
+    assert sim.deletions == [3480,3482,3484] and sim.record is None
+
+
+def test_teardown_does_not_treat_errors_as_completion():
+    sim = RentalDrill()
+    def collector_failed():
+        raise RuntimeError("no output")
+    with pytest.raises(RuntimeError, match="no output"):
+        sim.run(collector_failed)
+    assert sim.deletions == [0]
+    sim = RentalDrill()
+    def loses_provider():
+        sim.outage = True
+        return "retrieved"
+    with pytest.raises(TimeoutError, match="unconfirmed"):
+        sim.run(loses_provider)
+    assert sim.record is not None and sim.clock.t == 3600
+
+
+def test_only_exact_new_rental_deleted():
+    for k in ("id", "name"):
+        sim = RentalDrill()
+        sim.record[k] = "some-other-rental"
+        with pytest.raises(ValueError, match="ownership"):
+            sim.run(lambda:"retrieved")
+        assert not sim.deletions
+    for status in ("retrieved", "failed"):
+        sim = RentalDrill()
+        assert sim.run(lambda:status) == status
+        assert sim.deletions == [0] and sim.record is None
 
 
 def test_no_unpinned_assets(tmp_path):
@@ -299,3 +410,54 @@ def test_matrix_orientation_and_panel_choice():
     assert ranks["CAL-62"]["CAL1"] == {"CAL1":1,"CAL2":1,"CAL3":147}
     results["CAL1"] = ("G1_FAIL", {}, None)
     assert set(measure.rank_matrices(cases, results, hist, new)) == {"TPC-1"}
+
+
+def test_supplemental_chemical_identities():
+    from rdkit import Chem
+    path = ROOT/"notes/EXPLORATORY_thyroid_round3_followup/chemical_checks.tsv"
+    with path.open() as handle:
+        records = list(csv.DictReader(handle, delimiter="\t"))
+    keys = {r["id"]:Chem.MolToInchiKey(Chem.MolFromSmiles(r["smiles"])) for r in records}
+    assert len(records) == len(keys) == len(set(keys.values())) == 7
+    assert all(keys[r["id"]] == r["inchi_key"] for r in records)
+    assert keys["1WPE73O1WV"] == "GBLBJPZSROAGMF-RWYJCYHVSA-N"
+    assert keys["LJ66VPR7DB"] == "JGSMCYNBVCGIHC-QPEQYQDCSA-N"
+    assert {r["catalog"]:r["id"] for r in records if r["study"] == "CAL3"} == {
+        "HY-N0197":"64982", "HY-N0196":"5281605", "HY-N0159":"11092"}
+    for stereo in ("4JW48B3NUQ", "99NP9U3549"):
+        profiles, drugs = synthetic()
+        drugs["T1"]["smiles"] = next(r["smiles"] for r in records if r["id"] == stereo)
+        with pytest.raises(ValueError, match="Structure mismatch T1"):
+            worker.inputs(profiles, drugs)
+
+
+def test_cal3_biosamples_and_sequencing_records():
+    path = ROOT/"notes/EXPLORATORY_thyroid_round3_followup/cal3_samples.tsv"
+    with path.open() as handle:
+        samples = list(csv.DictReader(handle, delimiter="\t"))
+    assert len(samples) == len({r["biosample"] for r in samples}) == 24
+    expected = {"DMSO", "Baicalin 50M", "Baicalin 100M", "Baicalin 150M"}
+    assert {(r["cell_line"],r["treatment_as_deposited"],int(r["replicate"])) for r in samples} == {
+        ("CAL-62", treatment, i) for treatment in expected for i in range(1,7)}
+    for r in samples:
+        assert (r["sra_experiment_uid"] != "-") == (r["ena_run"] != "-") == (int(r["replicate"]) <= 3)
+    used = [r for r in samples if r["ena_run"] != "-"]
+    assert len({r["ena_run"] for r in used}) == len({r["sra_experiment_uid"] for r in used}) == 12
+    selected = {(r["biosample"],r["ena_run"]) for r in used
+                if r["treatment_as_deposited"] in {"DMSO","Baicalin 50M"}}
+    assert selected == {(s["biosample"],s["sequencing_runs"]) for s in lock.rows("samples.tsv")
+                        if s["id"] == "CAL3"}
+
+
+def test_khm_mixed_assays_have_common_metadata():
+    path = ROOT/"notes/EXPLORATORY_thyroid_round3_followup/khm_libraries.tsv"
+    with path.open() as handle:
+        x = list(csv.DictReader(handle, delimiter="\t"))
+    assert len(x) == 13
+    for field in ("biosample","experiment","run"):
+        assert len(set(r[field] for r in x)) == 13
+    assert {(r["source"],r["age"],r["sex"],r["tissue"]) for r in x} == {
+        ("GENOMIC","4d","female","connective tissue")}
+    assert sum(r["strategy"] == "RNA-Seq" for r in x) == 9
+    assert sum(r["strategy"] == "ATAC-seq" for r in x) == 2
+    assert [r["run"] for r in x if r["library"] == "KHM5M"] == ["SRR31230473"]

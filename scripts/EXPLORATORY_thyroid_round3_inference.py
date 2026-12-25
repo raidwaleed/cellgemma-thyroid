@@ -10,7 +10,6 @@ from pathlib import Path
 import re
 import runpy
 import sys
-import time
 from collections import defaultdict
 from decimal import Decimal as D
 
@@ -18,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "modal"))
 import EXPLORATORY_thyroid_round3 as lock
+import EXPLORATORY_thyroid_round3_budget as spending
 from EXPLORATORY_thyroid_round3_inputs import archived, checked
 from EXPLORATORY_thyroid_round3_stats import require, signed_calls
 import cellgemma_core as core
@@ -175,19 +175,17 @@ def execution(stage):
         return lock.decode(lock.committed(files[role]["path"], commit))
     for role in ("runner", "bridge_checker"):
         require(Path(files[role]["path"]) == HERE, f"Wrong {role}")
-    for role, module in (("input_builder", "inputs"), ("rank_builder", "measure")):
+    for role, module in (("input_builder", "inputs"), ("rank_builder", "measure"),
+                         ("budget_guard", "budget")):
         require(Path(files[role]["path"]) == HERE.with_name(f"EXPLORATORY_thyroid_round3_{module}.py"),
                 f"Unexpected {role} code")
     require(read("environment") == ENV, "Execution settings mismatch")
     return ex, active, read("baselines"), read("structures"), read("prompt_hashes")
 
 
-def budget(start, hourly, now):
-    """Guard local batch starts only. The separate provisioning process must enforce termination."""
-    require(start is not None and hourly is not None, "Need actual billing start and all-in hourly USD")
-    rate = D(str(hourly))
-    require(rate.is_finite() and D(0) < rate <= D("2.25"), "Rate outside approved limit")
-    require(0 <= now-start < 3600-240, "Insufficient time for a batch, transfer and teardown")
+def worker_deadline(start, charges):
+    """Use the original allocation time and the cumulative record supplied by the controller."""
+    return spending.Deadline(start, spending.window(**charges))
 
 
 def row_fields():
@@ -201,15 +199,16 @@ def runtime_metadata():
                 shard="0/1", run_id="EXPLORATORY_round3")
 
 
-def run_worker(batches, plan, tok, weights, ex, start, rate):
+def run_worker(batches, plan, tok, weights, ex, start, charges, deadline):
     import torch
     from transformers import AutoModelForCausalLM, LogitsProcessor, LogitsProcessorList
     require(torch.__version__ == ENV["torch"] and torch.cuda.device_count() == 1 and
             torch.cuda.get_device_name(0) == ENV["gpu"] and torch.cuda.is_bf16_supported(),
             "GPU or software mismatch")
-    budget(start, rate, time.time())
+    deadline.batch(len(batches))
     lock.write_once(STAMP, dict(execution_sha256=ex, plan_sha256=lock.sha(lock.encode(plan)),
-                                utc=core.now_utc(), billing_start=start, all_in_usd_per_hour=rate))
+                                utc=core.now_utc(), billing_start=start, charges=charges,
+                                deadline=deadline.end))
     model = AutoModelForCausalLM.from_pretrained(weights, local_files_only=True, trust_remote_code=False,
              use_safetensors=True, dtype=torch.bfloat16, device_map="cuda", low_cpu_mem_usage=True).eval()
     require({p.dtype for p in model.parameters()} == {torch.bfloat16}, "Non-native weights")
@@ -229,8 +228,8 @@ def run_worker(batches, plan, tok, weights, ex, start, rate):
         writer = csv.DictWriter(handle, row_fields())
         writer.writeheader()
         pos = 0
-        for batch in batches:
-            budget(start, rate, time.time())
+        for idx, batch in enumerate(batches):
+            deadline.batch(len(batches)-idx)
             trip = Trip()
             torch.cuda.reset_peak_memory_stats()
             per, dt, _, n = core.generate_batched(tok, model, batch, core.batch_seed(batch),
@@ -317,6 +316,8 @@ def check(plan, ex, active):
             and start["plan_sha256"] == lock.sha(lock.encode(plan))
             and finish["raw_sha256"] == lock.sha(raw) and finish["generations"] == 915,
             "Missing or inconsistent worker records")
+    require(start["deadline"] == start["billing_start"] + spending.window(**start["charges"]),
+            "Worker billing window mismatch")
     byline = verify_rows(raw, plan, ex)
     ranks, outside = bridge_ranks(raw)
     report = dict(passed=True, prompts_verified=True, bridge_ranks=ranks, raw_sha256=lock.sha(raw),
@@ -345,8 +346,11 @@ def main():
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--baselines", type=Path)
     parser.add_argument("--structures", type=Path)
-    parser.add_argument("--billing-start", type=int, help="Unix seconds when total billing began")
+    parser.add_argument("--billing-start", type=int, help="Unix seconds before this allocation request")
     parser.add_argument("--all-in-hourly", help="Current USD rate including storage and fees")
+    parser.add_argument("--prior-usd", help="All previous charges for this approval, including failed probes")
+    parser.add_argument("--prior-seconds", type=int, help="Total already billed seconds across prior attempts")
+    parser.add_argument("--fixed-usd", help="Upper bound on non-hourly charges for this allocation")
     args = parser.parse_args()
     require(sys.flags.optimize == 0 and sys.flags.isolated, "Run in isolated mode with -I and without -O")
     lock.lock_digest()
@@ -357,6 +361,11 @@ def main():
     else:
         require(not args.baselines and not args.structures, "No input overrides after qualification")
         ex, active, profiles, compounds, expected = execution("check" if args.stage == "check" else "generate")
+    if args.stage == "generate":
+        charges = dict(all_in_hourly=args.all_in_hourly, prior_usd=args.prior_usd,
+                       prior_seconds=args.prior_seconds, fixed_usd=args.fixed_usd)
+        deadline = worker_deadline(args.billing_start, charges)
+        deadline.batch(20)
     lines = inputs(profiles, compounds)
     require(args.assets is not None, "Local pinned assets required")
     assets(args.assets, full=args.stage in {"preflight","generate"})
@@ -371,8 +380,8 @@ def main():
     if args.stage == "preflight":
         print("Offline input checks passed. Verify rate, watchdog and authorization separately.")
     elif args.stage == "generate":
-        budget(args.billing_start, args.all_in_hourly, time.time())
-        run_worker(batches, plan, tok, args.assets, ex, args.billing_start, args.all_in_hourly)
+        deadline.batch(len(batches))
+        run_worker(batches, plan, tok, args.assets, ex, args.billing_start, charges, deadline)
     else:
         check(plan, ex, active)
 
