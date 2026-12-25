@@ -79,7 +79,7 @@ The data themselves are good: replicate contrasts agree (G1), and the BRAF-inhib
 7. Public data only; measured responses come from different labs, platforms and normalisations.
 
 ## 7. What can and cannot be said
-- **Can say:** in a locked, one-shot test on measured, drug-treated thyroid transcriptomes, CellGemma's predictions did not meet the pre-registered rule. The model missed the on-target MAPK signature of two BRAF inhibitors in a BRAF-mutant line even though the data are clean; the one pair that met the rank rule is matched about as well by the model's generic template; and, only under an assumed column order, dinaciclib was retrieved at rank 1 in a drug-specific but not line-specific way.
+- **Can say:** in a locked, one-shot test on measured, drug-treated thyroid transcriptomes, CellGemma's predictions did not meet the locked rule. The model missed the on-target MAPK signature of two BRAF inhibitors in a BRAF-mutant line even though the data are clean; the one pair that met the rank rule is matched about as well by the model's generic template; and, only under an assumed column order, dinaciclib was retrieved at rank 1 in a drug-specific but not line-specific way.
 - **Cannot say:** anything about viability, patients or clinical use; that the model has or lacks skill in general; that dinaciclib retrieval is confirmed; or why each result came out as it did (the hypothesis that the model captures global, drug-class-wide effects better than pathway-specific ones is untested).
 - **Link to Paper #1:** consistent with its "Link 2 fails" message, but this study does not test viability. Keep it in Paper #2 as an exploratory case series.
 
