@@ -1,0 +1,13 @@
+id	drug	cid	reference_key	second_record	product	caution
+T1	pralsetinib	129073603	GBLBJPZSROAGMF-SIYOEGHHSA-N	CHEMBL5171764		Ring stereochemistry unresolved
+T2	Nutlin-3a (-)	11433190	BDUHCSBCVGXTJM-WUFINQPMSA-N	CHEMBL191334		Check study evidence separately
+T3	RPI-1	1749978	JGSMCYNBVCGIHC-QPEQYQDCSA-N	LJ66VPR7DB	Record agrees	Study preparation unresolved
+T4	Y15	78261	ANUAIBBBDSEVKN-UHFFFAOYSA-N	CHEMBL374926		Check study evidence separately
+T5	selpercatinib	134436906	XIIOFHFUYBLOLW-UHFFFAOYSA-N	CHEMBL4559134		Check study evidence separately
+T6	gallic acid	370	LNTHITQWFMADLM-UHFFFAOYSA-N	CHEMBL288114		Check study evidence separately
+CAL1	vandetanib	3081361	UHTHHESEBZOYNR-UHFFFAOYSA-N	CHEMBL24828	Record agrees	Check study evidence separately
+CAL2	chaetomugilin O	44250068	GFTHCZMPYKVNIC-GETGECRZSA-N	CHEMBL1802158		Check study evidence separately
+CAL3	baicalin	64982	IKIIZLYTISPENI-ZFORQUDYSA-N	CHEMBL485818		Archive versus paper unresolved
+KH1	ravoxertinib	71727581	RZUOCXOYPYGSKL-GOSISDBHSA-N	CHEMBL3544964	Supplied text lacks stereochemistry	Check study evidence separately
+KH2	YK-4-279	44632017	HLXSCTYHLQHQDJ-UHFFFAOYSA-N	CHEMBL2011500	Record agrees	Check study evidence separately
+KH3	sodium selenite	24934	BVTBRVFYZUCAKH-UHFFFAOYSA-L	CHEMBL112302	Record agrees	Check study evidence separately

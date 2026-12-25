@@ -1,0 +1,55 @@
+{
+  "KH1": {
+    "catalog": "S7554",
+    "source": "https://www.selleckchem.com/products/gdc-0994/smiles.html",
+    "smiles": "CN1C(=CC=N1)NC2=NC=CC(=N2)C3=CC(=O)N(C=C3)C(CO)C4=CC(=C(C=C4)Cl)F",
+    "key": "RZUOCXOYPYGSKL-GOSISDBHSA-N",
+    "cas_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1453848-26-4/property/InChIKey,SMILES,IUPACName/JSON",
+    "cas_lookup": {
+      "CID": 71727581,
+      "SMILES": "CN1C(=CC=N1)NC2=NC=CC(=N2)C3=CC(=O)N(C=C3)[C@H](CO)C4=CC(=C(C=C4)Cl)F",
+      "InChIKey": "RZUOCXOYPYGSKL-GOSISDBHSA-N",
+      "IUPACName": "1-[(1S)-1-(4-chloro-3-fluorophenyl)-2-hydroxyethyl]-4-[2-[(2-methylpyrazol-3-yl)amino]pyrimidin-4-yl]pyridin-2-one"
+    }
+  },
+  "KH2": {
+    "catalog": "S7679",
+    "source": "https://www.selleckchem.com/products/yk-4-279/smiles.html",
+    "smiles": "COC1=CC=C(C=C1)C(=O)CC2(C3=C(C=CC(=C3NC2=O)Cl)Cl)O",
+    "key": "HLXSCTYHLQHQDJ-UHFFFAOYSA-N",
+    "cas_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1037184-44-3/property/InChIKey,SMILES,IUPACName/JSON",
+    "cas_lookup": {
+      "CID": 44632017,
+      "SMILES": "COC1=CC=C(C=C1)C(=O)CC2(C3=C(C=CC(=C3NC2=O)Cl)Cl)O",
+      "InChIKey": "HLXSCTYHLQHQDJ-UHFFFAOYSA-N",
+      "IUPACName": "4,7-dichloro-3-hydroxy-3-[2-(4-methoxyphenyl)-2-oxoethyl]-1H-indol-2-one"
+    }
+  },
+  "CAL1": {
+    "catalog": "464332500",
+    "source": "https://www.thermofisher.com/order/catalog/product/464332500",
+    "smiles": "COC1=C(OCC2CCN(C)CC2)C=C2N=CN=C(NC3=CC=C(Br)C=C3F)C2=C1",
+    "key": "UHTHHESEBZOYNR-UHFFFAOYSA-N"
+  },
+  "T3": {
+    "catalog": "LJ66VPR7DB",
+    "source": "https://gsrs.ncats.nih.gov/ginas/app/ui/substances/LJ66VPR7DB",
+    "smiles": "COc1cc2/C(=C/c3ccc(cc3)O)/C(=O)Nc2cc1OC",
+    "key": "JGSMCYNBVCGIHC-QPEQYQDCSA-N"
+  },
+  "KH3": {
+    "cas_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/10102-18-8/property/InChIKey,SMILES,IUPACName/JSON",
+    "cas_lookup": {
+      "CID": 24934,
+      "SMILES": "[O-][Se](=O)[O-].[Na+].[Na+]",
+      "InChIKey": "BVTBRVFYZUCAKH-UHFFFAOYSA-L",
+      "IUPACName": "disodium;selenite"
+    },
+    "catalog": "S9133",
+    "source": "https://sigmaaldrich.com/BD/en/product/sigma/s9133",
+    "additional_source": "https://www.sigmaaldrich.com/US/en/product/sigma/s9133",
+    "smiles": "[Na+].[Na+].[O-][Se]([O-])=O",
+    "key": "BVTBRVFYZUCAKH-UHFFFAOYSA-L",
+    "provenance": "Supplier search excerpts via Treg, verified against a PubChem CAS lookup and ChEMBL."
+  }
+}

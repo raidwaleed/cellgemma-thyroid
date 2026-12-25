@@ -1,0 +1,24 @@
+21 locked analysis files match. 12 projects, 66 labels, 305 conditions x 3 = 915 planned outputs.
+All 66 sample titles match selected arms. 10 arrays. 56 RNA libraries link to 58 runs.
+106 distinct archive-reported FASTQ checksums. No raw reads downloaded.
+Raw-only route 121.05 GB. All RNA libraries 211.65 GB compressed.
+GSM8209237-39 share KHM_5M_T1. Separate RNA runs do not establish independent cultures.
+RDKit 2026.09.3 reconstructed 12 reference keys and checked alternative records.
+Chemical records do not establish the experimental preparation. T1, T3 and CAL3 stay unresolved.
+Snapshot integrity checks completed. HOLD. No launch approval or execution file is produced.
+Confirmed all three sample names, GEO, BioSample, experiment and run identifiers against reference metadata.
+TPC-1 reference reader passed synthetic order, missing, duplicate, negative, NaN and infinity checks.
+## codex/round3-overlap-lock-v1
+a52a264801b43f8f2ac4e47444f0687fd2d73325
+2fc048a9de000d4a9a5945ffda60dbd07b32d85521364d34ed5a080cfd3510c8  notes/EXPLORATORY_thyroid_round3_LOCK_SHA256.txt
+10 files OK in FROZEN_SHA256SUMS.txt
+14 files OK in notes/EXPLORATORY_thyroid_reality_check_LOCK_SHA256.txt
+43 files OK in notes/EXPLORATORY_thyroid_round2_LOCK_SHA256.txt
+21 files OK in notes/EXPLORATORY_thyroid_round3_LOCK_SHA256.txt
+Analysis verified 2fc048a9de000d4a9a5945ffda60dbd07b32d85521364d34ed5a080cfd3510c8. 12 references, 12 candidates.
+......................................                                   [100%]
+38 passed in 7.07s
+Analysis verified 2fc048a9de000d4a9a5945ffda60dbd07b32d85521364d34ed5a080cfd3510c8. 12 references, 12 candidates.
+STOP. HOLD. No qualified execution record at notes/EXPLORATORY_thyroid_round3_EXECUTION.json
+Observed preflight exit 1
+## codex/round3-overlap-lock-v1

@@ -1,0 +1,67 @@
+id	arm	identifier	archive_title	description	run_accessions	listed_fastq_bytes	note	source
+T1	control	GSM6467612	P_1	FPKM	SRR21086598	2576036494		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467612&targ=self&form=text&view=brief
+T1	control	GSM6467613	P_2	FPKM	SRR21086597	2272301958		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467613&targ=self&form=text&view=brief
+T1	treated	GSM6467614	B_1	FPKM	SRR21086596	2520790245		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467614&targ=self&form=text&view=brief
+T1	treated	GSM6467615	B_2	FPKM	SRR21086595	2493524831		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467615&targ=self&form=text&view=brief
+T2	control	GSM5740090	TPC1 - DMSO - rep1 [RNA-seq]	R12062	SRR17263526	3483639932		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740090&targ=self&form=text&view=brief
+T2	control	GSM5740091	TPC1 - DMSO - rep2 [RNA-seq]	R12066	SRR17263524|SRR17263525	10259282633	Combine technical runs within one sample.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740091&targ=self&form=text&view=brief
+T2	treated	GSM5740092	TPC1 - Nutlin - rep1 [RNA-seq]	R12063	SRR17263523	3014502624		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740092&targ=self&form=text&view=brief
+T2	treated	GSM5740093	TPC1 - Nutlin - rep2 [RNA-seq]	R12067	SRR17263521|SRR17263522	9759533832	Combine technical runs within one sample.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740093&targ=self&form=text&view=brief
+T3	control	GSM1199038	DMSO_24h_1 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199038&targ=self&form=text&view=brief
+T3	control	GSM1199039	DMSO_24h_2 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199039&targ=self&form=text&view=brief
+T3	control	GSM1199040	DMSO_24h_3 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199040&targ=self&form=text&view=brief
+T3	treated	GSM1199041	RPI_24h_1 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199041&targ=self&form=text&view=brief
+T3	treated	GSM1199042	RPI_24h_2 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199042&targ=self&form=text&view=brief
+T3	treated	GSM1199043	RPI_24h_3 (gene)			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199043&targ=self&form=text&view=brief
+T4	control	GSM1340071	TPC1 untreated #1			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340071&targ=self&form=text&view=brief
+T4	control	GSM1340072	TPC1 untreated #2			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340072&targ=self&form=text&view=brief
+T4	treated	GSM1340073	TPC1 10 um Y15 #1			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340073&targ=self&form=text&view=brief
+T4	treated	GSM1340074	TPC1 10 um Y15 #2			0		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340074&targ=self&form=text&view=brief
+T5	control	GSM8152643	TPC-1 cells, parent cells #1	tpmsTPC1.tsv | TPC1-C01	SRR28376613	2657739519		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152643&targ=self&form=text&view=brief
+T5	control	GSM8152644	TPC-1 cells, parent cells #2	tpmsTPC1.tsv | TPC1-C02	SRR28376612	2543551535		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152644&targ=self&form=text&view=brief
+T5	control	GSM8152645	TPC-1 cells, parent cells #3	tpmsTPC1.tsv | TPC1-C03	SRR28376611	2275931450		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152645&targ=self&form=text&view=brief
+T5	treated	GSM8152646	TPC-1 cells, treated with selpercatinib for 48 h #1	tpmsTPC1.tsv | TPC1-S01	SRR28376610	2201498100		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152646&targ=self&form=text&view=brief
+T5	treated	GSM8152647	TPC-1 cells, treated with selpercatinib for 48 h #2	tpmsTPC1.tsv | TPC1-S02	SRR28376609	2512999900		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152647&targ=self&form=text&view=brief
+T5	treated	GSM8152648	TPC-1 cells, treated with selpercatinib for 48 h #3	tpmsTPC1.tsv | TPC1-S03	SRR28376608	2457801353		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152648&targ=self&form=text&view=brief
+T6	control	SRR34091313	TPC_NC4		SRR34091313	2890296424		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524227
+T6	control	SRR34091314	TPC_NC3		SRR34091314	2889596527		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524226
+T6	control	SRR34091315	TPC_NC2		SRR34091315	2887011803		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524225
+T6	control	SRR34091316	TPC_NC1		SRR34091316	2866523355		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524224
+T6	treated	SRR34091309	TPC_GA4		SRR34091309	2605466398		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524231
+T6	treated	SRR34091310	TPC_GA3		SRR34091310	2951967817		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524230
+T6	treated	SRR34091311	TPC_GA2		SRR34091311	2884369469		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524229
+T6	treated	SRR34091312	TPC_GA1		SRR34091312	2871563181		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524228
+CAL1	control	ERR14857088	DMSO_1	total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 1	ERR14857088	12097198650		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993202
+CAL1	control	ERR14857089	DMSO_2	total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 2	ERR14857089	7487286434		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993203
+CAL1	control	ERR14857090	DMSO_3	total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 3	ERR14857090	12512981289		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993204
+CAL1	treated	ERR14857094	EC50_1	total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 1	ERR14857094	9638563927		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993208
+CAL1	treated	ERR14857095	EC50_2	total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 2	ERR14857095	11260744792		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993209
+CAL1	treated	ERR14857096	EC50_3	total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 3	ERR14857096	8965156891		https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993210
+CAL2	control	SRR34717546	CAL62_C_3		SRR34717546	3418128286		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200431
+CAL2	control	SRR34717547	CAL62_C_2		SRR34717547	3315663152		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200430
+CAL2	control	SRR34717548	CAL62_C_1		SRR34717548	4398152388		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200429
+CAL2	treated	SRR34717543	CAL62_20uM_3		SRR34717543	3062689737		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200434
+CAL2	treated	SRR34717544	CAL62_20uM_2		SRR34717544	3186721501		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200433
+CAL2	treated	SRR34717545	CAL62_20uM_1		SRR34717545	3123626324		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200432
+CAL3	control	SRR28901349	CAL62 DMSO3		SRR28901349	2631131932		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218110
+CAL3	control	SRR28901352	CAL62 DMSO2		SRR28901352	2715459797		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218109
+CAL3	control	SRR28901353	CAL62 DMSO1		SRR28901353	2623762275		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218108
+CAL3	treated	SRR28901346	CAL62 B50r3		SRR28901346	2383689208		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218116
+CAL3	treated	SRR28901347	CAL62 B50r2		SRR28901347	2724628796		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218115
+CAL3	treated	SRR28901348	CAL62 B50r1		SRR28901348	2653737949		https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218114
+KH1	control	GSM8209234	KHM-5M, DMSO, rep1	KHM_5M_DM1	SRR28700399	2680780015		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209234&targ=self&form=text&view=brief
+KH1	control	GSM8209235	KHM-5M, DMSO, rep2	KHM_5M_DM2	SRR28700398	2600758202		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209235&targ=self&form=text&view=brief
+KH1	control	GSM8209236	KHM-5M, DMSO, rep3	KHM_5M_DM3	SRR28700397	2648419528		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209236&targ=self&form=text&view=brief
+KH1	treated	GSM8209237	KHM-5M, GDC-0994, rep1	KHM_5M_T1	SRR28700396	2823356459	Shared GEO description. Require labeled crosswalk or process distinct runs.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209237&targ=self&form=text&view=brief
+KH1	treated	GSM8209238	KHM-5M, GDC-0994, rep2	KHM_5M_T1	SRR28700395	2620130778	Shared GEO description. Require labeled crosswalk or process distinct runs.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209238&targ=self&form=text&view=brief
+KH1	treated	GSM8209239	KHM-5M, GDC-0994, rep3	KHM_5M_T1	SRR28700394	2386583377	Shared GEO description. Require labeled crosswalk or process distinct runs.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209239&targ=self&form=text&view=brief
+KH2	control	GSM5226116	C1		SRR14142654	3264861971		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226116&targ=self&form=text&view=brief
+KH2	control	GSM5226117	C2		SRR14142655	3301867969		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226117&targ=self&form=text&view=brief
+KH2	control	GSM5226118	C3		SRR14142656	3275893320		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226118&targ=self&form=text&view=brief
+KH2	treated	GSM5226122	B1		SRR14142660	3316233546		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226122&targ=self&form=text&view=brief
+KH2	treated	GSM5226123	B2		SRR14142661	3191749182		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226123&targ=self&form=text&view=brief
+KH2	treated	GSM5226124	B3		SRR14142662	3218529847		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226124&targ=self&form=text&view=brief
+KH3	control	GSM5171221	SS0_1_1	core_table_gene.xls	SRR13957253	894360401		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171221&targ=self&form=text&view=brief
+KH3	control	GSM5171222	SS0_2_1	core_table_gene.xls	SRR13957254	1125597608		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171222&targ=self&form=text&view=brief
+KH3	treated	GSM5171223	SS5_1_1	core_table_gene.xls	SRR13957255	1114297381		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171223&targ=self&form=text&view=brief
+KH3	treated	GSM5171224	SS5_2_1	core_table_gene.xls	SRR13957256	1114522727		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171224&targ=self&form=text&view=brief

@@ -1,0 +1,8 @@
+21 locked analysis files match. 12 projects, 66 labels, 305 conditions x 3 = 915 planned outputs.
+13 archived Round 2 prompt hashes reproduced. Historical outputs only.
+Archived control 8505C Dabrafenib similarity rank 1/146
+Archived control 8505C NU7441 similarity rank 1/146
+Archived control CAL-62 Dabrafenib similarity rank 1/146
+Archived reference and bridge totals [outputs, called genes, capped] [[876, 422029, 848], [9, 4453, 9]]
+13 correlated reference lists x 10 historical cases. All separate the same four weakest matches.
+Historical descriptive check only. No cutoff, mechanistic conclusion or prospective verdict.

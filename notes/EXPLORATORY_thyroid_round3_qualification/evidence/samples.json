@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "T1",
+    "identifier": "GSM6467612",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467612&targ=self&form=text&view=brief",
+    "accession": "GSM6467612",
+    "title": "P_1",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid carcinoma",
+      "genotype: CCDC6-RET fusion",
+      "treatment: DMSO (24h)"
+    ],
+    "description": [
+      "FPKM"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN30347480",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX17101180"
+    ]
+  },
+  {
+    "id": "T1",
+    "identifier": "GSM6467613",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467613&targ=self&form=text&view=brief",
+    "accession": "GSM6467613",
+    "title": "P_2",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid carcinoma",
+      "genotype: CCDC6-RET fusion",
+      "treatment: DMSO (24h)"
+    ],
+    "description": [
+      "FPKM"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN30347479",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX17101181"
+    ]
+  },
+  {
+    "id": "T1",
+    "identifier": "GSM6467614",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467614&targ=self&form=text&view=brief",
+    "accession": "GSM6467614",
+    "title": "B_1",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid carcinoma",
+      "genotype: CCDC6-RET fusion",
+      "treatment: 5uM BLU667 (24h)"
+    ],
+    "description": [
+      "FPKM"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN30347478",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX17101182"
+    ]
+  },
+  {
+    "id": "T1",
+    "identifier": "GSM6467615",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6467615&targ=self&form=text&view=brief",
+    "accession": "GSM6467615",
+    "title": "B_2",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid carcinoma",
+      "genotype: CCDC6-RET fusion",
+      "treatment: 5uM BLU667  (24h)"
+    ],
+    "description": [
+      "FPKM"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN30347477",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX17101183"
+    ]
+  },
+  {
+    "id": "T2",
+    "identifier": "GSM5740090",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740090&targ=self&form=text&view=brief",
+    "accession": "GSM5740090",
+    "title": "TPC1 - DMSO - rep1 [RNA-seq]",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma",
+      "treatment: DMSO"
+    ],
+    "description": [
+      "R12062"
+    ],
+    "array_or_sequence_platform": "GPL20301",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN24171729",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX13441605"
+    ],
+    "shared_protocol": "Cells were treated treated with vehicle (0.2% DMSO), 10 microM Nutlin-3a, 25 microM GSK2830371, and drug combinations for 24 hours."
+  },
+  {
+    "id": "T2",
+    "identifier": "GSM5740091",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740091&targ=self&form=text&view=brief",
+    "accession": "GSM5740091",
+    "title": "TPC1 - DMSO - rep2 [RNA-seq]",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma",
+      "treatment: DMSO"
+    ],
+    "description": [
+      "R12066"
+    ],
+    "array_or_sequence_platform": "GPL20301",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN24171728",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX13441606"
+    ],
+    "shared_protocol": "Cells were treated treated with vehicle (0.2% DMSO), 10 microM Nutlin-3a, 25 microM GSK2830371, and drug combinations for 24 hours."
+  },
+  {
+    "id": "T2",
+    "identifier": "GSM5740092",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740092&targ=self&form=text&view=brief",
+    "accession": "GSM5740092",
+    "title": "TPC1 - Nutlin - rep1 [RNA-seq]",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma",
+      "treatment: Nutlin"
+    ],
+    "description": [
+      "R12063"
+    ],
+    "array_or_sequence_platform": "GPL20301",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN24171727",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX13441607"
+    ],
+    "shared_protocol": "Cells were treated treated with vehicle (0.2% DMSO), 10 microM Nutlin-3a, 25 microM GSK2830371, and drug combinations for 24 hours."
+  },
+  {
+    "id": "T2",
+    "identifier": "GSM5740093",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740093&targ=self&form=text&view=brief",
+    "accession": "GSM5740093",
+    "title": "TPC1 - Nutlin - rep2 [RNA-seq]",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma",
+      "treatment: Nutlin"
+    ],
+    "description": [
+      "R12067"
+    ],
+    "array_or_sequence_platform": "GPL20301",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN24171726",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX13441608"
+    ],
+    "shared_protocol": "Cells were treated treated with vehicle (0.2% DMSO), 10 microM Nutlin-3a, 25 microM GSK2830371, and drug combinations for 24 hours."
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199038",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199038&targ=self&form=text&view=brief",
+    "accession": "GSM1199038",
+    "title": "DMSO_24h_1 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: DMSO control"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199039",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199039&targ=self&form=text&view=brief",
+    "accession": "GSM1199039",
+    "title": "DMSO_24h_2 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: DMSO control"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199040",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199040&targ=self&form=text&view=brief",
+    "accession": "GSM1199040",
+    "title": "DMSO_24h_3 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: DMSO control"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199041",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199041&targ=self&form=text&view=brief",
+    "accession": "GSM1199041",
+    "title": "RPI_24h_1 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: RTK inhibitor RPI-1"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199042",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199042&targ=self&form=text&view=brief",
+    "accession": "GSM1199042",
+    "title": "RPI_24h_2 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: RTK inhibitor RPI-1"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T3",
+    "identifier": "GSM1199043",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1199043&targ=self&form=text&view=brief",
+    "accession": "GSM1199043",
+    "title": "RPI_24h_3 (gene)",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid carcinoma-derived cell line",
+      "treatment: RTK inhibitor RPI-1"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL17518",
+    "relations": []
+  },
+  {
+    "id": "T4",
+    "identifier": "GSM1340071",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340071&targ=self&form=text&view=brief",
+    "accession": "GSM1340071",
+    "title": "TPC1 untreated #1",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid cancer cell line",
+      "treatment: none",
+      "treatment duration: 24hrs"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL10558",
+    "relations": []
+  },
+  {
+    "id": "T4",
+    "identifier": "GSM1340072",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340072&targ=self&form=text&view=brief",
+    "accession": "GSM1340072",
+    "title": "TPC1 untreated #2",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid cancer cell line",
+      "treatment: none",
+      "treatment duration: 24hrs"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL10558",
+    "relations": []
+  },
+  {
+    "id": "T4",
+    "identifier": "GSM1340073",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340073&targ=self&form=text&view=brief",
+    "accession": "GSM1340073",
+    "title": "TPC1 10 um Y15 #1",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid cancer cell line",
+      "treatment: 10um Y15",
+      "treatment duration: 24hrs"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL10558",
+    "relations": []
+  },
+  {
+    "id": "T4",
+    "identifier": "GSM1340074",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340074&targ=self&form=text&view=brief",
+    "accession": "GSM1340074",
+    "title": "TPC1 10 um Y15 #2",
+    "attributes": [
+      "cell line: TPC1",
+      "cell type: papillary thyroid cancer cell line",
+      "treatment: 10um Y15",
+      "treatment duration: 24hrs"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL10558",
+    "relations": []
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152643",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152643&targ=self&form=text&view=brief",
+    "accession": "GSM8152643",
+    "title": "TPC-1 cells, parent cells #1",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: none"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-C01"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530239",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981576"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152644",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152644&targ=self&form=text&view=brief",
+    "accession": "GSM8152644",
+    "title": "TPC-1 cells, parent cells #2",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: none"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-C02"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530238",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981577"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152645",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152645&targ=self&form=text&view=brief",
+    "accession": "GSM8152645",
+    "title": "TPC-1 cells, parent cells #3",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: none"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-C03"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530237",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981578"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152646",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152646&targ=self&form=text&view=brief",
+    "accession": "GSM8152646",
+    "title": "TPC-1 cells, treated with selpercatinib for 48 h #1",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: selpercatinib"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-S01"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530236",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981579"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152647",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152647&targ=self&form=text&view=brief",
+    "accession": "GSM8152647",
+    "title": "TPC-1 cells, treated with selpercatinib for 48 h #2",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: selpercatinib"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-S02"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530235",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981580"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T5",
+    "identifier": "GSM8152648",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152648&targ=self&form=text&view=brief",
+    "accession": "GSM8152648",
+    "title": "TPC-1 cells, treated with selpercatinib for 48 h #3",
+    "attributes": [
+      "tissue: thyroid",
+      "cell line: TPC-1",
+      "cell type: papillary thyroid cancer",
+      "treatment: selpercatinib"
+    ],
+    "description": [
+      "tpmsTPC1.tsv",
+      "TPC1-S03"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40530234",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23981581"
+    ],
+    "shared_protocol": "Cells were treated with 100 nM selpercatinib for 48 h."
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091313",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524227",
+    "accession": "SAMN49524227",
+    "title": "TPC_NC4",
+    "attributes": [
+      "isolate: isolate_4",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091314",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524226",
+    "accession": "SAMN49524226",
+    "title": "TPC_NC3",
+    "attributes": [
+      "isolate: isolate_3",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091315",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524225",
+    "accession": "SAMN49524225",
+    "title": "TPC_NC2",
+    "attributes": [
+      "isolate: isolate_2",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091316",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524224",
+    "accession": "SAMN49524224",
+    "title": "TPC_NC1",
+    "attributes": [
+      "isolate: isolate_1",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091309",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524231",
+    "accession": "SAMN49524231",
+    "title": "TPC_GA4",
+    "attributes": [
+      "isolate: isolate_8",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091310",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524230",
+    "accession": "SAMN49524230",
+    "title": "TPC_GA3",
+    "attributes": [
+      "isolate: isolate_7",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091311",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524229",
+    "accession": "SAMN49524229",
+    "title": "TPC_GA2",
+    "attributes": [
+      "isolate: isolate_6",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "T6",
+    "identifier": "SRR34091312",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524228",
+    "accession": "SAMN49524228",
+    "title": "TPC_GA1",
+    "attributes": [
+      "isolate: isolate_5",
+      "cell_line: TPC-1"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857088",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993202",
+    "accession": "SAMEA117993202",
+    "title": "DMSO_1",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 1"
+    ]
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857089",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993203",
+    "accession": "SAMEA117993203",
+    "title": "DMSO_2",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 2"
+    ]
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857090",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993204",
+    "accession": "SAMEA117993204",
+    "title": "DMSO_3",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 0.1% DMSO as negative control, Replicate 3"
+    ]
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857094",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993208",
+    "accession": "SAMEA117993208",
+    "title": "EC50_1",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 1"
+    ]
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857095",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993209",
+    "accession": "SAMEA117993209",
+    "title": "EC50_2",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 2"
+    ]
+  },
+  {
+    "id": "CAL1",
+    "identifier": "ERR14857096",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993210",
+    "accession": "SAMEA117993210",
+    "title": "EC50_3",
+    "attributes": [
+      "cell_line: Cal62"
+    ],
+    "description": [
+      "total RNA from Cal62 cells treated for 48h with 8.8 [undecoded]M Vandetanib (EC50 dose), Replicate 3"
+    ]
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717546",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200431",
+    "accession": "SAMN50200431",
+    "title": "CAL62_C_3",
+    "attributes": [
+      "isolate: Control_3"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717547",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200430",
+    "accession": "SAMN50200430",
+    "title": "CAL62_C_2",
+    "attributes": [
+      "isolate: Control_2"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717548",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200429",
+    "accession": "SAMN50200429",
+    "title": "CAL62_C_1",
+    "attributes": [
+      "isolate: Control_1"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717543",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200434",
+    "accession": "SAMN50200434",
+    "title": "CAL62_20uM_3",
+    "attributes": [
+      "isolate: 20uM_3"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717544",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200433",
+    "accession": "SAMN50200433",
+    "title": "CAL62_20uM_2",
+    "attributes": [
+      "isolate: 20uM_2"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL2",
+    "identifier": "SRR34717545",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200432",
+    "accession": "SAMN50200432",
+    "title": "CAL62_20uM_1",
+    "attributes": [
+      "isolate: 20uM_1"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901349",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218110",
+    "accession": "SAMN41218110",
+    "title": "CAL62 DMSO3",
+    "attributes": [
+      "treatment: DMSO",
+      "replicate: replicate = biological replicate 3",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901352",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218109",
+    "accession": "SAMN41218109",
+    "title": "CAL62 DMSO2",
+    "attributes": [
+      "treatment: DMSO",
+      "replicate: replicate = biological replicate 2",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901353",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218108",
+    "accession": "SAMN41218108",
+    "title": "CAL62 DMSO1",
+    "attributes": [
+      "treatment: DMSO",
+      "replicate: replicate = biological replicate 1",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901346",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218116",
+    "accession": "SAMN41218116",
+    "title": "CAL62 B50r3",
+    "attributes": [
+      "treatment: Baicalin 50M",
+      "replicate: replicate = biological replicate 3",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901347",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218115",
+    "accession": "SAMN41218115",
+    "title": "CAL62 B50r2",
+    "attributes": [
+      "treatment: Baicalin 50M",
+      "replicate: replicate = biological replicate 2",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "CAL3",
+    "identifier": "SRR28901348",
+    "source": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218114",
+    "accession": "SAMN41218114",
+    "title": "CAL62 B50r1",
+    "attributes": [
+      "treatment: Baicalin 50M",
+      "replicate: replicate = biological replicate 1",
+      "isolate: not applicable",
+      "cell_line: CAL-62"
+    ],
+    "description": []
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209234",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209234&targ=self&form=text&view=brief",
+    "accession": "GSM8209234",
+    "title": "KHM-5M, DMSO, rep1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: DMSO"
+    ],
+    "description": [
+      "KHM_5M_DM1"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975078",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268080"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209235",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209235&targ=self&form=text&view=brief",
+    "accession": "GSM8209235",
+    "title": "KHM-5M, DMSO, rep2",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: DMSO"
+    ],
+    "description": [
+      "KHM_5M_DM2"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975077",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268081"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209236",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209236&targ=self&form=text&view=brief",
+    "accession": "GSM8209236",
+    "title": "KHM-5M, DMSO, rep3",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: DMSO"
+    ],
+    "description": [
+      "KHM_5M_DM3"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975076",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268082"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209237",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209237&targ=self&form=text&view=brief",
+    "accession": "GSM8209237",
+    "title": "KHM-5M, GDC-0994, rep1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: GDC-0994   1 μM"
+    ],
+    "description": [
+      "KHM_5M_T1"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975075",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268083"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209238",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209238&targ=self&form=text&view=brief",
+    "accession": "GSM8209238",
+    "title": "KHM-5M, GDC-0994, rep2",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: GDC-0994   1 μM"
+    ],
+    "description": [
+      "KHM_5M_T1"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975074",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268084"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH1",
+    "identifier": "GSM8209239",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8209239&targ=self&form=text&view=brief",
+    "accession": "GSM8209239",
+    "title": "KHM-5M, GDC-0994, rep3",
+    "attributes": [
+      "cell line: KHM-5M",
+      "cell type: Anaplastic thyroid carcinoma",
+      "genotype: BRAF V600E",
+      "treatment: GDC-0994   1 μM"
+    ],
+    "description": [
+      "KHM_5M_T1"
+    ],
+    "array_or_sequence_platform": "GPL24676",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN40975073",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24268085"
+    ],
+    "shared_protocol": "Cells were seeded on 6-well plates and treated with GDC-0994 (1μM) or DMSO for 24 hours."
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226116",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226116&targ=self&form=text&view=brief",
+    "accession": "GSM5226116",
+    "title": "C1",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: DMSO"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616956",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512025"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226117",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226117&targ=self&form=text&view=brief",
+    "accession": "GSM5226117",
+    "title": "C2",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: DMSO"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616954",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512026"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226118",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226118&targ=self&form=text&view=brief",
+    "accession": "GSM5226118",
+    "title": "C3",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: DMSO"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616953",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512017"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226122",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226122&targ=self&form=text&view=brief",
+    "accession": "GSM5226122",
+    "title": "B1",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: YK-4-279 1 uM"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616947",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512022"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226123",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226123&targ=self&form=text&view=brief",
+    "accession": "GSM5226123",
+    "title": "B2",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: YK-4-279 1 uM"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616945",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512023"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH2",
+    "identifier": "GSM5226124",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5226124&targ=self&form=text&view=brief",
+    "accession": "GSM5226124",
+    "title": "B3",
+    "attributes": [
+      "cell type: Thyroid cancer",
+      "cell line: KHM-5M",
+      "treatment: YK-4-279 1 uM"
+    ],
+    "description": [],
+    "array_or_sequence_platform": "GPL16791",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18616944",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10512024"
+    ],
+    "shared_protocol": "KHM-5M cells were treated with DMSO and YK-4-279 at different dosage (0.3 μM and 1 μM) for 24 hours"
+  },
+  {
+    "id": "KH3",
+    "identifier": "GSM5171221",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171221&targ=self&form=text&view=brief",
+    "accession": "GSM5171221",
+    "title": "SS0_1_1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "tumor: anaplastic thyroid cancer",
+      "treatment group: control group"
+    ],
+    "description": [
+      "core_table_gene.xls"
+    ],
+    "array_or_sequence_platform": "GPL23227",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18290576",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10335522"
+    ],
+    "shared_protocol": "Thyroid cancer cells(KHM-5M) were treated with sodium selenite or PBS (negative control). Cells were harvested and Total RNA was extracted."
+  },
+  {
+    "id": "KH3",
+    "identifier": "GSM5171222",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171222&targ=self&form=text&view=brief",
+    "accession": "GSM5171222",
+    "title": "SS0_2_1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "tumor: anaplastic thyroid cancer",
+      "treatment group: control group"
+    ],
+    "description": [
+      "core_table_gene.xls"
+    ],
+    "array_or_sequence_platform": "GPL23227",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18290575",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10335523"
+    ],
+    "shared_protocol": "Thyroid cancer cells(KHM-5M) were treated with sodium selenite or PBS (negative control). Cells were harvested and Total RNA was extracted."
+  },
+  {
+    "id": "KH3",
+    "identifier": "GSM5171223",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171223&targ=self&form=text&view=brief",
+    "accession": "GSM5171223",
+    "title": "SS5_1_1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "tumor: anaplastic thyroid cancer",
+      "treatment group: Treated with sodium selenite"
+    ],
+    "description": [
+      "core_table_gene.xls"
+    ],
+    "array_or_sequence_platform": "GPL23227",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18290574",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10335524"
+    ],
+    "shared_protocol": "Thyroid cancer cells(KHM-5M) were treated with sodium selenite or PBS (negative control). Cells were harvested and Total RNA was extracted."
+  },
+  {
+    "id": "KH3",
+    "identifier": "GSM5171224",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5171224&targ=self&form=text&view=brief",
+    "accession": "GSM5171224",
+    "title": "SS5_2_1",
+    "attributes": [
+      "cell line: KHM-5M",
+      "tumor: anaplastic thyroid cancer",
+      "treatment group: Treated with sodium selenite"
+    ],
+    "description": [
+      "core_table_gene.xls"
+    ],
+    "array_or_sequence_platform": "GPL23227",
+    "relations": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN18290573",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX10335525"
+    ],
+    "shared_protocol": "Thyroid cancer cells(KHM-5M) were treated with sodium selenite or PBS (negative control). Cells were harvested and Total RNA was extracted."
+  }
+]

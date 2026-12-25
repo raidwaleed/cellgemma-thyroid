@@ -1,0 +1,336 @@
+{
+  "pubchem": {
+    "T1": {
+      "id": "T1",
+      "name": "pralsetinib",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/pralsetinib/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 129073603,
+      "MolecularFormula": "C27H32FN9O2",
+      "SMILES": "CC1=CC(=NN1)NC2=NC(=NC(=C2)C)C3CCC(CC3)(C(=O)N[C@@H](C)C4=CN=C(C=C4)N5C=C(C=N5)F)OC",
+      "InChIKey": "GBLBJPZSROAGMF-SIYOEGHHSA-N"
+    },
+    "T2": {
+      "id": "T2",
+      "name": "nutlin-3a",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nutlin-3a/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 11433190,
+      "MolecularFormula": "C30H30Cl2N4O4",
+      "SMILES": "CC(C)OC1=C(C=CC(=C1)OC)C2=N[C@H]([C@H](N2C(=O)N3CCNC(=O)C3)C4=CC=C(C=C4)Cl)C5=CC=C(C=C5)Cl",
+      "InChIKey": "BDUHCSBCVGXTJM-WUFINQPMSA-N"
+    },
+    "T3": {
+      "id": "T3",
+      "name": "RPI-1",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/RPI-1/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 1749978,
+      "MolecularFormula": "C17H15NO4",
+      "SMILES": "COC1=C(C=C2C(=C1)/C(=C/C3=CC=C(C=C3)O)/C(=O)N2)OC",
+      "InChIKey": "JGSMCYNBVCGIHC-QPEQYQDCSA-N"
+    },
+    "T4": {
+      "id": "T4",
+      "name": "Y15",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Y15/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 78260,
+      "MolecularFormula": "C6H14Cl4N4",
+      "SMILES": "C1=C(C(=CC(=C1N)N)N)N.Cl.Cl.Cl.Cl",
+      "InChIKey": "BZDGCIJWPWHAOF-UHFFFAOYSA-N"
+    },
+    "T5": {
+      "id": "T5",
+      "name": "selpercatinib",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/selpercatinib/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 134436906,
+      "MolecularFormula": "C29H31N7O3",
+      "SMILES": "CC(C)(COC1=CN2C(=C(C=N2)C#N)C(=C1)C3=CN=C(C=C3)N4CC5CC(C4)N5CC6=CN=C(C=C6)OC)O",
+      "InChIKey": "XIIOFHFUYBLOLW-UHFFFAOYSA-N"
+    },
+    "T6": {
+      "id": "T6",
+      "name": "gallic acid",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/gallic%20acid/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 370,
+      "MolecularFormula": "C7H6O5",
+      "SMILES": "C1=C(C=C(C(=C1O)O)O)C(=O)O",
+      "InChIKey": "LNTHITQWFMADLM-UHFFFAOYSA-N"
+    },
+    "CAL1": {
+      "id": "CAL1",
+      "name": "vandetanib",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vandetanib/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 3081361,
+      "MolecularFormula": "C22H24BrFN4O2",
+      "SMILES": "CN1CCC(CC1)COC2=C(C=C3C(=C2)N=CN=C3NC4=C(C=C(C=C4)Br)F)OC",
+      "InChIKey": "UHTHHESEBZOYNR-UHFFFAOYSA-N"
+    },
+    "CAL2": {
+      "id": "CAL2",
+      "name": "chaetomugilin O",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chaetomugilin%20O/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 44250068,
+      "MolecularFormula": "C23H25ClO5",
+      "SMILES": "CC[C@H](C)/C=C/C1=CC2=C(C(=O)[C@@]3([C@H](C2=CO1)[C@@H](C(=O)O3)C(=O)/C(=C/C)/C)C)Cl",
+      "InChIKey": "GFTHCZMPYKVNIC-GETGECRZSA-N"
+    },
+    "CAL3": {
+      "id": "CAL3",
+      "name": "baicalin",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/baicalin/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 64982,
+      "MolecularFormula": "C21H18O11",
+      "SMILES": "C1=CC=C(C=C1)C2=CC(=O)C3=C(C(=C(C=C3O2)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)C(=O)O)O)O)O)O)O",
+      "InChIKey": "IKIIZLYTISPENI-ZFORQUDYSA-N"
+    },
+    "KH1": {
+      "id": "KH1",
+      "name": "ravoxertinib",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ravoxertinib/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 71727581,
+      "MolecularFormula": "C21H18ClFN6O2",
+      "SMILES": "CN1C(=CC=N1)NC2=NC=CC(=N2)C3=CC(=O)N(C=C3)[C@H](CO)C4=CC(=C(C=C4)Cl)F",
+      "InChIKey": "RZUOCXOYPYGSKL-GOSISDBHSA-N"
+    },
+    "KH2": {
+      "id": "KH2",
+      "name": "YK-4-279",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/YK-4-279/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 44632017,
+      "MolecularFormula": "C17H13Cl2NO4",
+      "SMILES": "COC1=CC=C(C=C1)C(=O)CC2(C3=C(C=CC(=C3NC2=O)Cl)Cl)O",
+      "InChIKey": "HLXSCTYHLQHQDJ-UHFFFAOYSA-N"
+    },
+    "KH3": {
+      "id": "KH3",
+      "name": "sodium selenite",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sodium%20selenite/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 24934,
+      "MolecularFormula": "Na2O3Se",
+      "SMILES": "[O-][Se](=O)[O-].[Na+].[Na+]",
+      "InChIKey": "BVTBRVFYZUCAKH-UHFFFAOYSA-L"
+    }
+  },
+  "chembl": {
+    "T1": {
+      "id": "T1",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=GBLBJPZSROAGMF-SIYOEGHHSA-N",
+      "matches": [
+        {
+          "key": "GBLBJPZSROAGMF-SIYOEGHHSA-N",
+          "smiles": "COC1(C(=O)N[C@@H](C)c2ccc(-n3cc(F)cn3)nc2)CCC(c2nc(C)cc(Nc3cc(C)[nH]n3)n2)CC1",
+          "chembl_id": "CHEMBL5171764",
+          "pref_name": null
+        }
+      ]
+    },
+    "T2": {
+      "id": "T2",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=BDUHCSBCVGXTJM-WUFINQPMSA-N",
+      "matches": [
+        {
+          "key": "BDUHCSBCVGXTJM-WUFINQPMSA-N",
+          "smiles": "COc1ccc(C2=N[C@@H](c3ccc(Cl)cc3)[C@@H](c3ccc(Cl)cc3)N2C(=O)N2CCNC(=O)C2)c(OC(C)C)c1",
+          "chembl_id": "CHEMBL191334",
+          "pref_name": "NUTLIN-3"
+        }
+      ]
+    },
+    "T3": {
+      "id": "T3",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=JGSMCYNBVCGIHC-QPEQYQDCSA-N",
+      "matches": []
+    },
+    "T4": {
+      "id": "T4",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=ANUAIBBBDSEVKN-UHFFFAOYSA-N",
+      "matches": [
+        {
+          "key": "ANUAIBBBDSEVKN-UHFFFAOYSA-N",
+          "smiles": "Nc1cc(N)c(N)cc1N",
+          "chembl_id": "CHEMBL374926",
+          "pref_name": null
+        }
+      ]
+    },
+    "T5": {
+      "id": "T5",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=XIIOFHFUYBLOLW-UHFFFAOYSA-N",
+      "matches": [
+        {
+          "key": "XIIOFHFUYBLOLW-UHFFFAOYSA-N",
+          "smiles": "COc1ccc(CN2C3CC2CN(c2ccc(-c4cc(OCC(C)(C)O)cn5ncc(C#N)c45)cn2)C3)cn1",
+          "chembl_id": "CHEMBL4559134",
+          "pref_name": "SELPERCATINIB"
+        }
+      ]
+    },
+    "T6": {
+      "id": "T6",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=LNTHITQWFMADLM-UHFFFAOYSA-N",
+      "matches": [
+        {
+          "key": "LNTHITQWFMADLM-UHFFFAOYSA-N",
+          "smiles": "O=C(O)c1cc(O)c(O)c(O)c1",
+          "chembl_id": "CHEMBL288114",
+          "pref_name": "GALLIC ACID"
+        }
+      ]
+    },
+    "CAL1": {
+      "id": "CAL1",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=UHTHHESEBZOYNR-UHFFFAOYSA-N",
+      "matches": [
+        {
+          "key": "UHTHHESEBZOYNR-UHFFFAOYSA-N",
+          "smiles": "COc1cc2/c(=N/c3ccc(Br)cc3F)nc[nH]c2cc1OCC1CCN(C)CC1",
+          "chembl_id": "CHEMBL24828",
+          "pref_name": "VANDETANIB"
+        }
+      ]
+    },
+    "CAL2": {
+      "id": "CAL2",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=GFTHCZMPYKVNIC-GETGECRZSA-N",
+      "matches": [
+        {
+          "key": "GFTHCZMPYKVNIC-GETGECRZSA-N",
+          "smiles": "C/C=C(\\C)C(=O)[C@@H]1C(=O)O[C@]2(C)C(=O)C(Cl)=C3C=C(/C=C/[C@@H](C)CC)OC=C3[C@H]12",
+          "chembl_id": "CHEMBL1802158",
+          "pref_name": "CHAETOVIRIDIN G"
+        }
+      ]
+    },
+    "CAL3": {
+      "id": "CAL3",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=IKIIZLYTISPENI-ZFORQUDYSA-N",
+      "matches": [
+        {
+          "key": "IKIIZLYTISPENI-ZFORQUDYSA-N",
+          "smiles": "O=C(O)[C@H]1O[C@@H](Oc2cc3oc(-c4ccccc4)cc(=O)c3c(O)c2O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "chembl_id": "CHEMBL485818",
+          "pref_name": "BAICALIN"
+        }
+      ]
+    },
+    "KH1": {
+      "id": "KH1",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=RZUOCXOYPYGSKL-GOSISDBHSA-N",
+      "matches": [
+        {
+          "key": "RZUOCXOYPYGSKL-GOSISDBHSA-N",
+          "smiles": "Cn1nccc1Nc1nccc(-c2ccn([C@H](CO)c3ccc(Cl)c(F)c3)c(=O)c2)n1",
+          "chembl_id": "CHEMBL3544964",
+          "pref_name": "RAVOXERTINIB"
+        }
+      ]
+    },
+    "KH2": {
+      "id": "KH2",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=HLXSCTYHLQHQDJ-UHFFFAOYSA-N",
+      "matches": [
+        {
+          "key": "HLXSCTYHLQHQDJ-UHFFFAOYSA-N",
+          "smiles": "COc1ccc(C(=O)CC2(O)C(=O)Nc3c(Cl)ccc(Cl)c32)cc1",
+          "chembl_id": "CHEMBL2011500",
+          "pref_name": null
+        }
+      ]
+    },
+    "KH3": {
+      "id": "KH3",
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=BVTBRVFYZUCAKH-UHFFFAOYSA-L",
+      "matches": [
+        {
+          "key": "BVTBRVFYZUCAKH-UHFFFAOYSA-L",
+          "smiles": "O=[Se]([O-])[O-].[Na+].[Na+]",
+          "chembl_id": "CHEMBL112302",
+          "pref_name": "SODIUM SELENITE"
+        }
+      ]
+    }
+  },
+  "y15_parent": {
+    "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/78261/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+    "data": {
+      "CID": 78261,
+      "MolecularFormula": "C6H10N4",
+      "SMILES": "C1=C(C(=CC(=C1N)N)N)N",
+      "InChIKey": "ANUAIBBBDSEVKN-UHFFFAOYSA-N"
+    }
+  },
+  "pralsetinib": {
+    "id": "CHEMBL4582651",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=pralsetinib&limit=3",
+    "name": "PRALSETINIB",
+    "synonyms": [
+      "BLU-123244",
+      "BLU123244",
+      "Blu667",
+      "BLU-667",
+      "cis-",
+      "cis-Pralsetinib",
+      "CIS-PRALSETINIB",
+      "CT-BLU667BLU-667BLU667",
+      "GAVRETO",
+      ":pralsetinib",
+      "Pralsetinib",
+      ":PRALSETINIB",
+      "PRALSETINIB",
+      "PRALSETINIB, CIS-",
+      "RG-6396",
+      "X-581238",
+      "X581238"
+    ],
+    "key": "GBLBJPZSROAGMF-RWYJCYHVSA-N",
+    "smiles": "CO[C@]1(C(=O)N[C@@H](C)c2ccc(-n3cc(F)cn3)nc2)CC[C@H](c2nc(C)cc(Nc3cc(C)[nH]n3)n2)CC1"
+  },
+  "caveats": {
+    "rpiSalt": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/269730-03-2/property/InChIKey,IsomericSMILES,IUPACName/JSON",
+      "CID": 1749978,
+      "SMILES": "COC1=C(C=C2C(=C1)/C(=C/C3=CC=C(C=C3)O)/C(=O)N2)OC",
+      "InChIKey": "JGSMCYNBVCGIHC-QPEQYQDCSA-N",
+      "IUPACName": "(3Z)-3-[(4-hydroxyphenyl)methylidene]-5,6-dimethoxy-1H-indol-2-one"
+    },
+    "t3mol": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL391567.json",
+      "id": "CHEMBL391567",
+      "InChIKey": "JGSMCYNBVCGIHC-NTUHNPAUSA-N",
+      "pref_name": null,
+      "SMILES": "COc1cc2c(cc1OC)/C(=C\\c1ccc(O)cc1)C(=O)N2",
+      "synonyms": []
+    },
+    "cal3baie": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/baicalein/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 5281605,
+      "MolecularFormula": "C15H10O5",
+      "SMILES": "C1=CC=C(C=C1)C2=CC(=O)C3=C(O2)C=C(C(=C3O)O)O",
+      "InChIKey": "FXNFHKRTJBSTCS-UHFFFAOYSA-N"
+    },
+    "cal3mce": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/HY-N0196/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 5281605,
+      "MolecularFormula": "C15H10O5",
+      "SMILES": "C1=CC=C(C=C1)C2=CC(=O)C3=C(O2)C=C(C(=C3O)O)O",
+      "InChIKey": "FXNFHKRTJBSTCS-UHFFFAOYSA-N"
+    },
+    "t1sm": {
+      "url": "https://www.selleckchem.com/products/blu-667/smiles.html",
+      "InChIKey": "GBLBJPZSROAGMF-SIYOEGHHSA-N",
+      "SMILES": "CC1=CC(=NN1)NC2=NC(=NC(=C2)C)C3CCC(CC3)(C(=O)NC(C)C4=CN=C(C=C4)N5C=C(C=N5)F)OC",
+      "CAS": "2097132-94-8"
+    },
+    "t1cis": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/cis-pralsetinib/property/InChIKey,IsomericSMILES,MolecularFormula/JSON",
+      "CID": 129073603,
+      "MolecularFormula": "C27H32FN9O2",
+      "SMILES": "CC1=CC(=NN1)NC2=NC(=NC(=C2)C)C3CCC(CC3)(C(=O)N[C@@H](C)C4=CN=C(C=C4)N5C=C(C=N5)F)OC",
+      "InChIKey": "GBLBJPZSROAGMF-SIYOEGHHSA-N"
+    },
+    "rpiSM": {
+      "url": "https://www.selleckchem.com/products/rpi-1/smiles.html",
+      "InChIKey": "JGSMCYNBVCGIHC-QPEQYQDCSA-N",
+      "SMILES": "COC1=C(OC)C=C/2C(=C1)NC(=O)C2=C/C3=CC=C(O)C=C3",
+      "CAS": "269730-03-2"
+    }
+  }
+}

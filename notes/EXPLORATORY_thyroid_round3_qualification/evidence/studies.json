@@ -1,0 +1,148 @@
+{
+  "TPC1": {
+    "note": "Three libraries sample10, sample11 and sample12. Matrix unavailable here. Public secondary code suggests TPC1R1, TPC1R2 and TPC1R3. Require verified untreated state, column identity and quality.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE346114&targ=self&form=text&view=full",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM10024758&targ=self&form=text&view=full",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM10024759&targ=self&form=text&view=full",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM10024760&targ=self&form=text&view=full",
+      "https://github.com/jonugos/virtual-cell-audit/blob/main/papers/03-therapeutic-window-immunotherapy/src/audit_upenn_thyroid_empirical.py",
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346114/suppl/GSE346114_RSEM_gene_TPM.csv.gz"
+    ]
+  },
+  "KHM_WT": {
+    "note": "Design labels WT and resistant. RNA-Seq strategy, genomic library source. The submitted characteristics include female, 4d and connective tissue. Cellosaurus CVCL_2975 describes a male, 65-year-old donor and anaplastic thyroid carcinoma. The conflict is unresolved.",
+    "sources": [
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1182309&retmode=xml",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX26610791",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN44590960",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN44590961",
+      "https://www.cellosaurus.org/CVCL_2975.txt"
+    ]
+  },
+  "KHM_NC": {
+    "note": "Blank or negative control designation cannot establish an untreated parental culture.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307253&targ=self&form=text&view=full"
+    ]
+  },
+  "KHM_siNC": {
+    "note": "Archive PRJCA050808 assigns SAMC7427829 to SAMC7427831 to si-NC, with six further samples exposed to siFXYD5-1 or siFXYD5-2. All nine are unsuitable as untreated parental baselines.",
+    "sources": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13378368/fullTextXML",
+      "https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA050808"
+    ]
+  },
+  "T1": {
+    "note": "BLU667 metadata, FDA label and structure records. Study product and cis stereochemistry remain unresolved.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211371&targ=self&form=text&view=full",
+      "https://api.fda.gov/drug/label.json?search=openfda.brand_name:GAVRETO&limit=1",
+      "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL4582651.json",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/BLU-667/property/InChIKey,IsomericSMILES,IUPACName/JSON"
+    ]
+  },
+  "T2": {
+    "note": "GSM5740091 and GSM5740093 each have two sequencing runs. Count one sample per accession.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191148&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9715646/fullTextXML",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5740091&targ=self&form=text&view=brief"
+    ]
+  },
+  "T3": {
+    "note": "The authors describe synthesis. Reference compound identity alone cannot determine the geometry of the study material.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE49414&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4058023/fullTextXML",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11138583/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2606114/",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A10652431&format=json&pageSize=15&resultType=core",
+      "https://gsrs.ncats.nih.gov/ginas/app/ui/substances/LJ66VPR7DB"
+    ]
+  },
+  "T4": {
+    "note": "Sigma Y15 tetrahydrochloride. Keep the frozen parent representation. Do not transfer TT array methods to the separate TPC1 GEO samples.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE55603&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4202172/fullTextXML",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340071&targ=self&form=text&view=brief",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340072&targ=self&form=text&view=brief",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340073&targ=self&form=text&view=brief",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1340074&targ=self&form=text&view=brief"
+    ]
+  },
+  "T5": {
+    "note": "Parent sample treatment attribute says none. The common treatment protocol also appears on control records.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261830&targ=self&form=text&view=full",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8152645&targ=self&form=text&view=brief"
+    ]
+  },
+  "T6": {
+    "note": "Gallic acid TPC-1 libraries with no specific dose, timing or vehicle identified.",
+    "sources": [
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1280496&retmode=xml",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX29279545",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49524231"
+    ]
+  },
+  "CAL1": {
+    "note": "RNA exposure timing is given by the ENA BioSamples. Concentration units and catalog number come from the paper.",
+    "sources": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12432113/fullTextXML",
+      "https://www.thermofisher.com/order/catalog/product/464332500",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB88458",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993202",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA117993208"
+    ]
+  },
+  "CAL2": {
+    "note": "Article links its sequencing to PRJNA1296796. Concentration is labeled on the samples. Exposure duration and vehicle for these libraries are unconfirmed.",
+    "sources": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12565306/fullTextXML",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN50200434"
+    ]
+  },
+  "CAL3": {
+    "note": "The paper describes baicalein and lacks an accession link. Its CAL62 RNA methods conflict with the KTC-1 figure caption. Keep the independent archive label Baicalin 50M literally.",
+    "sources": [
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1107941&retmode=xml",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN41218116",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX24458068",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13066978/fullTextXML"
+    ]
+  },
+  "KH1": {
+    "note": "The product page shows a stereo-specific key but a non-stereo SMILES. The CAS record and ChEMBL support 1S. The three treated titles are unique but their descriptions collide.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264049&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11107342/fullTextXML",
+      "https://www.selleckchem.com/products/gdc-0994.html",
+      "https://www.selleckchem.com/products/gdc-0994/smiles.html",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1453848-26-4/property/InChIKey,SMILES,IUPACName/JSON",
+      "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=ravoxertinib&limit=2",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX24268083",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX24268084",
+      "https://www.ebi.ac.uk/ena/browser/api/xml/SRX24268085"
+    ]
+  },
+  "KH2": {
+    "note": "S7679. The 1 uM group is B1 to B3. The comparator labels C1 to C3 refer to DMSO.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171473&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8242932/fullTextXML",
+      "https://www.selleckchem.com/products/yk-4-279/smiles.html",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1037184-44-3/property/InChIKey,SMILES,IUPACName/JSON"
+    ]
+  },
+  "KH3": {
+    "note": "S9133. Retain both sodium ions. SS5 is a label. The exposure time and concentration require independent evidence.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168843&targ=self&form=text&view=full",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8176115/fullTextXML",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/10102-18-8/property/InChIKey,SMILES,IUPACName/JSON",
+      "https://www.sigmaaldrich.com/US/en/product/sigma/s9133"
+    ]
+  }
+}

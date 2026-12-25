@@ -1,0 +1,15 @@
+test_baicalein_substitution (__main__.Review.test_baicalein_substitution) ... ok
+test_changed_cal3_units (__main__.Review.test_changed_cal3_units) ... ok
+test_duplicate_fastq (__main__.Review.test_duplicate_fastq) ... ok
+test_lost_run (__main__.Review.test_lost_run) ... ok
+test_missing_archive (__main__.Review.test_missing_archive) ... ok
+test_rpi_geometry_change (__main__.Review.test_rpi_geometry_change) ... ok
+test_salt_stripping (__main__.Review.test_salt_stripping) ... ok
+test_supplied_flat_structure (__main__.Review.test_supplied_flat_structure) ... ok
+test_switched_biosample (__main__.Review.test_switched_biosample) ... ok
+test_wrong_label (__main__.Review.test_wrong_label) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.121s
+
+OK

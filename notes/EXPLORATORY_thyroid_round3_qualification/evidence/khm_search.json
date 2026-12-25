@@ -1,0 +1,184 @@
+{
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&retmode=json&retmax=500&term=(%22KHM-5M%22%20OR%20%22KHM5M%22%20OR%20%22KHM%205M%22%20OR%20%22KHM%2F5M%22%20OR%20%22KHM-5%20M%22%20OR%20%22KHM5-M%22%20OR%20%22JCRB0148%22%20OR%20%22CVCL_2975%22%20OR%20%22NIHS0194%22)%20AND%20%22Homo%20sapiens%22%5BOrganism%5D",
+  "summaries": [
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&retmode=json&id=47068855,47068854,40514317,40514316,40514315,40514314,40514313",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&retmode=json&id=40514312,32580612,32580611,32580610,32580609,32580608,32580607",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&retmode=json&id=13961270,13961269,13961268,13961267,13961266,13961265,13961264",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&retmode=json&id=13961263,13961261,13463103,13463102,13463101,13463100,13463099",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&retmode=json&id=13463098,1255555,35953246,35953238,35953237,35953236"
+  ],
+  "records": [
+    {
+      "project": "PRJNA1537171",
+      "title": "GSM10086436: OE; Homo sapiens; RNA-Seq",
+      "run": "SRR40913789"
+    },
+    {
+      "project": "PRJNA1537171",
+      "title": "GSM10086435: Vector; Homo sapiens; RNA-Seq",
+      "run": "SRR40913790"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219989: Si3; Homo sapiens; RNA-Seq",
+      "run": "SRR35254067"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219988: Si2; Homo sapiens; RNA-Seq",
+      "run": "SRR35254068"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219987: Si1; Homo sapiens; RNA-Seq",
+      "run": "SRR35254069"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219986: NC3; Homo sapiens; RNA-Seq",
+      "run": "SRR35254070"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219985: NC2; Homo sapiens; RNA-Seq",
+      "run": "SRR35254071"
+    },
+    {
+      "project": "PRJNA1315019",
+      "title": "GSM9219984: NC1; Homo sapiens; RNA-Seq",
+      "run": "SRR35254072"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209239: KHM-5M, GDC-0994, rep3; Homo sapiens; RNA-Seq",
+      "run": "SRR28700394"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209238: KHM-5M, GDC-0994, rep2; Homo sapiens; RNA-Seq",
+      "run": "SRR28700395"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209237: KHM-5M, GDC-0994, rep1; Homo sapiens; RNA-Seq",
+      "run": "SRR28700396"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209236: KHM-5M, DMSO, rep3; Homo sapiens; RNA-Seq",
+      "run": "SRR28700397"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209235: KHM-5M, DMSO, rep2; Homo sapiens; RNA-Seq",
+      "run": "SRR28700398"
+    },
+    {
+      "project": "PRJNA1100606",
+      "title": "GSM8209234: KHM-5M, DMSO, rep1; Homo sapiens; RNA-Seq",
+      "run": "SRR28700399"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226117: C2; Homo sapiens; RNA-Seq",
+      "run": "SRR14142655"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226116: C1; Homo sapiens; RNA-Seq",
+      "run": "SRR14142654"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226124: B3; Homo sapiens; RNA-Seq",
+      "run": "SRR14142662"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226123: B2; Homo sapiens; RNA-Seq",
+      "run": "SRR14142661"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226122: B1; Homo sapiens; RNA-Seq",
+      "run": "SRR14142660"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226121: A3; Homo sapiens; RNA-Seq",
+      "run": "SRR14142659"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226120: A2; Homo sapiens; RNA-Seq",
+      "run": "SRR14142658"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226119: A1; Homo sapiens; RNA-Seq",
+      "run": "SRR14142657"
+    },
+    {
+      "project": "PRJNA719780",
+      "title": "GSM5226118: C3; Homo sapiens; RNA-Seq",
+      "run": "SRR14142656"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171226: NAC_2_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957258"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171225: NAC_1_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957257"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171224: SS5_2_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957256"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171223: SS5_1_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957255"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171222: SS0_2_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957254"
+    },
+    {
+      "project": "PRJNA714134",
+      "title": "GSM5171221: SS0_1_1; Homo sapiens; RNA-Seq",
+      "run": "SRR13957253"
+    },
+    {
+      "project": "PRJDB1099",
+      "title": "10776-110G2.CNhs14140",
+      "run": "DRR025103"
+    },
+    {
+      "project": "PRJNA1182309",
+      "title": "RNA-Seq of KHM5M-WT and KHM5M-Resistant",
+      "run": "SRR31230473"
+    },
+    {
+      "project": "PRJNA1182309",
+      "title": "NGS of KHM5M-DMSO and KHM5M-DT",
+      "run": "SRR31230481"
+    },
+    {
+      "project": "PRJNA1182309",
+      "title": "NGS of KHM5M-DMSO and KHM5M-DT",
+      "run": "SRR31230482"
+    },
+    {
+      "project": "PRJNA1182309",
+      "title": "RNA-Seq of KHM5M-WT and KHM5M-Resistant",
+      "run": "SRR31230483"
+    }
+  ],
+  "ngdc": "https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA050808",
+  "ngdc_samples": "SAMC7427831 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427831] KHM-5M cell line dealt with si-NC, replicate 3 SAMC7427830 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427830] KHM-5M cell line dealt with si-NC, replicate 2 SAMC7427829 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427829] KHM-5M cell line dealt with si-NC, replicate 1 SAMC7427828 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427828] KHM-5M cell line dealt with siFXYD5-2, replicate 3 SAMC7427827 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427827] KHM-5M cell line dealt with siFXYD5-2, replicate 2 SAMC7427826 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427826] KHM-5M cell line dealt with siFXYD5-2, replicate 1 SAMC7427825 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427825] KHM-5M cell line dealt with siFXYD5-1, replicate 3 SAMC7427824 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427824] KHM-5M cell line dealt with siFXYD5-1, replicate 2 SAMC7427823 [https://ngdc.cncb.ac.cn/biosample/browse/SAMC7427823] KHM-5M cell line dealt with siFXYD5-1, replicate 1 "
+}
