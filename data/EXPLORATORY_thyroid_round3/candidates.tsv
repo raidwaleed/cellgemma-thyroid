@@ -1,0 +1,13 @@
+id	line	drug	panel_size	archive	project	assay	control	treated	reported_dose	reported_time	eligibility_at_analysis_lock
+T1	TPC-1	pralsetinib	147	GSE211371	PRJNA870058	RNA-seq	2	2	5 µM	24 h	HOLD
+T2	TPC-1	Nutlin-3a (-)	146	GSE191148	PRJNA789880	RNA-seq	2	2	10 µM	24 h	HOLD
+T3	TPC-1	RPI-1	147	GSE49414	PRJNA213907	array	3	3	60 µM	24 h	HOLD
+T4	TPC-1	Y15	147	GSE55603	PRJNA240210	array	2	2	10 µM	24 h	HOLD
+T5	TPC-1	selpercatinib	147	GSE261830	PRJNA1089177	RNA-seq	3	3	100 nM	48 h	HOLD
+T6	TPC-1	gallic acid	147	PRJNA1280496	PRJNA1280496	RNA-seq (raw)	4	4	unknown	unknown	HOLD
+CAL1	CAL-62	vandetanib	147	PRJEB88458	PRJEB88458	RNA-seq (raw)	3	3	8.8 µM (EC50)	48 h	HOLD
+CAL2	CAL-62	chaetomugilin O	147	PRJNA1296796	PRJNA1296796	RNA-seq (raw)	3	3	20 µM	unconfirmed	HOLD
+CAL3	CAL-62	baicalin	147	PRJNA1107941	PRJNA1107941	RNA-seq (raw)	3	3	B50 (archive 50M)	unknown	HOLD
+KH1	KHM-5M	ravoxertinib	147	GSE264049	PRJNA1100606	RNA-seq	3	3	1 µM	24 h	HOLD
+KH2	KHM-5M	YK-4-279	146	GSE171473	PRJNA719780	RNA-seq	3	3	1 µM	24 h	HOLD
+KH3	KHM-5M	sodium selenite	147	GSE168843	PRJNA714134	RNA-seq	2	2	unknown	unknown	HOLD
