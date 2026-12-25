@@ -1,0 +1,1437 @@
+{
+  "responses": {
+    "A1": {
+      "key": "A1",
+      "pair": "A1",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "8505C",
+      "drug": "Dabrafenib",
+      "series": "GSE327924",
+      "true": [
+        "Dabrafenib"
+      ],
+      "is_primary": true,
+      "dose_time": "dose and time NOT in GEO and not stated in the paper's Methods (Results not read); control cells carry a control shRNA",
+      "n_genes_in_model_vocabulary": 18147,
+      "n_U": 10888,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10888
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.8094395195839481,
+          "r_SB": 0.9444157603354603
+        },
+        "G2": {
+          "ok": true,
+          "n_present": 10,
+          "frac_down": 1.0
+        },
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "Dabrafenib": {
+          "rank": 118,
+          "pct": 0.8082191780821918,
+          "pct_exact": "59/73",
+          "rho": 0.007129254044531635,
+          "is_panel_drug": true
+        }
+      },
+      "rank": 118,
+      "percentile": 0.8082191780821918,
+      "secondary": {
+        "per_drug": {
+          "Dabrafenib": {
+            "rank": 118,
+            "N": 146,
+            "pct": 0.8082191780821918,
+            "rho": 0.007129254044531635,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0841,
+            "S11_null_mean_rank": 73.8658,
+            "S11_perm_p_of_observed_rank": 0.8146185381461853,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261239
+          }
+        },
+        "S3_class": "BRAF",
+        "S3_members": [
+          "Dabrafenib",
+          "SB590885",
+          "PLX-4720"
+        ],
+        "S3_best_class_rank": 102,
+        "S3_success": false,
+        "S3_chance": 0.2625964415052747,
+        "S5_DMSO_position": 118,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 1,
+        "S5_mean_template_flag_generic": true,
+        "S9_line_rank": 9,
+        "S9_success_top2_of_13": false,
+        "S10_mpas": {
+          "PHLDA1": {
+            "mean_vote": 0.0,
+            "z": -12.310573052725848
+          },
+          "SPRY2": {
+            "mean_vote": 0.0,
+            "z": -9.636289655783512
+          },
+          "SPRY4": {
+            "mean_vote": 0.0,
+            "z": -25.677674097200168
+          },
+          "DUSP4": {
+            "mean_vote": 0.0,
+            "z": -20.652637177719466
+          },
+          "DUSP6": {
+            "mean_vote": 0.0,
+            "z": -36.50264597922225
+          },
+          "CCND1": {
+            "mean_vote": 0.0,
+            "z": -11.25392080277543
+          },
+          "EPHA2": {
+            "mean_vote": 0.0,
+            "z": -8.973903246906819
+          },
+          "EPHA4": {
+            "mean_vote": 0.0,
+            "z": -7.462604404805035
+          },
+          "ETV4": {
+            "mean_vote": 0.0,
+            "z": -29.358262264601894
+          },
+          "ETV5": {
+            "mean_vote": 0.0,
+            "z": -19.219106986263107
+          }
+        }
+      }
+    },
+    "A2": {
+      "key": "A2",
+      "pair": "A2",
+      "variant": "primary",
+      "tier": "secondary",
+      "line": "8505C",
+      "drug": "Dabrafenib + Trametinib (combination)",
+      "series": "GSE286108",
+      "true": [
+        "Dabrafenib",
+        "Trametinib"
+      ],
+      "is_primary": false,
+      "informative": false,
+      "gates": {
+        "G3": {
+          "ok": false,
+          "reason": "not attempted: this series was not part of the approved structure look, so it has no reader in this round"
+        }
+      },
+      "status": "uninformative: data not usable / G3 (not attempted: this series was not part of the approved structure look, so it has no reader in this round)"
+    },
+    "A3": {
+      "key": "A3",
+      "pair": "A3",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "8505C",
+      "drug": "NU7441 (named KU-57788 in the series)",
+      "series": "GSE319513",
+      "true": [
+        "NU7441"
+      ],
+      "is_primary": true,
+      "dose_time": "20 uM, 24 h",
+      "n_genes_in_model_vocabulary": 16906,
+      "n_U": 10144,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10144
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9607617635590863,
+          "r_SB": 0.9865692553639576
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "NU7441": {
+          "rank": 100,
+          "pct": 0.684931506849315,
+          "pct_exact": "50/73",
+          "rho": 0.026110720887192573,
+          "is_panel_drug": true
+        }
+      },
+      "rank": 100,
+      "percentile": 0.684931506849315,
+      "secondary": {
+        "per_drug": {
+          "NU7441": {
+            "rank": 100,
+            "N": 146,
+            "pct": 0.684931506849315,
+            "rho": 0.026110720887192573,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0795,
+            "S11_null_mean_rank": 74.0925,
+            "S11_perm_p_of_observed_rank": 0.6941305869413059,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261273
+          }
+        },
+        "S5_DMSO_position": 78,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 2,
+        "S5_mean_template_flag_generic": true,
+        "S9_line_rank": 9,
+        "S9_success_top2_of_13": false
+      }
+    },
+    "A3:sensitivity": {
+      "key": "A3:sensitivity",
+      "pair": "A3",
+      "variant": "sensitivity",
+      "tier": "primary",
+      "line": "8505C",
+      "drug": "NU7441 (named KU-57788 in the series)",
+      "series": "GSE319513",
+      "true": [
+        "NU7441"
+      ],
+      "is_primary": false,
+      "dose_time": "20 uM, 48 h",
+      "n_genes_in_model_vocabulary": 16906,
+      "n_U": 10144,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10144
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9237993931080805,
+          "r_SB": 0.9732403991528688
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "NU7441": {
+          "rank": 93,
+          "pct": 0.636986301369863,
+          "pct_exact": "93/146",
+          "rho": 0.025386806141560022,
+          "is_panel_drug": true
+        }
+      },
+      "rank": 93,
+      "percentile": 0.636986301369863,
+      "secondary": {
+        "per_drug": {
+          "NU7441": {
+            "rank": 93,
+            "N": 146,
+            "pct": 0.636986301369863,
+            "rho": 0.025386806141560022,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0805,
+            "S11_null_mean_rank": 74.1435,
+            "S11_perm_p_of_observed_rank": 0.6426357364263574,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261290
+          }
+        },
+        "S5_DMSO_position": 107,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 3,
+        "S5_mean_template_flag_generic": true,
+        "S9_line_rank": 8,
+        "S9_success_top2_of_13": false
+      }
+    },
+    "B1": {
+      "key": "B1",
+      "pair": "B1",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "THZ531",
+      "series": "GSE137697",
+      "true": [
+        "THZ531"
+      ],
+      "is_primary": true,
+      "dose_time": "400 nM, 6 h (closest to 5 uM)",
+      "n_genes_in_model_vocabulary": 14871,
+      "n_U": 8923,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 8923
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9770120114084759,
+          "r_SB": 0.9883723576493869
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "THZ531": {
+          "rank": 9,
+          "pct": 0.061224489795918366,
+          "pct_exact": "3/49",
+          "rho": 0.01147290315776192,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 9,
+      "percentile": 0.061224489795918366,
+      "secondary": {
+        "per_drug": {
+          "THZ531": {
+            "rank": 9,
+            "N": 147,
+            "pct": 0.061224489795918366,
+            "rho": 0.01147290315776192,
+            "S1_top14": true,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0904,
+            "S11_null_mean_rank": 73.8627,
+            "S11_perm_p_of_observed_rank": 0.05649435056494351,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261307
+          }
+        },
+        "S5_DMSO_position": 57,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 144,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B10": {
+      "key": "B10",
+      "pair": "B10",
+      "variant": "primary",
+      "tier": "secondary",
+      "line": "B-CPAP",
+      "drug": "Y15",
+      "series": "GSE55603",
+      "true": [
+        "Y15"
+      ],
+      "is_primary": false,
+      "informative": false,
+      "gates": {
+        "G3": {
+          "ok": false,
+          "reason": "not attempted: this series was not part of the approved structure look, so it has no reader in this round"
+        }
+      },
+      "status": "uninformative: data not usable / G3 (not attempted: this series was not part of the approved structure look, so it has no reader in this round)"
+    },
+    "B1:sensitivity": {
+      "key": "B1:sensitivity",
+      "pair": "B1",
+      "variant": "sensitivity",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "THZ531",
+      "series": "GSE137697",
+      "true": [
+        "THZ531"
+      ],
+      "is_primary": false,
+      "dose_time": "100 nM, 6 h",
+      "n_genes_in_model_vocabulary": 14879,
+      "n_U": 8927,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 8927
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.9734872848501206,
+          "r_SB": 0.9865655505594539
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "THZ531": {
+          "rank": 5,
+          "pct": 0.034013605442176874,
+          "pct_exact": "5/147",
+          "rho": 0.05014782189630946,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 5,
+      "percentile": 0.034013605442176874,
+      "secondary": {
+        "per_drug": {
+          "THZ531": {
+            "rank": 5,
+            "N": 147,
+            "pct": 0.034013605442176874,
+            "rho": 0.05014782189630946,
+            "S1_top14": true,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0907,
+            "S11_null_mean_rank": 73.5497,
+            "S11_perm_p_of_observed_rank": 0.028497150284971504,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261341
+          }
+        },
+        "S5_DMSO_position": 7,
+        "S5_DMSO_flag_generic": true,
+        "S5_mean_template_position": 70,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B2": {
+      "key": "B2",
+      "pair": "B2",
+      "variant": "primary",
+      "tier": "secondary",
+      "line": "B-CPAP",
+      "drug": "THZ1",
+      "series": "GSE120176",
+      "true": [
+        "THZ1"
+      ],
+      "is_primary": false,
+      "dose_time": "100 nM, 6 h (stated in the GEO sample treatment-protocol text)",
+      "n_genes_in_model_vocabulary": 10727,
+      "n_U": 6436,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 6436
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.5258900169976817,
+          "r_SB": 0.6892895439900905
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "THZ1": {
+          "rank": 139,
+          "pct": 0.9455782312925171,
+          "pct_exact": "139/147",
+          "rho": -0.12001623832280865,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 139,
+      "percentile": 0.9455782312925171,
+      "secondary": {
+        "per_drug": {
+          "THZ1": {
+            "rank": 139,
+            "N": 147,
+            "pct": 0.9455782312925171,
+            "rho": -0.12001623832280865,
+            "S1_top14": false,
+            "S4_inverted_bottom14": true,
+            "S11_null_top14_rate": 0.0783,
+            "S11_null_mean_rank": 74.2889,
+            "S11_perm_p_of_observed_rank": 0.9573042695730427,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261358
+          }
+        },
+        "S5_DMSO_position": 55,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 133,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B3": {
+      "key": "B3",
+      "pair": "B3",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "THZ1",
+      "series": "GSE120176",
+      "true": [
+        "THZ1"
+      ],
+      "is_primary": true,
+      "dose_time": "100 nM, 6 h (as B2)",
+      "n_genes_in_model_vocabulary": 10380,
+      "n_U": 6228,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 6228
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.7123202190038956,
+          "r_SB": 0.8319941691960774
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "THZ1": {
+          "rank": 100,
+          "pct": 0.6802721088435374,
+          "pct_exact": "100/147",
+          "rho": -0.16515290739558872,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 100,
+      "percentile": 0.6802721088435374,
+      "secondary": {
+        "per_drug": {
+          "THZ1": {
+            "rank": 100,
+            "N": 147,
+            "pct": 0.6802721088435374,
+            "rho": -0.16515290739558872,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0769,
+            "S11_null_mean_rank": 74.3941,
+            "S11_perm_p_of_observed_rank": 0.6891310868913109,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261375
+          }
+        },
+        "S5_DMSO_position": 79,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 138,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B4": {
+      "key": "B4",
+      "pair": "B4",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "Erianin",
+      "series": "GSE299493",
+      "true": [
+        "Erianin"
+      ],
+      "is_primary": true,
+      "dose_time": "50 nM, 48 h",
+      "n_genes_in_model_vocabulary": 17871,
+      "n_U": 10723,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10723
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.44275399691505807,
+          "r_SB": 0.7044584245156218
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "Erianin": {
+          "rank": 7,
+          "pct": 0.047619047619047616,
+          "pct_exact": "1/21",
+          "rho": 0.12358755165558905,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 7,
+      "percentile": 0.047619047619047616,
+      "secondary": {
+        "per_drug": {
+          "Erianin": {
+            "rank": 7,
+            "N": 147,
+            "pct": 0.047619047619047616,
+            "rho": 0.12358755165558905,
+            "S1_top14": true,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0845,
+            "S11_null_mean_rank": 73.8624,
+            "S11_perm_p_of_observed_rank": 0.0374962503749625,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261392
+          }
+        },
+        "S5_DMSO_position": 5,
+        "S5_DMSO_flag_generic": true,
+        "S5_mean_template_position": 15,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B5": {
+      "key": "B5",
+      "pair": "B5",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "8505C",
+      "drug": "Auranofin",
+      "series": "GSE266999",
+      "true": [
+        "Auranofin"
+      ],
+      "is_primary": true,
+      "dose_time": "3 uM (GEO text); time NOT in GEO or in the paper's Methods",
+      "n_genes_in_model_vocabulary": 17791,
+      "n_U": 10675,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10675
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.7321918887463269,
+          "r_SB": 0.845393508078658
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "Auranofin": {
+          "rank": 1,
+          "pct": 0.006802721088435374,
+          "pct_exact": "1/147",
+          "rho": 0.09508255941905923,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 1,
+      "percentile": 0.006802721088435374,
+      "secondary": {
+        "per_drug": {
+          "Auranofin": {
+            "rank": 1,
+            "N": 147,
+            "pct": 0.006802721088435374,
+            "rho": 0.09508255941905923,
+            "S1_top14": true,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.1189,
+            "S11_null_mean_rank": 73.9094,
+            "S11_perm_p_of_observed_rank": 0.0131986801319868,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261409
+          }
+        },
+        "S5_DMSO_position": 138,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 79,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B6": {
+      "key": "B6",
+      "pair": "B6",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "8505C",
+      "drug": "U0126",
+      "series": "GSE190711",
+      "true": [
+        "U0126"
+      ],
+      "is_primary": true,
+      "dose_time": "10 uM (the paper's Methods state a final concentration of 10 uM; the GEO labels write mM, a typo), 24 h (GEO text)",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.8734919058313939,
+          "r_SB": 0.9324747047079096
+        },
+        "G2": {
+          "ok": true,
+          "n_present": 10,
+          "frac_down": 1.0
+        },
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "U0126": {
+          "rank": 29,
+          "pct": 0.19727891156462585,
+          "pct_exact": "29/147",
+          "rho": 0.09396763313878022,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 29,
+      "percentile": 0.19727891156462585,
+      "secondary": {
+        "per_drug": {
+          "U0126": {
+            "rank": 29,
+            "N": 147,
+            "pct": 0.19727891156462585,
+            "rho": 0.09396763313878022,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0992,
+            "S11_null_mean_rank": 73.4852,
+            "S11_perm_p_of_observed_rank": 0.2074792520747925,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261426
+          }
+        },
+        "S3_class": "MEK",
+        "S3_members": [
+          "PD0325901",
+          "Trametinib",
+          "Selumetinib",
+          "Refametinib"
+        ],
+        "S3_best_class_rank": 1,
+        "S3_success": true,
+        "S3_chance": 0.33478979688238075,
+        "S5_DMSO_position": 49,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 16,
+        "S5_mean_template_flag_generic": false,
+        "S10_mpas": {
+          "PHLDA1": {
+            "mean_vote": 0.0,
+            "z": -8.90815313128442
+          },
+          "SPRY2": {
+            "mean_vote": 0.0,
+            "z": -8.071350493907408
+          },
+          "SPRY4": {
+            "mean_vote": 0.0,
+            "z": -16.641511441593277
+          },
+          "DUSP4": {
+            "mean_vote": 0.0,
+            "z": -13.502193108669402
+          },
+          "DUSP6": {
+            "mean_vote": 0.0,
+            "z": -13.81549113450171
+          },
+          "CCND1": {
+            "mean_vote": -0.3333333333333333,
+            "z": -22.743214890413487
+          },
+          "EPHA2": {
+            "mean_vote": 0.0,
+            "z": -14.932131050693398
+          },
+          "EPHA4": {
+            "mean_vote": 0.0,
+            "z": -4.856435977402481
+          },
+          "ETV4": {
+            "mean_vote": 0.0,
+            "z": -25.555803882834187
+          },
+          "ETV5": {
+            "mean_vote": 0.0,
+            "z": -25.448910883320814
+          }
+        }
+      }
+    },
+    "B7": {
+      "key": "B7",
+      "pair": "B7",
+      "variant": "primary",
+      "tier": "primary",
+      "line": "CAL-62",
+      "drug": "U0126",
+      "series": "GSE190711",
+      "true": [
+        "U0126"
+      ],
+      "is_primary": true,
+      "dose_time": "10 uM (as B6), 24 h (GEO text)",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.912266505949538,
+          "r_SB": 0.9541206762877971
+        },
+        "G2": {
+          "ok": true,
+          "n_present": 8,
+          "frac_down": 1.0
+        },
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "U0126": {
+          "rank": 23,
+          "pct": 0.1564625850340136,
+          "pct_exact": "23/147",
+          "rho": 0.21710239453448427,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 23,
+      "percentile": 0.1564625850340136,
+      "secondary": {
+        "per_drug": {
+          "U0126": {
+            "rank": 23,
+            "N": 147,
+            "pct": 0.1564625850340136,
+            "rho": 0.21710239453448427,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0697,
+            "S11_null_mean_rank": 74.1637,
+            "S11_perm_p_of_observed_rank": 0.13108689131086892,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261443
+          }
+        },
+        "S3_class": "MEK",
+        "S3_members": [
+          "PD0325901",
+          "Trametinib",
+          "Selumetinib",
+          "Refametinib"
+        ],
+        "S3_best_class_rank": 4,
+        "S3_success": true,
+        "S3_chance": 0.33478979688238075,
+        "S5_DMSO_position": 132,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 1,
+        "S5_mean_template_flag_generic": true,
+        "S10_mpas": {
+          "PHLDA1": {
+            "mean_vote": 0.0,
+            "z": -5.056383104568876
+          },
+          "SPRY2": {
+            "mean_vote": 0.0,
+            "z": -5.087685565191562
+          },
+          "SPRY4": {
+            "mean_vote": 0.0,
+            "z": -21.41958420443465
+          },
+          "DUSP4": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "DUSP6": {
+            "mean_vote": -0.3333333333333333,
+            "z": -26.78636701179796
+          },
+          "CCND1": {
+            "mean_vote": 0.0,
+            "z": -4.3226610711846565
+          },
+          "EPHA2": {
+            "mean_vote": 0.0,
+            "z": -7.646698095162759
+          },
+          "EPHA4": {
+            "mean_vote": 0.0,
+            "z": null
+          },
+          "ETV4": {
+            "mean_vote": 0.0,
+            "z": -12.722747838630307
+          },
+          "ETV5": {
+            "mean_vote": 0.0,
+            "z": -25.084066791743968
+          }
+        }
+      }
+    },
+    "B8": {
+      "key": "B8",
+      "pair": "B8",
+      "variant": "primary",
+      "tier": "secondary",
+      "line": "8505C",
+      "drug": "DEL-22379",
+      "series": "GSE190711",
+      "true": [
+        "DEL-22379"
+      ],
+      "is_primary": false,
+      "dose_time": "10 uM (labels write mM), 24 h (closest to 5 uM)",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.8380778364596786,
+          "r_SB": 0.911906797237597
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "DEL-22379": {
+          "rank": 40,
+          "pct": 0.272108843537415,
+          "pct_exact": "40/147",
+          "rho": 0.08931425304697731,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 40,
+      "percentile": 0.272108843537415,
+      "secondary": {
+        "per_drug": {
+          "DEL-22379": {
+            "rank": 40,
+            "N": 147,
+            "pct": 0.272108843537415,
+            "rho": 0.08931425304697731,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0765,
+            "S11_null_mean_rank": 73.8427,
+            "S11_perm_p_of_observed_rank": 0.25407459254074594,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261460
+          }
+        },
+        "S5_DMSO_position": 64,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 2,
+        "S5_mean_template_flag_generic": true
+      }
+    },
+    "B8:sensitivity": {
+      "key": "B8:sensitivity",
+      "pair": "B8",
+      "variant": "sensitivity",
+      "tier": "secondary",
+      "line": "8505C",
+      "drug": "DEL-22379",
+      "series": "GSE190711",
+      "true": [
+        "DEL-22379"
+      ],
+      "is_primary": false,
+      "dose_time": "1 uM (labels write mM), 24 h",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.4963622539513754,
+          "r_SB": 0.6634252536652194
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "DEL-22379": {
+          "rank": 138,
+          "pct": 0.9387755102040817,
+          "pct_exact": "46/49",
+          "rho": -0.028752717898938112,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 138,
+      "percentile": 0.9387755102040817,
+      "secondary": {
+        "per_drug": {
+          "DEL-22379": {
+            "rank": 138,
+            "N": 147,
+            "pct": 0.9387755102040817,
+            "rho": -0.028752717898938112,
+            "S1_top14": false,
+            "S4_inverted_bottom14": true,
+            "S11_null_top14_rate": 0.0741,
+            "S11_null_mean_rank": 74.4054,
+            "S11_perm_p_of_observed_rank": 0.954004599540046,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261477
+          }
+        },
+        "S5_DMSO_position": 45,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 16,
+        "S5_mean_template_flag_generic": false
+      }
+    },
+    "B9": {
+      "key": "B9",
+      "pair": "B9",
+      "variant": "primary",
+      "tier": "secondary",
+      "line": "CAL-62",
+      "drug": "DEL-22379",
+      "series": "GSE190711",
+      "true": [
+        "DEL-22379"
+      ],
+      "is_primary": false,
+      "dose_time": "10 uM (labels write mM), 24 h",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": true,
+          "r_mean": 0.8002853509553309,
+          "r_SB": 0.889065003534751
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": true,
+      "status": "informative",
+      "true_scores": {
+        "DEL-22379": {
+          "rank": 47,
+          "pct": 0.3197278911564626,
+          "pct_exact": "47/147",
+          "rho": 0.11016715775010352,
+          "is_panel_drug": false
+        }
+      },
+      "rank": 47,
+      "percentile": 0.3197278911564626,
+      "secondary": {
+        "per_drug": {
+          "DEL-22379": {
+            "rank": 47,
+            "N": 147,
+            "pct": 0.3197278911564626,
+            "rho": 0.11016715775010352,
+            "S1_top14": false,
+            "S4_inverted_bottom14": false,
+            "S11_null_top14_rate": 0.0807,
+            "S11_null_mean_rank": 73.7147,
+            "S11_perm_p_of_observed_rank": 0.3070692930706929,
+            "S11_n_perm": 10000,
+            "S11_seed": 20261494
+          }
+        },
+        "S5_DMSO_position": 26,
+        "S5_DMSO_flag_generic": false,
+        "S5_mean_template_position": 3,
+        "S5_mean_template_flag_generic": true
+      }
+    },
+    "B9:sensitivity": {
+      "key": "B9:sensitivity",
+      "pair": "B9",
+      "variant": "sensitivity",
+      "tier": "secondary",
+      "line": "CAL-62",
+      "drug": "DEL-22379",
+      "series": "GSE190711",
+      "true": [
+        "DEL-22379"
+      ],
+      "is_primary": false,
+      "dose_time": "1 uM (labels write mM), 24 h",
+      "n_genes_in_model_vocabulary": 18137,
+      "n_U": 10882,
+      "gates": {
+        "G0": {
+          "ok": true,
+          "n_U": 10882
+        },
+        "G1": {
+          "ok": false,
+          "r_mean": 0.10705235150249413,
+          "r_SB": 0.1934007029698323
+        },
+        "G2": null,
+        "G3": {
+          "ok": true
+        }
+      },
+      "informative": false,
+      "status": "uninformative: failed G1"
+    }
+  },
+  "primary": {
+    "verdict": "NOT SUPPORTED",
+    "reason": "exact p = 5/48 > 0.05",
+    "n_informative_by_line": {
+      "8505C": 4,
+      "CAL-62": 4
+    },
+    "lines_in_test": [
+      "8505C",
+      "CAL-62"
+    ],
+    "per_line": {
+      "8505C": {
+        "responses": [
+          "A1",
+          "A3",
+          "B5",
+          "B6"
+        ],
+        "drugs": [
+          "Dabrafenib",
+          "NU7441",
+          "Auranofin",
+          "U0126"
+        ],
+        "n": 4,
+        "T_obs": "6071/3577",
+        "pct_matrix": [
+          [
+            "59/73",
+            "89/146",
+            "63/73",
+            "1/2"
+          ],
+          [
+            "58/73",
+            "50/73",
+            "59/73",
+            "103/146"
+          ],
+          [
+            "8/49",
+            "113/147",
+            "1/147",
+            "46/49"
+          ],
+          [
+            "10/147",
+            "4/147",
+            "38/147",
+            "29/147"
+          ]
+        ],
+        "pct_matrix_float": [
+          [
+            0.8082191780821918,
+            0.6095890410958904,
+            0.863013698630137,
+            0.5
+          ],
+          [
+            0.7945205479452054,
+            0.684931506849315,
+            0.8082191780821918,
+            0.7054794520547946
+          ],
+          [
+            0.16326530612244897,
+            0.7687074829931972,
+            0.006802721088435374,
+            0.9387755102040817
+          ],
+          [
+            0.06802721088435375,
+            0.027210884353741496,
+            0.2585034013605442,
+            0.19727891156462585
+          ]
+        ]
+      },
+      "CAL-62": {
+        "responses": [
+          "B1",
+          "B3",
+          "B4",
+          "B7"
+        ],
+        "drugs": [
+          "THZ531",
+          "THZ1",
+          "Erianin",
+          "U0126"
+        ],
+        "n": 4,
+        "T_obs": "139/147",
+        "pct_matrix": [
+          [
+            "3/49",
+            "16/147",
+            "40/147",
+            "15/49"
+          ],
+          [
+            "30/49",
+            "100/147",
+            "41/147",
+            "26/49"
+          ],
+          [
+            "33/49",
+            "36/49",
+            "1/21",
+            "13/21"
+          ],
+          [
+            "20/147",
+            "19/147",
+            "52/147",
+            "23/147"
+          ]
+        ],
+        "pct_matrix_float": [
+          [
+            0.061224489795918366,
+            0.10884353741496598,
+            0.272108843537415,
+            0.30612244897959184
+          ],
+          [
+            0.6122448979591837,
+            0.6802721088435374,
+            0.2789115646258503,
+            0.5306122448979592
+          ],
+          [
+            0.673469387755102,
+            0.7346938775510204,
+            0.047619047619047616,
+            0.6190476190476191
+          ],
+          [
+            0.1360544217687075,
+            0.1292517006802721,
+            0.35374149659863946,
+            0.1564625850340136
+          ]
+        ]
+      }
+    },
+    "T_obs": "28360/10731",
+    "n_repairings_total": 576,
+    "n_repairings_at_most_observed": 60,
+    "p": "5/48",
+    "ggen_ok": true,
+    "S8_leave_one_pair_out": {
+      "A1": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 1/16 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 3,
+          "CAL-62": 4
+        },
+        "p": "1/16"
+      },
+      "A3": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 1/8 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 3,
+          "CAL-62": 4
+        },
+        "p": "1/8"
+      },
+      "B1": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 3/16 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 4,
+          "CAL-62": 3
+        },
+        "p": "3/16"
+      },
+      "B3": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 11/144 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 4,
+          "CAL-62": 3
+        },
+        "p": "11/144"
+      },
+      "B4": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 5/16 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 4,
+          "CAL-62": 3
+        },
+        "p": "5/16"
+      },
+      "B5": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 43/144 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 3,
+          "CAL-62": 4
+        },
+        "p": "43/144"
+      },
+      "B6": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 5/72 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 3,
+          "CAL-62": 4
+        },
+        "p": "5/72"
+      },
+      "B7": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "exact p = 11/72 > 0.05",
+        "n_informative_by_line": {
+          "8505C": 4,
+          "CAL-62": 3
+        },
+        "p": "11/72"
+      }
+    },
+    "S1_top14_primary": {
+      "A1": {
+        "rank": 118,
+        "top14": false,
+        "luck_rate": 0.0841
+      },
+      "A3": {
+        "rank": 100,
+        "top14": false,
+        "luck_rate": 0.0795
+      },
+      "B1": {
+        "rank": 9,
+        "top14": true,
+        "luck_rate": 0.0904
+      },
+      "B3": {
+        "rank": 100,
+        "top14": false,
+        "luck_rate": 0.0769
+      },
+      "B4": {
+        "rank": 7,
+        "top14": true,
+        "luck_rate": 0.0845
+      },
+      "B5": {
+        "rank": 1,
+        "top14": true,
+        "luck_rate": 0.1189
+      },
+      "B6": {
+        "rank": 29,
+        "top14": false,
+        "luck_rate": 0.0992
+      },
+      "B7": {
+        "rank": 23,
+        "top14": false,
+        "luck_rate": 0.0697
+      }
+    },
+    "S1_n_informative": 8,
+    "S1_n_top14": 3,
+    "S1_exact_chance_of_this_or_better": 0.02692762595315555
+  }
+}

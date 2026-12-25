@@ -1,0 +1,19 @@
+
+VERDICT: NOT SUPPORTED  (exact p = 5/48 > 0.05)
+  A1             primary   8505C   Dabrafenib     informative | rank 118
+  A2             secondary 8505C   Dabrafenib + T uninformative: data not usable / G3 (not attempted: this series was not part of the approved structure look, so it has no reader in this round) | rank n/a
+  A3             primary   8505C   NU7441 (named  informative | rank 100
+  A3:sensitivity primary   8505C   NU7441 (named  informative | rank 93
+  B1             primary   CAL-62  THZ531         informative | rank 9
+  B10            secondary B-CPAP  Y15            uninformative: data not usable / G3 (not attempted: this series was not part of the approved structure look, so it has no reader in this round) | rank n/a
+  B1:sensitivity primary   CAL-62  THZ531         informative | rank 5
+  B2             secondary B-CPAP  THZ1           informative | rank 139
+  B3             primary   CAL-62  THZ1           informative | rank 100
+  B4             primary   CAL-62  Erianin        informative | rank 7
+  B5             primary   8505C   Auranofin      informative | rank 1
+  B6             primary   8505C   U0126          informative | rank 29
+  B7             primary   CAL-62  U0126          informative | rank 23
+  B8             secondary 8505C   DEL-22379      informative | rank 40
+  B8:sensitivity secondary 8505C   DEL-22379      informative | rank 138
+  B9             secondary CAL-62  DEL-22379      informative | rank 47
+  B9:sensitivity secondary CAL-62  DEL-22379      uninformative: failed G1 | rank n/a
