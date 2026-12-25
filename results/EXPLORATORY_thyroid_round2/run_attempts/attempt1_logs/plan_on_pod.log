@@ -1,0 +1,14 @@
+8505C   Auranofin  id=R2_AURANOFIN   prompt sha256 7173651c88e7c7d6... chars  12625 | identical to the original run's prompt: None
+8505C   U0126      id=R2_U0126       prompt sha256 c8eea16a7dd980db... chars  12601 | identical to the original run's prompt: None
+CAL-62  THZ531     id=R2_THZ531      prompt sha256 f616637a16fe0698... chars  12688 | identical to the original run's prompt: None
+CAL-62  THZ1       id=R2_THZ1        prompt sha256 c24c11194ccb1cad... chars  12682 | identical to the original run's prompt: None
+CAL-62  Erianin    id=R2_ERIANIN     prompt sha256 8adcc3016f8e3c4e... chars  12645 | identical to the original run's prompt: None
+CAL-62  U0126      id=R2_U0126       prompt sha256 fbf11ebf3f00c3fa... chars  12653 | identical to the original run's prompt: None
+B-CPAP  THZ1       id=R2_THZ1        prompt sha256 034ae5d3ca701417... chars  12763 | identical to the original run's prompt: None
+B-CPAP  Y15        id=R2_Y15         prompt sha256 8387385739b4d4f2... chars  12703 | identical to the original run's prompt: None
+8505C   DEL-22379  id=R2_DEL-22379   prompt sha256 68ed010e3576e3b2... chars  12619 | identical to the original run's prompt: None
+CAL-62  DEL-22379  id=R2_DEL-22379   prompt sha256 03760577497274a1... chars  12671 | identical to the original run's prompt: None
+8505C   Dabrafenib id=1373           prompt sha256 8f1dec36f900844a... chars  12626 | identical to the original run's prompt: True
+8505C   NU7441     id=1038           prompt sha256 9fa24cf417049931... chars  12605 | identical to the original run's prompt: True
+CAL-62  Dabrafenib id=1373           prompt sha256 88b7741ff758aff1... chars  12678 | identical to the original run's prompt: True
+bridging prompts identical to the originals: True | conditions: 13 | generations: 39

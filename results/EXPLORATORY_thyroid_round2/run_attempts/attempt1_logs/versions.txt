@@ -1,0 +1,2 @@
+3.12.3 transformers 5.25.0 torch 2.8.0+cu128 pandas 3.1.2
+NVIDIA A100-SXM4-80GB, 81920 MiB, 595.112.13
