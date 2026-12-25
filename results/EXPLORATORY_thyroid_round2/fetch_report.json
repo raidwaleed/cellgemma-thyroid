@@ -1,0 +1,384 @@
+{
+  "fetched_at": "2026-12-25 15:40:44 WITA",
+  "lock": {
+    "lock": {
+      "file": "notes/EXPLORATORY_thyroid_round2_LOCK_SHA256.txt",
+      "committed": true,
+      "porcelain": "",
+      "commit": "a6db76db042f243bbf621fcec282a70f9c48448f",
+      "commit_time": "2026-12-22T20:10:45+00:00",
+      "head": "4626562935bfed093aff9369fe7b878c804da785"
+    },
+    "ggen": {
+      "file": "results/EXPLORATORY_thyroid_round2/ggen_report.json",
+      "committed": true,
+      "porcelain": "",
+      "commit": "4626562935bfed093aff9369fe7b878c804da785",
+      "commit_time": "2026-12-25T07:12:34+00:00",
+      "head": "4626562935bfed093aff9369fe7b878c804da785"
+    }
+  },
+  "files": {
+    "GSE120176/GSE120176_RAW.tar": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120176/suppl/GSE120176_RAW.tar",
+      "bytes": 849920,
+      "sha256": "f882a8dc70bd3b013f04c0803cdfcfd2d4d4a572fdab3658d78607e32e80a7bc",
+      "status": "ok",
+      "shape": "8 members"
+    },
+    "GSE137697/GSE137697_RAW.tar": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137697/suppl/GSE137697_RAW.tar",
+      "bytes": 624640,
+      "sha256": "e02cd1da37a2d07d1c0cb79972ed58225ee4b53e80d862ff332b0e8f0c7f70dc",
+      "status": "ok",
+      "shape": "6 members"
+    },
+    "GSE190711/GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190711/suppl/GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "bytes": 5797194,
+      "sha256": "2ed7364e5b50cecdbbff37118b58e5361af7a77330ebc4d1889885476724797e",
+      "status": "ok",
+      "shape": "60715 rows x 17 columns"
+    },
+    "GSE266999/GSE266999_RAW.tar": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE266nnn/GSE266999/suppl/GSE266999_RAW.tar",
+      "bytes": 993280,
+      "sha256": "51cd5971e355b6cf2a4c2c800233ff62319066291837e308735cbbe9eaa508b9",
+      "status": "ok",
+      "shape": "4 members"
+    },
+    "GSE299493/GSE299493_raw_counts.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299493/suppl/GSE299493_raw_counts.txt.gz",
+      "bytes": 344970,
+      "sha256": "c93842686c803f91e9a983d70c7183023c2ab65622d245b92ae1edcd9d0d8319",
+      "status": "ok",
+      "shape": "65807 rows x 7 columns"
+    },
+    "GSE319513/GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319513/suppl/GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx",
+      "bytes": 13104454,
+      "sha256": "778227744912399397ad01b12e1381217edc3b2f131b7b6e70e607fa73773b6b",
+      "status": "ok",
+      "shape": "38211 rows x 25 columns"
+    },
+    "GSE319513/GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319513/suppl/GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx",
+      "bytes": 13068145,
+      "sha256": "7151cf9c3d137d267250056aab5663609866453cbc7f8ba882d59e091820e781",
+      "status": "ok",
+      "shape": "38211 rows x 25 columns"
+    },
+    "GSE327924/GSE327924_RSEM.tsv.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327924/suppl/GSE327924_RSEM.tsv.gz",
+      "bytes": 1489355,
+      "sha256": "31f5bc4242156ea6320aa5de831a841ab052639300e3a1f454de88cbb976ca15",
+      "status": "ok",
+      "shape": "61906 rows x 18 columns"
+    }
+  },
+  "pairs": {
+    "A1": {
+      "status": "parsed",
+      "key": "A1",
+      "series": "GSE327924",
+      "file": "GSE327924_RSEM.tsv.gz",
+      "id_type": "Ensembl gene ID",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 61906,
+      "mapped_fraction": 0.684,
+      "n_genes_after_collapse": 42366,
+      "control_labels": [
+        "MB_01_S1_001",
+        "MB_02_S2_001",
+        "MB_03_S3_001",
+        "MB_04_S4_001"
+      ],
+      "treated_labels": [
+        "MB_05_S5_001",
+        "MB_06_S6_001",
+        "MB_07_S7_001",
+        "MB_08_S8_001"
+      ]
+    },
+    "A2": {
+      "status": "data not usable",
+      "reason": "not attempted: this series was not part of the approved structure look, so it has no reader in this round"
+    },
+    "A3": {
+      "status": "parsed",
+      "key": "A3",
+      "series": "GSE319513",
+      "file": "GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx",
+      "id_type": "Ensembl gene ID",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 38211,
+      "mapped_fraction": 0.75,
+      "n_genes_after_collapse": 28658,
+      "control_labels": [
+        "FPKM.CON_24H1",
+        "FPKM.CON_24H2",
+        "FPKM.CON_24H3"
+      ],
+      "treated_labels": [
+        "FPKM.KU_24H1",
+        "FPKM.KU_24H2",
+        "FPKM.KU_24H3"
+      ]
+    },
+    "A3:sensitivity": {
+      "status": "parsed",
+      "key": "A3:sensitivity",
+      "series": "GSE319513",
+      "file": "GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx",
+      "id_type": "Ensembl gene ID",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 38211,
+      "mapped_fraction": 0.75,
+      "n_genes_after_collapse": 28658,
+      "control_labels": [
+        "FPKM.CON_48H1",
+        "FPKM.CON_48H2",
+        "FPKM.CON_48H3"
+      ],
+      "treated_labels": [
+        "FPKM.KU_48H1",
+        "FPKM.KU_48H2",
+        "FPKM.KU_48H3"
+      ]
+    },
+    "B1": {
+      "status": "parsed",
+      "key": "B1",
+      "series": "GSE137697",
+      "file": "GSE137697_RAW.tar",
+      "id_type": "gene symbol",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 16018,
+      "mapped_fraction": 0.971,
+      "n_genes_after_collapse": 16400,
+      "control_labels": [
+        "GSM4085080_DMSO_rep1.txt.gz",
+        "GSM4085081_DMSO_rep2.txt.gz"
+      ],
+      "treated_labels": [
+        "GSM4085084_400_rep1.txt.gz",
+        "GSM4085085_400_rep2.txt.gz"
+      ]
+    },
+    "B10": {
+      "status": "data not usable",
+      "reason": "not attempted: this series was not part of the approved structure look, so it has no reader in this round"
+    },
+    "B1:sensitivity": {
+      "status": "parsed",
+      "key": "B1:sensitivity",
+      "series": "GSE137697",
+      "file": "GSE137697_RAW.tar",
+      "id_type": "gene symbol",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 16018,
+      "mapped_fraction": 0.971,
+      "n_genes_after_collapse": 16423,
+      "control_labels": [
+        "GSM4085080_DMSO_rep1.txt.gz",
+        "GSM4085081_DMSO_rep2.txt.gz"
+      ],
+      "treated_labels": [
+        "GSM4085082_100_rep1.txt.gz",
+        "GSM4085083_100_rep2.txt.gz"
+      ]
+    },
+    "B2": {
+      "status": "parsed",
+      "key": "B2",
+      "series": "GSE120176",
+      "file": "GSE120176_RAW.tar",
+      "id_type": "gene symbol",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 11900,
+      "mapped_fraction": 0.944,
+      "n_genes_after_collapse": 11223,
+      "control_labels": [
+        "GSM3395257.txt.gz",
+        "GSM3395258.txt.gz"
+      ],
+      "treated_labels": [
+        "GSM3395259.txt.gz",
+        "GSM3395260.txt.gz"
+      ]
+    },
+    "B3": {
+      "status": "parsed",
+      "key": "B3",
+      "series": "GSE120176",
+      "file": "GSE120176_RAW.tar",
+      "id_type": "gene symbol",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 11513,
+      "mapped_fraction": 0.945,
+      "n_genes_after_collapse": 10876,
+      "control_labels": [
+        "GSM3395261.txt.gz",
+        "GSM3395262.txt.gz"
+      ],
+      "treated_labels": [
+        "GSM3395263.txt.gz",
+        "GSM3395264.txt.gz"
+      ]
+    },
+    "B4": {
+      "status": "parsed",
+      "key": "B4",
+      "series": "GSE299493",
+      "file": "GSE299493_raw_counts.txt.gz",
+      "id_type": "Ensembl gene ID",
+      "scale_branch": "counts_logcpm",
+      "n_rows_in_file": 65807,
+      "mapped_fraction": 0.932,
+      "n_genes_after_collapse": 36504,
+      "control_labels": [
+        "Cal62_0E_1 Read Count",
+        "Cal62_0E_2 Read Count",
+        "Cal62_0E_3 Read Count"
+      ],
+      "treated_labels": [
+        "Cal62_50E_1 Read Count",
+        "Cal62_50E_2 Read Count",
+        "Cal62_50E_3 Read Count"
+      ]
+    },
+    "B5": {
+      "status": "parsed",
+      "key": "B5",
+      "series": "GSE266999",
+      "file": "GSE266999_RAW.tar",
+      "id_type": "gene symbol",
+      "scale_branch": "counts_logcpm",
+      "n_rows_in_file": 25737,
+      "mapped_fraction": 0.929,
+      "n_genes_after_collapse": 22617,
+      "control_labels": [
+        "GSM8257966_85-C_1.txt.gz",
+        "GSM8257967_85-C_2.txt.gz"
+      ],
+      "treated_labels": [
+        "GSM8257964_85-3_1.txt.gz",
+        "GSM8257965_85-3_2.txt.gz"
+      ]
+    },
+    "B6": {
+      "status": "parsed",
+      "key": "B6",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "8505c cells_DMSO-treated_Rep1",
+        "8505c cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "8505c cells_U0126-treated_Rep1",
+        "8505c cells_U0126-treated_Rep2"
+      ]
+    },
+    "B7": {
+      "status": "parsed",
+      "key": "B7",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "CAL62 cells_DMSO-treated_Rep1",
+        "CAL62 cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "CAL62 cells_U0126-treated_Rep1",
+        "CAL62 cells_U0126-treated_Rep2"
+      ]
+    },
+    "B8": {
+      "status": "parsed",
+      "key": "B8",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "8505c cells_DMSO-treated_Rep1",
+        "8505c cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "8505c cells_10mM-DEL-22379-treated_Rep1",
+        "8505c cells_10mM-DEL-22379-treated_Rep2"
+      ]
+    },
+    "B8:sensitivity": {
+      "status": "parsed",
+      "key": "B8:sensitivity",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "8505c cells_DMSO-treated_Rep1",
+        "8505c cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "8505c cells_1mM-DEL-22379-treated_Rep1",
+        "8505c cells_1mM-DEL-22379-treated_Rep2"
+      ]
+    },
+    "B9": {
+      "status": "parsed",
+      "key": "B9",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "CAL62 cells_DMSO-treated_Rep1",
+        "CAL62 cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "CAL62 cells_10mM-DEL-22379-treated_Rep1",
+        "CAL62 cells_10mM-DEL-22379-treated_Rep2"
+      ]
+    },
+    "B9:sensitivity": {
+      "status": "parsed",
+      "key": "B9:sensitivity",
+      "series": "GSE190711",
+      "file": "GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx",
+      "id_type": "composite cell, Ensembl gene ID in token 0",
+      "scale_branch": "rpkm_log2",
+      "n_rows_in_file": 60715,
+      "mapped_fraction": 0.696,
+      "n_genes_after_collapse": 42275,
+      "control_labels": [
+        "CAL62 cells_DMSO-treated_Rep1",
+        "CAL62 cells_DMSO-treated_Rep2"
+      ],
+      "treated_labels": [
+        "CAL62 cells_1mM-DEL-22379-treated_Rep1",
+        "CAL62 cells_1mM-DEL-22379-treated_Rep2"
+      ]
+    }
+  }
+}

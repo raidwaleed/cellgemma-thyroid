@@ -1,0 +1,25 @@
+GSE120176/GSE120176_RAW.tar: 849920 bytes, sha256 matches the structure look, 8 members
+GSE137697/GSE137697_RAW.tar: 624640 bytes, sha256 matches the structure look, 6 members
+GSE190711/GSE190711_SANTISTEBANPIL_03_norm_counts.xlsx: 5797194 bytes, sha256 matches the structure look, 60715 rows x 17 columns
+GSE266999/GSE266999_RAW.tar: 993280 bytes, sha256 matches the structure look, 4 members
+GSE299493/GSE299493_raw_counts.txt.gz: 344970 bytes, sha256 matches the structure look, 65807 rows x 7 columns
+GSE319513/GSE319513_KU_24HVSCON_24H_Gene_differential_expression.xlsx: 13104454 bytes, sha256 matches the structure look, 38211 rows x 25 columns
+GSE319513/GSE319513_KU_48HVSCON_48H_Gene_differential_expression.xlsx: 13068145 bytes, sha256 matches the structure look, 38211 rows x 25 columns
+GSE327924/GSE327924_RSEM.tsv.gz: 1489355 bytes, sha256 matches the structure look, 61906 rows x 18 columns
+A1: parsed. control=['MB_01_S1_001', 'MB_02_S2_001', 'MB_03_S3_001', 'MB_04_S4_001'] treated=['MB_05_S5_001', 'MB_06_S6_001', 'MB_07_S7_001', 'MB_08_S8_001'] | Ensembl gene ID | branch=rpkm_log2 | 42366 genes (mapped 68.4% of real IDs)
+A2: not attempted: this series was not part of the approved structure look, so it has no reader in this round
+A3: parsed. control=['FPKM.CON_24H1', 'FPKM.CON_24H2', 'FPKM.CON_24H3'] treated=['FPKM.KU_24H1', 'FPKM.KU_24H2', 'FPKM.KU_24H3'] | Ensembl gene ID | branch=rpkm_log2 | 28658 genes (mapped 75.0% of real IDs)
+A3:sensitivity: parsed. control=['FPKM.CON_48H1', 'FPKM.CON_48H2', 'FPKM.CON_48H3'] treated=['FPKM.KU_48H1', 'FPKM.KU_48H2', 'FPKM.KU_48H3'] | Ensembl gene ID | branch=rpkm_log2 | 28658 genes (mapped 75.0% of real IDs)
+B1: parsed. control=['GSM4085080_DMSO_rep1.txt.gz', 'GSM4085081_DMSO_rep2.txt.gz'] treated=['GSM4085084_400_rep1.txt.gz', 'GSM4085085_400_rep2.txt.gz'] | gene symbol | branch=rpkm_log2 | 16400 genes (mapped 97.1% of real IDs)
+B10: not attempted: this series was not part of the approved structure look, so it has no reader in this round
+B1:sensitivity: parsed. control=['GSM4085080_DMSO_rep1.txt.gz', 'GSM4085081_DMSO_rep2.txt.gz'] treated=['GSM4085082_100_rep1.txt.gz', 'GSM4085083_100_rep2.txt.gz'] | gene symbol | branch=rpkm_log2 | 16423 genes (mapped 97.1% of real IDs)
+B2: parsed. control=['GSM3395257.txt.gz', 'GSM3395258.txt.gz'] treated=['GSM3395259.txt.gz', 'GSM3395260.txt.gz'] | gene symbol | branch=rpkm_log2 | 11223 genes (mapped 94.4% of real IDs)
+B3: parsed. control=['GSM3395261.txt.gz', 'GSM3395262.txt.gz'] treated=['GSM3395263.txt.gz', 'GSM3395264.txt.gz'] | gene symbol | branch=rpkm_log2 | 10876 genes (mapped 94.5% of real IDs)
+B4: parsed. control=['Cal62_0E_1 Read Count', 'Cal62_0E_2 Read Count', 'Cal62_0E_3 Read Count'] treated=['Cal62_50E_1 Read Count', 'Cal62_50E_2 Read Count', 'Cal62_50E_3 Read Count'] | Ensembl gene ID | branch=counts_logcpm | 36504 genes (mapped 93.2% of real IDs)
+B5: parsed. control=['GSM8257966_85-C_1.txt.gz', 'GSM8257967_85-C_2.txt.gz'] treated=['GSM8257964_85-3_1.txt.gz', 'GSM8257965_85-3_2.txt.gz'] | gene symbol | branch=counts_logcpm | 22617 genes (mapped 92.9% of real IDs)
+B6: parsed. control=['8505c cells_DMSO-treated_Rep1', '8505c cells_DMSO-treated_Rep2'] treated=['8505c cells_U0126-treated_Rep1', '8505c cells_U0126-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
+B7: parsed. control=['CAL62 cells_DMSO-treated_Rep1', 'CAL62 cells_DMSO-treated_Rep2'] treated=['CAL62 cells_U0126-treated_Rep1', 'CAL62 cells_U0126-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
+B8: parsed. control=['8505c cells_DMSO-treated_Rep1', '8505c cells_DMSO-treated_Rep2'] treated=['8505c cells_10mM-DEL-22379-treated_Rep1', '8505c cells_10mM-DEL-22379-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
+B8:sensitivity: parsed. control=['8505c cells_DMSO-treated_Rep1', '8505c cells_DMSO-treated_Rep2'] treated=['8505c cells_1mM-DEL-22379-treated_Rep1', '8505c cells_1mM-DEL-22379-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
+B9: parsed. control=['CAL62 cells_DMSO-treated_Rep1', 'CAL62 cells_DMSO-treated_Rep2'] treated=['CAL62 cells_10mM-DEL-22379-treated_Rep1', 'CAL62 cells_10mM-DEL-22379-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
+B9:sensitivity: parsed. control=['CAL62 cells_DMSO-treated_Rep1', 'CAL62 cells_DMSO-treated_Rep2'] treated=['CAL62 cells_1mM-DEL-22379-treated_Rep1', 'CAL62 cells_1mM-DEL-22379-treated_Rep2'] | composite cell, Ensembl gene ID in token 0 | branch=rpkm_log2 | 42275 genes (mapped 69.6% of real IDs)
